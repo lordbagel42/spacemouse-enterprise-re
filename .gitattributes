@@ -1,5 +1,16 @@
-# harvest/ holds artifacts captured verbatim from an installed 3DxWare. Never apply
-# line-ending conversion to them: they are reference material and must stay byte-exact,
-# and converting them made the tree show as permanently dirty when the same repo was
-# used from both Windows git and WSL git.
+# This repo gets used from Windows git and from Linux (WSL / cloud container). Without
+# normalisation each one sees the other's line endings as modifications and the tree looks
+# permanently dirty. Store text as LF and convert on checkout per platform.
+* text=auto
+
+# harvest/ holds artifacts captured verbatim from an installed 3DxWare. Never convert
+# these: they are reference material and must stay byte-exact.
 harvest/** -text
+
+# Explicit binary, so git never guesses
+*.dll binary
+*.exe binary
+*.png binary
+*.jpg binary
+*.gif binary
+*.pdf binary
