@@ -1,0 +1,12 @@
+# installers / large binaries - not needed to continue the work
+*.dmg
+*.pkg
+
+# build outputs (rebuild with tools\build.ps1)
+tools/*.exe
+tools/*.pdb
+tools/coexist*.log
+tools/smepanel.pos
+
+# downloaded test media
+tools/chip.gif

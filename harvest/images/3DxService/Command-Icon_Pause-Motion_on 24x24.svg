@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 27.3.1, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 24 24" style="enable-background:new 0 0 24 24;" xml:space="preserve">
+<style type="text/css">
+	.st0{display:none;}
+	.st1{display:inline;}
+	.st2{fill:none;}
+	.st3{fill:none;stroke:#000000;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
+	.st4{fill:none;stroke:#000000;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1.4207,2.8414;}
+	.st5{fill:none;stroke:#000000;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1.6392,3.2785;}
+	.st6{fill:none;stroke:#000000;stroke-linecap:round;stroke-miterlimit:10;}
+	.st7{fill:none;stroke:#000000;stroke-linecap:round;stroke-miterlimit:10;stroke-dasharray:2.7992,1.8662;}
+	.st8{fill:none;stroke:#000000;stroke-linecap:round;stroke-miterlimit:10;stroke-dasharray:3.0633,2.0422;}
+</style>
+<g id="Layer_1_00000145748779846144647590000014378181770671013259_" class="st0">
+	<g id="Area" class="st1">
+		<rect class="st2" width="24" height="24"/>
+	</g>
+	<g id="Pause_motion" class="st1">
+		<g>
+			<circle cx="21" cy="12" r="3"/>
+			<g>
+				<g>
+					<path class="st3" d="M0.75,12.75c0.15,0.15,0.3,0.45,0.3,0.6"/>
+					<path class="st4" d="M2.7,15.75c1.8,2.1,3.75,3.75,5.25,4.8"/>
+					<path class="st3" d="M9.15,21.3c0.45,0.3,0.6,0.45,0.6,0.45s0.15-0.3,0.3-0.6"/>
+					<path class="st5" d="M11.85,18.3c1.5-2.1,3.6-4.65,5.85-5.7"/>
+					<path class="st3" d="M19.2,12c0.3,0,0.45,0,0.75,0"/>
+				</g>
+			</g>
+		</g>
+		<g>
+			<path d="M9,10.5L9,10.5c-0.9,0-1.5-0.6-1.5-1.5V3c0-0.9,0.6-1.5,1.5-1.5l0,0c0.9,0,1.5,0.6,1.5,1.5v6C10.5,9.9,9.9,10.5,9,10.5z"
+				/>
+		</g>
+		<g>
+			<path d="M13.5,10.5L13.5,10.5C12.6,10.5,12,9.9,12,9V3c0-0.9,0.6-1.5,1.5-1.5l0,0C14.4,1.5,15,2.1,15,3v6
+				C15,9.9,14.4,10.5,13.5,10.5z"/>
+		</g>
+		<g id="Off_00000012464552006792170230000012756476687971708310_">
+			<path d="M21.6,2.7l-18,18c-0.3,0.3-0.75,0.3-1.05,0l0,0c-0.3-0.3-0.3-0.75,0-1.05l18-18c0.3-0.3,0.75-0.3,1.05,0l0,0
+				C21.9,1.95,21.9,2.4,21.6,2.7z"/>
+		</g>
+	</g>
+</g>
+<g id="Layer_2_00000018947971782828251700000002390931967434796437_">
+	<g>
+		<g>
+			<path class="st6" d="M0.5,12.458c0,0,0.237,0.425,0.823,1.251"/>
+			<path class="st7" d="M2.441,15.201c1.179,1.501,2.976,3.6,5.602,6.252"/>
+			<path class="st6" d="M8.705,22.116c0.344,0.342,0.702,0.692,1.073,1.051c0,0,0.263-0.507,0.748-1.298"/>
+			<path class="st8" d="M11.644,20.162c1.49-2.131,3.778-4.87,6.515-6.381"/>
+			<path class="st6" d="M19.081,13.328c0.462-0.199,0.936-0.359,1.419-0.474"/>
+		</g>
+	</g>
+	<circle cx="21" cy="12" r="3"/>
+	<g>
+		<path d="M9.656,10.5L9.656,10.5c-0.65,0-1.178-0.527-1.178-1.178V2.677c0-0.65,0.527-1.178,1.178-1.178l0,0
+			c0.65,0,1.178,0.527,1.178,1.178v6.645C10.834,9.973,10.307,10.5,9.656,10.5z"/>
+		<path d="M14.344,10.5L14.344,10.5c-0.65,0-1.178-0.527-1.178-1.178V2.677c0-0.65,0.527-1.178,1.178-1.178l0,0
+			c0.65,0,1.178,0.527,1.178,1.178v6.645C15.521,9.973,14.994,10.5,14.344,10.5z"/>
+	</g>
+</g>
+</svg>
