@@ -610,6 +610,81 @@ Key points:
 - `Settings` carries per-application axis tuning: a `ResponseCurve` exponent and per-axis
   scale factors.
 
+### 5.1 `ButtonActions` — labels and icons live in the profile ✅
+
+Alongside `MacroTable`, a profile can carry a `ButtonActions` block. This is where an
+application's own commands get a human-readable name **and an inline icon**, so rendering a
+button label needs no external string table:
+
+```xml
+<ButtonActions>
+  <ButtonAction Type="AppCommand">
+    <ID>AppCommand_Part Studio-revolve</ID>            <!-- matches Output/ActionID -->
+    <Name>Revolve</Name>                               <!-- the display label -->
+    <Image Type="Data">
+      <Data encoding="base64">iVBORw0KGgo...</Data>    <!-- 24x24 PNG -->
+    </Image>
+    <AppCmdID xml:space="preserve">Part Studio-revolve</AppCmdID>
+  </ButtonAction>
+</ButtonActions>
+```
+
+Actions with no entry here are named by convention instead: `Driver_*` are driver-internal,
+`Macro_*` reference `MacroTable`, and the driver's own 129 glyph PNGs in
+`3DxWinCore/Cfg/images/3DxService/` are matched by ActionID (`Driver_VolumeUp.png`,
+`Macro_Copy.png`) or by `V3DK` name (`V3DK_FIT.png`, `KB_Esc.png`).
+
+Note also that `ButtonBank` has an `<ID>` (`Default`, `Part Studio`, `Assembly`, …) and a
+profile normally carries several. Which one is live is **not** in the profile.
+
+### 5.2 `3DxServiceState.xml` and `LCDCfg.xml` — the live state ✅
+
+3DxService writes two files that describe what it is currently doing, both under
+`%LOCALAPPDATA%\3Dconnexion\3DxWare\Cfg\`:
+
+| File | What it tells you |
+|---|---|
+| `3DxServiceState.xml` | focused application, its `ExecutableName` and `ProcessID`, the **profile file path** bound to the device, and the **live `CurrentButtonBank`**. Also firmware version, serial number and the device's HID path. |
+| `LCDCfg.xml` | what 3DxService wants on the LCD: `LCDIntensity`, the layout colours, the `InfoLine` (focused app name + icon source), the motion `Filters`, and all 39 button slots in display order. |
+
+Both are rewritten as focus and the button map change, which makes them a usable source for
+a client that wants to reproduce the native LCD content without touching 3Dconnexion's USB
+traffic — this is what `tools/SmeShim.cs` does.
+
+Two practical notes:
+
+- **`LCDCfg.xml` is output only.** Editing it achieves nothing: 3DxService deletes the file
+  and regenerates it from internal state (observed ~80 s later), dropping any added keys.
+  The full `<Layout>` key set `strings -el` finds in `3DxService.exe` is
+  `BackColor ButtonBackColor ButtonForeColor ButtonPressBackColor ButtonStyle ForeColor
+  LCDIntensity TextSize`, and `ButtonBackColor` is **absent from the file as written** —
+  which is very likely why the button tiles render light with black text.
+- `<Image><Source>` is either a literal path (icon extracted from the binary) or a
+  `[namespace:file]` token resolved against the `xmlns:` declarations on the root element,
+  which hold plain directory paths rather than URIs:
+
+```
+xmlns:driver_images="C:/Program Files/.../3DxWinCore/Cfg/./images/3DxService/"
+xmlns:device_images="C:/Program Files/.../3DxWinCore/Cfg/../images/"
+```
+
+The 39 slots of the Enterprise, in the order `LCDCfg.xml` lists them, incidentally confirm
+that the report-`0x1C`-only keys of §2.3 are first-class buttons:
+
+```
+MENU FIT TOP LEFT RIGHT FRONT BOTTOM BACK ROLL_CW ROLL_CCW ISO1 ISO2
+1 2 3 4 TAB SPACE 5 6 7 8 9 10 ESC 11 ALT 12 SHIFT CTRL ROTATE
+SAVE_VIEW_1 SAVE_VIEW_2 SAVE_VIEW_3 ENTER DELETE VIEW_1 VIEW_2 VIEW_3
+```
+
+### 5.3 Where the LCD colours are not ⚠️
+
+`3DxService.en-US.resources.dll` was harvested on the assumption that it held the `STR_*`
+label table. It does not: its resource directory has four `RT_STRING` blocks holding 13
+strings, all service messages ("Driver not running.", "Battery: %d%% remaining"). The
+`STR_*` tokens and the real source of the LCD colours are elsewhere — `3DxSmartUi.exe` is
+the likely owner, and locating them is still open.
+
 ---
 
 ## 6. Summary for implementers
@@ -638,7 +713,8 @@ client that reads just report `0x03` will silently miss a third of the Enterpris
 
 - Names for the extended-key codes in report `0x1C` (36, 37, 77, 78, 103, 104, 175, 176).
   The delivery mechanism is settled; only the code→name mapping is missing, and it needs a
-  controlled one-key-at-a-time pass to establish.
+  controlled one-key-at-a-time pass to establish. `SmeShim.exe --learn-keys` exists to do
+  exactly that pass — it prints each code as its key is pressed.
 - Purpose of report `0x1D`, which never fires.
 - Meaning of feature reports `0x05`, `0x07`, `0x0B`, `0x13`, `0x19`, `0x1A`, and of the
   individual bytes of the `0x14` behaviour block.
@@ -651,3 +727,8 @@ client that reads just report `0x03` will silently miss a third of the Enterpris
   (error 31). Everything in §2 comes from the parsed `HidP_*` capability data instead.
   On Linux it can simply be read from
   `/sys/class/hidraw/hidraw*/device/report_descriptor`.
+- Where the `STR_*` label table and the LCD colours are actually stored (§5.3). Not in the
+  harvested resources DLL; `3DxSmartUi.exe` is the likely owner.
+- The semantics of `<Filters>` in `LCDCfg.xml` — whether `Rotation=true` means rotations are
+  enabled or filtered out. One sample on a default-configured machine reads
+  `Rotation=true, PanZoom=false, Dominant=false`, which fits either reading.

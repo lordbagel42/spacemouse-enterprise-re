@@ -34,6 +34,11 @@ Build 'SmePanel.exe' @('SmePanel.cs','SmeStream.cs','SmeWidget.cs','SmeDisplay.c
 Build 'SmePong.exe' @('SmePong.cs','SmeStream.cs','SmeDisplay.cs','SmeToolLib.cs','DeflateFixed.cs') `
       @('/main:PongMain','/r:System.Drawing.dll')
 
+# dark-mode shim: re-renders the native 3Dconnexion LCD content from LCDCfg.xml.
+# SmePong.cs comes along for PuckReader (live press highlighting).
+Build 'SmeShim.exe' @('SmeShim.cs','SmePong.cs','SmeStream.cs','SmeDisplay.cs','SmeToolLib.cs','DeflateFixed.cs') `
+      @('/main:ShimMain','/r:System.Drawing.dll','/r:System.Xml.dll')
+
 # still images, colour bars, GIF playback, throughput benchmark
 Build 'SmeDisplay.exe' @('SmeDisplay.cs','SmeToolLib.cs','DeflateFixed.cs') `
       @('/main:DisplayMain','/r:System.Drawing.dll')

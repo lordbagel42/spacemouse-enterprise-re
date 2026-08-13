@@ -7,7 +7,8 @@ Build with `.\build.ps1` - uses the in-box .NET Framework compiler, nothing to i
 
 ```powershell
 .\build.ps1        # compile everything
-.\panel.ps1        # start the panel with the correct 3DxWare handover
+.\shim.ps1         # dark-mode the native 3Dconnexion LCD content
+.\panel.ps1        # or: use the LCD as a small secondary display
 .\stop.ps1         # stop it SAFELY and give the LCD back to 3DxWare
 .\recover.ps1      # if the panel ever shows permanent garbage
 ```
@@ -52,6 +53,11 @@ healthy `3DxService` claims it for its own LCD rendering. So:
 .\panel.ps1 -NoDriver              # leave 3DxService stopped
 ```
 
+`shim.ps1` does the same three steps for `SmeShim.exe`. It cares about step 3 more than
+`panel.ps1` does: the shim reads the `LCDCfg.xml` that 3DxService writes, so with
+`-NoDriver` there is nothing keeping that file current and the panel will not follow
+application focus.
+
 Applications already open when `3DxService` restarted may need restarting to reconnect.
 **For Onshape, reload the tab or restart the browser.**
 
@@ -67,6 +73,102 @@ $a = New-ScheduledTaskAction -Execute "powershell.exe" -Argument "-WindowStyle H
 Register-ScheduledTask -TaskName "SpaceMouse panel" -Action $a `
   -Trigger (New-ScheduledTaskTrigger -AtLogOn) -Settings (New-ScheduledTaskSettingsSet)
 ```
+
+## Restyling the native content: `SmeShim.exe`
+
+Dark mode for the LCD, without giving up any of 3DxWare's own behaviour.
+
+3DxService writes `LCDCfg.xml` - a live, structured description of what it wants on the
+panel, rewritten whenever the focused application or the button map changes. `SmeShim`
+watches that file, resolves each button slot to a label and an icon out of the active
+application profile, and draws the panel itself in a theme you control. 3DxService keeps
+doing motion, buttons, per-app profiles and application integration.
+
+It is a **re-render, not a byte-level intercept**, so it is not pixel-identical to
+3Dconnexion's own drawing. It shows the same information.
+
+```powershell
+.\shim.ps1                            # dark, the 12 function keys
+.\shim.ps1 --theme=light
+.\shim.ps1 --theme=native             # their colours, for A/B comparison
+.\shim.ps1 --slots=all --cols=8       # every slot the device has, all 39
+.\shim.ps1 --brightness=40 --fps=20
+```
+
+Colours and layout live in `theme.ini` next to the exe, so retuning needs no rebuild. Any
+section name works as a theme (`--theme=amber` uses the `[amber]` example shipped in the
+file). Editing `LCDCfg.xml` yourself does **not** work and this is why the tool exists -
+3DxService deletes the file and regenerates it from internal state, so it is output only.
+
+**Bandwidth is near zero.** A frame goes out only when something actually changes - an app
+switch, a button press, a bank change - and then the stream stops. `--fps` only caps how
+fast a burst of changes may redraw; `--refresh=30` resends every 30 s as insurance against
+a lost frame. Nothing streams while you are just working.
+
+### Working offline
+
+Everything except the final USB write runs with no hardware and no 3DxWare installed,
+against the samples in `../harvest`:
+
+```powershell
+.\SmeShim.exe --dump-labels  --lcdcfg=..\harvest\LCDCfg.sample.xml `
+              --state=..\harvest\3DxServiceState.sample.xml `
+              --profile=..\harvest\Onshape.profile.xml
+
+.\SmeShim.exe --preview=out.png --slots=all --cols=8 --press=V3DK_6 `
+              --lcdcfg=..\harvest\LCDCfg.sample.xml
+```
+
+`--preview` renders through the real BGR565 + posterize + fixed-Huffman path and decodes
+the framebuffer back to a PNG, so what you see is exactly what the panel would show,
+colour loss included. It also prints the payload size and the frame time that implies.
+
+Measured on the harvested Onshape profile, posterize 1:
+
+| View | Payload | Frame-time ceiling |
+|---|---|---|
+| `--slots=keys12` (default, 6x2) | ~5.9 kB | 28.8 fps |
+| `--slots=all --cols=8` (39 slots, 8x5) | ~9.7 kB | 20.7 fps |
+| `--theme=amber` (text only, 39 slots) | ~7.4 kB | 25.0 fps |
+
+Irrelevant in practice, since frames are event-driven - but it is the same wall as
+everything else here, and dropping icons or raising `--posterize` moves it.
+
+### Label and icon resolution
+
+`<V3DK>` in `LCDCfg.xml` gives the slot identity, not the label. Labels come from the
+active application's profile, resolved in this order:
+
+1. `ButtonActions/ButtonAction[ID=<action>]/Name` in the profile - **the real label
+   source**, and for `AppCommand_*` entries it also carries a base64 PNG icon which the
+   shim uses directly.
+2. A built-in table for `Driver_*` and bank-switching actions.
+3. `MacroTable` membership, in which case the macro ID is the label.
+4. Prettifying the ActionID: `Macro_Onshape_Fit` -> `Fit`,
+   `AppCommand_Part Studio-ruledSurface` -> `Ruled surface`.
+5. For an unassigned slot, the V3DK's own name (`V3DK_ROLL_CW` -> `Roll CW`).
+
+Icons fall back to the 129 glyph PNGs shipped with the driver, matched as
+`<ActionID>.png` and then `V3DK_*.png` / `KB_*.png`. 29 of the 39 slots resolve to a glyph
+this way. The dozen SVG-only driver glyphs are skipped - GDI+ cannot rasterise SVG.
+
+`--dump-labels` prints the whole table, which profile each label came from, and which
+icons failed to load. Use it first when something looks wrong.
+
+### Press highlighting
+
+Taken from HID directly rather than from the file: report `0x03` gives the 31-bit button
+map, and report `0x1C` is the only place the Enterprise's extra keys appear at all. Codes
+1-31 map to `V3DK` names via the documented `usage + 13` relationship. Codes above 31
+(observed: 36, 37, 77, 78, 103, 104, 175, 176) have never been mapped to names, so:
+
+```powershell
+.\SmeShim.exe --learn-keys     # press each key once, note the code
+```
+
+then write the answers into the `[extended-keys]` section of `theme.ini`. Those keys then
+highlight like all the others. This also settles an open question in the protocol
+reference.
 
 ## Using the LCD as a display
 
@@ -196,6 +298,7 @@ like. Otherwise add `--max-kbps=48`, or accept the lower frame rate.
 | `HidInfo.exe` | HID enumeration, live report capture, feature/output reports |
 | `HubDesc.exe` | unfiltered USB descriptors from the parent hub; `reset` attempts a device reset |
 | `SmeBench.exe` | offline encoder benchmark, no USB |
+| `SmeShim.exe --learn-keys` | print report `0x1C` codes as keys are pressed, to name the extended keys |
 | `mo.py` | Mach-O + Objective-C class-dump and disassembler (run under WSL) |
 | `odc_extract.py` | extracts ODC-format cpio from macOS `.pkg` payloads |
 
@@ -220,8 +323,31 @@ sets the match-chain length.
 `SmeStream.cs` is the pipelined pump (encode thread + write thread, newest-frame-wins).
 `SmeDisplay.cs` owns the framebuffer conversion, fit modes and posterization.
 
+`SmeShim.cs` is the config-driven renderer: `LCDCfg.xml` / `3DxServiceState.xml` /
+profile parsing, label and icon resolution, the theme system and the 640x150 layout. It
+pulls in `SmePong.cs` only for `PuckReader`.
+
 Two toolchain notes:
 
 - `csc.exe` here is C# 5 era: no `out var`, no `??`, no null-conditional. Keep it plain.
 - Keep these sources **ASCII**. Round-tripping them through PowerShell mangled non-ASCII
   characters twice during development.
+
+### Building without Windows
+
+The offline paths of `SmeShim` (`--preview`, `--dump-labels`) were developed and tested on
+Linux under Mono, which is worth knowing if you want to iterate on the renderer without the
+hardware in front of you. `libgdiplus` provides `System.Drawing`, and `-langversion:5`
+keeps you honest about what the in-box `csc.exe` will accept:
+
+```sh
+apt-get install -y mono-devel libgdiplus
+mcs -langversion:5 -unsafe -main:ShimMain -out:SmeShim.exe \
+    SmeShim.cs SmePong.cs SmeStream.cs SmeDisplay.cs SmeToolLib.cs DeflateFixed.cs \
+    -r:System.Drawing -r:System.Xml
+mono SmeShim.exe --preview=out.png --lcdcfg=../harvest/LCDCfg.sample.xml \
+    --images=../harvest/images/3DxService
+```
+
+Fonts differ, so text metrics will not match Windows exactly. Everything that touches USB
+or HID is Windows-only and reports that plainly rather than throwing.

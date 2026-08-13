@@ -11,7 +11,7 @@ Everything marked ✅ in the protocol reference was confirmed on real hardware.
 | File | What it is |
 |---|---|
 | [SpaceMouse-Enterprise-Protocol.md](SpaceMouse-Enterprise-Protocol.md) | The protocol reference. Start here. |
-| [PLAN-display-shim.md](PLAN-display-shim.md) | Design for restyling the native 3Dconnexion LCD content (dark mode) |
+| [PLAN-display-shim.md](PLAN-display-shim.md) | Design for restyling the native 3Dconnexion LCD content (dark mode), and what was built |
 | [tools/README.md](tools/README.md) | The Windows tools: build, usage, measured performance |
 
 ## Headline findings
@@ -43,14 +43,19 @@ Windows, C#, built with the in-box .NET Framework compiler — nothing to instal
 ```powershell
 cd tools
 .\build.ps1
-.\panel.ps1        # use the LCD as a small secondary display
+.\shim.ps1         # dark-mode the native 3Dconnexion LCD content
+.\panel.ps1        # or: use the LCD as a small secondary display
 .\stop.ps1         # stop safely and hand the LCD back to 3DxWare
 ```
 
-`SmePanel` (pinnable viewport + window docking), `SmeMirror` (desktop mirror, status
-widget), `SmePong` (Pong played with the puck), `SmeBench` (encoder benchmark),
-`HidInfo` / `HubDesc` (HID and USB inspection). Measured frame rates and the reasoning
-behind them are in [tools/README.md](tools/README.md).
+`SmeShim` (re-renders 3DxWare's own LCD content in your theme — dark mode, keeping motion
+and per-app profiles intact), `SmePanel` (pinnable viewport + window docking), `SmeMirror`
+(desktop mirror, status widget), `SmePong` (Pong played with the puck), `SmeBench` (encoder
+benchmark), `HidInfo` / `HubDesc` (HID and USB inspection). Measured frame rates and the
+reasoning behind them are in [tools/README.md](tools/README.md).
+
+`SmeShim`'s offline paths (`--preview`, `--dump-labels`) need neither the hardware nor
+3DxWare — they run against the samples in `harvest/`, on Windows or on Linux under Mono.
 
 ## Repository layout
 

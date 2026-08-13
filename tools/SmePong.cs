@@ -34,7 +34,11 @@ class PuckReader
     // latest axis values, logical range -350..+350
     public volatile int X, Y, Z, Rx, Ry, Rz;
     public volatile uint Buttons;       // 31-bit map from report 0x03
-    public volatile int LastButtonCode; // report 0x1C scan code
+    public volatile int LastButtonCode; // report 0x1C scan code, sticky (never cleared)
+    // Same code but cleared on release, which is what a press highlight needs: the
+    // Enterprise's extended keys appear ONLY in report 0x1C, so their release edge is
+    // only visible here.
+    public volatile int Code1C;
 
     public bool Open()
     {
@@ -79,6 +83,7 @@ class PuckReader
                     Buttons = (uint)(buf[1] | (buf[2] << 8) | (buf[3] << 16) | (buf[4] << 24));
                     break;
                 case 0x1c:
+                    Code1C = buf[1];
                     if (buf[1] != 0) LastButtonCode = buf[1];
                     break;
             }
