@@ -1,0 +1,5 @@
+# harvest/ holds artifacts captured verbatim from an installed 3DxWare. Never apply
+# line-ending conversion to them: they are reference material and must stay byte-exact,
+# and converting them made the tree show as permanently dirty when the same repo was
+# used from both Windows git and WSL git.
+harvest/** -text
