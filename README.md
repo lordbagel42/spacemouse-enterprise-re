@@ -11,6 +11,7 @@ Everything marked ✅ in the protocol reference was confirmed on real hardware.
 | File | What it is |
 |---|---|
 | [SpaceMouse-Enterprise-Protocol.md](SpaceMouse-Enterprise-Protocol.md) | The protocol reference. Start here. |
+| [RUNBOOK.md](RUNBOOK.md) | Install, build, run and verify the shim on a real machine, step by step |
 | [PLAN-display-shim.md](PLAN-display-shim.md) | Design for restyling the native 3Dconnexion LCD content (dark mode), and what was built |
 | [tools/README.md](tools/README.md) | The Windows tools: build, usage, measured performance |
 

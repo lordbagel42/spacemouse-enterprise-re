@@ -3,6 +3,10 @@
 Reference implementations of everything in `../SpaceMouse-Enterprise-Protocol.md`.
 Build with `.\build.ps1` - uses the in-box .NET Framework compiler, nothing to install.
 
+Setting this up from scratch on a machine with the hardware attached? Follow
+[../RUNBOOK.md](../RUNBOOK.md) instead - it is the same material as a step-by-step
+procedure, with the failure modes and the verification checklist.
+
 ## Quick start
 
 ```powershell

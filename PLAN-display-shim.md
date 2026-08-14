@@ -344,6 +344,8 @@ panel would show.
 
 ### Still needs the hardware
 
+Each of these has a step-by-step procedure in [RUNBOOK.md](RUNBOOK.md) §10.
+
 1. **Does `LCDCfg.xml` keep updating while the shim owns the LCD?** The whole design rests
    on it. 3DxService writes the file for `3DxVirtualLCD.exe`, and it should not care that
    its own USB write failed — but that was never tested with the interface held by someone
