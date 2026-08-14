@@ -138,6 +138,46 @@ Measured on the harvested Onshape profile, posterize 1:
 Irrelevant in practice, since frames are event-driven - but it is the same wall as
 everything else here, and dropping icons or raising `--posterize` moves it.
 
+### The mode indicator
+
+The info line reads `Onshape | Part Studio`. That second part is the **button bank**, which
+is how 3DxWare models an application's modes — Part Studio, Assembly, Drawing — and it is
+what changes the button map underneath you. It is drawn in the accent colour next to the
+application name, and it updates when the mode does.
+
+It comes **only** from `3DxServiceState.xml`:
+
+```xml
+<AppInfo>
+  <ApplicationName>Onshape</ApplicationName>
+  <CurrentButtonBank>Assembly</CurrentButtonBank>
+  <CurrentButtonBankInfo><ID>Assembly</ID><Name>Assembly</Name></CurrentButtonBankInfo>
+</AppInfo>
+```
+
+Two details worth knowing. 3DxService reports the bank in two places that can disagree —
+`DeviceTypeList` is the bank bound to the SpaceMouse, `AppStatusList` the per-application
+one. The device-bound value is what matches the buttons, and it is the one read here. And
+`CurrentButtonBankInfo/Name` is sometimes a raw `STR_*` token rather than a name, in which
+case the bank ID is used instead.
+
+`ShowBank` in `theme.ini` is `auto` (hide it when the bank is just `Default`, which is all
+most applications ever have), `always`, or `never`. Check what will be drawn without
+looking at the panel:
+
+```powershell
+.\SmeShim.exe --dump-labels
+```
+
+```
+state       : app='Onshape' exe='3dxnlserver.exe' bank='Assembly' bankname='Assembly'
+mode shown  : 'Assembly'
+```
+
+If that line says `(none - no bank reported)`, the state file was not found and the mode
+cannot be shown — the labels will also be resolving from whatever bank the profile happens
+to default to. `--dump-labels` says so explicitly when that happens.
+
 ### Label and icon resolution
 
 `<V3DK>` in `LCDCfg.xml` gives the slot identity, not the label. Labels come from the

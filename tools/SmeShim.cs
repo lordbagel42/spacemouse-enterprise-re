@@ -141,6 +141,7 @@ class Theme
     public int Pad = 4;
     public string Slots = "keys12";
     public bool ShowUnassigned = true;
+    public string ShowBank = "auto";      // auto (hide "Default") | always | never
 
     // 0x1C codes above 31 are physical keys whose canonical names are not established
     // (see the protocol reference, section 2.5). --learn-keys prints them; this table
@@ -171,6 +172,7 @@ Columns              = 6
 Padding              = 4
 Slots                = keys12
 ShowUnassigned       = true
+ShowBank             = auto
 
 [light]
 BackColor            = #fff2f4f8
@@ -195,6 +197,7 @@ Columns              = 6
 Padding              = 4
 Slots                = keys12
 ShowUnassigned       = true
+ShowBank             = auto
 
 [native]
 FollowNative         = true
@@ -220,6 +223,7 @@ Columns              = 6
 Padding              = 4
 Slots                = keys12
 ShowUnassigned       = true
+ShowBank             = auto
 ";
 
     /// Built-in themes first, then theme.ini on top, so a user file only has to carry the
@@ -281,6 +285,7 @@ ShowUnassigned       = true
         t.Pad = Math.Max(0, ParseInt(Ini.Get(merged, "Padding", "4"), 4));
         t.Slots = Ini.Get(merged, "Slots", "keys12");
         t.ShowUnassigned = Ini.Get(merged, "ShowUnassigned", "true").ToLowerInvariant() != "false";
+        t.ShowBank = Ini.Get(merged, "ShowBank", "auto");
 
         foreach (var doc in docs)
         {
@@ -713,7 +718,13 @@ class Resolver
     public List<string> Warnings = new List<string>();
 
     Dictionary<string, string> idIndex;          // profile ID -> file
-    readonly Dictionary<string, Profile> loaded = new Dictionary<string, Profile>(StringComparer.OrdinalIgnoreCase);
+
+    // Shared across Resolver instances and keyed by path + last-write time. A reload
+    // happens every time 3DxServiceState.xml is touched, and that file churns on its own
+    // (it carries LastSeen timestamps), so re-parsing the whole profile chain each time
+    // would be pure waste. A changed file gets a new key and is re-read.
+    static readonly Dictionary<string, Profile> profileCache =
+        new Dictionary<string, Profile>(StringComparer.OrdinalIgnoreCase);
 
     /// Chain of profiles consulted, nearest first.
     public List<Profile> Chain = new List<Profile>();
@@ -754,11 +765,19 @@ class Resolver
 
     Profile LoadCached(string file)
     {
+        string key = file;
+        try { key = file + "|" + File.GetLastWriteTimeUtc(file).Ticks; }
+        catch { }
         Profile p;
-        if (loaded.TryGetValue(file, out p)) return p;
+        lock (profileCache)
+            if (profileCache.TryGetValue(key, out p)) return p;
         try { p = Profile.Load(file); }
         catch (Exception ex) { Warnings.Add("profile " + Path.GetFileName(file) + ": " + ex.Message); p = null; }
-        loaded[file] = p;
+        lock (profileCache)
+        {
+            if (profileCache.Count > 64) profileCache.Clear();   // stale mtime keys accumulate
+            profileCache[key] = p;
+        }
         return p;
     }
 
@@ -1095,9 +1114,6 @@ class ShimRenderer
 
         // right-hand side first, so the app name can be clipped against it
         var right = new List<string>();
-        string bank = State == null ? "" : (State.BankName.Length > 0 && !State.BankName.StartsWith("STR_")
-                                            ? State.BankName : State.Bank);
-        if (bank.Length > 0 && !bank.Equals("Default", StringComparison.OrdinalIgnoreCase)) right.Add(bank);
         if (Truncated > 0) right.Add("+" + Truncated);
         if (StatusNote.Length > 0) right.Add(StatusNote);
         string rightText = string.Join("  -  ", right.ToArray());
@@ -1112,8 +1128,26 @@ class ShimRenderer
             if (r.Width - x - rightW < chipsW + 40) chipsW = 0;
         }
 
-        g.DrawString(FitText(g, app, f, r.Width - x - rightW - chipsW - 6),
-                     f, B(T.FollowNative ? CFore : T.InfoFore), x, textY);
+        // Mode - the button bank, i.e. Part Studio / Assembly / Drawing. This is what the
+        // native panel shows and it changes as you move between an application's modes, so
+        // it sits next to the application name rather than being tucked away with the
+        // diagnostics on the right. It lives ONLY in 3DxServiceState.xml, so when that file
+        // is missing say so instead of quietly rendering no mode at all.
+        string mode = BankLabel();
+        int modeW = 0;
+        if (mode.Length > 0) modeW = (int)Math.Ceiling(g.MeasureString(mode, f).Width) + 12;
+
+        int appMax = r.Width - x - rightW - chipsW - modeW - 6;
+        string appText = FitText(g, app, f, appMax);
+        g.DrawString(appText, f, B(T.FollowNative ? CFore : T.InfoFore), x, textY);
+
+        if (mode.Length > 0 && appMax > 0)
+        {
+            int mx = x + (int)Math.Ceiling(g.MeasureString(appText, f).Width) + 6;
+            int sepH = Math.Max(6, r.Height - 12);
+            g.FillRectangle(B(Col.Mix(T.InfoBack, T.Dim, 0.75)), mx, r.Y + (r.Height - sepH) / 2, 1, sepH);
+            g.DrawString(mode, f, B(ModeMissing ? T.Dim : T.Accent), mx + 5, textY);
+        }
 
         int cx = r.Right - rightW - chipsW;
         if (chipsW > 0)
@@ -1125,6 +1159,54 @@ class ShimRenderer
         }
         if (rightText.Length > 0)
             g.DrawString(rightText, f, B(T.Dim), r.Right - rightW + 4, textY);
+    }
+
+    /// True when the mode shown is a placeholder rather than a real bank name.
+    public bool ModeMissing;
+
+    /// The active button bank, as the panel should label it.
+    ///
+    /// 3DxService reports it in two places and they can disagree: DeviceTypeList carries
+    /// the bank bound to the SpaceMouse itself, AppStatusList the per-application one. The
+    /// device-bound value is the one that matches what the buttons actually do, and it is
+    /// what StateDoc reads.
+    ///
+    /// CurrentButtonBankInfo/Name is sometimes a raw STR_* token rather than a name
+    /// (STR_DEFAULT_BUTTONBANK), in which case the bank ID reads better.
+    string BankLabel()
+    {
+        ModeMissing = false;
+        string show = T.ShowBank.ToLowerInvariant();
+        if (show == "never") return "";
+
+        if (State == null)
+        {
+            // No 3DxServiceState.xml at all. The mode is genuinely unknown, and saying so
+            // is more use than an info line that looks complete but is not.
+            ModeMissing = true;
+            return show == "always" ? "no mode" : "";
+        }
+
+        string bank = State.BankName;
+        if (bank.Length == 0 || bank.StartsWith("STR_", StringComparison.OrdinalIgnoreCase)) bank = State.Bank;
+        if (bank.Length == 0)
+        {
+            ModeMissing = true;
+            return show == "always" ? "no mode" : "";
+        }
+        // Most applications only ever have the one bank, so "Default" is noise, not mode.
+        if (show != "always" && bank.Equals("Default", StringComparison.OrdinalIgnoreCase)) return "";
+        return bank;
+    }
+
+    /// The mode string the info line will draw, annotated for --dump-labels.
+    public string ModeLabelForDump()
+    {
+        string m = BankLabel();
+        if (m.Length == 0)
+            return ModeMissing ? "(none - no bank reported)"
+                               : "(hidden - bank is 'Default'; ShowBank=always overrides)";
+        return "'" + m + "'" + (ModeMissing ? "  (placeholder)" : "");
     }
 
     int Chip(Graphics g, int x, Rectangle r, string label, bool on)
@@ -1436,6 +1518,7 @@ class ShimMain
     static bool verbose;
     static readonly object modelLock = new object();
     static volatile bool modelDirty = true;
+    static string modelSig = "";
 
     static int Main(string[] args)
     {
@@ -1600,7 +1683,6 @@ class ShimMain
                 bool ok = Reload(false);
                 if (!ok && verbose) Console.WriteLine("reload failed, keeping the last good frame");
                 renderer.StatusNote = ok ? "" : "stale";
-                lastSig = null;                        // force a redraw
             }
 
             // Nothing is sent while nothing changes, which is the point - an idle shim uses
@@ -1623,7 +1705,8 @@ class ShimMain
                 if (ev != null) pressed.Add(ev);
             }
 
-            string sig = Signature(pressed);
+            string sig;
+            lock (modelLock) sig = modelSig + "\x01" + renderer.StatusNote + "\x01" + Signature(pressed);
             if (sig != lastSig && stream.WantsFrame)
             {
                 lastSig = sig;
@@ -1766,6 +1849,19 @@ class ShimMain
             list.Add(si);
         }
 
+        // What the frame will actually look like. 3DxServiceState.xml is rewritten for
+        // reasons that change nothing on screen, so compare rendered content rather than
+        // treating every reload as a reason to push a frame down the bus.
+        var sb = new StringBuilder();
+        sb.Append(newCfg.InfoText).Append('\x1f').Append(newCfg.AppName).Append('\x1f')
+          .Append(newCfg.InfoImage).Append('\x1f').Append(newCfg.Intensity).Append('\x1f')
+          .Append(newCfg.FilterRotation).Append(newCfg.FilterPanZoom).Append(newCfg.FilterDominant).Append('\x1f')
+          .Append(newState == null ? "-" : newState.Bank).Append('\x1f')
+          .Append(newState == null ? "-" : newState.BankName).Append('\x1e');
+        foreach (SlotInfo si in list)
+            sb.Append(si.V3dk).Append('\x1f').Append(si.Action).Append('\x1f')
+              .Append(si.Label).Append('\x1f').Append(si.IconKey.Length).Append('\x1e');
+
         lock (modelLock)
         {
             cfg = newCfg;
@@ -1774,6 +1870,7 @@ class ShimMain
             renderer.Cfg = newCfg;
             renderer.State = newState;
             renderer.SlotList = list;
+            modelSig = sb.ToString();
         }
         if (verbose)
             foreach (string wr in r.Warnings) Console.WriteLine("  note: " + wr);
@@ -1797,10 +1894,15 @@ class ShimMain
             cfg.FilterRotation, cfg.FilterPanZoom, cfg.FilterDominant);
         Console.WriteLine("slots in file: {0}", cfg.Slots.Count);
         if (state != null)
-            Console.WriteLine("state       : app='{0}' exe='{1}' bank='{2}' profile={3}",
-                state.AppName, state.Exe, state.Bank, state.CfgFile);
+            Console.WriteLine("state       : app='{0}' exe='{1}' bank='{2}' bankname='{3}'",
+                state.AppName, state.Exe, state.Bank, state.BankName);
         else
-            Console.WriteLine("state       : (no 3DxServiceState.xml)");
+            Console.WriteLine("state       : (no 3DxServiceState.xml - the mode cannot be shown)");
+        if (state != null) Console.WriteLine("profile     : {0}", state.CfgFile);
+        // The mode - Part Studio / Assembly / Drawing - is what the info line shows next to
+        // the application name, so print exactly what will be drawn.
+        renderer.Cfg = cfg; renderer.State = state;
+        Console.WriteLine("mode shown  : {0}", renderer.ModeLabelForDump());
         Console.WriteLine("profile chain:");
         if (resolver.Chain.Count == 0) Console.WriteLine("  (none - labels fall back to V3DK names)");
         foreach (Profile p in resolver.Chain)
