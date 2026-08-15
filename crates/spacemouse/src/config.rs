@@ -76,6 +76,15 @@ impl<T: HidTransport> Config<T> {
     pub fn raw_sensors(&mut self) -> Result<([u8; 7], [u8; 7])> {
         Ok((self.read7(REPORT_SENSOR_A)?, self.read7(REPORT_SENSOR_B)?))
     }
+
+    /// Access to unidentified and potentially destructive device registers.
+    ///
+    /// Deliberately unreachable from the rest of this type: obtaining a
+    /// [`RiskAcknowledged`](crate::raw::RiskAcknowledged) requires naming the risk.
+    #[cfg(feature = "raw-reports")]
+    pub fn raw(&mut self, _ack: crate::raw::RiskAcknowledged) -> crate::raw::RawAccess<'_, T> {
+        crate::raw::RawAccess { config: self }
+    }
 }
 
 #[cfg(test)]
