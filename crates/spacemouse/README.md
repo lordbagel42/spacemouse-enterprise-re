@@ -100,8 +100,11 @@ Getting a handle to that access requires constructing a
 has to be named, not merely opted into by enabling a feature flag.
 
 **This is an intent barrier on `Config`'s high-level API, not a capability boundary.**
-It cannot be, short of sealing the [`HidTransport`](src/hid.rs) trait, which is a bigger
-change than this gate is trying to be. A caller holding a raw `HidTransport` implementor —
+It cannot be, short of making the [`HidTransport`](src/hid.rs) trait or its methods
+non-public, which is a bigger change than this gate is trying to be. (Sealing the trait
+would not do it: sealing only stops external *implementations*, not calls to it, and
+both the trait and the implementor below are `pub`.) A caller holding a raw
+`HidTransport` implementor —
 for example [`HidRawDevice`](src/hid.rs), which is `pub` and not feature-gated — can call
 `set_feature`/`write_output` directly with any report ID, on default features, with no
 `RiskAcknowledged` token in the way. The feature flag and the token exist so that going

@@ -118,12 +118,11 @@ impl<T: Transport> Display<T> {
     /// is left poisoned: a failed recovery must not look like a successful one.
     ///
     /// On `UsbTransport`, this re-enumerates the *entire physical device*, not
-    /// just this display endpoint — see the warning on
-    /// [`Transport::reset`](crate::display::Transport::reset). Any other handle a
-    /// caller holds on the same unit (a HID fd, a `Config`, an `EventStream`) goes
-    /// stale and must be reopened; a process that owns both the display and the
-    /// input side of this device must not merely call this and keep using its old
-    /// HID handle.
+    /// just this display endpoint — see the warning on [`Transport::reset`]. Any
+    /// other handle a caller holds on the same unit (a HID fd, a `Config`, an
+    /// `EventStream`) goes stale and must be reopened; a process that owns both
+    /// the display and the input side of this device must not merely call this
+    /// and keep using its old HID handle.
     pub fn reset(&mut self) -> Result<()> {
         self.transport.reset()?;
         self.poisoned = false;

@@ -21,10 +21,11 @@
 - **Pixel format is BGR565** — blue in the high bits. Row stride 1280 bytes.
 - **Reports `0x05`, `0x07`, `0x0B`, `0x19` have no safe-API *method* that reaches them without
   the `raw-reports` feature and a `RiskAcknowledged` token.** This is an intent barrier on the
-  high-level `Config` type, not a capability boundary: it does not and cannot (short of sealing
-  `HidTransport`) stop a caller holding a raw `HidTransport` implementor — e.g. `HidRawDevice` —
-  from writing any report ID directly, on default features, with no token. The gate exists to
-  make the dangerous path deliberate and greppable, not to make it impossible.
+  high-level `Config` type, not a capability boundary: it does not and cannot (short of making
+  `HidTransport` or its methods non-public — sealing the trait would not do it, since both the
+  trait and `HidRawDevice` are `pub`) stop a caller holding a raw `HidTransport` implementor —
+  e.g. `HidRawDevice` — from writing any report ID directly, on default features, with no token.
+  The gate exists to make the dangerous path deliberate and greppable, not to make it impossible.
 - Crate lives at `crates/spacemouse/` under a workspace root `Cargo.toml`.
 - Every task ends with `cargo test` passing and `cargo clippy -- -D warnings` clean.
 
