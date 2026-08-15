@@ -25,8 +25,6 @@ pub enum Event {
         code: u16,
         extended: bool,
     },
-    Disconnected,
-    Reconnected,
 }
 
 /// Turns raw hidraw reports into events. Stateful, because report 0x03 carries the

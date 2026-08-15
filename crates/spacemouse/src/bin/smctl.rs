@@ -240,6 +240,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                                     "scan    {code}{}",
                                     if extended { "  EXTENDED" } else { "" }
                                 )?,
+                                // Event is #[non_exhaustive], and this binary is a
+                                // separate crate from the one that defines it, so the
+                                // compiler requires this arm even though every variant
+                                // that exists today is matched above.
                                 other => writeln!(out, "{other:?}")?,
                             }
                         }

@@ -18,7 +18,17 @@ impl<T: HidTransport> Config<T> {
         Self { transport }
     }
 
-    pub fn transport_mut(&mut self) -> &mut T {
+    /// Crate-internal only. This is the seam `raw::RawAccess` uses to reach the
+    /// transport directly; it must never be `pub`, because a `pub` accessor here
+    /// would let any external crate write arbitrary report IDs — including the
+    /// four in [`crate::raw::WRITE_ONLY_UNKNOWN`] — with no feature flag and no
+    /// [`RiskAcknowledged`](crate::raw::RiskAcknowledged) token in the way.
+    ///
+    /// Only ever called from this module's own tests and from `raw.rs`, and
+    /// `raw.rs` only exists with `raw-reports` enabled, so without that feature
+    /// (and outside `cfg(test)`) nothing in the crate calls this — hence the cfg.
+    #[cfg(any(test, feature = "raw-reports"))]
+    pub(crate) fn transport_mut(&mut self) -> &mut T {
         &mut self.transport
     }
 

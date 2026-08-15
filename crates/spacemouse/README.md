@@ -93,11 +93,21 @@ If `send()` ever returns `Error::Desynced`, call `display.reset()` before sendin
 
 Behind the (default-off) `raw-reports` Cargo feature, [`spacemouse::raw`](src/raw.rs)
 exposes direct, unmediated access to every HID feature/output report — including the four
-that are otherwise deliberately unreachable: `0x05`, `0x07`, `0x0B` and `0x19`. Getting a
-handle to that access requires constructing a
+that have no other *method* reaching them on `Config`: `0x05`, `0x07`, `0x0B` and `0x19`.
+Getting a handle to that access requires constructing a
 [`RiskAcknowledged`](src/raw.rs) token by its full name
 (`RiskAcknowledged::i_understand_this_may_permanently_alter_the_device()`), so the risk
 has to be named, not merely opted into by enabling a feature flag.
+
+**This is an intent barrier on `Config`'s high-level API, not a capability boundary.**
+It cannot be, short of sealing the [`HidTransport`](src/hid.rs) trait, which is a bigger
+change than this gate is trying to be. A caller holding a raw `HidTransport` implementor —
+for example [`HidRawDevice`](src/hid.rs), which is `pub` and not feature-gated — can call
+`set_feature`/`write_output` directly with any report ID, on default features, with no
+`RiskAcknowledged` token in the way. The feature flag and the token exist so that going
+through `Config`'s intended surface to reach these reports is a deliberate, greppable act
+— `raw-reports` and `i_understand_this_may_permanently_alter_the_device` both show up in a
+source search — not so that the reports are unreachable from the crate.
 
 **Reports `0x05`, `0x07`, `0x0B` and `0x19` are write-only: the device never answers a
 read for them.** Whatever effect a write to one of them has — and one of them is

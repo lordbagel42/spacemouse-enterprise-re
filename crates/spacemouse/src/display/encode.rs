@@ -6,17 +6,28 @@ use crate::error::{Error, Result};
 
 pub const HDR_LEN: usize = 512;
 
+// `Display::send` concatenates the header and the payload into a single
+// `Transport::write_all` call (one bulk transfer) instead of writing them
+// separately. That is only wire-identical to two separate transfers because
+// `HDR_LEN` is an exact multiple of the 64-byte full-speed USB max packet size,
+// so concatenating them cannot shift any packet boundary or move a short-packet
+// terminator. This assertion makes that precondition a build-time fact instead
+// of something only this comment remembers.
+const _: () = assert!(
+    HDR_LEN % 64 == 0,
+    "concatenating header+payload into one bulk transfer only preserves the packet sequence \
+     because the header is an exact multiple of the 64-byte full-speed max packet size"
+);
+
 /// zlib's `Z_FIXED` strategy. Defined here rather than imported so the build does
 /// not depend on which constants `libz-sys` chooses to re-export.
 const Z_FIXED: c_int = 4;
 
-/// `libz_sys::z_stream::zalloc`/`zfree` are plain (non-`Option`) `extern "C" fn`
-/// pointers, so `std::mem::zeroed()` on the whole struct is undefined behavior —
-/// a null function pointer is never a valid value of that type, and recent
-/// rustc versions detect and abort on exactly this pattern. zlib itself treats
-/// a zeroed `zalloc`/`zfree` as "use the default allocator", but Rust has no
-/// portable way to express "the C library's default", so wire libc's allocator
-/// through explicitly instead of ever materializing an invalid `z_stream`.
+/// SAFETY: zlib calls this only through the `zalloc` field of a `z_stream` it is
+/// initializing, always with `items * size` describing the block it wants, and
+/// it checks for a null return (mapping it to `Z_MEM_ERROR`) rather than assuming
+/// success. `calloc` either returns null or a pointer valid and zeroed for
+/// `items * size` bytes, which is exactly the contract zlib expects here.
 extern "C" fn zalloc(
     _opaque: *mut c_void,
     items: libz_sys::uInt,
@@ -25,6 +36,14 @@ extern "C" fn zalloc(
     unsafe { libc::calloc(items as libc::size_t, size as libc::size_t) as *mut c_void }
 }
 
+/// SAFETY: zlib calls this only through the `zfree` field of the same `z_stream`
+/// whose `zalloc` field is the function above, and only ever passes back a
+/// pointer that `zalloc` itself returned (zlib's own contract — it never frees a
+/// pointer it did not obtain through this pair, and never frees the same one
+/// twice). So every pointer reaching this function is exactly what `calloc`
+/// allocated, and `free` is the matched deallocator for it: both go through
+/// `libc`, i.e. this process's single C runtime, so there is no cross-allocator
+/// mismatch.
 extern "C" fn zfree(_opaque: *mut c_void, address: *mut c_void) {
     unsafe { libc::free(address) }
 }
@@ -39,24 +58,45 @@ pub fn encode_frame(fb: &Framebuffer) -> Result<Vec<u8>> {
     let input = fb.as_bytes();
     debug_assert_eq!(input.len(), PANEL_FB);
 
-    unsafe {
-        let mut s = libz_sys::z_stream {
-            next_in: ptr::null_mut(),
-            avail_in: 0,
-            total_in: 0,
-            next_out: ptr::null_mut(),
-            avail_out: 0,
-            total_out: 0,
-            msg: ptr::null_mut(),
-            state: ptr::null_mut(),
-            zalloc,
-            zfree,
-            opaque: ptr::null_mut(),
-            data_type: 0,
-            adler: 0,
-            reserved: 0,
-        };
-        let rc = libz_sys::deflateInit2_(
+    // `z_stream::zalloc`/`zfree` are plain (non-`Option`) `extern "C" fn` pointers,
+    // so `std::mem::zeroed()` on the whole struct is undefined behavior — a null
+    // function pointer is never a valid value of that type, and recent rustc
+    // versions detect and abort the process on exactly this pattern
+    // (`invalid_value` is warn-by-default, so the equivalent code also fails this
+    // crate's `-D warnings` gate at compile time, before a test would ever catch
+    // it at runtime). zlib itself treats a zeroed zalloc/zfree as "use the
+    // default allocator", but Rust has no portable way to express "the C
+    // library's default", so every field below is given an explicit, valid value
+    // instead: the pointer/length pairs zlib has not yet had a chance to set are
+    // null/zero (which is what `deflateInit2_` expects from a stream it is about
+    // to initialize), and `zalloc`/`zfree` point at the real functions above
+    // rather than at an invalid all-zero pointer.
+    let mut s = libz_sys::z_stream {
+        next_in: ptr::null_mut(),
+        avail_in: 0,
+        total_in: 0,
+        next_out: ptr::null_mut(),
+        avail_out: 0,
+        total_out: 0,
+        msg: ptr::null_mut(),
+        state: ptr::null_mut(),
+        zalloc,
+        zfree,
+        opaque: ptr::null_mut(),
+        data_type: 0,
+        adler: 0,
+        reserved: 0,
+    };
+
+    // SAFETY: `s` is the fully and validly initialized `z_stream` constructed
+    // just above (every field given an explicit value, none left as an invalid
+    // zeroed function pointer). `zlibVersion()` returns a pointer to a
+    // NUL-terminated static string zlib owns for the life of the process, and
+    // `size_of::<z_stream>()` is the exact size the `libz-sys` bindings were
+    // generated against — the ABI check `deflateInit2_` performs before touching
+    // any other field, to reject a header/library size mismatch.
+    let rc = unsafe {
+        libz_sys::deflateInit2_(
             &mut s,
             libz_sys::Z_DEFAULT_COMPRESSION,
             libz_sys::Z_DEFLATED,
@@ -65,30 +105,53 @@ pub fn encode_frame(fb: &Framebuffer) -> Result<Vec<u8>> {
             Z_FIXED,
             libz_sys::zlibVersion(),
             std::mem::size_of::<libz_sys::z_stream>() as c_int,
-        );
-        if rc != libz_sys::Z_OK {
-            return Err(Error::Compress(rc));
-        }
-
-        let cap = libz_sys::deflateBound(&mut s, input.len() as libz_sys::uLong) as usize + 64;
-        let mut out = vec![0u8; cap];
-
-        s.next_in = input.as_ptr() as *mut u8;
-        s.avail_in = input.len() as libz_sys::uInt;
-        s.next_out = out.as_mut_ptr();
-        s.avail_out = cap as libz_sys::uInt;
-
-        let rc = libz_sys::deflate(&mut s, libz_sys::Z_FINISH);
-        let total = s.total_out as usize;
-        libz_sys::deflateEnd(&mut s);
-
-        if rc != libz_sys::Z_STREAM_END {
-            return Err(Error::Compress(rc));
-        }
-        out.truncate(total);
-        out.drain(..2); // strip the 2-byte zlib header
-        Ok(out)
+        )
+    };
+    if rc != libz_sys::Z_OK {
+        return Err(Error::Compress(rc));
     }
+
+    // SAFETY: `s` was just successfully initialized by `deflateInit2_` above and
+    // has not been touched since; `deflateBound` only reads `s` to consult the
+    // compression parameters already installed in it.
+    let cap =
+        unsafe { libz_sys::deflateBound(&mut s, input.len() as libz_sys::uLong) } as usize + 64;
+    let mut out = vec![0u8; cap];
+
+    // Casting away constness here is benign, not a hazard glossed over: zlib's
+    // `deflate` only ever *reads* through `next_in` — up to `avail_in` bytes,
+    // advancing `next_in`/`avail_in` itself as it consumes input — and never
+    // writes through the pointee. `input` borrows from `fb`, which the caller
+    // keeps alive for at least this call, so the pointee stays valid throughout.
+    // `out` is sized to `deflateBound(..) + 64`, which zlib guarantees is enough
+    // to fully drain `avail_in` bytes in one `Z_FINISH` call, so `next_out`/
+    // `avail_out` cannot run out either. Setting these fields is an ordinary safe
+    // struct-field write; it is the `deflate` call below that relies on the
+    // pointers being valid for the extents just described.
+    s.next_in = input.as_ptr() as *mut u8;
+    s.avail_in = input.len() as libz_sys::uInt;
+    s.next_out = out.as_mut_ptr();
+    s.avail_out = cap as libz_sys::uInt;
+
+    // SAFETY: `s` is initialized (see above) and its `next_in`/`avail_in`/
+    // `next_out`/`avail_out` fields were just set to point at buffers valid for
+    // the extents recorded in those same fields, per the comment above.
+    let rc = unsafe { libz_sys::deflate(&mut s, libz_sys::Z_FINISH) };
+    let total = s.total_out as usize;
+    // SAFETY: this `deflateEnd` call is reached on every path out of this
+    // function from here on — both the success path below and the
+    // `Err(Error::Compress(rc))` path a few lines down run after it, never
+    // before it — so the internal state `deflateInit2_` allocated (via `zalloc`
+    // above) is always released exactly once, never leaked and never freed
+    // twice.
+    unsafe { libz_sys::deflateEnd(&mut s) };
+
+    if rc != libz_sys::Z_STREAM_END {
+        return Err(Error::Compress(rc));
+    }
+    out.truncate(total);
+    out.drain(..2); // strip the 2-byte zlib header
+    Ok(out)
 }
 
 /// The 512-byte descriptor that precedes every payload.
@@ -155,6 +218,55 @@ mod tests {
         let payload = encode_frame(&fb).unwrap();
         let split = payload.len() - 4;
 
+        let mut out = Vec::new();
+        DeflateDecoder::new(&payload[..split])
+            .read_to_end(&mut out)
+            .unwrap();
+        assert_eq!(out.len(), crate::display::PANEL_FB);
+
+        let trailer: [u8; 4] = payload[split..].try_into().unwrap();
+        assert_eq!(u32::from_be_bytes(trailer), adler32(&out));
+    }
+
+    #[test]
+    fn real_entropy_frame_is_still_never_dynamic_huffman() {
+        // Every test above compresses an all-zero framebuffer, which is the one
+        // input where even a general-purpose deflate implementation is likely to
+        // pick a stored or fixed-Huffman block on its own — so none of them can
+        // actually demonstrate that Z_FIXED is the thing forcing that choice.
+        // This test instead compresses real-entropy pixel data — content a
+        // general-purpose encoder would reach for a dynamic-Huffman block on,
+        // were Z_FIXED not forcing it never to — generated by a small
+        // deterministic xorshift32 PRNG (fixed seed, no external dependency), so
+        // the input, and therefore this test, is exactly reproducible.
+        let mut state: u32 = 0x1234_5678;
+        let mut next_u32 = move || {
+            state ^= state << 13;
+            state ^= state >> 17;
+            state ^= state << 5;
+            state
+        };
+
+        let rgb_len = crate::display::PANEL_W * crate::display::PANEL_H * 3;
+        let mut rgb = vec![0u8; rgb_len];
+        for chunk in rgb.chunks_mut(4) {
+            let bytes = next_u32().to_le_bytes();
+            for (b, r) in chunk.iter_mut().zip(bytes.iter()) {
+                *b = *r;
+            }
+        }
+
+        let mut fb = Framebuffer::new();
+        fb.from_rgb24(&rgb).unwrap();
+        let payload = encode_frame(&fb).unwrap();
+
+        let btype = (payload[0] >> 1) & 0b11;
+        assert!(
+            btype == 0 || btype == 1,
+            "BTYPE={btype} would be silently discarded on real-entropy input"
+        );
+
+        let split = payload.len() - 4;
         let mut out = Vec::new();
         DeflateDecoder::new(&payload[..split])
             .read_to_end(&mut out)

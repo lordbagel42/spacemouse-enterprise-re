@@ -6,12 +6,34 @@ pub trait Transport {
     /// Write every byte, or fail. Implementations must never return having written
     /// only part of the buffer — a truncated payload desyncs the device until it is
     /// physically re-enumerated.
+    ///
+    /// **Callers:** this writes exactly the bytes you hand it, verbatim, to the
+    /// display endpoint. It has no notion of a "frame" — nothing here checks that
+    /// `buf` is a complete 512-byte header immediately followed by the payload the
+    /// header declares. Anything else — a bare header with no payload behind it, a
+    /// truncated payload, an arbitrary byte string — desyncs the panel per protocol
+    /// §3.7: the device is left waiting for bytes that will never arrive, and that
+    /// is permanent until the device is physically unplugged, or, on `UsbTransport`,
+    /// recovered via [`Transport::reset`]. Prefer
+    /// [`Display::send`](crate::display::Display::send), which always constructs a
+    /// complete header+payload pair; do not call this directly unless you are
+    /// implementing a `Transport`.
     fn write_all(&mut self, buf: &[u8]) -> Result<()>;
 
     /// Re-establish the device from scratch, discarding whatever parser state it
     /// holds. On USB this is a port reset and re-enumeration — the only thing that
     /// recovers a panel desynced by a partial frame. Transports with nothing to
     /// re-enumerate keep the default and report success.
+    ///
+    /// **On USB, this re-enumerates the whole physical device, not just the
+    /// display endpoint.** Every other handle open on the same unit — a
+    /// [`HidRawDevice`](crate::hid::HidRawDevice) fd, a
+    /// [`Config`](crate::config::Config) built on one, an
+    /// [`EventStream`](crate::input::EventStream) — goes stale: the kernel tears
+    /// down and recreates the `/dev/hidraw*` node (typically under a new number)
+    /// as part of the same re-enumeration. A process holding both the display and
+    /// the input side of this device must reopen the HID side after calling this,
+    /// not merely retry against the fd it already had open.
     fn reset(&mut self) -> Result<()> {
         Ok(())
     }
@@ -49,6 +71,16 @@ pub const EP_DISPLAY: u8 = 0x01;
 const WRITE_TIMEOUT: Duration = Duration::from_secs(3);
 const MAX_STALLS: u32 = 5;
 
+/// The real display endpoint, backed by a claimed USB interface.
+///
+/// `write_all` (via [`Transport`]) puts exactly the bytes it is given on the wire
+/// with no framing check of its own — see the warning on
+/// [`Transport::write_all`]. For example, `t.write_all(&[0x15, 0x0f, 0xff, 0xff,
+/// 0xff, 0xff])` declares a payload of nearly 4 GB and then sends nothing further:
+/// the panel desyncs and stays that way until the device is physically unplugged,
+/// or recovered in place via [`Transport::reset`]. Use
+/// [`Display::send`](crate::display::Display::send) rather than calling
+/// `write_all` on this type directly.
 pub struct UsbTransport {
     handle: rusb::DeviceHandle<rusb::GlobalContext>,
 }
@@ -87,8 +119,11 @@ impl Transport for UsbTransport {
                     off += n;
                     stalls = 0;
                 }
-                // A timeout may still have moved bytes. Resuming from where it stopped
-                // is the correct recovery; restarting or abandoning would desync it.
+                // rusb 0.9.4's write_bulk converts a timeout that DID move some bytes
+                // into `Ok(n)` — it only surfaces `Err(Timeout)` when the underlying
+                // libusb transfer moved zero bytes. So `Err(Timeout)` here means
+                // exactly zero bytes moved this call, `off` is already correct, and
+                // it must never be advanced on this arm.
                 Err(rusb::Error::Timeout) => {
                     stalls += 1;
                     if stalls > MAX_STALLS {
@@ -103,6 +138,15 @@ impl Transport for UsbTransport {
 
     /// Triggers a USB port reset and re-enumeration, which is the only thing that
     /// recovers a desynced panel.
+    ///
+    /// This calls `libusb_reset_device`, which re-enumerates the *entire physical
+    /// device*, not just this display interface. Any other open handle on the same
+    /// unit — a [`HidRawDevice`](crate::hid::HidRawDevice) fd, a
+    /// [`Config`](crate::config::Config), an
+    /// [`EventStream`](crate::input::EventStream) — is invalidated by this call and
+    /// must be reopened; the `/dev/hidraw*` node in particular typically comes back
+    /// under a different number, since that numbering is not stable across
+    /// re-enumeration.
     fn reset(&mut self) -> Result<()> {
         self.handle
             .reset()
