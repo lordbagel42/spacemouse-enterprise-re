@@ -21,6 +21,18 @@ const RESTORABLE: [u8; 2] = [0x14, 0x15];
 
 /// Proof the caller has read the risk. The field is private, so the only way to
 /// obtain one is to call the constructor by its full name.
+///
+/// The tuple field cannot be constructed from outside the crate:
+///
+/// ```compile_fail
+/// let ack = spacemouse::raw::RiskAcknowledged(());
+/// ```
+///
+/// The supported path compiles and constructs the token without touching hardware:
+///
+/// ```
+/// let _ack = spacemouse::raw::RiskAcknowledged::i_understand_this_may_permanently_alter_the_device();
+/// ```
 pub struct RiskAcknowledged(());
 
 impl RiskAcknowledged {
@@ -156,12 +168,4 @@ mod tests {
     fn the_four_unidentified_reports_are_listed_for_the_calibration_hunt() {
         assert_eq!(WRITE_ONLY_UNKNOWN, [0x05, 0x07, 0x0b, 0x19]);
     }
-
-    /// The risk token cannot be constructed without naming the risk.
-    ///
-    /// ```compile_fail
-    /// let ack = spacemouse::raw::RiskAcknowledged(());
-    /// ```
-    #[allow(dead_code)]
-    fn risk_token_is_not_constructible_externally() {}
 }
