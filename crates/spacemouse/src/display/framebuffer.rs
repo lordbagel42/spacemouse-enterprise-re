@@ -21,8 +21,8 @@ impl Framebuffer {
         Self { buf: vec![0u8; PANEL_FB].into_boxed_slice() }
     }
 
-    /// Blue occupies the high bits. Coordinates outside the panel are dropped,
-    /// matching the reference driver, which clamps rather than wraps.
+    /// Blue occupies the high bits. A coordinate outside the panel is ignored: the
+    /// write is dropped entirely, not clamped into range and not wrapped.
     pub fn put_px(&mut self, x: u16, y: u16, r: u8, g: u8, b: u8) {
         let (x, y) = (x as usize, y as usize);
         if x >= PANEL_W || y >= PANEL_H {
