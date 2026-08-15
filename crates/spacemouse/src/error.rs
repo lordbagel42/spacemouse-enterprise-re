@@ -22,4 +22,7 @@ pub enum Error {
 
     #[error("{what} must be 0..={max}, got {got}")]
     Range { what: &'static str, got: u32, max: u32 },
+
+    #[error("display may be desynced after a failed frame write; call reset() to re-enumerate the device")]
+    Desynced,
 }
