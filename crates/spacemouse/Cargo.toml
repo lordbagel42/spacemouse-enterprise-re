@@ -6,6 +6,7 @@ license.workspace = true
 description = "Driver for the 3Dconnexion SpaceMouse Enterprise: LCD, motion, buttons, configuration"
 
 [dependencies]
+clap = { version = "4", features = ["derive"] }
 libz-sys = "1.1"
 libc = "0.2"
 rusb = "0.9"
