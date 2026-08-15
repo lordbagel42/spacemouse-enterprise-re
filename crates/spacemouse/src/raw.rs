@@ -6,8 +6,14 @@ use crate::hid::HidTransport;
 
 /// Reports that answer a read, with their data length in bytes.
 pub const READABLE_REPORTS: [(u8, usize); 8] = [
-    (0x06, 1), (0x08, 7), (0x09, 7), (0x0A, 7),
-    (0x13, 1), (0x14, 4), (0x15, 1), (0x1A, 7),
+    (0x06, 1),
+    (0x08, 7),
+    (0x09, 7),
+    (0x0A, 7),
+    (0x13, 1),
+    (0x14, 4),
+    (0x15, 1),
+    (0x1A, 7),
 ];
 
 /// Reports that accept a write but never answer a read, and whose effect is unknown.

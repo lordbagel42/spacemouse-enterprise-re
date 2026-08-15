@@ -17,7 +17,11 @@ const Z_FIXED: c_int = 4;
 /// a zeroed `zalloc`/`zfree` as "use the default allocator", but Rust has no
 /// portable way to express "the C library's default", so wire libc's allocator
 /// through explicitly instead of ever materializing an invalid `z_stream`.
-extern "C" fn zalloc(_opaque: *mut c_void, items: libz_sys::uInt, size: libz_sys::uInt) -> *mut c_void {
+extern "C" fn zalloc(
+    _opaque: *mut c_void,
+    items: libz_sys::uInt,
+    size: libz_sys::uInt,
+) -> *mut c_void {
     unsafe { libc::calloc(items as libc::size_t, size as libc::size_t) as *mut c_void }
 }
 
@@ -129,14 +133,19 @@ mod tests {
         // property of the encoder.
         let payload = encode_frame(&Framebuffer::new()).unwrap();
         let btype = (payload[0] >> 1) & 0b11;
-        assert!(btype == 0 || btype == 1, "BTYPE={btype} would be silently discarded");
+        assert!(
+            btype == 0 || btype == 1,
+            "BTYPE={btype} would be silently discarded"
+        );
     }
 
     #[test]
     fn payload_inflates_to_the_full_padded_framebuffer() {
         let payload = encode_frame(&Framebuffer::new()).unwrap();
         let mut out = Vec::new();
-        DeflateDecoder::new(&payload[..]).read_to_end(&mut out).unwrap();
+        DeflateDecoder::new(&payload[..])
+            .read_to_end(&mut out)
+            .unwrap();
         assert_eq!(out.len(), crate::display::PANEL_FB);
     }
 
@@ -147,7 +156,9 @@ mod tests {
         let split = payload.len() - 4;
 
         let mut out = Vec::new();
-        DeflateDecoder::new(&payload[..split]).read_to_end(&mut out).unwrap();
+        DeflateDecoder::new(&payload[..split])
+            .read_to_end(&mut out)
+            .unwrap();
         assert_eq!(out.len(), crate::display::PANEL_FB);
 
         let trailer: [u8; 4] = payload[split..].try_into().unwrap();

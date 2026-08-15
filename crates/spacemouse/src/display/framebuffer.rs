@@ -18,7 +18,9 @@ pub struct Framebuffer {
 
 impl Framebuffer {
     pub fn new() -> Self {
-        Self { buf: vec![0u8; PANEL_FB].into_boxed_slice() }
+        Self {
+            buf: vec![0u8; PANEL_FB].into_boxed_slice(),
+        }
     }
 
     /// Blue occupies the high bits. A coordinate outside the panel is ignored: the
@@ -36,7 +38,10 @@ impl Framebuffer {
 
     pub fn from_rgb24(&mut self, rgb: &[u8]) -> Result<()> {
         if rgb.len() != RGB24_LEN {
-            return Err(Error::FrameSize { expected: RGB24_LEN, got: rgb.len() });
+            return Err(Error::FrameSize {
+                expected: RGB24_LEN,
+                got: rgb.len(),
+            });
         }
         for y in 0..PANEL_H {
             for x in 0..PANEL_W {
@@ -107,7 +112,13 @@ mod tests {
     fn from_rgb24_rejects_a_wrong_sized_buffer() {
         let mut fb = Framebuffer::new();
         let err = fb.from_rgb24(&[0u8; 10]).unwrap_err();
-        assert!(matches!(err, Error::FrameSize { expected: 288_000, got: 10 }));
+        assert!(matches!(
+            err,
+            Error::FrameSize {
+                expected: 288_000,
+                got: 10
+            }
+        ));
     }
 
     #[test]

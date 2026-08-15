@@ -160,10 +160,8 @@ mod tests {
         // come from two DISTINCT report IDs (0x09 and 0x0A) rather than, say, a
         // copy-paste typo that reads 0x09 twice, which would go undetected without this.
         let mut hid = MockHid::new();
-        hid.feature_responses
-            .insert(REPORT_SENSOR_A, vec![0xAA; 7]);
-        hid.feature_responses
-            .insert(REPORT_SENSOR_B, vec![0xBB; 7]);
+        hid.feature_responses.insert(REPORT_SENSOR_A, vec![0xAA; 7]);
+        hid.feature_responses.insert(REPORT_SENSOR_B, vec![0xBB; 7]);
         let mut c = Config::new(hid);
 
         let (a, b) = c.raw_sensors().unwrap();
