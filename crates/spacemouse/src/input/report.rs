@@ -171,6 +171,40 @@ mod tests {
     }
 
     #[test]
+    fn forgetting_button_state_replays_the_same_mask_as_fresh_presses() {
+        // Button state across a replug is unknowable, so forget_button_state() must
+        // make the next report look like the first one ever seen — even if it
+        // carries the exact same mask as before the gap. Otherwise the first press
+        // after reconnection would get diffed away as "unchanged" and silently lost.
+        let mut d = Decoder::new();
+        let first = d.decode(&[0x03, 0x01, 0x00, 0x00, 0x00]);
+        assert_eq!(
+            first,
+            vec![Event::Button {
+                usage: 1,
+                v3dk: v3dk_index(1),
+                name: button_name(1),
+                pressed: true
+            }]
+        );
+
+        // Without forgetting, the identical mask would be diffed away to nothing.
+        assert!(d.decode(&[0x03, 0x01, 0x00, 0x00, 0x00]).is_empty());
+
+        d.forget_button_state();
+        let after_reconnect = d.decode(&[0x03, 0x01, 0x00, 0x00, 0x00]);
+        assert_eq!(
+            after_reconnect,
+            vec![Event::Button {
+                usage: 1,
+                v3dk: v3dk_index(1),
+                name: button_name(1),
+                pressed: true
+            }]
+        );
+    }
+
+    #[test]
     fn decodes_all_six_scan_code_rollover_slots() {
         // Report 0x1C is Input(Array), Report Size 16, Report Count 6 — six LE16
         // slots, not a single scalar in byte 1.
