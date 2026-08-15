@@ -11,7 +11,7 @@ using System.IO.Compression;
 static class Display
 {
     public const int W = 640, H = 150;
-    public const int RAW = 192512;          // 0x2EE00: 640*150*2 = 192000 + 512 slack
+    public const int RAW = 192512;          // 0x2F000: 640*150*2 = 192000 + 512 slack
     public const int PIXELS = W * H * 2;    // 192000
 
     // pixels trimmed off the source before scaling (e.g. to drop a watermark)

@@ -71,7 +71,7 @@ class Streamer
         if (timerRaised) { try { timeEndPeriod(1); timerRaised = false; } catch { } }
     }
 
-    /// Hand over a finished 0x2EE00-byte framebuffer. Replaces any frame not yet encoded.
+    /// Hand over a finished 0x2F000-byte framebuffer. Replaces any frame not yet encoded.
     public void Submit(byte[] fb)
     {
         lock (fbLock)

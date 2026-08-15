@@ -55,7 +55,44 @@ KERNEL=="hidraw*", ATTRS{idVendor}=="256f", ATTRS{idProduct}=="c633", MODE="0660
 
 gives an unprivileged session access to both. On interface 0 you only need
 `libusb_claim_interface(handle, 0)` — there is **no** alternate-setting selection and
-**no initialisation handshake** (§3.4).
+**no initialisation handshake** (§3.4). All of this was confirmed end-to-end on Arch
+Linux 7.0.9 against firmware `bcdDevice = 0x0442`. ✅
+
+#### The desktop will fight you for this device ✅
+
+`hid-generic` binds interface 1 and exports the Multi-axis Controller as a *normal input
+device*: six `ABS_*` axes and a large Button-page range, giving
+`Handlers=kbd leds eventN mouseN`. udev then tags it `ID_INPUT_TABLET=1` and
+`ID_INPUT_KEY=1`. The visible result on a stock desktop is that **pushing the cap moves the
+mouse pointer and pressing the buttons emits keystrokes**, on top of whatever your own
+client is doing with the same device.
+
+The fix is libinput's documented opt-out, which hides the device from the compositor while
+leaving `/dev/hidraw*` completely unaffected:
+
+```
+SUBSYSTEM=="input", ATTRS{idVendor}=="256f", ATTRS{idProduct}=="c633", ENV{LIBINPUT_IGNORE_DEVICE}="1"
+```
+
+Two caveats found the hard way:
+
+- `udevadm trigger` is **asynchronous**. Query the property immediately after and it will
+  still be missing; `udevadm settle` first, or just re-check.
+- libinput reads the property when the device is **added**, so a device the compositor
+  already has open keeps working as a pointer until it is re-enumerated. Replug it.
+
+Note this only governs libinput. Anything that opens evdev directly — `input-remapper` was
+observed doing exactly that, autoloading against the SpaceMouse by name — is unaffected and
+must be configured separately.
+
+#### Unplug resilience
+
+Re-enumeration invalidates everything: `read()` on the old `/dev/hidraw*` fd fails with
+`EIO` (not `ENODEV`), and libusb transfers fail with `LIBUSB_ERROR_NO_DEVICE`. The hidraw
+node number is **not** stable across a replug, so a client that reconnects must rescan
+sysfs rather than reopen the old path. Since re-enumeration also resets the display's
+parser state, reconnecting is the correct recovery for the desync of §3.7 — a Linux client
+can therefore self-heal from the one failure mode that needs admin rights on Windows.
 
 ---
 
@@ -200,9 +237,9 @@ This is the part with no public documentation. All of it is confirmed working on
 | Pixel format | **BGR565**, 16 bpp, little-endian |
 | Row stride | 1280 bytes (no padding) |
 | Pixel data | 192 000 bytes |
-| **Framebuffer length** | **192 512 bytes** (`0x2EE00`) |
+| **Framebuffer length** | **192 512 bytes** (`0x2F000`) |
 
-The framebuffer you compress is `0x2EE00` bytes even though only the first 192 000 are
+The framebuffer you compress is `0x2F000` bytes even though only the first 192 000 are
 displayed. The trailing 512 bytes are ignored — 3Dconnexion's own driver `malloc()`s the
 buffer without clearing it, so whatever garbage lands there is provably harmless. Send
 zeros.
@@ -409,7 +446,7 @@ Guidance for a client:
 
 ```c
 /* 1. build the framebuffer */
-uint8_t fb[0x2EE00] = {0};
+uint8_t fb[192512] = {0};   /* 0x2F000 */
 for (int y = 0; y < 150; y++)
   for (int x = 0; x < 640; x++) {
       uint16_t px = ((b>>3)<<11) | ((g>>2)<<5) | (r>>3);
@@ -522,9 +559,26 @@ otherwise immediately), then sends three feature reports with **entirely constan
 If all three succeed it sets an internal `baseConfigurationDone` flag. Nothing here is
 derived from user preferences — the values are compile-time literals.
 
-**Independently corroborated:** reading reports `0x14` and `0x15` back off the live device
-returns `14 fc ff 07 1c` and `15 64`, byte-for-byte identical to what the disassembly
-shows being written. A Linux client should replay exactly these three writes at startup.
+**Corroborated, but not independently — and the distinction matters.** ✅ Reading reports
+`0x14` and `0x15` back off the live device returns `14 fc ff 07 1c` and `15 64`,
+byte-for-byte identical to what the disassembly shows being written. That readback was
+taken on a machine with 3DxWare installed, so it confirms only that *the driver had
+already written those values* — it does not show them to be device defaults.
+
+On a **Linux host that has never run any 3Dconnexion software**, the same reports read
+back as the device's true power-on state: ✅
+
+```
+14 00 00 00 00        /* not fc ff 07 1c */
+15 af                 /* not 64 */
+```
+
+So `0x14` and `0x15` are genuine read/write configuration registers whose reset values are
+zero and `0xAF`, and the base configuration sequence really does change device state rather
+than re-asserting a default. `0x06` (`03`), `0x08` (`4b 00 01 07 b8 12 c5`) and `0x13`
+(`1a`) *are* stable across a driverless boot, so those are true device constants.
+
+A Linux client should replay exactly these three writes at startup.
 
 ### 4.5 LED — output report `0x04` ✅
 

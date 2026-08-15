@@ -1,0 +1,19 @@
+# Stop the SpaceMouse Enterprise from driving the desktop pointer and keyboard.
+#
+# The HID descriptor declares a Generic Desktop / Multi-axis Controller with six
+# ABS axes and a large Button-page range. hid-generic therefore exports it with
+# `Handlers=kbd leds eventN mouseN`, udev tags it ID_INPUT_TABLET=1 + ID_INPUT_KEY=1,
+# and the compositor moves the cursor when the cap is pushed while button presses
+# arrive as keystrokes.
+#
+# LIBINPUT_IGNORE_DEVICE is libinput's documented opt-out: the device disappears
+# from the compositor's view while /dev/hidraw* is completely unaffected, which is
+# what a hidraw-based client such as sme-hid wants.
+#
+# Remove this file and re-trigger to hand the device back to the desktop.
+#
+# Install:
+#   sudo install -m 0644 99-spacemouse-no-pointer.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload-rules && sudo udevadm trigger --subsystem-match=input
+
+SUBSYSTEM=="input", ATTRS{idVendor}=="256f", ATTRS{idProduct}=="c633", ENV{LIBINPUT_IGNORE_DEVICE}="1"

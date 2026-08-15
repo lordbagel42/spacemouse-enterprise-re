@@ -1,0 +1,15 @@
+# 3Dconnexion SpaceMouse Enterprise (256f:c633)
+#
+# Interface 0 is vendor-class and has no kernel driver — the LCD is driven through
+# libusb, which needs write access to the /dev/bus/usb node. Interface 1 binds to
+# usbhid and is reached through /dev/hidraw*.
+#
+# Install:
+#   sudo install -m 0644 99-3dconnexion-spacemouse.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload-rules && sudo udevadm trigger
+
+# libusb access to the whole device (LCD, interface 0)
+SUBSYSTEM=="usb", ATTR{idVendor}=="256f", ATTR{idProduct}=="c633", MODE="0660", GROUP="plugdev", TAG+="uaccess"
+
+# hidraw access (motion, buttons, feature reports, LED — interface 1)
+KERNEL=="hidraw*", ATTRS{idVendor}=="256f", ATTRS{idProduct}=="c633", MODE="0660", GROUP="plugdev", TAG+="uaccess"

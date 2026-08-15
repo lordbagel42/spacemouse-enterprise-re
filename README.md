@@ -11,6 +11,7 @@ Everything marked ✅ in the protocol reference was confirmed on real hardware.
 | File | What it is |
 |---|---|
 | [SpaceMouse-Enterprise-Protocol.md](SpaceMouse-Enterprise-Protocol.md) | The protocol reference. Start here. |
+| [linux/README.md](linux/README.md) | **The Linux client** — LCD, motion, buttons, configuration |
 | [PLAN-display-shim.md](PLAN-display-shim.md) | Design for restyling the native 3Dconnexion LCD content (dark mode) |
 | [tools/README.md](tools/README.md) | The Windows tools: build, usage, measured performance |
 
@@ -38,7 +39,26 @@ Everything marked ✅ in the protocol reference was confirmed on real hardware.
 
 ## Tools
 
-Windows, C#, built with the in-box .NET Framework compiler — nothing to install.
+### Linux
+
+A working client for the LCD, the cap and the buttons. Needs libusb-1.0, zlib and a C
+compiler; see [linux/README.md](linux/README.md).
+
+```sh
+cd linux
+make && make install-udev
+./sme-hid init                                  # brightness, base configuration
+./sme-render.py clock | ./sme-panel --stream    # drive the LCD
+./sme-hid monitor                               # motion, buttons, extended keys
+```
+
+Note that on a stock desktop the kernel exports this device as a tablet *and* a keyboard,
+so the cap moves the mouse pointer and the buttons type until you install
+`linux/99-spacemouse-no-pointer.rules`.
+
+### Windows
+
+C#, built with the in-box .NET Framework compiler — nothing to install.
 
 ```powershell
 cd tools
@@ -57,6 +77,7 @@ behind them are in [tools/README.md](tools/README.md).
 ```
 SpaceMouse-Enterprise-Protocol.md   protocol reference
 PLAN-display-shim.md                dark-mode shim design
+linux/                              Linux client (C + Python), udev rules
 tools/                              C# tools + PowerShell launchers
 harvest/                            captured config samples and assets (see note)
 ```

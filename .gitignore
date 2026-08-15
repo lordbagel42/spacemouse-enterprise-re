@@ -10,3 +10,13 @@ tools/smepanel.pos
 
 # downloaded test media
 tools/chip.gif
+
+# graft's local graph cache — regenerable, not committed (run `graft build`).
+graft/
+
+# Linux build outputs (rebuild with linux/Makefile)
+linux/sme-panel
+linux/sme-hid
+
+# sme-keymap.py output
+linux/extended-keys.json
