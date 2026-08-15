@@ -153,6 +153,27 @@ mod tests {
     }
 
     #[test]
+    fn raw_sensors_reads_the_two_distinct_report_ids() {
+        // Canned per-ID responses, not real telemetry: on real hardware 0x09 and 0x0A
+        // change between reads with the cap untouched, so asserting particular VALUES
+        // here would be wrong. What this pins is the WIRING — that sensor A and sensor B
+        // come from two DISTINCT report IDs (0x09 and 0x0A) rather than, say, a
+        // copy-paste typo that reads 0x09 twice, which would go undetected without this.
+        let mut hid = MockHid::new();
+        hid.feature_responses
+            .insert(REPORT_SENSOR_A, vec![0xAA; 7]);
+        hid.feature_responses
+            .insert(REPORT_SENSOR_B, vec![0xBB; 7]);
+        let mut c = Config::new(hid);
+
+        let (a, b) = c.raw_sensors().unwrap();
+
+        assert_eq!(a, [0xAA; 7], "sensor A must come from report 0x09");
+        assert_eq!(b, [0xBB; 7], "sensor B must come from report 0x0A");
+        assert_ne!(a, b, "the two reads must hit distinct report IDs");
+    }
+
+    #[test]
     fn identity_returns_the_seven_data_bytes() {
         let mut hid = MockHid::new();
         hid.feature_responses
