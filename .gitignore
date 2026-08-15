@@ -20,3 +20,6 @@ linux/sme-hid
 
 # sme-keymap.py output
 linux/extended-keys.json
+
+# git worktrees for plan execution
+.worktrees/
