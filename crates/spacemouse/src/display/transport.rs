@@ -7,6 +7,14 @@ pub trait Transport {
     /// only part of the buffer — a truncated payload desyncs the device until it is
     /// physically re-enumerated.
     fn write_all(&mut self, buf: &[u8]) -> Result<()>;
+
+    /// Re-establish the device from scratch, discarding whatever parser state it
+    /// holds. On USB this is a port reset and re-enumeration — the only thing that
+    /// recovers a panel desynced by a partial frame. Transports with nothing to
+    /// re-enumerate keep the default and report success.
+    fn reset(&mut self) -> Result<()> {
+        Ok(())
+    }
 }
 
 /// Collects wire bytes in memory instead of sending them.

@@ -66,8 +66,8 @@ impl<T: Transport> Display<T> {
     /// `send` poisons this `Display` — every call after a failure returns
     /// [`Error::Desynced`] without touching the transport again, rather than
     /// risking a second, differently-tagged header landing on top of a device
-    /// that may already be out of sync. Call [`Display::reset`] once the device
-    /// has been re-enumerated to clear the poison and resume sending.
+    /// that may already be out of sync. Call [`Display::reset`] to re-enumerate
+    /// the device and resume sending.
     pub fn send(&mut self, fb: &Framebuffer) -> Result<()> {
         if self.poisoned {
             return Err(Error::Desynced);
@@ -107,15 +107,20 @@ impl<T: Transport> Display<T> {
         self.sent_frame = false;
     }
 
-    /// Clear the poisoned state left by a failed `send()`. Call this only after
-    /// the device has actually been re-enumerated (physically replugged, or the
-    /// transport otherwise knows it is talking to a fresh device) — the poison
-    /// exists precisely because the host can't verify that on its own. Also
-    /// re-arms the slide-in transition, since a re-enumerated device has lost
-    /// whatever was on the panel and should wipe back in.
-    pub fn reset(&mut self) {
+    /// Recover from a poisoned state by re-establishing the device. Delegates to
+    /// [`Transport::reset`] — on USB that's a port reset and re-enumeration, the
+    /// only thing that actually recovers a panel desynced by a partial frame —
+    /// then clears the poison and re-arms the slide-in transition, since a
+    /// re-enumerated device has lost whatever was on the panel and should wipe
+    /// back in on the next frame.
+    ///
+    /// If the transport's reset fails, the error is propagated and the display
+    /// is left poisoned: a failed recovery must not look like a successful one.
+    pub fn reset(&mut self) -> Result<()> {
+        self.transport.reset()?;
         self.poisoned = false;
         self.arm_transition();
+        Ok(())
     }
 }
 
@@ -124,35 +129,59 @@ mod tests {
     use super::*;
     use crate::display::{CaptureTransport, Framebuffer, HDR_LEN};
 
-    /// Test-only transport that counts calls to `write_all` and can be told to
-    /// fail on a specific (1-indexed) call, to exercise the partial-write and
-    /// poisoning paths that `CaptureTransport` (which always succeeds) cannot.
+    /// Test-only transport that counts calls to `write_all`, can be told to fail
+    /// on a specific (1-indexed) call, and can be told to fail its `reset()` —
+    /// to exercise the partial-write, poisoning, and recovery paths that
+    /// `CaptureTransport` (which always succeeds) cannot.
     struct FlakyTransport {
+        bytes: Vec<u8>,
         calls: u32,
         fail_on: Option<u32>,
+        reset_fails: bool,
     }
 
     impl FlakyTransport {
         fn new() -> Self {
             Self {
+                bytes: Vec::new(),
                 calls: 0,
                 fail_on: None,
+                reset_fails: false,
             }
         }
 
         fn failing_on(call: u32) -> Self {
             Self {
+                bytes: Vec::new(),
                 calls: 0,
                 fail_on: Some(call),
+                reset_fails: false,
+            }
+        }
+
+        fn failing_on_with_broken_reset(call: u32) -> Self {
+            Self {
+                bytes: Vec::new(),
+                calls: 0,
+                fail_on: Some(call),
+                reset_fails: true,
             }
         }
     }
 
     impl Transport for FlakyTransport {
-        fn write_all(&mut self, _buf: &[u8]) -> Result<()> {
+        fn write_all(&mut self, buf: &[u8]) -> Result<()> {
             self.calls += 1;
             if self.fail_on == Some(self.calls) {
                 return Err(Error::Usb("simulated failure".into()));
+            }
+            self.bytes.extend_from_slice(buf);
+            Ok(())
+        }
+
+        fn reset(&mut self) -> Result<()> {
+            if self.reset_fails {
+                return Err(Error::Usb("simulated reset failure".into()));
             }
             Ok(())
         }
@@ -228,15 +257,36 @@ mod tests {
     }
 
     #[test]
-    fn reset_clears_the_poison_and_allows_sending_again() {
+    fn reset_clears_the_poison_and_replays_the_slide_transition() {
         let mut d = Display::new(FlakyTransport::failing_on(1));
         d.set_rate_limit(None);
 
         d.send(&Framebuffer::new()).unwrap_err();
-        d.reset();
+        d.reset().unwrap();
         d.send(&Framebuffer::new()).unwrap();
 
         assert_eq!(d.frames_sent(), 1);
+
+        // The panel lost its contents when the device was re-enumerated, so the
+        // first frame after recovery must wipe back in.
+        let t = d.into_transport();
+        assert_eq!(frame_flags(&t.bytes), vec![0x15]);
+    }
+
+    #[test]
+    fn a_failed_transport_reset_leaves_the_display_poisoned() {
+        let mut d = Display::new(FlakyTransport::failing_on_with_broken_reset(1));
+        d.set_rate_limit(None);
+
+        d.send(&Framebuffer::new()).unwrap_err();
+
+        let reset_err = d.reset().unwrap_err();
+        assert!(matches!(reset_err, Error::Usb(_)));
+
+        // A failed recovery must not look like a successful one: the display is
+        // still poisoned, and send() must not touch the transport again.
+        let send_err = d.send(&Framebuffer::new()).unwrap_err();
+        assert!(matches!(send_err, Error::Desynced));
     }
 
     #[test]
