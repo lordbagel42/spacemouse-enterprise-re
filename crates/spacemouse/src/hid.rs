@@ -1,7 +1,7 @@
 use std::collections::{HashMap, VecDeque};
 use std::fs::{self, File, OpenOptions};
 use std::io::Read;
-use std::os::fd::AsRawFd;
+use std::os::fd::{AsRawFd, RawFd};
 
 use crate::error::{Error, Result};
 
@@ -62,6 +62,16 @@ impl HidRawDevice {
 
     pub fn path(&self) -> &str {
         &self.path
+    }
+}
+
+impl AsRawFd for HidRawDevice {
+    /// Exposes the underlying fd so callers (and tests) can, for example, switch it to
+    /// `O_NONBLOCK` with `fcntl` without this module needing to grow a bespoke API for it.
+    /// Doing so affects only this one open file description, not `HidRawDevice::open`'s
+    /// normal blocking behaviour for other handles.
+    fn as_raw_fd(&self) -> RawFd {
+        self.file.as_raw_fd()
     }
 }
 

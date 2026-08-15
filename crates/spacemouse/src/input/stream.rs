@@ -93,10 +93,59 @@ mod tests {
     #[test]
     #[ignore = "requires the device"]
     fn reads_live_reports() {
+        // `read()` on hidraw BLOCKS until a report arrives. The original version of this
+        // test called `next_events()` fifty times with nothing to stop each call from
+        // blocking, so with nobody touching the puck it hung forever — it has cost real
+        // wall-clock time twice.
+        //
+        // A "usually terminates" fix (e.g. just a short sleep and hoping) is not good
+        // enough, so this switches the device's fd to `O_NONBLOCK` right after opening it
+        // — for THIS one open file description only, via `HidRawDevice`'s `AsRawFd` impl;
+        // `HidRawDevice::open()` itself is untouched and still blocks for every other
+        // caller, which is what `smctl monitor` wants. With `O_NONBLOCK` set, a `read()`
+        // with nothing queued returns `EWOULDBLOCK` immediately instead of blocking, so the
+        // polling loop below is bounded by wall-clock time, not by hoping the device
+        // produces data: it cannot hang no matter what the puck does.
+        //
+        // Push the cap while this runs to see it decode a real event; if nobody does,
+        // the test still passes (that is expected — it must not require a human) but
+        // says so on stdout instead of silently asserting nothing.
+        use libc::{fcntl, F_GETFL, F_SETFL, O_NONBLOCK};
+        use std::os::fd::AsRawFd;
+        use std::time::{Duration, Instant};
+
         let mut s = EventStream::<crate::hid::HidRawDevice>::open().unwrap();
-        // Push the cap while this runs.
-        for _ in 0..50 {
-            let _ = s.next_events();
+        let fd = s.transport.as_raw_fd();
+        let flags = unsafe { fcntl(fd, F_GETFL) };
+        assert!(flags >= 0, "F_GETFL on the hidraw fd failed");
+        let rc = unsafe { fcntl(fd, F_SETFL, flags | O_NONBLOCK) };
+        assert_eq!(rc, 0, "failed to set O_NONBLOCK on the hidraw fd");
+
+        const DEADLINE: Duration = Duration::from_secs(5);
+        let start = Instant::now();
+        let mut saw_event = false;
+        while start.elapsed() < DEADLINE {
+            match s.next_events() {
+                Ok(events) if !events.is_empty() => {
+                    saw_event = true;
+                    break;
+                }
+                Ok(_) => {} // a report decoded to zero events (e.g. an unchanged 0x1D)
+                Err(crate::error::Error::Hid(ref e))
+                    if e.kind() == std::io::ErrorKind::WouldBlock => {}
+                Err(e) => panic!("unexpected error reading from hidraw: {e}"),
+            }
+            thread::sleep(Duration::from_millis(20));
+        }
+
+        if saw_event {
+            println!("reads_live_reports: decoded at least one live event");
+        } else {
+            println!(
+                "reads_live_reports: no input observed in {:?} (nobody touched the device) — \
+                 passing by design, since this test must not require a human",
+                DEADLINE
+            );
         }
     }
 }
