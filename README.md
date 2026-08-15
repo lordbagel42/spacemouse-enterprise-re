@@ -11,7 +11,8 @@ Everything marked ✅ in the protocol reference was confirmed on real hardware.
 | File | What it is |
 |---|---|
 | [SpaceMouse-Enterprise-Protocol.md](SpaceMouse-Enterprise-Protocol.md) | The protocol reference. Start here. |
-| [linux/README.md](linux/README.md) | **The Linux client** — LCD, motion, buttons, configuration |
+| [crates/spacemouse/README.md](crates/spacemouse/README.md) | **The Rust client** — LCD, motion, buttons, configuration; supersedes the C tools below |
+| [linux/README.md](linux/README.md) | The original Linux client (C + Python) — reference implementation, udev rules |
 | [PLAN-display-shim.md](PLAN-display-shim.md) | Design for restyling the native 3Dconnexion LCD content (dark mode) |
 | [tools/README.md](tools/README.md) | The Windows tools: build, usage, measured performance |
 
@@ -39,9 +40,25 @@ Everything marked ✅ in the protocol reference was confirmed on real hardware.
 
 ## Tools
 
-### Linux
+### Rust (`crates/spacemouse`)
 
-A working client for the LCD, the cap and the buttons. Needs libusb-1.0, zlib and a C
+The current client: LCD, cap and buttons, plus the on-device configuration channel, as a
+library and a `smctl` CLI. See [crates/spacemouse/README.md](crates/spacemouse/README.md).
+
+```sh
+cargo build -p spacemouse --release
+smctl init                                       # brightness, base configuration
+smctl fill 0,40,80                               # solid colour on the LCD
+smctl monitor                                    # motion, buttons, extended keys
+```
+
+Needs the same udev rules as the C tools below (`linux/99-3dconnexion-spacemouse.rules`,
+`linux/99-spacemouse-no-pointer.rules`).
+
+### Linux (C, reference implementation)
+
+The original working client for the LCD, the cap and the buttons, kept as the verified
+reference the Rust crate above was built against. Needs libusb-1.0, zlib and a C
 compiler; see [linux/README.md](linux/README.md).
 
 ```sh
@@ -77,7 +94,8 @@ behind them are in [tools/README.md](tools/README.md).
 ```
 SpaceMouse-Enterprise-Protocol.md   protocol reference
 PLAN-display-shim.md                dark-mode shim design
-linux/                              Linux client (C + Python), udev rules
+crates/spacemouse/                  Rust client — LCD, motion, buttons, configuration
+linux/                              original Linux client (C + Python), udev rules
 tools/                              C# tools + PowerShell launchers
 harvest/                            captured config samples and assets (see note)
 ```
