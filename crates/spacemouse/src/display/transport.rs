@@ -70,7 +70,10 @@ impl Transport for UsbTransport {
         let mut off = 0;
         let mut stalls = 0;
         while off < buf.len() {
-            match self.handle.write_bulk(EP_DISPLAY, &buf[off..], WRITE_TIMEOUT) {
+            match self
+                .handle
+                .write_bulk(EP_DISPLAY, &buf[off..], WRITE_TIMEOUT)
+            {
                 Ok(0) => {
                     stalls += 1;
                     if stalls > MAX_STALLS {
@@ -101,7 +104,9 @@ impl Transport for UsbTransport {
     /// Triggers a USB port reset and re-enumeration, which is the only thing that
     /// recovers a desynced panel.
     fn reset(&mut self) -> Result<()> {
-        self.handle.reset().map_err(|e| Error::Usb(format!("reset: {e}")))
+        self.handle
+            .reset()
+            .map_err(|e| Error::Usb(format!("reset: {e}")))
     }
 }
 
