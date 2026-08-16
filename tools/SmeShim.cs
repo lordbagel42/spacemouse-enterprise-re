@@ -139,6 +139,14 @@ class Theme
     public int InfoHeight = 26;
     public int Cols = 6;
     public int Pad = 4;
+    /// Extra gap after every N columns, mirroring how the twelve function keys are
+    /// physically grouped 3+3 on the Enterprise - and how the native panel draws them.
+    /// 0 disables the grouping.
+    public int GroupEvery = 3;
+    public int GroupGap = 10;
+    /// above | beside | auto. The native panel stacks the glyph over the label, which
+    /// also buys the label most of the tile width instead of roughly half of it.
+    public string IconPlacement = "above";
     public string Slots = "keys12";
     public bool ShowUnassigned = true;
     public string ShowBank = "auto";      // auto (hide "Default") | always | never
@@ -283,6 +291,9 @@ ShowBank             = auto
         t.InfoHeight = ParseInt(Ini.Get(merged, "InfoHeight", "26"), 26);
         t.Cols = Math.Max(1, ParseInt(Ini.Get(merged, "Columns", "6"), 6));
         t.Pad = Math.Max(0, ParseInt(Ini.Get(merged, "Padding", "4"), 4));
+        t.GroupEvery = Math.Max(0, ParseInt(Ini.Get(merged, "GroupEvery", "3"), 3));
+        t.GroupGap = Math.Max(0, ParseInt(Ini.Get(merged, "GroupGap", "10"), 10));
+        t.IconPlacement = Ini.Get(merged, "IconPlacement", "above").ToLowerInvariant();
         t.Slots = Ini.Get(merged, "Slots", "keys12");
         t.ShowUnassigned = Ini.Get(merged, "ShowUnassigned", "true").ToLowerInvariant() != "false";
         t.ShowBank = Ini.Get(merged, "ShowBank", "auto");
@@ -473,6 +484,9 @@ class Profile
     /// service messages, no STR_* table.
     public Dictionary<string, string> ActionNames = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
     public Dictionary<string, string> ActionIcons = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+    /// ActionID -> glyph reference, e.g. "[driver_images:HIDMouse_RadialMenu.png]" or a
+    /// bare filename, for the entries that point at a file instead of embedding one.
+    public Dictionary<string, string> ActionIconRefs = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
     public HashSet<string> Macros = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
     static string Get(XmlNode n, string xpath)
@@ -526,6 +540,15 @@ class Profile
             if (nm.Length > 0) p.ActionNames[id] = nm;
             XmlNode data = ba.SelectSingleNode("Image/Data");
             if (data != null && data.InnerText.Trim().Length > 0) p.ActionIcons[id] = data.InnerText.Trim();
+            else
+            {
+                // The other half of the profiles name a glyph file instead of embedding
+                // one: <Image><Source>[driver_images:HIDMouse_RadialMenu.png]</Source>.
+                // Reading only <Data> dropped every icon carried this way.
+                XmlNode src = ba.SelectSingleNode("Image/Source");
+                if (src != null && src.InnerText.Trim().Length > 0)
+                    p.ActionIconRefs[id] = src.InnerText.Trim();
+            }
         }
 
         foreach (XmlNode me in root.SelectNodes("MacroTable/MacroEntry"))
@@ -803,7 +826,7 @@ class Resolver
     public string AppName = "";
     public List<string> Warnings = new List<string>();
 
-    Dictionary<string, string> idIndex;          // profile ID -> file
+    Dictionary<string, List<string>> idIndex;    // profile ID -> files, priority order
 
     // Shared across Resolver instances and keyed by path + last-write time. A reload
     // happens every time 3DxServiceState.xml is touched, and that file churns on its own
@@ -820,17 +843,29 @@ class Resolver
         Chain.Clear();
         var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         string file = startFile;
-        // InheritsFromID is often self-referential in the wild (the harvested Onshape
-        // profile inherits from its own ID), so guard the walk rather than trusting it.
-        for (int depth = 0; depth < 8 && file != null && file.Length > 0; depth++)
+        // A per-user profile and the shipped profile of the same ID form an overlay pair:
+        // %APPDATA%\...\Onshape.xml holds only what the user personally rebound and
+        // declares InheritsFromID == its own ID, while Program Files\...\Onshape.xml
+        // carries the real content - every bank, ~93 named ButtonActions with embedded
+        // icons, and the radial menus - and points on at ID_Default_S80_Navlib_Cfg.
+        //
+        // So exhaust same-ID files before following InheritsFromID. That also disposes of
+        // the self-referential case without a special guard: once every file with that ID
+        // has been consumed there is nowhere left to go and the walk ends. Reading the
+        // self-reference as "stop here" was what left Onshape showing generic Base.xml
+        // macros instead of its Assembly and Sketch banks.
+        for (int depth = 0; depth < 12 && file != null && file.Length > 0; depth++)
         {
             if (!File.Exists(file) || !seen.Add(file)) break;
             Profile p = LoadCached(file);
             if (p == null) break;
             Chain.Add(p);
-            if (p.InheritsFrom.Length == 0 || string.Equals(p.InheritsFrom, p.Id, StringComparison.OrdinalIgnoreCase))
-                break;
-            file = FindById(p.InheritsFrom);
+
+            string next = NextUnseen(FindAllById(p.Id), seen);
+            if (next == null && p.InheritsFrom.Length > 0 &&
+                !string.Equals(p.InheritsFrom, p.Id, StringComparison.OrdinalIgnoreCase))
+                next = NextUnseen(FindAllById(p.InheritsFrom), seen);
+            file = next;
         }
         // Global.xml carries device-wide settings and any global button assignments.
         if (globalFile != null && File.Exists(globalFile) && seen.Add(globalFile))
@@ -879,26 +914,47 @@ class Resolver
     /// first <CfgProperties> block, so a text scan of the first few kB is enough.
     string FindById(string id)
     {
-        if (id == null || id.Length == 0) return null;
+        List<string> all = FindAllById(id);
+        return all.Count > 0 ? all[0] : null;
+    }
+
+    static string NextUnseen(List<string> candidates, HashSet<string> seen)
+    {
+        foreach (string c in candidates) if (!seen.Contains(c)) return c;
+        return null;
+    }
+
+    /// Every file carrying this ID, highest priority first. More than one is normal and
+    /// meaningful: a per-user profile in %APPDATA% and the shipped profile in Program
+    /// Files share an ID, and the user file *overlays* the shipped one rather than
+    /// replacing it. Keeping only the first hit loses every assignment the user has not
+    /// personally overridden - for Onshape that is the entire Assembly and Sketch banks.
+    List<string> FindAllById(string id)
+    {
+        var empty = new List<string>();
+        if (id == null || id.Length == 0) return empty;
         if (idIndex == null)
         {
-            idIndex = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-            foreach (string dir in CfgDirs)
+            idIndex = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
+            foreach (string dir in CfgDirs)   // ordered user-overrides-first
             {
                 if (!Directory.Exists(dir)) continue;
                 string[] files;
                 try { files = Directory.GetFiles(dir, "*.xml"); }
                 catch { continue; }
+                Array.Sort(files, StringComparer.OrdinalIgnoreCase);   // stable across runs
                 foreach (string f in files)
                 {
                     string pid = PeekId(f);
-                    // first hit wins, and CfgDirs is ordered user-overrides-first
-                    if (pid != null && !idIndex.ContainsKey(pid)) idIndex[pid] = f;
+                    if (pid == null) continue;
+                    List<string> lst;
+                    if (!idIndex.TryGetValue(pid, out lst)) { lst = new List<string>(); idIndex[pid] = lst; }
+                    lst.Add(f);
                 }
             }
         }
-        string path;
-        return idIndex.TryGetValue(id, out path) ? path : null;
+        List<string> hit;
+        return idIndex.TryGetValue(id, out hit) ? hit : empty;
     }
 
     static string PeekId(string file)
@@ -920,28 +976,34 @@ class Resolver
         catch { return null; }
     }
 
-    /// V3DK -> ActionID across the chain, nearest profile wins. Within a profile the
-    /// live bank wins over its Default bank.
+    /// V3DK -> ActionID across the chain, nearest profile wins.
     ///
-    /// Note the fallback is a guess: if 3DxService says the live bank is "Assembly" and
-    /// the profile only carries "Part Studio", the tiles will be labelled from the wrong
-    /// bank. Showing them is more useful than showing nothing, but it is called out in
-    /// --dump-labels rather than hidden.
+    /// The bank *is* the mode, so a profile that does not carry the live bank must
+    /// contribute nothing mode-specific. Only the literally-named "Default" bank is
+    /// merged underneath, because that is the genuine catch-all for assignments made
+    /// outside any mode.
+    ///
+    /// Falling back to a profile's own first-listed bank instead is what made buttons
+    /// appear stuck: a user profile holding three personal overrides in its "Part Studio"
+    /// bank has DefaultBank = "Part Studio", so those three leaked into Assembly, Sketch
+    /// and everything else, overwriting the real assignment and never changing with the
+    /// mode. That fallback is now used only when the live bank is nowhere in the chain,
+    /// which is the one case where a guess beats a blank tile.
     public Dictionary<string, string> Actions(string bank)
     {
         var map = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-        if (bank != null && bank.Length > 0)
-        {
-            bool found = false;
-            foreach (Profile p in Chain) if (p.Banks.ContainsKey(bank)) { found = true; break; }
-            if (!found && Chain.Count > 0)
-                Warnings.Add("live button bank '" + bank + "' is not in the profile chain - labels come from the default bank");
-        }
+        bool named = bank != null && bank.Length > 0;
+        bool haveBank = false;
+        if (named)
+            foreach (Profile p in Chain) if (p.Banks.ContainsKey(bank)) { haveBank = true; break; }
+        if (named && !haveBank && Chain.Count > 0)
+            Warnings.Add("live button bank '" + bank + "' is not in the profile chain - labels come from the default bank");
+
         foreach (Profile p in Chain)
         {
             var order = new List<string>();
-            if (bank != null && bank.Length > 0) order.Add(bank);
-            if (p.DefaultBank.Length > 0) order.Add(p.DefaultBank);
+            if (haveBank) order.Add(bank);
+            else if (p.DefaultBank.Length > 0) order.Add(p.DefaultBank);
             order.Add("Default");
             foreach (string b in order)
             {
@@ -1003,8 +1065,20 @@ class Resolver
             {
                 string b64;
                 if (p.ActionIcons.TryGetValue(si.Action, out b64)) { si.IconKey = "data:" + b64; break; }
+                string iref;
+                if (p.ActionIconRefs.TryGetValue(si.Action, out iref))
+                {
+                    string f = GlyphFile(GlyphNameFromRef(iref));
+                    if (f.Length > 0) { si.IconKey = f; break; }
+                }
             }
             if (si.IconKey.Length == 0) si.IconKey = GlyphFile(si.Action);
+            // A user-defined radial menu carries no icon of its own - the ~15 GUID-named
+            // menus in the Onshape profile have no <Image> at all - and the native panel
+            // draws the driver's generic radial-menu glyph for them.
+            if (si.IconKey.Length == 0 &&
+                si.Action.StartsWith("RadialMenu_", StringComparison.OrdinalIgnoreCase))
+                si.IconKey = GlyphFile("HIDMouse_RadialMenu");
         }
         if (si.IconKey.Length == 0)
         {
@@ -1012,6 +1086,25 @@ class Resolver
             if (Names.Glyphs.TryGetValue(v3dk, out g)) si.IconKey = GlyphFile(g);
         }
         return si;
+    }
+
+    /// "[driver_images:HIDMouse_RadialMenu.png]" -> "HIDMouse_RadialMenu". The namespace
+    /// prefix is dropped rather than resolved: it points into the same driver image tree
+    /// GlyphFile already searches, and profiles declare it on their own root element
+    /// rather than in LCDCfg.xml where ResolveSource looks.
+    static string GlyphNameFromRef(string iref)
+    {
+        if (iref == null || iref.Length == 0) return "";
+        string s = iref.Trim();
+        if (s.StartsWith("[") && s.EndsWith("]")) s = s.Substring(1, s.Length - 2);
+        int colon = s.IndexOf(':');
+        if (colon > 0 && colon + 1 < s.Length) s = s.Substring(colon + 1);
+        s = s.Replace('\\', '/');
+        int slash = s.LastIndexOf('/');
+        if (slash >= 0 && slash + 1 < s.Length) s = s.Substring(slash + 1);
+        int dot = s.LastIndexOf('.');
+        if (dot > 0) s = s.Substring(0, dot);
+        return s.Trim();
     }
 
     /// A glyph name resolves to <name>.png / .ico / .svg in any of the image dirs. SVG is
@@ -1357,6 +1450,20 @@ class ShimRenderer
     {
         public Rectangle Area;
         public int Cols, Rows, TileW, TileH, Pad, Shown;
+        public int GroupEvery, GroupGap;
+
+        /// Total extra width consumed by group gaps to the left of `col`.
+        public int GapsBefore(int col)
+        {
+            if (GroupEvery <= 0 || GroupGap <= 0) return 0;
+            return (col / GroupEvery) * GroupGap;
+        }
+
+        /// Grouping is a nicety; drop it rather than squeeze tiles below legibility.
+        public bool TileWWouldUnderflow(Rectangle area, int gapTotal)
+        {
+            return (area.Width - Pad * (Cols + 1) - gapTotal) / Cols < 24;
+        }
     }
 
     TileLayout Plan(Rectangle area)
@@ -1375,7 +1482,14 @@ class ShimRenderer
         int maxRows = Math.Max(1, (area.Height - l.Pad) / (15 + l.Pad));
         if (l.Rows > maxRows) { l.Rows = maxRows; Truncated = SlotList.Count - l.Rows * l.Cols; }
 
-        l.TileW = (area.Width - l.Pad * (l.Cols + 1)) / l.Cols;
+        // The group gaps sit between columns, so there is one fewer than the naive count
+        // when the column total is an exact multiple of the group size.
+        l.GroupEvery = T.GroupEvery;
+        l.GroupGap = T.GroupGap;
+        int gapTotal = l.GapsBefore(l.Cols - 1);
+        if (l.Cols - 1 <= 0 || l.TileWWouldUnderflow(area, gapTotal)) { l.GroupEvery = 0; l.GroupGap = 0; gapTotal = 0; }
+
+        l.TileW = (area.Width - l.Pad * (l.Cols + 1) - gapTotal) / l.Cols;
         l.TileH = (area.Height - l.Pad * (l.Rows + 1)) / l.Rows;
         if (l.TileW < 8 || l.TileH < 8) return l;
         l.Shown = Math.Min(SlotList.Count, l.Rows * l.Cols);
@@ -1387,7 +1501,7 @@ class ShimRenderer
         for (int i = 0; i < l.Shown; i++)
         {
             int c = i % l.Cols, rw = i / l.Cols;
-            var rect = new Rectangle(l.Area.X + l.Pad + c * (l.TileW + l.Pad),
+            var rect = new Rectangle(l.Area.X + l.Pad + c * (l.TileW + l.Pad) + l.GapsBefore(c),
                                      l.Area.Y + l.Pad + rw * (l.TileH + l.Pad), l.TileW, l.TileH);
             DrawTile(g, rect, SlotList[i]);
         }
@@ -1414,19 +1528,27 @@ class ShimRenderer
         int inner = 3;
         if (icon != null && text.Length > 0)
         {
-            // side by side when the tile is wide enough for both, stacked otherwise
-            int isz = Math.Min(16, Math.Min(r.Height - 6, r.Width - 8));
-            if (r.Width >= 64 && isz >= 10)
+            int isz = Math.Min(20, Math.Min(r.Height - 6, r.Width - 8));
+            bool canStack = r.Height >= 30 && isz >= 10;
+            bool canBeside = r.Width >= 64 && isz >= 10;
+            // "above" matches the native panel and leaves the label the full tile width,
+            // so a name like "Create Part Studio in context" truncates far later.
+            bool stack = T.IconPlacement == "above" ? canStack
+                       : T.IconPlacement == "beside" ? false
+                       : !canBeside && canStack;
+            if (stack)
             {
+                isz = Math.Min(isz, Math.Max(10, r.Height / 2 - 4));
+                int th2 = (int)Math.Ceiling(f.GetHeight(g));
+                g.DrawImage(icon, new Rectangle(r.X + (r.Width - isz) / 2, r.Y + 4, isz, isz));
+                DrawTextIn(g, text, f, fore, new Rectangle(r.X + 2, r.Y + 4 + isz, r.Width - 4, Math.Max(th2, r.Height - isz - 8)), true);
+            }
+            else if (canBeside)
+            {
+                isz = Math.Min(16, isz);
                 int tx = r.X + inner + isz + 4;
                 g.DrawImage(icon, new Rectangle(r.X + inner + 1, r.Y + (r.Height - isz) / 2, isz, isz));
                 DrawTextIn(g, text, f, fore, new Rectangle(tx, r.Y, r.Right - tx - inner, r.Height), false);
-            }
-            else if (r.Height >= 30 && isz >= 10)
-            {
-                int th2 = (int)Math.Ceiling(f.GetHeight(g));
-                g.DrawImage(icon, new Rectangle(r.X + (r.Width - isz) / 2, r.Y + 3, isz, isz));
-                DrawTextIn(g, text, f, fore, new Rectangle(r.X + 2, r.Y + 3 + isz, r.Width - 4, Math.Max(th2, r.Height - isz - 6)), true);
             }
             else DrawTextIn(g, text, f, fore, Rectangle.Inflate(r, -inner, 0), true);
         }
