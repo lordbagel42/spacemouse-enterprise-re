@@ -90,6 +90,8 @@ class Preflight
         return false;
     }
 
+    public static bool DeviceReady() { return DevicePresent(); }
+
     public static Preflight Run()
     {
         var p = new Preflight();
@@ -239,30 +241,54 @@ static class Settings
         catch { }
     }
 
-    public static bool AutoStart
+    /// The exact command the Run entry should hold. --autostart tells the new process it
+    /// is a login start and must be patient: 3DxWare's own autostart lives in HKLM\...\Run
+    /// and takes its time, and the device may not be enumerated yet either.
+    public static string RunCommand
+    {
+        get { return "\"" + Application.ExecutablePath + "\" --autostart"; }
+    }
+
+    public static string AutoStartValue
     {
         get
         {
             try
             {
                 using (RegistryKey k = Registry.CurrentUser.OpenSubKey(AppInfo.RunKey))
-                    return k != null && k.GetValue(AppInfo.RunValue) != null;
-            }
-            catch { return false; }
-        }
-        set
-        {
-            try
-            {
-                using (RegistryKey k = Registry.CurrentUser.OpenSubKey(AppInfo.RunKey, true))
                 {
-                    if (k == null) return;
-                    if (value) k.SetValue(AppInfo.RunValue, "\"" + Application.ExecutablePath + "\"");
-                    else if (k.GetValue(AppInfo.RunValue) != null) k.DeleteValue(AppInfo.RunValue);
+                    if (k == null) return null;
+                    object v = k.GetValue(AppInfo.RunValue);
+                    return v == null ? null : v.ToString();
                 }
             }
-            catch { }
+            catch { return null; }
         }
+    }
+
+    public static bool AutoStart { get { return AutoStartValue != null; } }
+
+    /// Returns null on success, or why it failed. This used to swallow every exception,
+    /// which meant a toggle that silently did nothing looked exactly like one that worked
+    /// - the value was simply never there after a reboot. Now it writes, reads back, and
+    /// reports.
+    public static string SetAutoStart(bool on)
+    {
+        try
+        {
+            using (RegistryKey k = Registry.CurrentUser.OpenSubKey(AppInfo.RunKey, true))
+            {
+                if (k == null) return "Could not open " + AppInfo.RunKey + " for writing.";
+                if (on) k.SetValue(AppInfo.RunValue, RunCommand, RegistryValueKind.String);
+                else if (k.GetValue(AppInfo.RunValue) != null) k.DeleteValue(AppInfo.RunValue, false);
+            }
+        }
+        catch (Exception ex) { return ex.Message; }
+
+        string now = AutoStartValue;
+        if (on && now == null) return "The value did not stick - something is reverting it.";
+        if (!on && now != null) return "The value is still present after deleting it.";
+        return null;
     }
 }
 
@@ -297,11 +323,13 @@ class TrayApp : ApplicationContext
     readonly Preflight pre;
     string theme;
     bool stopping;
+    bool loginStart;
     readonly System.Windows.Forms.Timer watchdog = new System.Windows.Forms.Timer();
 
-    public TrayApp(Preflight p)
+    public TrayApp(Preflight p, bool fromLogin)
     {
         pre = p;
+        loginStart = fromLogin;
         theme = Settings.Get("Theme", "dark");
 
         tray.Icon = TrayArt.Make(false);
@@ -347,12 +375,21 @@ class TrayApp : ApplicationContext
         m.Items.Add(new ToolStripMenuItem("Restart", null, delegate { Restart(); }));
         m.Items.Add(new ToolStripSeparator());
 
-        var auto = new ToolStripMenuItem("Start with Windows", null, delegate
-        {
-            Settings.AutoStart = !Settings.AutoStart;
-            tray.ContextMenuStrip = BuildMenu();
-        });
+        // Toggle the item in place rather than replacing the whole ContextMenuStrip from
+        // inside one of its own click handlers - swapping it while it is closing is a good
+        // way to lose the event.
+        var auto = new ToolStripMenuItem("Start with Windows");
         auto.Checked = Settings.AutoStart;
+        auto.Click += delegate
+        {
+            bool want = !Settings.AutoStart;
+            string err = Settings.SetAutoStart(want);
+            if (err != null)
+            {
+                Error("Could not " + (want ? "enable" : "disable") + " Start with Windows.", err);
+            }
+            auto.Checked = Settings.AutoStart;
+        };
         m.Items.Add(auto);
 
         m.Items.Add(new ToolStripMenuItem("Panel is showing garbage...", null, delegate { ShowRecover(); }));
@@ -394,8 +431,50 @@ class TrayApp : ApplicationContext
         return names;
     }
 
+    /// At login this program and 3DxWare are both starting at once, and neither order is
+    /// guaranteed: 3DxWare's autostart is an HKLM\...\Run entry ("3DxService.exe -quiet")
+    /// while ours is under HKCU, and 3DxService takes a noticeable while to come up even
+    /// after its process exists. The device may also not be enumerated yet.
+    ///
+    /// Doing the handover into that is how you get either a failed claim or a modal error
+    /// dialog greeting the user at login. So when started with --autostart, wait for the
+    /// world to settle first and only then take over.
+    bool WaitUntilReady(int timeoutMs)
+    {
+        var sw = Stopwatch.StartNew();
+        bool sawDevice = false, sawService = false;
+        while (sw.ElapsedMilliseconds < timeoutMs)
+        {
+            if (!sawDevice) sawDevice = Preflight.DeviceReady();
+            if (!sawService) sawService = Handover.ServiceRunning();
+            if (sawDevice && sawService)
+            {
+                // The service process existing is not the same as it having finished
+                // claiming the device. Give it a beat before taking it away.
+                Thread.Sleep(4000);
+                return true;
+            }
+            Thread.Sleep(1500);
+        }
+        return sawDevice;   // no driver is survivable; no device is not
+    }
+
     void Start()
     {
+        if (loginStart)
+        {
+            loginStart = false;             // patience is for the first attempt only
+            if (!WaitUntilReady(120000))
+            {
+                tray.Icon = TrayArt.Make(false);
+                tray.Text = AppInfo.Title + " - waiting for the SpaceMouse";
+                Notify("SpaceMouse not found yet.",
+                       "Dark mode did not start because the device did not appear. " +
+                       "Plug it in, then choose Restart from this icon's menu.");
+                return;
+            }
+        }
+
         // 1. release the LCD, 2. claim it, 3. give the driver everything else back.
         bool hadDriver = Handover.ServiceRunning();
         if (hadDriver) { Handover.StopService(); Thread.Sleep(1200); }
@@ -496,7 +575,11 @@ class TrayApp : ApplicationContext
         sb.AppendLine();
         sb.AppendLine("Theme:      " + Pretty(theme));
         sb.AppendLine("Driver:     " + (Handover.ServiceRunning() ? "running" : "NOT running - the puck will not control anything"));
-        sb.AppendLine("Autostart:  " + (Settings.AutoStart ? "on" : "off"));
+        // Show the value itself, not just on/off: a toggle that silently fails to write
+        // looks identical to one that worked until the next reboot.
+        string av = Settings.AutoStartValue;
+        sb.AppendLine("Autostart:  " + (av == null ? "off" : "on"));
+        if (av != null) sb.AppendLine("            " + av);
         sb.AppendLine();
         sb.AppendLine("The 3Dconnexion driver still handles motion, buttons and per-application");
         sb.AppendLine("profiles. This program only restyles what it puts on the LCD.");
@@ -541,11 +624,47 @@ class TrayApp : ApplicationContext
 
 static class AppMain
 {
+    /// A winexe has no console of its own, so anything printed here is only visible when
+    /// it is launched from one that already exists (cmd, PowerShell). Good enough for the
+    /// scriptable flags, and it keeps them testable without clicking a tray menu.
+    static void Say(string s)
+    {
+        try { Console.WriteLine(s); } catch { }
+    }
+
     [STAThread]
     static int Main(string[] args)
     {
+        bool fromLogin = false;
         foreach (string a in args)
-            if (a == "--stop" || a == "/stop") { Handover.SignalStop(); return 0; }
+        {
+            string k = a.TrimStart('-', '/').ToLowerInvariant();
+            switch (k)
+            {
+                case "stop": Handover.SignalStop(); return 0;
+                case "autostart": fromLogin = true; break;
+                case "enable-autostart":
+                {
+                    string err = Settings.SetAutoStart(true);
+                    Say(err == null ? "autostart enabled: " + Settings.AutoStartValue
+                                    : "FAILED to enable autostart: " + err);
+                    return err == null ? 0 : 1;
+                }
+                case "disable-autostart":
+                {
+                    string err = Settings.SetAutoStart(false);
+                    Say(err == null ? "autostart disabled." : "FAILED to disable autostart: " + err);
+                    return err == null ? 0 : 1;
+                }
+                case "autostart-status":
+                {
+                    string v = Settings.AutoStartValue;
+                    Say(v == null ? "autostart is OFF" : "autostart is ON: " + v);
+                    Say("expected value: " + Settings.RunCommand);
+                    return v == null ? 1 : 0;
+                }
+            }
+        }
 
         Application.EnableVisualStyles();
         Application.SetCompatibleTextRenderingDefault(false);
@@ -581,7 +700,7 @@ static class AppMain
             }
             catch { }
 
-            var ctx = new TrayApp(pre);
+            var ctx = new TrayApp(pre, fromLogin);
             Application.Run(ctx);
             GC.KeepAlive(mutex);
         }

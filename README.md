@@ -21,6 +21,13 @@ again — in that order, which is the whole trick — and 3Dconnexion's driver c
 motion, buttons and per-application profiles exactly as before. Right-click the tray icon
 for themes, **Start with Windows**, and status.
 
+To have it come back after a reboot, tick **Start with Windows** — or from a console:
+
+```powershell
+.\SpaceMouseDarkMode.exe --enable-autostart
+.\SpaceMouseDarkMode.exe --autostart-status   # confirm it actually stuck
+```
+
 Two things worth knowing:
 
 - **Applications open across the handover may need restarting to reconnect to the driver.

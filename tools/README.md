@@ -341,8 +341,11 @@ just wants dark mode: a tray application that encodes the operating knowledge wh
 previously spread across `shim.ps1`, `stop.ps1` and the runbook.
 
 ```powershell
-.\SpaceMouseDarkMode.exe            # run it; it goes to the notification area
-.\SpaceMouseDarkMode.exe --stop     # ask a running renderer to stop, from a script
+.\SpaceMouseDarkMode.exe                     # run it; it goes to the notification area
+.\SpaceMouseDarkMode.exe --stop              # ask a running renderer to stop, from a script
+.\SpaceMouseDarkMode.exe --autostart-status  # is the Run entry there, and is it right?
+.\SpaceMouseDarkMode.exe --enable-autostart  # same as the tray checkbox, but scriptable
+.\SpaceMouseDarkMode.exe --disable-autostart
 ```
 
 What it does that a script could not:
@@ -355,6 +358,26 @@ What it does that a script could not:
 | **Preflight** | Checks for the device (`256F:C633` via the registry enumeration key), 3DxWare, and `SmeShim.exe` beside it, and explains which one is missing in a sentence |
 | **Single instance** | A mutex, because a second copy would stop the driver, fail to claim the exclusive interface, and leave the first copy's panel frozen |
 | **Themes / autostart** | Theme submenu built from the built-ins plus any extra `[section]` in `theme.ini`; autostart is an `HKCU\...\Run` value, so no admin and no scheduled task |
+
+### Starting at login
+
+The Run entry is `"...\SpaceMouseDarkMode.exe" --autostart`, and that flag matters.
+
+3DxWare starts itself from **`HKLM\...\Run`** (`3DxService.exe -quiet`) while this starts
+from **`HKCU`**, so at login the two are racing and neither order is guaranteed. Worse,
+3DxService existing as a process is not the same as it having finished claiming the device,
+and the SpaceMouse may not be enumerated yet either. Doing the handover into that gets you
+a failed claim and a modal error dialog as the first thing you see after logging in.
+
+With `--autostart` the app instead waits — up to two minutes — for both the device and
+3DxService to be present, settles for a few seconds after that, and only then takes over.
+If the device never appears it says so in a balloon and leaves the tray icon inactive
+rather than popping a dialog; **Restart** from the menu picks up from there.
+
+Autostart writes are now **read back and verified**, and a failure raises a dialog naming
+the reason. The previous version swallowed every exception, so a toggle that silently did
+nothing was indistinguishable from one that worked — until the next reboot, when nothing
+started. Use `--autostart-status` to see the stored value and what it should be.
 
 ### Why stopping is never hurried
 
