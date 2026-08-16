@@ -2050,11 +2050,33 @@ class ShimMain
 
         Console.WriteLine();
         Console.WriteLine("stopping: {0}", stream.StatusLine());
+
+        // This is the part that must complete: it drains the encoder and writer so the
+        // device is never left mid-payload. Its joins are bounded, so it always returns.
         stream.Stop();
-        foreach (var w in watchers) try { w.EnableRaisingEvents = false; w.Dispose(); } catch { }
-        if (puck != null) puck.Close();
-        Usb.Close();
-        if (stopEvent != null) try { stopEvent.Close(); } catch { }
+
+        // Everything below is ordinary handle cleanup and is NOT payload-critical - the
+        // panel is already safe. It can still block indefinitely, though: closing the HID
+        // reader can sit on a ReadFile that never completes, and a shim stuck there is
+        // unstoppable and holds the exclusive interface forever, which is exactly the
+        // state that forces a user to kill it and risk the panel. So give it a moment on
+        // another thread and then leave regardless.
+        var cleanup = new Thread(delegate()
+        {
+            foreach (var w in watchers) try { w.EnableRaisingEvents = false; w.Dispose(); } catch { }
+            if (puck != null) try { puck.Close(); } catch { }
+            try { Usb.Close(); } catch { }
+            if (stopEvent != null) try { stopEvent.Close(); } catch { }
+        });
+        cleanup.IsBackground = true;
+        cleanup.Start();
+        if (!cleanup.Join(3000))
+            Console.WriteLine("(cleanup did not finish; exiting anyway - the frame stream was already drained)");
+
+        Console.Out.Flush();
+        // Not `return 0`: a foreground thread parked in a driver call would keep the
+        // process alive after Main returns, which is the hang this avoids.
+        Environment.Exit(0);
         return 0;
     }
 

@@ -139,8 +139,62 @@ static class Handover
         try { return Process.GetProcessesByName("3DxService").Length > 0; } catch { return false; }
     }
 
+    /// 3DxWare's helper processes, remembered across the handover.
+    ///
+    /// Taking 3DxService down takes some of them with it - and not cleanly. 3DxNLServer,
+    /// which is the local WebSocket server that browser CAD connects to, *faults* when the
+    /// service disappears from under it (confirmed in the Application event log: "Faulting
+    /// application name: 3DxNLServer.exe" within ~20 s of every handover). Restarting
+    /// 3DxService does not bring it back, so Onshape simply stops connecting and stays
+    /// that way through a full browser restart, because the thing it connects to is gone.
+    ///
+    /// So: note what was running before, and put back whatever died.
+    static readonly Dictionary<string, string> helpersBefore = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+
+    static void SnapshotHelpers()
+    {
+        helpersBefore.Clear();
+        try
+        {
+            foreach (Process p in Process.GetProcesses())
+            {
+                string n = p.ProcessName;
+                if (n.Length < 3 || !n.StartsWith("3Dx", StringComparison.OrdinalIgnoreCase)) continue;
+                if (string.Equals(n, "3DxService", StringComparison.OrdinalIgnoreCase)) continue;
+                try
+                {
+                    string path = p.MainModule.FileName;
+                    if (!string.IsNullOrEmpty(path)) helpersBefore[n] = path;
+                }
+                catch { }   // 32-bit helpers can refuse MainModule; nothing to do about it
+            }
+        }
+        catch { }
+    }
+
+    /// Restart any helper that was running before the handover and is not now.
+    public static void RestoreHelpers()
+    {
+        foreach (KeyValuePair<string, string> kv in helpersBefore)
+        {
+            bool alive = false;
+            try { alive = Process.GetProcessesByName(kv.Key).Length > 0; } catch { }
+            if (alive) continue;
+            if (!File.Exists(kv.Value)) continue;
+            try
+            {
+                var psi = new ProcessStartInfo(kv.Value);
+                psi.UseShellExecute = true;
+                psi.WorkingDirectory = Path.GetDirectoryName(kv.Value);
+                Process.Start(psi);
+            }
+            catch { }
+        }
+    }
+
     public static void StopService()
     {
+        SnapshotHelpers();
         try
         {
             foreach (Process p in Process.GetProcessesByName("3DxService"))
@@ -158,7 +212,9 @@ static class Handover
         if (ServiceRunning()) return;
         try
         {
-            var psi = new ProcessStartInfo(exe);
+            // -quiet is what 3DxWare's own HKLM\...\Run entry uses; match it so the
+            // restarted service behaves the way it does at login.
+            var psi = new ProcessStartInfo(exe, "-quiet");
             psi.UseShellExecute = true;
             psi.WorkingDirectory = Path.GetDirectoryName(exe);
             Process.Start(psi);
@@ -205,16 +261,14 @@ static class Handover
         var psi = new ProcessStartInfo(shimExe, args);
         psi.UseShellExecute = false;
         psi.CreateNoWindow = true;
-        psi.RedirectStandardOutput = true;
-        psi.RedirectStandardError = true;
+        // Deliberately NOT redirecting stdout/stderr. This process is a winexe with no
+        // console, so the child inherits no console either and its status writes land on
+        // an invalid handle and return immediately - which is what we want. Redirecting
+        // instead ties the child's writes to a pipe that dies with this process, and if
+        // this process is killed rather than quit, the child is left writing into a
+        // broken pipe while still holding the exclusive LCD interface.
         psi.WorkingDirectory = Path.GetDirectoryName(shimExe);
-        Process p = Process.Start(psi);
-        // The shim prints a status line continuously; nobody reads it, but leaving the
-        // pipe unread would eventually block the child on a full buffer.
-        p.OutputDataReceived += delegate { };
-        p.ErrorDataReceived += delegate { };
-        try { p.BeginOutputReadLine(); p.BeginErrorReadLine(); } catch { }
-        return p;
+        return Process.Start(psi);
     }
 }
 
@@ -505,13 +559,23 @@ class TrayApp : ApplicationContext
         }
 
         Handover.StartService(pre.ServiceExe);
+        // 3DxNLServer does not die with the service, it faults ~20 s later, so a single
+        // restore here would run too early to see it. Keep watching for a while instead.
+        healUntil = DateTime.UtcNow.AddSeconds(120);
         tray.Icon = TrayArt.Make(true);
         tray.Text = AppInfo.Title + " - " + Pretty(theme);
     }
 
+    DateTime healUntil = DateTime.MinValue;
+
     void CheckShim()
     {
         if (stopping) return;
+
+        // Bounded, so this never fights a user who deliberately closed a 3Dx helper -
+        // it only covers the window in which the handover's collateral damage shows up.
+        if (DateTime.UtcNow < healUntil) Handover.RestoreHelpers();
+
         Process p = Handover.Shim;
         if (p == null) return;
         bool dead = false;
@@ -548,6 +612,10 @@ class TrayApp : ApplicationContext
         watchdog.Stop();
         bool gone = Handover.StopShim(StopTimeoutMs);
         Handover.StartService(pre.ServiceExe);
+        // On the way out there is no watchdog left to heal anything later, so give the
+        // helpers a moment to fall over and then put them back before exiting.
+        Thread.Sleep(2500);
+        Handover.RestoreHelpers();
         if (!gone) WarnStillRunning();
         try { tray.Visible = false; } catch { }
     }

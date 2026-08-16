@@ -101,6 +101,30 @@ if ($NoDriver) {
     } else { Write-Warning "not found: $svc" }
 }
 
+# 3DxNLServer - the local WebSocket server that browser CAD connects to - crashes when
+# 3DxService is stopped out from under it, about 20 s later, and restarting 3DxService does
+# not bring it back. Onshape then stays disconnected through a full browser restart. So put
+# it back if it went. (SpaceMouseDarkMode.exe does this automatically.)
+$nl = 'C:\Program Files (x86)\3Dconnexion\3DxWare\3DxNLServer\bin\3DxNLServer.exe'
+$nlWasUp = [bool](Get-Process -Name 3DxNLServer -ErrorAction SilentlyContinue)
+if ($nlWasUp -or (Test-Path $nl)) {
+    Write-Host 'watching 3DxNLServer for the post-handover crash...' -ForegroundColor Yellow
+    $deadline = (Get-Date).AddSeconds(45)
+    $restarted = $false
+    while ((Get-Date) -lt $deadline) {
+        Start-Sleep -Seconds 3
+        if (-not (Get-Process -Name 3DxNLServer -ErrorAction SilentlyContinue)) {
+            if (Test-Path $nl) {
+                Start-Process -FilePath $nl -WorkingDirectory (Split-Path $nl)
+                Write-Host '    3DxNLServer had crashed; restarted it (browser CAD works again).' -ForegroundColor Green
+                $restarted = $true
+            }
+            break
+        }
+    }
+    if (-not $restarted) { Write-Host '    3DxNLServer survived.' -ForegroundColor Green }
+}
+
 Write-Host ''
 Write-Host 'NOTE: apps already open when 3DxService restarted may need to be restarted to' -ForegroundColor Cyan
 Write-Host '      reconnect. For Onshape, reload the tab or restart the browser.' -ForegroundColor Cyan

@@ -13,10 +13,10 @@
   NOTE ON FOCUS: the driver delivers motion to whichever client holds focus. A real
   Onshape tab will win. To see motion here, close the Onshape tabs first.
 
-  WARNING: 3DxNLServer can be crashed by a misbehaving local client - it died with an
-  access violation during this work, taking browser CAD with it until it was started
-  again. This script therefore always deletes the objects it created before exiting, and
-  never sends malformed frames. If it does go down, nothing is lost:
+  WARNING: 3DxNLServer crashes when 3DxService is stopped out from under it, ~20 s later,
+  and does not come back when the service restarts - so anything that does the LCD handover
+  kills browser CAD until NLServer is started again. That is the usual reason Onshape stops
+  connecting; it is not caused by this script. Recovery either way:
 
       Start-Process 'C:\Program Files (x86)\3Dconnexion\3DxWare\3DxNLServer\bin\3DxNLServer.exe'
 

@@ -155,12 +155,27 @@ The memory could not be written.
 It did not restart itself. The process was gone, both ports were unbound, and Onshape
 stopped connecting entirely — the browser has nothing to fall back to.
 
-It was almost certainly provoked by probing: sending malformed JSON on the WAMP socket
-(which the server responds to by dropping the connection), and abandoning sessions that had
-live `3dmouse` and `3dcontroller` objects without calling `3dx_rpc:delete`. A use-after-free
-on session teardown fits. The exact trigger was not isolated.
+**The trigger is killing 3DxService**, not anything on the wire. Two crashes were captured
+in the Windows Application log, and both land 20–25 s after 3DxService was force-stopped as
+part of the LCD handover:
 
-Two consequences:
+```
+11:39:34  3DxService killed (handover)
+11:39:37  3DxService restarted
+11:39:54  Faulting application name: 3DxNLServer.exe, version 1.5.25282.21893
+```
+
+An initial guess that probing caused it — malformed frames, or sessions abandoned without
+`3dx_rpc:delete` — was wrong, and the event log is what corrected it. NLServer evidently
+holds an IPC channel to 3DxService and does not survive the service disappearing from under
+it. Restarting 3DxService does **not** bring NLServer back, so browser CAD stays dead
+through a full browser restart: the thing it connects to no longer exists.
+
+Anything that stops 3DxService therefore has to put NLServer back afterwards. `SmeApp.cs`
+snapshots the running `3Dx*` helpers before the handover and restarts any that are missing,
+on a timer, because the fault lands well after the restart rather than during it.
+
+Two further consequences:
 
 - **Recovery is simply to start it again.** Nothing else needs restarting, and no
   configuration is lost:
@@ -171,14 +186,13 @@ Two consequences:
 
   Then reload the CAD tab. `tools\nlprobe.ps1` confirms the ports are back.
 
-- **This is reachable from any web page.** Combined with the reflected CORS policy above,
-  any origin can open sessions against the server. A page that can crash it can stop the
-  user's SpaceMouse working in the browser until they restart the process or log in again.
-  Not a remote code execution claim — an availability observation, and a reason for a
-  reimplementation to be robust against exactly this.
+- **It fails silently from the user's side.** Nothing in the browser says the local server
+  is gone; Onshape simply stops responding to the puck. Reloading the tab and restarting
+  the browser both look like they should help and neither does.
 
-`tools\nlclient.ps1` always sends `3dx_rpc:delete` on the way out for this reason, and
-`tools\nlprobe.ps1` never opens a WAMP session at all.
+`tools\nlclient.ps1` still sends `3dx_rpc:delete` in a `finally` block and `nlprobe.ps1`
+still never opens a WAMP session — cheap hygiene, and worth keeping — but neither was the
+cause here.
 
 ### 2.5 The WebSocket, and which WAMP
 
