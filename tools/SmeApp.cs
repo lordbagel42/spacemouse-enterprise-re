@@ -1,0 +1,590 @@
+// SpaceMouseDarkMode.exe - the shim as something you can just double-click.
+//
+// SmeShim.exe does the actual work: it re-renders 3DxWare's own LCD content in a theme of
+// your choosing. But using it meant knowing that WinUSB access to the vendor interface is
+// exclusive, that 3DxService holds it, that you therefore have to stop 3DxService, start
+// the shim, and start 3DxService again in that order - and that killing the shim rather
+// than asking it to stop leaves the panel showing permanent noise. shim.ps1 encoded all of
+// that, but a PowerShell script you have to find, unblock and run from the right directory
+// is not something you hand to someone who just wants dark mode.
+//
+// This is that knowledge as a tray application. It runs the handover itself, keeps the
+// shim alive, and - the part that actually matters - guarantees the shim is asked to stop
+// rather than killed, on every exit path there is: the tray menu, logoff, shutdown, and
+// its own crash.
+//
+// Deliberately not a service. The shim reads per-user configuration that 3DxService writes
+// under the logged-in user's profile, so it belongs in the user's session.
+//
+// Build: /target:winexe, so there is no console window.
+
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Drawing;
+using System.Drawing.Drawing2D;
+using System.IO;
+using System.Runtime.InteropServices;
+using System.Text;
+using System.Threading;
+using System.Windows.Forms;
+using Microsoft.Win32;
+
+static class AppInfo
+{
+    public const string Title = "SpaceMouse Dark Mode";
+    public const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
+    public const string RunValue = "SpaceMouseDarkMode";
+    public const string SettingsKey = @"Software\SpaceMouseDarkMode";
+    public const string Vid = "256F";
+    public const string Pid = "C633";
+}
+
+/// Everything that has to be true before the handover is worth attempting, and a
+/// sentence for the user about each one that is not.
+class Preflight
+{
+    public string ShimExe, ServiceExe;
+    public bool DeviceOk, ServiceInstalled, ShimOk;
+    public string Problem, Detail;
+
+    static string ServicePath()
+    {
+        // 3DxWare is 64-bit but has been shipped under both roots over the years.
+        string[] roots = {
+            Environment.GetEnvironmentVariable("ProgramFiles"),
+            Environment.GetEnvironmentVariable("ProgramW6432"),
+            Environment.GetEnvironmentVariable("ProgramFiles(x86)")
+        };
+        foreach (string r in roots)
+        {
+            if (string.IsNullOrEmpty(r)) continue;
+            string p = Path.Combine(r, @"3Dconnexion\3DxWare\3DxWinCore\3DxService.exe");
+            if (File.Exists(p)) return p;
+        }
+        return null;
+    }
+
+    /// Look for the device without taking a dependency on the Get-PnpDevice cmdlet or on
+    /// WMI being healthy: the registry enumeration key is present whenever the device has
+    /// ever been attached, and SetupAPI would be a lot of P/Invoke for one boolean.
+    static bool DevicePresent()
+    {
+        try
+        {
+            using (RegistryKey k = Registry.LocalMachine.OpenSubKey(
+                @"SYSTEM\CurrentControlSet\Enum\USB\VID_" + AppInfo.Vid + "&PID_" + AppInfo.Pid))
+            {
+                if (k == null) return false;
+                foreach (string inst in k.GetSubKeyNames())
+                    using (RegistryKey ik = k.OpenSubKey(inst))
+                    {
+                        if (ik == null) continue;
+                        // "Driver" only exists once Windows has actually bound the device
+                        if (ik.GetValue("Driver") != null) return true;
+                    }
+            }
+        }
+        catch { }
+        return false;
+    }
+
+    public static Preflight Run()
+    {
+        var p = new Preflight();
+        string dir = Path.GetDirectoryName(Application.ExecutablePath);
+        p.ShimExe = Path.Combine(dir, "SmeShim.exe");
+        p.ShimOk = File.Exists(p.ShimExe);
+        p.ServiceExe = ServicePath();
+        p.ServiceInstalled = p.ServiceExe != null;
+        p.DeviceOk = DevicePresent();
+
+        if (!p.ShimOk)
+        {
+            p.Problem = "SmeShim.exe is missing.";
+            p.Detail = "It has to sit in the same folder as this program:\n\n" + dir +
+                       "\n\nIf you built from source, run tools\\build.ps1 first.";
+        }
+        else if (!p.ServiceInstalled)
+        {
+            p.Problem = "3DxWare is not installed.";
+            p.Detail = "This program restyles what 3Dconnexion's own driver puts on the LCD - " +
+                       "it does not replace it, so the driver has to be installed and running.\n\n" +
+                       "Install 3DxWare 10 from 3dconnexion.com, then start this again.";
+        }
+        else if (!p.DeviceOk)
+        {
+            p.Problem = "No SpaceMouse Enterprise found.";
+            p.Detail = "Only the Enterprise (USB " + AppInfo.Vid + ":" + AppInfo.Pid + ") has the LCD " +
+                       "this program draws on. Other SpaceMice have no panel to restyle.\n\n" +
+                       "If yours is plugged in, try a different USB port and start this again.";
+        }
+        return p;
+    }
+
+    public bool Ok { get { return Problem == null; } }
+}
+
+/// The handover, and its inverse. Order is the whole point and is the reason this exists
+/// as code rather than as instructions.
+static class Handover
+{
+    public static Process Shim;
+
+    public static bool ServiceRunning()
+    {
+        try { return Process.GetProcessesByName("3DxService").Length > 0; } catch { return false; }
+    }
+
+    public static void StopService()
+    {
+        try
+        {
+            foreach (Process p in Process.GetProcessesByName("3DxService"))
+            {
+                try { p.Kill(); } catch { }
+                try { p.WaitForExit(4000); } catch { }
+            }
+        }
+        catch { }
+    }
+
+    public static void StartService(string exe)
+    {
+        if (exe == null || !File.Exists(exe)) return;
+        if (ServiceRunning()) return;
+        try
+        {
+            var psi = new ProcessStartInfo(exe);
+            psi.UseShellExecute = true;
+            psi.WorkingDirectory = Path.GetDirectoryName(exe);
+            Process.Start(psi);
+        }
+        catch { }
+    }
+
+    /// Ask the shim to stop and wait for it. Never Kill(): a writer killed part-way
+    /// through a payload leaves the device counting down bytes that never arrive, and
+    /// then it reads the next frame's header as pixel data. The panel shows permanent
+    /// noise and only re-enumerating the device clears it.
+    /// Returns false if it was asked to stop but had not gone by the timeout.
+    ///
+    /// Stopping is not instant. The shim polls the signal at the top of its render loop,
+    /// but it can be inside a frame submit when the signal arrives, and it finishes that
+    /// frame and drains the writer before exiting. Measured at ~150 ms normally; it has
+    /// taken seconds under USB backpressure. Waiting is correct; hurrying is not.
+    public static bool StopShim(int timeoutMs)
+    {
+        Process p = Shim;
+        Shim = null;
+        try { SignalStop(); } catch { }
+        if (p == null) return true;
+        try { if (!p.HasExited) p.WaitForExit(timeoutMs); } catch { }
+        // Intentionally no Kill() fallback, on any path. A writer killed part-way through
+        // a payload leaves the device counting down bytes that never arrive, and only
+        // re-enumerating clears it. A shim that outlives us is recoverable; a panel full
+        // of noise needs the user to physically unplug the device.
+        try { return p.HasExited; } catch { return true; }
+    }
+
+    const string StopEventName = @"Local\SmeShim.Stop.v1";
+
+    public static void SignalStop()
+    {
+        EventWaitHandle h;
+        try { h = EventWaitHandle.OpenExisting(StopEventName); }
+        catch { return; }
+        using (h) h.Set();
+    }
+
+    public static Process StartShim(string shimExe, string args)
+    {
+        var psi = new ProcessStartInfo(shimExe, args);
+        psi.UseShellExecute = false;
+        psi.CreateNoWindow = true;
+        psi.RedirectStandardOutput = true;
+        psi.RedirectStandardError = true;
+        psi.WorkingDirectory = Path.GetDirectoryName(shimExe);
+        Process p = Process.Start(psi);
+        // The shim prints a status line continuously; nobody reads it, but leaving the
+        // pipe unread would eventually block the child on a full buffer.
+        p.OutputDataReceived += delegate { };
+        p.ErrorDataReceived += delegate { };
+        try { p.BeginOutputReadLine(); p.BeginErrorReadLine(); } catch { }
+        return p;
+    }
+}
+
+static class Settings
+{
+    public static string Get(string name, string dflt)
+    {
+        try
+        {
+            using (RegistryKey k = Registry.CurrentUser.OpenSubKey(AppInfo.SettingsKey))
+                if (k != null) { object v = k.GetValue(name); if (v != null) return v.ToString(); }
+        }
+        catch { }
+        return dflt;
+    }
+
+    public static void Set(string name, string value)
+    {
+        try
+        {
+            using (RegistryKey k = Registry.CurrentUser.CreateSubKey(AppInfo.SettingsKey))
+                if (k != null) k.SetValue(name, value);
+        }
+        catch { }
+    }
+
+    public static bool AutoStart
+    {
+        get
+        {
+            try
+            {
+                using (RegistryKey k = Registry.CurrentUser.OpenSubKey(AppInfo.RunKey))
+                    return k != null && k.GetValue(AppInfo.RunValue) != null;
+            }
+            catch { return false; }
+        }
+        set
+        {
+            try
+            {
+                using (RegistryKey k = Registry.CurrentUser.OpenSubKey(AppInfo.RunKey, true))
+                {
+                    if (k == null) return;
+                    if (value) k.SetValue(AppInfo.RunValue, "\"" + Application.ExecutablePath + "\"");
+                    else if (k.GetValue(AppInfo.RunValue) != null) k.DeleteValue(AppInfo.RunValue);
+                }
+            }
+            catch { }
+        }
+    }
+}
+
+/// Draws the tray icon rather than shipping an .ico, so the program stays a single file.
+/// A 640x150 panel is a wide letterbox; at 16x16 that reads as a dark bar with a lit row
+/// of keys, which is close enough to be recognisable in the tray.
+static class TrayArt
+{
+    public static Icon Make(bool active)
+    {
+        using (var bmp = new Bitmap(32, 32))
+        {
+            using (Graphics g = Graphics.FromImage(bmp))
+            {
+                g.SmoothingMode = SmoothingMode.AntiAlias;
+                g.Clear(Color.Transparent);
+                Color body = active ? Color.FromArgb(255, 13, 16, 23) : Color.FromArgb(255, 60, 64, 74);
+                Color edge = active ? Color.FromArgb(255, 90, 190, 255) : Color.FromArgb(255, 110, 118, 132);
+                using (var b = new SolidBrush(body)) g.FillRectangle(b, 2, 7, 28, 18);
+                using (var p = new Pen(edge, 2f)) g.DrawRectangle(p, 3, 8, 26, 16);
+                using (var b = new SolidBrush(edge))
+                    for (int i = 0; i < 4; i++) g.FillRectangle(b, 6 + i * 6, 13, 4, 6);
+            }
+            return Icon.FromHandle(bmp.GetHicon());
+        }
+    }
+}
+
+class TrayApp : ApplicationContext
+{
+    readonly NotifyIcon tray = new NotifyIcon();
+    readonly Preflight pre;
+    string theme;
+    bool stopping;
+    readonly System.Windows.Forms.Timer watchdog = new System.Windows.Forms.Timer();
+
+    public TrayApp(Preflight p)
+    {
+        pre = p;
+        theme = Settings.Get("Theme", "dark");
+
+        tray.Icon = TrayArt.Make(false);
+        tray.Text = AppInfo.Title;
+        tray.Visible = true;
+        tray.ContextMenuStrip = BuildMenu();
+        tray.DoubleClick += delegate { ShowStatus(); };
+
+        // Logoff and shutdown have to go through the same graceful stop as the menu.
+        SystemEvents.SessionEnding += delegate { Shutdown(); };
+        Application.ApplicationExit += delegate { Shutdown(); };
+
+        watchdog.Interval = 3000;
+        watchdog.Tick += delegate { CheckShim(); };
+        watchdog.Start();
+
+        Start();
+
+        if (Settings.Get("SeenFirstRun", "") != "1")
+        {
+            Settings.Set("SeenFirstRun", "1");
+            Notify("Dark mode is on.",
+                   "Applications that were already open may need restarting to reconnect to the driver. " +
+                   "For Onshape, reload the tab.");
+        }
+    }
+
+    ContextMenuStrip BuildMenu()
+    {
+        var m = new ContextMenuStrip();
+        m.Items.Add(new ToolStripMenuItem("Status...", null, delegate { ShowStatus(); }));
+        m.Items.Add(new ToolStripSeparator());
+
+        var themes = new ToolStripMenuItem("Theme");
+        foreach (string t in ThemeNames())
+        {
+            string name = t;
+            var mi = new ToolStripMenuItem(Pretty(name), null, delegate { SetTheme(name); });
+            mi.Checked = string.Equals(name, theme, StringComparison.OrdinalIgnoreCase);
+            themes.DropDownItems.Add(mi);
+        }
+        m.Items.Add(themes);
+        m.Items.Add(new ToolStripMenuItem("Restart", null, delegate { Restart(); }));
+        m.Items.Add(new ToolStripSeparator());
+
+        var auto = new ToolStripMenuItem("Start with Windows", null, delegate
+        {
+            Settings.AutoStart = !Settings.AutoStart;
+            tray.ContextMenuStrip = BuildMenu();
+        });
+        auto.Checked = Settings.AutoStart;
+        m.Items.Add(auto);
+
+        m.Items.Add(new ToolStripMenuItem("Panel is showing garbage...", null, delegate { ShowRecover(); }));
+        m.Items.Add(new ToolStripSeparator());
+        m.Items.Add(new ToolStripMenuItem("Quit and restore 3Dconnexion's panel", null, delegate
+        {
+            Shutdown();
+            ExitThread();
+        }));
+        return m;
+    }
+
+    static string Pretty(string s)
+    {
+        if (s.Length == 0) return s;
+        if (string.Equals(s, "native", StringComparison.OrdinalIgnoreCase)) return "Native (3Dconnexion's colours)";
+        return char.ToUpperInvariant(s[0]) + s.Substring(1);
+    }
+
+    /// The built-ins, plus any extra section the user has added to theme.ini beside the
+    /// exe - so a custom theme appears in the menu without touching this program.
+    List<string> ThemeNames()
+    {
+        var names = new List<string>(new string[] { "dark", "light", "native" });
+        try
+        {
+            string ini = Path.Combine(Path.GetDirectoryName(Application.ExecutablePath), "theme.ini");
+            if (File.Exists(ini))
+                foreach (string raw in File.ReadAllLines(ini))
+                {
+                    string line = raw.Trim();
+                    if (!line.StartsWith("[") || !line.EndsWith("]")) continue;
+                    string n = line.Substring(1, line.Length - 2).Trim();
+                    if (n.Length == 0 || n.IndexOf('-') >= 0) continue;   // skip [extended-keys]
+                    if (!names.Contains(n)) names.Add(n);
+                }
+        }
+        catch { }
+        return names;
+    }
+
+    void Start()
+    {
+        // 1. release the LCD, 2. claim it, 3. give the driver everything else back.
+        bool hadDriver = Handover.ServiceRunning();
+        if (hadDriver) { Handover.StopService(); Thread.Sleep(1200); }
+
+        try { Handover.Shim = Handover.StartShim(pre.ShimExe, "--theme=" + theme); }
+        catch (Exception ex)
+        {
+            Handover.StartService(pre.ServiceExe);
+            Error("Could not start the renderer.", ex.Message);
+            return;
+        }
+
+        Thread.Sleep(2500);
+        if (Handover.Shim != null && Handover.Shim.HasExited)
+        {
+            int code = -1;
+            try { code = Handover.Shim.ExitCode; } catch { }
+            Handover.Shim = null;
+            Handover.StartService(pre.ServiceExe);
+            tray.Icon = TrayArt.Make(false);
+            Error("Could not take over the LCD.",
+                  code == 2
+                    ? "Something else is still holding the device's vendor interface.\n\n" +
+                      "Usually that means another copy of the shim is running, or 3DxService did not " +
+                      "release it. Quit any other copy and try Restart from the tray menu."
+                    : "The renderer exited immediately (code " + code + ").");
+            return;
+        }
+
+        Handover.StartService(pre.ServiceExe);
+        tray.Icon = TrayArt.Make(true);
+        tray.Text = AppInfo.Title + " - " + Pretty(theme);
+    }
+
+    void CheckShim()
+    {
+        if (stopping) return;
+        Process p = Handover.Shim;
+        if (p == null) return;
+        bool dead = false;
+        try { dead = p.HasExited; } catch { }
+        if (!dead) return;
+        Handover.Shim = null;
+        tray.Icon = TrayArt.Make(false);
+        tray.Text = AppInfo.Title + " - stopped";
+        Notify("Dark mode stopped.", "The renderer exited. 3Dconnexion's own panel is back. " +
+                                     "Use Restart from the tray menu to try again.");
+        Handover.StartService(pre.ServiceExe);
+    }
+
+    void SetTheme(string name)
+    {
+        theme = name;
+        Settings.Set("Theme", name);
+        Restart();
+        tray.ContextMenuStrip = BuildMenu();
+    }
+
+    const int StopTimeoutMs = 20000;
+
+    void Restart()
+    {
+        if (!Handover.StopShim(StopTimeoutMs)) { WarnStillRunning(); return; }
+        Start();
+    }
+
+    void Shutdown()
+    {
+        if (stopping) return;
+        stopping = true;
+        watchdog.Stop();
+        bool gone = Handover.StopShim(StopTimeoutMs);
+        Handover.StartService(pre.ServiceExe);
+        if (!gone) WarnStillRunning();
+        try { tray.Visible = false; } catch { }
+    }
+
+    /// Leaving a renderer holding the LCD is bad, but killing it is worse and not
+    /// recoverable without unplugging the device. So say so rather than doing either
+    /// silently.
+    static void WarnStillRunning()
+    {
+        MessageBox.Show(
+            "The renderer was asked to stop but has not finished yet.\n\n" +
+            "It is deliberately never force-stopped: interrupting it part-way through a " +
+            "frame would leave the panel showing noise until you unplug the SpaceMouse.\n\n" +
+            "Give it a few more seconds. If the panel stays frozen, unplug and replug the " +
+            "device - that always clears it.",
+            AppInfo.Title, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+    }
+
+    void ShowStatus()
+    {
+        bool running = false;
+        try { running = Handover.Shim != null && !Handover.Shim.HasExited; } catch { }
+        var sb = new StringBuilder();
+        sb.AppendLine(running ? "Dark mode is ON." : "Dark mode is off - 3Dconnexion's own panel is showing.");
+        sb.AppendLine();
+        sb.AppendLine("Theme:      " + Pretty(theme));
+        sb.AppendLine("Driver:     " + (Handover.ServiceRunning() ? "running" : "NOT running - the puck will not control anything"));
+        sb.AppendLine("Autostart:  " + (Settings.AutoStart ? "on" : "off"));
+        sb.AppendLine();
+        sb.AppendLine("The 3Dconnexion driver still handles motion, buttons and per-application");
+        sb.AppendLine("profiles. This program only restyles what it puts on the LCD.");
+        MessageBox.Show(sb.ToString(), AppInfo.Title, MessageBoxButtons.OK, MessageBoxIcon.Information);
+    }
+
+    void ShowRecover()
+    {
+        string msg =
+            "If the panel is showing noise, the frame stream lost sync. It does not recover " +
+            "on its own and no software reset clears it - the device has to re-enumerate.\n\n" +
+            "Unplug the SpaceMouse and plug it back in. That is the whole fix, and it needs " +
+            "no admin rights.\n\n" +
+            "This normally only happens if the renderer was force-killed part-way through a " +
+            "frame. Quitting from this menu never does that.";
+        MessageBox.Show(msg, AppInfo.Title, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+    }
+
+    void Notify(string title, string text)
+    {
+        try
+        {
+            tray.BalloonTipTitle = title;
+            tray.BalloonTipText = text;
+            tray.BalloonTipIcon = ToolTipIcon.Info;
+            tray.ShowBalloonTip(9000);
+        }
+        catch { }
+    }
+
+    static void Error(string problem, string detail)
+    {
+        MessageBox.Show(problem + "\n\n" + detail, AppInfo.Title, MessageBoxButtons.OK, MessageBoxIcon.Error);
+    }
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing) { try { tray.Dispose(); } catch { } }
+        base.Dispose(disposing);
+    }
+}
+
+static class AppMain
+{
+    [STAThread]
+    static int Main(string[] args)
+    {
+        foreach (string a in args)
+            if (a == "--stop" || a == "/stop") { Handover.SignalStop(); return 0; }
+
+        Application.EnableVisualStyles();
+        Application.SetCompatibleTextRenderingDefault(false);
+
+        // One owner of the LCD at a time. Without this, a second copy stops the driver,
+        // fails to open the exclusive interface, and leaves the first copy's panel frozen.
+        bool fresh;
+        using (var mutex = new Mutex(true, @"Local\SpaceMouseDarkMode.Instance", out fresh))
+        {
+            if (!fresh)
+            {
+                MessageBox.Show(AppInfo.Title + " is already running.\n\nLook for its icon in the " +
+                                "notification area, next to the clock.",
+                                AppInfo.Title, MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return 0;
+            }
+
+            Preflight pre = Preflight.Run();
+            if (!pre.Ok)
+            {
+                MessageBox.Show(pre.Problem + "\n\n" + pre.Detail, AppInfo.Title,
+                                MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return 1;
+            }
+
+            // A stale set state would stop the shim the instant it starts.
+            try
+            {
+                bool created;
+                using (var h = new EventWaitHandle(false, EventResetMode.ManualReset,
+                                                   @"Local\SmeShim.Stop.v1", out created))
+                    h.Reset();
+            }
+            catch { }
+
+            var ctx = new TrayApp(pre);
+            Application.Run(ctx);
+            GC.KeepAlive(mutex);
+        }
+        return 0;
+    }
+}

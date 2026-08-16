@@ -13,6 +13,15 @@
   NOTE ON FOCUS: the driver delivers motion to whichever client holds focus. A real
   Onshape tab will win. To see motion here, close the Onshape tabs first.
 
+  WARNING: 3DxNLServer can be crashed by a misbehaving local client - it died with an
+  access violation during this work, taking browser CAD with it until it was started
+  again. This script therefore always deletes the objects it created before exiting, and
+  never sends malformed frames. If it does go down, nothing is lost:
+
+      Start-Process 'C:\Program Files (x86)\3Dconnexion\3DxWare\3DxNLServer\bin\3DxNLServer.exe'
+
+  then reload the CAD tab. See section 2.4 of Onshape-3DxWare-Protocol.md.
+
   Usage:
     .\nlclient.ps1                 # 30 s session, log everything
     .\nlclient.ps1 -Seconds 120
@@ -117,6 +126,7 @@ $answers = @{
 Write-Host ("--- steady state for $Seconds s ---") -ForegroundColor Cyan
 $seen = @{}
 $end = (Get-Date).AddSeconds($Seconds)
+try {
 while ((Get-Date) -lt $end -and $ws.State -eq 'Open') {
     $m = Recv 1000
     if (-not $m) { continue }
@@ -147,10 +157,20 @@ while ((Get-Date) -lt $end -and $ws.State -eq 'Open') {
     }
 }
 
+}
+finally {
+    # Always tear the objects down. Abandoning a session that still owns a 3dmouse and a
+    # 3dcontroller is the most likely way to crash 3DxNLServer - see the warning above -
+    # so this runs on Ctrl+C and on error too, not just on the happy path.
+    if ($ws.State -eq 'Open' -and $connexion) {
+        try { Send-Str ('[2,"c9","3dx_rpc:delete","3dconnexion:3dmouse/' + $connexion + '"]') -Chatty } catch { }
+        Start-Sleep -Milliseconds 400
+        try { $ws.CloseAsync([System.Net.WebSockets.WebSocketCloseStatus]::NormalClosure, 'bye',
+                             [Threading.CancellationToken]::None).Wait(2000) | Out-Null } catch { }
+    }
+    try { $ws.Dispose() } catch { }
+}
+
 Write-Host ''
 Write-Host '== properties exercised ==' -ForegroundColor Cyan
 $seen.GetEnumerator() | Sort-Object Name | ForEach-Object { Write-Host ("   {0,-40} {1}" -f $_.Key, $_.Value) }
-
-if ($ws.State -eq 'Open') { Send-Str ('[2,"c9","3dx_rpc:delete","3dconnexion:3dmouse/' + $connexion + '"]') -Chatty }
-Start-Sleep -Milliseconds 400
-try { $ws.Dispose() } catch { }

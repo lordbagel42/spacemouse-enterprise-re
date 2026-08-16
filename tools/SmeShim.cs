@@ -1742,6 +1742,83 @@ static class Backlight
 // ============================================================================
 //  main
 // ============================================================================
+/// A cross-process "please stop now" signal.
+///
+/// Ctrl+C and closing the console window are fine when there *is* a console, but the tray
+/// app runs the shim hidden, and a hidden process has no window to close. Killing it is not
+/// an option: a writer killed mid-payload leaves the panel counting down bytes that never
+/// arrive, and only re-enumerating the device clears that. So the shim waits on a named
+/// event, and anything that wants it to stop sets that event and waits for the exit.
+///
+/// The name is Local\ rather than Global\ deliberately - this is per-session, needs no
+/// privileges, and two users switched on one machine do not stop each other's shim.
+static class StopSignal
+{
+    public const string Name = @"Local\SmeShim.Stop.v1";
+
+    public static EventWaitHandle CreateForOwner()
+    {
+        bool created;
+        var h = new EventWaitHandle(false, EventResetMode.ManualReset, Name, out created);
+        h.Reset();      // a stale set state from a previous run would stop us instantly
+        return h;
+    }
+
+    /// True if a shim was running and has been asked to stop.
+    public static bool SignalRunning()
+    {
+        EventWaitHandle h;
+        try { h = EventWaitHandle.OpenExisting(Name); }
+        catch (WaitHandleCannotBeOpenedException) { return false; }
+        catch (Exception) { return false; }
+        using (h) { h.Set(); return true; }
+    }
+
+    /// Signal, then wait for the shim to actually go.
+    ///
+    /// Stopping is not instant and must not be hurried. The signal is polled at the top of
+    /// the render loop, but the loop can be inside a frame submit when it arrives, and the
+    /// shim correctly finishes that frame and drains the writer before exiting rather than
+    /// tearing a payload in half. Under USB backpressure that has taken several seconds.
+    /// So the caller waits; it never kills.
+    ///
+    /// Returns 0 stopped, 3 nothing was running, 4 asked but still running.
+    public static int StopAndWait(int timeoutMs)
+    {
+        var before = System.Diagnostics.Process.GetProcessesByName("SmeShim");
+        var others = new List<System.Diagnostics.Process>();
+        int me = System.Diagnostics.Process.GetCurrentProcess().Id;
+        foreach (var p in before) if (p.Id != me) others.Add(p);
+
+        if (!SignalRunning())
+        {
+            Console.WriteLine(others.Count == 0
+                ? "nothing to stop."
+                : "no shim is listening for a stop signal (an older build?).");
+            return 3;
+        }
+        if (others.Count == 0) { Console.WriteLine("stop signalled."); return 0; }
+
+        var sw = System.Diagnostics.Stopwatch.StartNew();
+        foreach (var p in others)
+        {
+            int left = timeoutMs - (int)sw.ElapsedMilliseconds;
+            if (left > 0) try { p.WaitForExit(left); } catch { }
+        }
+        bool alive = false;
+        foreach (var p in others) try { if (!p.HasExited) alive = true; } catch { }
+        if (alive)
+        {
+            Console.WriteLine("still running after {0} ms.", sw.ElapsedMilliseconds);
+            Console.WriteLine("Do NOT kill it: a writer killed mid-payload leaves the panel showing");
+            Console.WriteLine("noise until the device is unplugged and replugged. Give it longer.");
+            return 4;
+        }
+        Console.WriteLine("stopped cleanly in {0} ms.", sw.ElapsedMilliseconds);
+        return 0;
+    }
+}
+
 class ShimMain
 {
     static Theme theme;
@@ -1803,6 +1880,7 @@ class ShimMain
                 case "once": once = true; break;
                 case "no-hid": noHid = true; break;
                 case "verbose": verbose = true; break;
+                case "stop": return StopSignal.StopAndWait(20000);
                 default: Console.WriteLine("unknown option --" + k); return 1;
             }
         }
@@ -1897,6 +1975,10 @@ class ShimMain
 
         bool stop = false;
         Console.CancelKeyPress += delegate(object s, ConsoleCancelEventArgs e) { e.Cancel = true; stop = true; };
+        // Also stoppable without a console, so the tray app can shut a hidden shim down
+        // gracefully instead of killing it. See StopSignal.
+        EventWaitHandle stopEvent = null;
+        try { stopEvent = StopSignal.CreateForOwner(); } catch { }
 
         var fbPool = new byte[][] { new byte[Display.RAW], new byte[Display.RAW] };
         int fbIndex = 0;
@@ -1907,6 +1989,7 @@ class ShimMain
 
         while (!stop)
         {
+            if (stopEvent != null && stopEvent.WaitOne(0)) break;
             long now = sw.ElapsedMilliseconds;
 
             // Debounced reload: 3DxService deletes LCDCfg.xml and regenerates it, so a
@@ -1971,6 +2054,7 @@ class ShimMain
         foreach (var w in watchers) try { w.EnableRaisingEvents = false; w.Dispose(); } catch { }
         if (puck != null) puck.Close();
         Usb.Close();
+        if (stopEvent != null) try { stopEvent.Close(); } catch { }
         return 0;
     }
 

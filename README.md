@@ -6,6 +6,35 @@ Linux client with full functionality — including the two things that were undo
 
 Everything marked ✅ in the protocol reference was confirmed on real hardware.
 
+## Just want dark mode?
+
+Build once, then run `SpaceMouseDarkMode.exe` and forget about it:
+
+```powershell
+cd tools
+.\build.ps1
+.\SpaceMouseDarkMode.exe
+```
+
+It lives in the notification area. It stops 3DxService, claims the LCD, starts 3DxService
+again — in that order, which is the whole trick — and 3Dconnexion's driver carries on doing
+motion, buttons and per-application profiles exactly as before. Right-click the tray icon
+for themes, **Start with Windows**, and status.
+
+Two things worth knowing:
+
+- **Applications open across the handover may need restarting to reconnect to the driver.
+  For Onshape, reload the tab.** This is the single most common "my puck stopped working"
+  report and it is not a fault.
+- **Quit from the tray menu, and give it a moment.** The renderer is never force-stopped,
+  because interrupting it part-way through a frame leaves the panel showing noise until the
+  device is physically unplugged. Stopping normally takes ~150 ms but has taken 6.5 s under
+  USB load, and the app waits rather than hurrying it.
+
+Only the SpaceMouse Enterprise has an LCD, so only the Enterprise can use this. The app
+says so plainly rather than failing oddly if the device, the driver or the renderer is
+missing.
+
 ## Documents
 
 | File | What it is |
@@ -50,13 +79,17 @@ Windows, C#, built with the in-box .NET Framework compiler — nothing to instal
 ```powershell
 cd tools
 .\build.ps1
-.\shim.ps1         # dark-mode the native 3Dconnexion LCD content
-.\panel.ps1        # or: use the LCD as a small secondary display
-.\stop.ps1         # stop safely and hand the LCD back to 3DxWare
+.\SpaceMouseDarkMode.exe   # the tray app - what you actually want
+.\shim.ps1                 # the same thing from a console, for development
+.\panel.ps1                # or: use the LCD as a small secondary display
+.\stop.ps1                 # stop safely and hand the LCD back to 3DxWare
 ```
 
-`SmeShim` (re-renders 3DxWare's own LCD content in your theme — dark mode, keeping motion
-and per-app profiles intact), `SmePanel` (pinnable viewport + window docking), `SmeMirror`
+`SpaceMouseDarkMode` (the tray app: does the handover itself and guarantees the renderer is
+asked to stop rather than killed), `SmeShim` (the renderer — re-renders 3DxWare's own LCD
+content in your theme, keeping motion and per-app profiles intact, and the one to use
+directly when developing: `--dump-labels`, `--preview`),
+`SmePanel` (pinnable viewport + window docking), `SmeMirror`
 (desktop mirror, status widget), `SmePong` (Pong played with the puck), `SmeBench` (encoder
 benchmark), `HidInfo` / `HubDesc` (HID and USB inspection). Measured frame rates and the
 reasoning behind them are in [tools/README.md](tools/README.md).

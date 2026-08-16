@@ -334,6 +334,45 @@ Get-PnpDevice -PresentOnly | Where-Object { $_.InstanceId -like "USB\VID_256F&PI
 If the SpaceMouse is on a different controller from your input devices, run as fast as you
 like. Otherwise add `--max-kbps=48`, or accept the lower frame rate.
 
+## SpaceMouseDarkMode.exe — the shim as an application
+
+`SmeShim.exe` is the renderer. `SpaceMouseDarkMode.exe` is what you hand to someone who
+just wants dark mode: a tray application that encodes the operating knowledge which was
+previously spread across `shim.ps1`, `stop.ps1` and the runbook.
+
+```powershell
+.\SpaceMouseDarkMode.exe            # run it; it goes to the notification area
+.\SpaceMouseDarkMode.exe --stop     # ask a running renderer to stop, from a script
+```
+
+What it does that a script could not:
+
+| | |
+|---|---|
+| **Handover** | Stops 3DxService, starts the renderer, restarts 3DxService — in that order, because WinUSB access to the vendor interface is exclusive and a healthy 3DxService holds it |
+| **Graceful stop, always** | Tray quit, logoff and shutdown all route through the same signalled stop. There is **no `Kill()` on any path**. See below |
+| **Watchdog** | If the renderer dies, the tray icon goes inactive, 3DxService is restarted so the puck keeps working, and you get a notification rather than a silently dead panel |
+| **Preflight** | Checks for the device (`256F:C633` via the registry enumeration key), 3DxWare, and `SmeShim.exe` beside it, and explains which one is missing in a sentence |
+| **Single instance** | A mutex, because a second copy would stop the driver, fail to claim the exclusive interface, and leave the first copy's panel frozen |
+| **Themes / autostart** | Theme submenu built from the built-ins plus any extra `[section]` in `theme.ini`; autostart is an `HKCU\...\Run` value, so no admin and no scheduled task |
+
+### Why stopping is never hurried
+
+The signal is a named event, `Local\SmeShim.Stop.v1`, which the renderer polls at the top
+of its render loop. A hidden process has no console and no window, so neither Ctrl+C nor
+`CloseMainWindow()` reaches it — the event is what makes a windowless renderer stoppable at
+all.
+
+The renderer does not stop the instant it is signalled, and that is deliberate: if the loop
+is inside a frame submit it finishes that frame and drains the writer first. A writer
+interrupted part-way through a payload leaves the device counting down bytes that never
+arrive, and it then reads the next frame's header as pixel data — the panel shows permanent
+noise that only re-enumerating the device clears.
+
+Measured on this machine: **~150 ms idle, 6.5 s under USB load.** Both the app and
+`--stop` wait 20 s and then *report* rather than escalating. An orphaned renderer is
+annoying; a desynced panel needs the user to physically unplug the device.
+
 ## Other tools
 
 | Tool | Purpose |

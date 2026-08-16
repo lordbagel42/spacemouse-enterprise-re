@@ -142,7 +142,45 @@ Two observations:
   is both, and 8181 is a discovery-only front door. A reimplementation can collapse them
   onto one port, but must still bind 8181 because that is what the client asks first.
 
-### 2.4 The WebSocket, and which WAMP
+### 2.4 3DxNLServer can be crashed by a local client
+
+**Observed, and worth knowing before you probe anything.** During this work `3DxNLServer.exe`
+died with an access violation:
+
+```
+The instruction at 0x00000000054D9AD3A referenced memory at 0x0000000004370008.
+The memory could not be written.
+```
+
+It did not restart itself. The process was gone, both ports were unbound, and Onshape
+stopped connecting entirely — the browser has nothing to fall back to.
+
+It was almost certainly provoked by probing: sending malformed JSON on the WAMP socket
+(which the server responds to by dropping the connection), and abandoning sessions that had
+live `3dmouse` and `3dcontroller` objects without calling `3dx_rpc:delete`. A use-after-free
+on session teardown fits. The exact trigger was not isolated.
+
+Two consequences:
+
+- **Recovery is simply to start it again.** Nothing else needs restarting, and no
+  configuration is lost:
+
+  ```powershell
+  Start-Process 'C:\Program Files (x86)\3Dconnexion\3DxWare\3DxNLServer\bin\3DxNLServer.exe'
+  ```
+
+  Then reload the CAD tab. `tools\nlprobe.ps1` confirms the ports are back.
+
+- **This is reachable from any web page.** Combined with the reflected CORS policy above,
+  any origin can open sessions against the server. A page that can crash it can stop the
+  user's SpaceMouse working in the browser until they restart the process or log in again.
+  Not a remote code execution claim — an availability observation, and a reason for a
+  reimplementation to be robust against exactly this.
+
+`tools\nlclient.ps1` always sends `3dx_rpc:delete` on the way out for this reason, and
+`tools\nlprobe.ps1` never opens a WAMP session at all.
+
+### 2.5 The WebSocket, and which WAMP
 
 Port 8182 is a WebSocket endpoint. Offering no subprotocol is rejected:
 
