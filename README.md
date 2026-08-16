@@ -83,6 +83,10 @@ that development can continue without the hardware attached:
 - `LCDCfg.*.xml`, `*.profile.xml`, `3DxServiceState.sample.xml` — live config samples
 - `icons/` — the full icon dump: 4181 icons from all three sources, with `INDEX.csv` and
   a browsable `INDEX.html`. Regenerate with `tools\dump-icons.ps1`.
+- `3DconnexionJS-0.6.0.js` — 3Dconnexion's browser client, extracted from Onshape's own
+  bundle. It is the authoritative reference for
+  [Onshape-3DxWare-Protocol.md](Onshape-3DxWare-Protocol.md) and is under 3Dconnexion's
+  SDK licence: read it to interoperate, do not vendor it.
 
 **These are 3Dconnexion's copyrighted files, not ours.** They are here only as reference
 material for interoperability. This repository is private for that reason — if you want to

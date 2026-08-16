@@ -346,6 +346,26 @@ like. Otherwise add `--max-kbps=48`, or accept the lower frame rate.
 | `mo.py` | Mach-O + Objective-C class-dump and disassembler (run under WSL) |
 | `odc_extract.py` | extracts ODC-format cpio from macOS `.pkg` payloads |
 
+### Browser-integration tools
+
+For the local WebSocket link that browser CAD applications use to reach the device. These
+are PowerShell, need no build step, and are documented in
+[Onshape-3DxWare-Protocol.md](../Onshape-3DxWare-Protocol.md).
+
+| Tool | Purpose |
+|---|---|
+| `nlprobe.ps1` | Read-only survey of 3DxNLServer: bound ports, TLS certificate and trust anchors, CORS policy, which WebSocket sub-protocols are accepted, the discovery response |
+| `nlclient.ps1` | Emulates the Onshape client over WAMP v1 through to steady state, answering the driver's tunnelled `self:read` calls. Opens a real session and takes focus |
+| `dump-icons.ps1` | Collects every icon 3DxWare uses into `harvest/icons/` from all three sources, with a CSV index and an HTML contact sheet |
+| `pestrings.ps1` | ASCII + UTF-16LE `strings` with a regex filter, for pulling procedure names out of the driver binaries |
+
+```powershell
+.\nlprobe.ps1                      # safe any time; nothing is opened or changed
+.\nlclient.ps1 -Seconds 30         # close Onshape tabs first if you want to see motion
+.\dump-icons.ps1                   # -> ..\harvest\icons\INDEX.html
+.\pestrings.ps1 -Path 'C:\Program Files (x86)\3Dconnexion\3DxWare\3DxNLServer\bin\3DxNLServer.exe' -Pattern '3dx_rpc|self:'
+```
+
 ```
 HidInfo.exe list                      # report structure + capabilities
 HidInfo.exe read 60 buttons           # live button reports, decoded

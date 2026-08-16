@@ -132,9 +132,15 @@ Two observations:
   session grants motion data and the ability to drive the app's own view — read as: any
   web page you visit can tell whether you own a SpaceMouse. Worth knowing; not something
   this document proposes to change.
-- **8181 is not always bound.** During this work it was listening initially, then stopped
-  while 8182 stayed up and Chrome's existing session kept working. Clients that already
-  know the port do not need it. Do not treat a closed 8181 as "the driver is down".
+- **8181 is not always bound.** During this work it was listening, then stopped while 8182
+  stayed up and Chrome's existing session kept working, then was listening again later.
+  Clients that already know the port do not need it. Do not treat a closed 8181 as "the
+  driver is down". Cause not established — see [§7](#7-open-questions).
+- **8182 answers this endpoint too.** A plain `GET /3dconnexion/nlproxy` on 8182 returns
+  the same JSON; it is only the presence of `Upgrade: websocket` that routes a request to
+  the WebSocket handler. So the two ports are not "HTTP port" and "WebSocket port" — 8182
+  is both, and 8181 is a discovery-only front door. A reimplementation can collapse them
+  onto one port, but must still bind 8181 because that is what the client asks first.
 
 ### 2.4 The WebSocket, and which WAMP
 
@@ -572,8 +578,19 @@ The Onshape client is the single best reference: `_3Dconnexion` is shipped essen
 un-minified inside `woolsthorpe.<hash>.js`, comments and licence header intact. Search it
 for `3dx_rpc:create`.
 
-Helper scripts used are throwaway and were not committed; the two reusable ones are
-`tools\dump-icons.ps1` and the `--dump-labels` mode of `SmeShim.exe`.
+Everything above is reproducible from this repository:
+
+| Tool | What it re-establishes |
+|---|---|
+| `tools\nlprobe.ps1` | §2 entire — ports, certificate, trust anchors, CORS, sub-protocol negotiation, discovery |
+| `tools\nlclient.ps1` | §3 entire — a real WAMP v1 session through to steady state, answering `self:read` |
+| `tools\pestrings.ps1` | the procedure and error URIs, from `3DxNLServer.exe` |
+| `tools\dump-icons.ps1` | §4.1 — the pushed command catalogue and icons |
+| `SmeShim.exe --dump-labels` | §4.2 — the `ActionSet` → bank → panel mapping |
+| `harvest\3DconnexionJS-0.6.0.js` | §3.3 and §3.4 — the client, extracted from Onshape's bundle |
+
+`nlprobe.ps1` is read-only and safe to run at any time. `nlclient.ps1` opens a real session
+and takes focus, so close Onshape tabs before using it if you want to see motion.
 
 ---
 
