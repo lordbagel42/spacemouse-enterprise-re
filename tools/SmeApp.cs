@@ -272,6 +272,54 @@ static class Handover
     }
 }
 
+/// A small rolling log, because a login failure leaves nothing to look at.
+///
+/// When this did not come back after a reboot there was no crash, no event, and no window
+/// - just an absence, and no way to tell "never launched" from "launched and gave up".
+/// Everything interesting now lands in %LOCALAPPDATA%\SpaceMouseDarkMode\log.txt.
+static class Log
+{
+    static readonly object gate = new object();
+    static string path;
+
+    public static string Path_ { get { return path; } }
+
+    public static void Init()
+    {
+        try
+        {
+            string dir = System.IO.Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                "SpaceMouseDarkMode");
+            Directory.CreateDirectory(dir);
+            path = System.IO.Path.Combine(dir, "log.txt");
+            try
+            {
+                if (File.Exists(path) && new FileInfo(path).Length > 256 * 1024)
+                    File.Copy(path, path + ".old", true);
+                if (File.Exists(path) && new FileInfo(path).Length > 256 * 1024)
+                    File.Delete(path);
+            }
+            catch { }
+        }
+        catch { path = null; }
+    }
+
+    public static void W(string fmt, params object[] a)
+    {
+        string line;
+        try { line = a.Length == 0 ? fmt : string.Format(fmt, a); }
+        catch { line = fmt; }
+        line = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff") + "  " + line;
+        try { Console.WriteLine(line); } catch { }
+        if (path == null) return;
+        lock (gate)
+        {
+            try { File.AppendAllText(path, line + Environment.NewLine); } catch { }
+        }
+    }
+}
+
 static class Settings
 {
     public static string Get(string name, string dflt)
@@ -400,7 +448,21 @@ class TrayApp : ApplicationContext
         watchdog.Tick += delegate { CheckShim(); };
         watchdog.Start();
 
-        Start();
+        // Do NOT call Start() here. At login it can wait minutes for the device and the
+        // driver, and doing that in the constructor means it happens before
+        // Application.Run() - no message pump, no tray icon, a process that looks hung and
+        // shows nothing. Hand it to a one-shot timer so the loop is already running: the
+        // icon appears immediately and the waiting is visible.
+        var kick = new System.Windows.Forms.Timer();
+        kick.Interval = 200;
+        kick.Tick += delegate
+        {
+            kick.Stop();
+            kick.Dispose();
+            try { Start(); }
+            catch (Exception ex) { Log.W("start threw: {0}", ex); }
+        };
+        kick.Start();
 
         if (Settings.Get("SeenFirstRun", "") != "1")
         {
@@ -446,6 +508,11 @@ class TrayApp : ApplicationContext
         };
         m.Items.Add(auto);
 
+        m.Items.Add(new ToolStripMenuItem("Open log", null, delegate
+        {
+            try { if (Log.Path_ != null) Process.Start("notepad.exe", "\"" + Log.Path_ + "\""); }
+            catch { }
+        }));
         m.Items.Add(new ToolStripMenuItem("Panel is showing garbage...", null, delegate { ShowRecover(); }));
         m.Items.Add(new ToolStripSeparator());
         m.Items.Add(new ToolStripMenuItem("Quit and restore 3Dconnexion's panel", null, delegate
@@ -493,24 +560,61 @@ class TrayApp : ApplicationContext
     /// Doing the handover into that is how you get either a failed claim or a modal error
     /// dialog greeting the user at login. So when started with --autostart, wait for the
     /// world to settle first and only then take over.
-    bool WaitUntilReady(int timeoutMs)
+    System.Windows.Forms.Timer readyTimer;
+    DateTime readyDeadline;
+    int settleTicks;
+
+    /// Poll for the device and the driver on a timer rather than sleeping. This now runs
+    /// on the message loop, and sleeping through it would freeze the tray icon for the
+    /// whole wait - which at login can be minutes.
+    void BeginWaitForReady()
     {
-        var sw = Stopwatch.StartNew();
-        bool sawDevice = false, sawService = false;
-        while (sw.ElapsedMilliseconds < timeoutMs)
+        Log.W("login start: waiting for device and driver");
+        tray.Icon = TrayArt.Make(false);
+        tray.Text = AppInfo.Title + " - waiting for the SpaceMouse";
+        readyDeadline = DateTime.UtcNow.AddSeconds(180);
+        settleTicks = 0;
+        readyTimer = new System.Windows.Forms.Timer();
+        readyTimer.Interval = 1500;
+        readyTimer.Tick += ReadyTick;
+        readyTimer.Start();
+    }
+
+    void StopReadyTimer()
+    {
+        if (readyTimer == null) return;
+        readyTimer.Stop();
+        readyTimer.Dispose();
+        readyTimer = null;
+    }
+
+    void ReadyTick(object sender, EventArgs e)
+    {
+        bool dev = Preflight.DeviceReady();
+        bool svc = Handover.ServiceRunning();
+
+        if (dev && svc)
         {
-            if (!sawDevice) sawDevice = Preflight.DeviceReady();
-            if (!sawService) sawService = Handover.ServiceRunning();
-            if (sawDevice && sawService)
-            {
-                // The service process existing is not the same as it having finished
-                // claiming the device. Give it a beat before taking it away.
-                Thread.Sleep(4000);
-                return true;
-            }
-            Thread.Sleep(1500);
+            // The service process existing is not the same as it having finished claiming
+            // the device, so let it settle before taking the interface away.
+            if (++settleTicks < 4) return;
+            StopReadyTimer();
+            Log.W("device and driver present; proceeding with handover");
+            DoHandover();
+            return;
         }
-        return sawDevice;   // no driver is survivable; no device is not
+        settleTicks = 0;
+
+        if (DateTime.UtcNow <= readyDeadline) return;
+        StopReadyTimer();
+        Log.W("timed out waiting: device={0} driver={1}", dev, svc);
+        if (dev) { DoHandover(); return; }   // no driver is survivable; no device is not
+
+        tray.Icon = TrayArt.Make(false);
+        tray.Text = AppInfo.Title + " - no SpaceMouse found";
+        Notify("SpaceMouse not found.",
+               "Dark mode did not start because the device never appeared. Plug it in, " +
+               "then choose Restart from this icon's menu.");
     }
 
     void Start()
@@ -518,17 +622,15 @@ class TrayApp : ApplicationContext
         if (loginStart)
         {
             loginStart = false;             // patience is for the first attempt only
-            if (!WaitUntilReady(120000))
-            {
-                tray.Icon = TrayArt.Make(false);
-                tray.Text = AppInfo.Title + " - waiting for the SpaceMouse";
-                Notify("SpaceMouse not found yet.",
-                       "Dark mode did not start because the device did not appear. " +
-                       "Plug it in, then choose Restart from this icon's menu.");
-                return;
-            }
+            BeginWaitForReady();
+            return;
         }
+        DoHandover();
+    }
 
+    void DoHandover()
+    {
+        Log.W("handover: theme={0} driverRunning={1}", theme, Handover.ServiceRunning());
         // 1. release the LCD, 2. claim it, 3. give the driver everything else back.
         bool hadDriver = Handover.ServiceRunning();
         if (hadDriver) { Handover.StopService(); Thread.Sleep(1200); }
@@ -564,6 +666,7 @@ class TrayApp : ApplicationContext
         healUntil = DateTime.UtcNow.AddSeconds(120);
         tray.Icon = TrayArt.Make(true);
         tray.Text = AppInfo.Title + " - " + Pretty(theme);
+        Log.W("handover complete; renderer pid {0}", Handover.Shim == null ? -1 : Handover.Shim.Id);
     }
 
     DateTime healUntil = DateTime.MinValue;
@@ -734,6 +837,10 @@ static class AppMain
             }
         }
 
+        Log.Init();
+        Log.W("--- start pid {0} fromLogin={1} exe={2}",
+              Process.GetCurrentProcess().Id, fromLogin, Application.ExecutablePath);
+
         Application.EnableVisualStyles();
         Application.SetCompatibleTextRenderingDefault(false);
 
@@ -744,14 +851,34 @@ static class AppMain
         {
             if (!fresh)
             {
-                MessageBox.Show(AppInfo.Title + " is already running.\n\nLook for its icon in the " +
-                                "notification area, next to the clock.",
-                                AppInfo.Title, MessageBoxButtons.OK, MessageBoxIcon.Information);
+                Log.W("another instance already owns the mutex; exiting");
+                if (!fromLogin)
+                    MessageBox.Show(AppInfo.Title + " is already running.\n\nLook for its icon in the " +
+                                    "notification area, next to the clock.",
+                                    AppInfo.Title, MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return 0;
             }
 
             Preflight pre = Preflight.Run();
-            if (!pre.Ok)
+            Log.W("preflight: shim={0} driver={1} device={2}{3}",
+                  pre.ShimOk, pre.ServiceInstalled, pre.DeviceOk,
+                  pre.Ok ? "" : "  problem=" + pre.Problem);
+
+            // At login, "no device yet" and "no driver yet" are not failures, they are
+            // timing - the SpaceMouse may not be enumerated and 3DxWare autostarts from
+            // HKLM while this starts from HKCU. Exiting here is what stopped autostart
+            // working: all the patient waiting lives in TrayApp, and this gate returned
+            // before TrayApp was ever built. Only a missing renderer is fatal, because
+            // no amount of waiting produces one.
+            if (!pre.ShimOk)
+            {
+                Log.W("fatal: {0}", pre.Problem);
+                if (!fromLogin)
+                    MessageBox.Show(pre.Problem + "\n\n" + pre.Detail, AppInfo.Title,
+                                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return 1;
+            }
+            if (!pre.Ok && !fromLogin)
             {
                 MessageBox.Show(pre.Problem + "\n\n" + pre.Detail, AppInfo.Title,
                                 MessageBoxButtons.OK, MessageBoxIcon.Warning);

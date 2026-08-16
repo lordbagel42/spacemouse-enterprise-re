@@ -379,6 +379,36 @@ the reason. The previous version swallowed every exception, so a toggle that sil
 nothing was indistinguishable from one that worked — until the next reboot, when nothing
 started. Use `--autostart-status` to see the stored value and what it should be.
 
+**The preflight gate used to defeat all of this.** It ran in `Main`, before the tray app
+existed, and exited if the device or driver were missing — which at login is not a failure,
+it is timing. Every bit of patience described above lived inside `TrayApp` and was never
+reached. Only a missing `SmeShim.exe` is fatal now, because no amount of waiting produces
+one; everything else waits.
+
+### The log
+
+A login that silently does nothing leaves no crash, no event and no window — just an
+absence, with no way to tell "never launched" from "launched and gave up". So the app keeps
+a rolling log:
+
+```
+%LOCALAPPDATA%\SpaceMouseDarkMode\log.txt
+```
+
+Also on the tray menu as **Open log**. A healthy login start looks like this:
+
+```
+--- start pid 48976 fromLogin=True exe=...\SpaceMouseDarkMode.exe
+preflight: shim=True driver=True device=True
+login start: waiting for device and driver
+device and driver present; proceeding with handover
+handover: theme=dark driverRunning=True
+handover complete; renderer pid 46124
+```
+
+If autostart ever appears not to work again, that file says which of "never launched",
+"waited and timed out" or "took over and the renderer died" actually happened.
+
 ### Why stopping is never hurried
 
 The signal is a named event, `Local\SmeShim.Stop.v1`, which the renderer polls at the top
