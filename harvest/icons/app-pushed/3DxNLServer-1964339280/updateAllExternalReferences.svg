@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="20px" height="20px" viewBox="0 0 20 20" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 52.5 (67469) - http://www.bohemiancoding.com/sketch -->
+    <title>versiongraph/linked-document-update</title>
+    <desc>Created with Sketch.</desc>
+    <g id="versiongraph/linked-document-update" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="drawing-update" fill="#769FCC">
+            <path d="M20,10 C20,15.523 15.523,20 10,20 C4.477,20 0,15.523 0,10 C0,4.477 4.477,0 10,0 C15.523,0 20,4.477 20,10 Z M11.0012,17.009 L16.9792,16.97 L14.9332,14.928 C16.2052,13.657 16.9942,11.904 17.0002,9.97 C17.0112,6.104 13.8862,2.98 10.0212,2.991 C6.1552,3.002 3.0112,6.146 3.0002,10.012 C2.9912,13.013 4.8722,15.567 7.5222,16.554 L8.1422,14.914 C6.1542,14.173 4.7432,12.257 4.7502,10.007 C4.7582,7.107 7.1162,4.75 10.0152,4.741 C12.9152,4.732 15.2582,7.076 15.2502,9.975 C15.2462,11.424 14.6552,12.737 13.7042,13.69 L11.0012,10.991 L11.0012,17.009 Z" id="Combined-Shape"></path>
+        </g>
+    </g>
+</svg>

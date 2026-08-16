@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="20px" height="20px" viewBox="0 0 20 20" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 44.1 (41455) - http://www.bohemiancoding.com/sketch -->
+    <title>images/mirror-button</title>
+    <desc>Created with Sketch.</desc>
+    <defs></defs>
+    <g id="Icons" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="images/mirror-button">
+            <rect id="Bounds" x="0" y="0" width="20" height="20"></rect>
+            <g id="Mirror" transform="translate(0.000000, 1.000000)">
+                <polygon fill="#9B9B9B" points="7 0 12 5.5 12 18 7 12.5"></polygon>
+                <g id="Seed" transform="translate(0.000000, 1.000000)">
+                    <polygon id="Rectangle-4" fill="#333333" points="0.5 0.5 5.5 0.5 8.5 3.5 8.5 8 11 10.5 11 16.5 4 16.5 0.5 13"></polygon>
+                    <polygon id="Rectangle" fill="#FFFFFF" points="2.5 2 4.5 2 7 4.5 5 4.5"></polygon>
+                    <polygon id="Rectangle-Copy" fill="#FFFFFF" points="2 2.5 4.5 5 4.5 15 2 12.5"></polygon>
+                    <polygon id="Rectangle-Copy-2" fill="#FFFFFF" points="5 5 7 5 7 11.5 10 11.5 10 15 5 15"></polygon>
+                    <polygon id="Rectangle-Copy-3" fill="#FFFFFF" points="7.5 9 8 9 10 11 7.5 11"></polygon>
+                </g>
+                <g id="MirrorInstance" transform="translate(12.000000, 2.000000)">
+                    <polygon id="Rectangle-9" fill="#999999" points="0 0 4 0 7 3 7 15 0 15"></polygon>
+                    <path d="M1,10.5 L4,10.5 C3.95415582,6.16666667 3.95415582,4 4,4 C4.04584418,4 4.71251085,4 6,4 L6,14 L1,14 L1,10.5 Z" id="Rectangle-6" fill="#FFFFFF"></path>
+                    <polygon id="Rectangle" fill="#FFFFFF" points="1.5 1 3.5 1 6 3.5 4 3.5"></polygon>
+                    <polygon id="Rectangle-8" fill="#FFFFFF" points="0 7.5 1 7.5 1 1.5 3.5 4 3.5 10 0.5 10 0.5 14 0 13.5"></polygon>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

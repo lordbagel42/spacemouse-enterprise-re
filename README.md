@@ -11,6 +11,7 @@ Everything marked ✅ in the protocol reference was confirmed on real hardware.
 | File | What it is |
 |---|---|
 | [SpaceMouse-Enterprise-Protocol.md](SpaceMouse-Enterprise-Protocol.md) | The protocol reference. Start here. |
+| [Onshape-3DxWare-Protocol.md](Onshape-3DxWare-Protocol.md) | How a browser CAD app reaches the device: the local TLS WebSocket link, and how to reimplement it on Linux |
 | [RUNBOOK.md](RUNBOOK.md) | Install, build, run and verify the shim on a real machine, step by step |
 | [PLAN-display-shim.md](PLAN-display-shim.md) | Design for restyling the native 3Dconnexion LCD content (dark mode), and what was built |
 | [tools/README.md](tools/README.md) | The Windows tools: build, usage, measured performance |
@@ -36,6 +37,11 @@ Everything marked ✅ in the protocol reference was confirmed on real hardware.
 - **It is a full-speed device**, and saturating it can starve other USB devices sharing the
   controller — on the test laptop, streaming at ~110 kB/s made the whole system stutter,
   keyboard included. That is almost certainly why 3Dconnexion caps its own driver at 2 fps.
+- **Browser CAD reaches the device through a local TLS WebSocket** on `127.51.68.120`
+  (the last three octets are ASCII `3`, `D`, `x`), speaking **WAMP v1**. The installer
+  generates a CA on the machine and puts it in the Windows Trusted Root store, which is
+  the whole reason the browser accepts a localhost certificate — and the crux of doing
+  this on Linux without modifying the browser.
 
 ## Tools
 
@@ -75,6 +81,8 @@ that development can continue without the hardware attached:
 - `3DxService.en-US.resources.dll` — 3Dconnexion's localized string table
 - `images/` — 129 LCD glyph PNGs from the installation
 - `LCDCfg.*.xml`, `*.profile.xml`, `3DxServiceState.sample.xml` — live config samples
+- `icons/` — the full icon dump: 4181 icons from all three sources, with `INDEX.csv` and
+  a browsable `INDEX.html`. Regenerate with `tools\dump-icons.ps1`.
 
 **These are 3Dconnexion's copyrighted files, not ours.** They are here only as reference
 material for interoperability. This repository is private for that reason — if you want to

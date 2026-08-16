@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="20" height="20" viewBox="0, 0, 20, 20">
+  <g id="Layer_1">
+    <g>
+      <g>
+        <path d="M10.048,2 L16,2 L10.048,2 L10.049,8.035 L11.531,9.539 L17.548,9.539 L17.548,3.522 L16,2" fill="#333333"/>
+        <path d="M10.048,2 L16,2 L10.048,2 L10.049,8.035 L11.531,9.539 L17.548,9.539 L17.548,3.522 L16,2" fill-opacity="0" stroke="#333333" stroke-width="2" stroke-linecap="round" stroke-miterlimit="10"/>
+      </g>
+      <path d="M12.16,4.151 L17.398,4.151 L17.398,9.389 L12.16,9.389 z" fill="#FFFFFF"/>
+      <path d="M10.199,2.647 L11.593,4.062 L11.593,9.389 L10.199,7.974 z" fill="#FFFFFF"/>
+      <path d="M10.645,2.151 L15.948,2.151 L17.398,3.576 L12.095,3.576 z" fill="#FFFFFF"/>
+    </g>
+    <g>
+      <g>
+        <path d="M9.869,10.461 L15.821,10.461 L9.869,10.461 L9.87,16.496 L11.352,18 L17.369,18 L17.369,11.983 L15.821,10.461" fill="#333333"/>
+        <path d="M9.869,10.461 L15.821,10.461 L9.869,10.461 L9.87,16.496 L11.352,18 L17.369,18 L17.369,11.983 L15.821,10.461" fill-opacity="0" stroke="#333333" stroke-width="2" stroke-linecap="round" stroke-miterlimit="10"/>
+      </g>
+      <path d="M11.981,12.611 L17.219,12.611 L17.219,17.849 L11.981,17.849 z" fill="#FFFFFF"/>
+      <path d="M10.02,11.108 L11.414,12.523 L11.414,17.849 L10.02,16.434 z" fill="#FFFFFF"/>
+      <path d="M10.466,10.611 L15.769,10.611 L17.219,12.037 L11.916,12.037 z" fill="#FFFFFF"/>
+    </g>
+    <g>
+      <g>
+        <path d="M1.869,10.461 L7.821,10.461 L1.869,10.461 L1.87,16.496 L3.352,18 L9.369,18 L9.369,11.983 L7.821,10.461" fill="#333333"/>
+        <path d="M1.869,10.461 L7.821,10.461 L1.869,10.461 L1.87,16.496 L3.352,18 L9.369,18 L9.369,11.983 L7.821,10.461" fill-opacity="0" stroke="#333333" stroke-width="2" stroke-linecap="round" stroke-miterlimit="10"/>
+      </g>
+      <path d="M3.981,12.611 L9.219,12.611 L9.219,17.849 L3.981,17.849 z" fill="#FFFFFF"/>
+      <path d="M2.02,11.108 L3.414,12.523 L3.414,17.849 L2.02,16.434 z" fill="#FFFFFF"/>
+      <path d="M2.466,10.611 L7.769,10.611 L9.219,12.037 L3.916,12.037 z" fill="#FFFFFF"/>
+    </g>
+    <g>
+      <g>
+        <path d="M2.048,2 L8,2 L2.048,2 L2.049,8.035 L3.531,9.539 L9.548,9.539 L9.548,3.522 L8,2" fill="#333333"/>
+        <path d="M2.048,2 L8,2 L2.048,2 L2.049,8.035 L3.531,9.539 L9.548,9.539 L9.548,3.522 L8,2" fill-opacity="0" stroke="#333333" stroke-width="2" stroke-linecap="round" stroke-miterlimit="10"/>
+      </g>
+      <path d="M4.16,4.151 L9.398,4.151 L9.398,9.389 L4.16,9.389 z" fill="#999999"/>
+      <path d="M2.199,2.647 L3.593,4.062 L3.593,9.389 L2.199,7.974 z" fill="#999999"/>
+      <path d="M2.645,2.151 L7.948,2.151 L9.398,3.576 L4.095,3.576 z" fill="#999999"/>
+    </g>
+  </g>
+  <defs/>
+</svg>
