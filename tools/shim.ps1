@@ -40,7 +40,10 @@ $exe  = Join-Path $here 'SmeShim.exe'
 $svc  = 'C:\Program Files\3Dconnexion\3DxWare\3DxWinCore\3DxService.exe'
 
 if (-not (Test-Path $exe)) { throw "SmeShim.exe not found. Run .\build.ps1 first." }
-if (-not $ShimArgs) { $ShimArgs = @() }
+# Start-Process rejects an empty -ArgumentList outright ("argument is null, empty, or
+# an element of the argument collection contains a null value"), so the no-argument
+# case - the documented default - has to omit the parameter rather than pass @().
+$ShimArgs = @($ShimArgs | Where-Object { $_ -ne $null -and "$_".Length -gt 0 })
 
 # Any previous owner of the interface has to let go first, and it has to be a GRACEFUL
 # exit: killing a writer mid-payload leaves the device counting down bytes that never
@@ -69,7 +72,11 @@ if ($hadDriver) {
 }
 
 Write-Host "2/3 starting SmeShim ($($ShimArgs -join ' '))..." -ForegroundColor Yellow
-$proc = Start-Process -FilePath $exe -ArgumentList $ShimArgs -PassThru
+if ($ShimArgs.Count -gt 0) {
+    $proc = Start-Process -FilePath $exe -ArgumentList $ShimArgs -PassThru
+} else {
+    $proc = Start-Process -FilePath $exe -PassThru
+}
 Start-Sleep -Seconds 3
 
 if ($proc.HasExited) {

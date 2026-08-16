@@ -59,8 +59,10 @@ Get-Process 3DxService -ErrorAction SilentlyContinue
 # 3. the compiler is where build.ps1 expects it
 Test-Path 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe'
 
-# 4. 3DxService is writing the file the shim reads
+# 4. 3DxService is writing the files the shim reads.
+#    NOTE the two are NOT siblings: LCDCfg.xml is in Cfg\, the state file is one level up.
 Get-Item "$env:LOCALAPPDATA\3Dconnexion\3DxWare\Cfg\LCDCfg.xml" | Select-Object FullName, LastWriteTime
+Get-Item "$env:LOCALAPPDATA\3Dconnexion\3DxWare\3DxServiceState.xml" | Select-Object FullName, LastWriteTime
 ```
 
 All four must succeed. If (4) is missing, see
@@ -68,6 +70,10 @@ All four must succeed. If (4) is missing, see
 
 > If `LCDCfg.xml` turns up under `%APPDATA%` rather than `%LOCALAPPDATA%`, that is fine:
 > the shim searches both. Note which one it was, because it is worth recording.
+
+> **`LCDCfg.xml` is rewritten, not updated in place.** 3DxService deletes and recreates
+> it, so a check that runs in that window reports the file missing when nothing is wrong.
+> Re-run it before concluding anything. Observed on 10.8.x / driver 17.9.13.
 
 ---
 
@@ -335,6 +341,8 @@ Colour bars, left to right: white yellow cyan green magenta red blue black.
 | Panel is right but the puck stops controlling apps | Apps were open across the 3DxService restart | Restart the app; for Onshape reload the tab |
 | Whole machine stutters, keyboard included | USB bus contention — full-speed device sharing a controller | Lower `--fps`, raise `--posterize`. Frames are event-driven so idle costs nothing; see the bandwidth warning in `tools/README.md` |
 | Theme has no effect | Section name not found | The shim prints `WARNING: no theme '<name>' in ...`. It looks for `theme.ini` beside the exe, then in the current directory |
+| Labels read `STR_MACRO_ALIGNWINDOWLEFT`, `STR_COPY` … | The locale string table was not found, so resource tokens went unresolved | `--dump-labels` ends with a `string table:` line. It should name a real `en-US.xml` and a few hundred entries; if it says `(none found)`, check `<Cfg>\en-US.xml` exists |
+| Mode never shows, labels come from the wrong bank | `3DxServiceState.xml` not found | It lives in `3DxWare\`, **not** `3DxWare\Cfg\`. `--dump-labels` prints `state :` — if that says `(no 3DxServiceState.xml ...)`, pass `--state=<path>` |
 
 ---
 
@@ -344,10 +352,19 @@ This shim was written in a cloud container with no SpaceMouse attached. Everythi
 was verified; the list below was not, and these are the procedures to close it out. They
 are ordered by how much rests on them.
 
+> **Status, 2026-08-16, on a SpaceMouse Enterprise with 3DxWare 10.8.x (driver 17.9.13.2949):**
+> 10.1 and 10.2 are now **verified on hardware** — see the notes in each section. 10.3–10.7
+> remain open, and 10.4 in particular needs eyes on the physical panel.
+
 ### 10.1 Does `LCDCfg.xml` keep updating while the shim owns the LCD?
 
 **The load-bearing check.** The entire design assumes 3DxService keeps writing that file even though its own USB write
 now fails. If it stops, the shim freezes on whatever it last read.
+
+> **Verified: yes.** With SmeShim holding the vendor interface, focus was moved to Chrome
+> and then an Onshape tab was reloaded. `<ApplicationName>` went `Chrome` → `Onshape` and
+> `LastWriteTime` advanced with it, within ~15 s. The fallback described below is not
+> needed. 3DxServiceState.xml keeps updating too.
 
 ```powershell
 $lcd = "$env:LOCALAPPDATA\3Dconnexion\3DxWare\Cfg\LCDCfg.xml"
@@ -370,15 +387,29 @@ Select-String '<ApplicationName>' $lcd
 `3DxServiceState.xml` is watched alongside `LCDCfg.xml`, so a mode change should reach the
 panel within about a second. Verified offline against both bank values; never verified live.
 
+> **Verified: yes, for Part Studio and Assembly.** Switching between them in Onshape moves
+> `<CurrentButtonBank>` between `Part Studio` and `Assembly`, and `--dump-labels` follows
+> within ~8 s.
+>
+> **A Drawing is not a bank.** 3DxWare reports it as a *separate application* —
+> `app='Onshape Drawings'`, bank `Default` — with its own profile and its own
+> `navlib\Onshape Drawings.user.config`. So the info line correctly reads `Onshape
+> Drawings` with no mode suffix rather than `Onshape | Drawing`. Do not go looking for a
+> `Drawing` bank; there isn't one.
+
 With the shim running, move between a Part Studio and an Assembly and watch the info line
 after the application name. If it does not follow, check whether the file itself is moving:
 
 ```powershell
-$st = "$env:LOCALAPPDATA\3Dconnexion\3DxWare\Cfg\3DxServiceState.xml"
+$st = "$env:LOCALAPPDATA\3Dconnexion\3DxWare\3DxServiceState.xml"
 Select-String '<CurrentButtonBank>' $st
 # switch mode in the application, then
 Select-String '<CurrentButtonBank>' $st
 ```
+
+That path is **not** inside `Cfg\` — `LCDCfg.xml` is, and the state file is one level up.
+The file also holds one `<CurrentButtonBank>` per known application, so read the block for
+the application that currently has focus rather than the first match.
 
 If the file tracks the mode but the panel does not, the watcher is the problem. If the file
 does not track it either, 3DxService is not reporting the mode while it lacks the LCD, and

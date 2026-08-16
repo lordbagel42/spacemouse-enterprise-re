@@ -10,3 +10,6 @@ tools/smepanel.pos
 
 # downloaded test media
 tools/chip.gif
+
+# --preview= output
+tools/preview*.png

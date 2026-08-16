@@ -634,6 +634,92 @@ static class Names
 }
 
 // ============================================================================
+//  STR_* localization table
+// ============================================================================
+/// The shipped profiles do not carry display text. Base.xml and friends name every
+/// action with a resource token - <Name>STR_MACRO_ALIGNWINDOWLEFT</Name> - and the
+/// text lives in a separate per-locale table in the same Cfg directory. Without this
+/// the panel renders the token itself, which is what it did for every navlib
+/// application (Onshape Drawings, FreeCAD, Rhino) because those inherit their whole
+/// button set from Base.xml rather than defining names inline.
+static class Strings
+{
+    static Dictionary<string, string> table;
+    static readonly object gate = new object();
+    public static string LoadedFrom = "";
+
+    /// en-US is the fallback because it is the one table guaranteed to be installed;
+    /// the localized files are optional components.
+    static string[] Candidates()
+    {
+        var names = new List<string>();
+        try
+        {
+            string ui = System.Globalization.CultureInfo.CurrentUICulture.Name;
+            if (ui != null && ui.Length > 0) names.Add(ui + ".xml");
+        }
+        catch { }
+        names.Add("en-US.xml");
+        return names.ToArray();
+    }
+
+    static Dictionary<string, string> Table()
+    {
+        lock (gate)
+        {
+            if (table != null) return table;
+            table = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            foreach (string name in Candidates())
+            {
+                foreach (string dir in Paths.CfgDirs)
+                {
+                    string p = Path.Combine(dir, name);
+                    if (!File.Exists(p)) continue;
+                    if (Load(p)) { LoadedFrom = p; return table; }
+                }
+            }
+            return table;
+        }
+    }
+
+    static bool Load(string path)
+    {
+        try
+        {
+            var doc = new XmlDocument();
+            doc.Load(path);
+            XmlNodeList entries = doc.GetElementsByTagName("StringEntry");
+            foreach (XmlNode e in entries)
+            {
+                string k = null, v = null;
+                foreach (XmlNode c in e.ChildNodes)
+                {
+                    if (string.Equals(c.Name, "Key", StringComparison.OrdinalIgnoreCase)) k = c.InnerText;
+                    else if (string.Equals(c.Name, "Value", StringComparison.OrdinalIgnoreCase)) v = c.InnerText;
+                }
+                if (k != null && k.Length > 0 && v != null) table[k.Trim()] = v;
+            }
+            return table.Count > 0;
+        }
+        catch { return false; }
+    }
+
+    /// Pass non-token text straight through. Return "" for a token with no entry so
+    /// the caller can fall back to a built-in name or to prettifying the ActionID,
+    /// both of which read better than the raw token.
+    public static string Resolve(string s)
+    {
+        if (s == null || s.Length == 0) return "";
+        if (!s.StartsWith("STR_", StringComparison.OrdinalIgnoreCase)) return s;
+        string v;
+        if (Table().TryGetValue(s.Trim(), out v) && v.Length > 0) return v;
+        return "";
+    }
+
+    public static int Count { get { return Table().Count; } }
+}
+
+// ============================================================================
 //  slot-set expressions for --slots
 // ============================================================================
 static class Slots_
@@ -754,13 +840,20 @@ class Resolver
         }
         // ID_Default_Cfg is the documented root of the inheritance tree. It was not
         // present at the expected path on the harvest machine, so treat it as optional.
+        // Only the genuinely-missing case is worth a warning. seen.Add() also returns
+        // false when the inheritance walk above already pulled AppDefCfg.xml into the
+        // chain, which is the normal case for navlib apps - warning there claimed a
+        // profile was missing while listing it in the chain two lines further up.
         string def = FindById("ID_Default_Cfg");
-        if (def != null && seen.Add(def))
+        if (def == null)
+        {
+            if (Chain.Count > 0) Warnings.Add("ID_Default_Cfg profile not found - unassigned slots stay unassigned");
+        }
+        else if (seen.Add(def))
         {
             Profile p = LoadCached(def);
             if (p != null) Chain.Add(p);
         }
-        else if (Chain.Count > 0) Warnings.Add("ID_Default_Cfg profile not found - unassigned slots stay unassigned");
     }
 
     Profile LoadCached(string file)
@@ -873,8 +966,15 @@ class Resolver
             foreach (Profile p in Chain)
             {
                 string nm;
-                if (p.ActionNames.TryGetValue(si.Action, out nm) && nm.Length > 0)
-                { si.Label = nm; si.Source = "ButtonActions:" + Path.GetFileName(p.Path); break; }
+                if (!p.ActionNames.TryGetValue(si.Action, out nm) || nm.Length == 0) continue;
+                // A STR_* token with no entry in the locale table is worse than useless
+                // on a tile, so leave the label empty and let the built-in names or
+                // Prettify() below have a go at it instead.
+                string disp = Strings.Resolve(nm);
+                if (disp.Length == 0) continue;
+                si.Label = disp;
+                si.Source = "ButtonActions:" + Path.GetFileName(p.Path);
+                break;
             }
             if (si.Label.Length == 0)
             {
@@ -1420,11 +1520,24 @@ static class Paths
         // LCDCfg.xml and 3DxServiceState.xml have been seen under LOCALAPPDATA; the
         // per-application profiles live under APPDATA with the shipped defaults in
         // Program Files. Search both roots for both files rather than assuming.
-        var roots = new List<string>();
+        //
+        // The two files are NOT siblings. On 10.8.x LCDCfg.xml is written into the Cfg
+        // subdirectory but 3DxServiceState.xml is written one level up, in 3DxWare
+        // itself. Searching only Cfg finds the config and silently misses the state,
+        // which costs the live button bank - i.e. the mode - and makes every button
+        // label resolve against whatever bank the profile defaults to. Search both
+        // levels under both roots.
+        var roots = new List<string>();      // searched for the individual files
+        var cfgRoots = new List<string>();   // searched for per-application profiles
         foreach (string e in new string[] { "LOCALAPPDATA", "APPDATA" })
         {
             string v = Env(e);
-            if (v.Length > 0) roots.Add(Path.Combine(v, Path.Combine("3Dconnexion", Path.Combine("3DxWare", "Cfg"))));
+            if (v.Length == 0) continue;
+            string bas = Path.Combine(v, Path.Combine("3Dconnexion", "3DxWare"));
+            string cfg = Path.Combine(bas, "Cfg");
+            cfgRoots.Add(cfg);
+            roots.Add(cfg);
+            roots.Add(bas);
         }
         string pf = Env("ProgramFiles");
         if (pf.Length == 0) pf = @"C:\Program Files";
@@ -1438,7 +1551,7 @@ static class Paths
             if (GlobalProfile == null && Exists(Path.Combine(r, "Global.xml"))) GlobalProfile = Path.Combine(r, "Global.xml");
         }
         // user profiles win over the shipped ones
-        foreach (string r in roots) if (Directory.Exists(r)) CfgDirs.Add(r);
+        foreach (string r in cfgRoots) if (Directory.Exists(r)) CfgDirs.Add(r);
         if (Directory.Exists(coreCfg)) CfgDirs.Add(coreCfg);
         if (GlobalProfile == null && Exists(Path.Combine(coreCfg, "Global.xml"))) GlobalProfile = Path.Combine(coreCfg, "Global.xml");
 
@@ -1935,6 +2048,11 @@ class ShimMain
         foreach (string w in Icons.Warnings) Console.WriteLine("  icon note: " + w);
         Console.WriteLine("images searched:");
         foreach (string d in resolver.ImageDirs) Console.WriteLine("  " + d + (Directory.Exists(d) ? "" : "   (missing)"));
+        // Labels inherited from Base.xml are STR_* tokens; if this table is empty they
+        // all fall back to prettified ActionIDs, which is a visible downgrade.
+        Console.WriteLine("string table: " + (Strings.Count > 0
+            ? Strings.Count + " entries from " + Strings.LoadedFrom
+            : "(none found - STR_* labels will fall back to prettified ActionIDs)"));
     }
 
     static string Hex(bool has, Color c)
