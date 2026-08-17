@@ -1,8 +1,8 @@
 use crate::error::{Error, Result};
 use crate::NL_ADDR_STR;
 use rcgen::{
-    BasicConstraints, CertificateParams, CidrSubnet, DnType, GeneralSubtree, IsCa, Issuer,
-    KeyPair, KeyUsagePurpose, NameConstraints, SanType,
+    BasicConstraints, CertificateParams, CidrSubnet, DnType, ExtendedKeyUsagePurpose,
+    GeneralSubtree, IsCa, Issuer, KeyPair, KeyUsagePurpose, NameConstraints, SanType,
 };
 use std::io::Write as _;
 use std::net::{IpAddr, Ipv4Addr};
@@ -84,6 +84,17 @@ pub fn generate() -> Result<CaBundle> {
                 .map_err(|e| Error::Cert(format!("bad dns san: {e}")))?,
         ),
     ];
+    // A bare leaf (SAN only) fails strict RFC 5280 verifiers (Python 3.14's TLS
+    // stack rejects it as "Missing Authority Key Identifier") and Chrome/NSS
+    // additionally require serverAuth EKU on a TLS server certificate. curl's
+    // leniency here hid the defect; strict verifiers do not share it.
+    leaf_params.is_ca = IsCa::ExplicitNoCa;
+    leaf_params.use_authority_key_identifier_extension = true;
+    leaf_params.key_usages = vec![
+        KeyUsagePurpose::DigitalSignature,
+        KeyUsagePurpose::KeyEncipherment,
+    ];
+    leaf_params.extended_key_usages = vec![ExtendedKeyUsagePurpose::ServerAuth];
     let issuer = Issuer::from_params(&ca_params, &ca_key);
     let leaf_cert = leaf_params
         .signed_by(&leaf_key, &issuer)
