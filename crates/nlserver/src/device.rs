@@ -1,5 +1,5 @@
 use crate::error::Result;
-use spacemouse::hid::HidRawDevice;
+use spacemouse::hid::{HidRawDevice, HidTransport};
 use spacemouse::input::{Event, EventStream};
 use std::time::Duration;
 use tokio::sync::mpsc;
@@ -67,30 +67,83 @@ pub trait Source: Send {
 }
 
 /// The real device, over hidraw, with reconnection.
-pub struct HidSource {
-    stream: EventStream<HidRawDevice>,
+///
+/// Generic over the transport so the reconnect/backoff state machine — the
+/// headline resilience property this whole module exists for (unplug → replug
+/// without dropping the WAMP session) — can be driven by a fake `HidTransport`
+/// in tests without touching real hardware. Production code only ever sees
+/// `HidSource<HidRawDevice>`, built via `open()` or `disconnected()`.
+pub struct HidSource<T: HidTransport + Send> {
+    /// `None` while disconnected: there is nothing valid to read from.
+    stream: Option<EventStream<T>>,
     connected: bool,
     backoff: Duration,
+    /// How to obtain a fresh transport after a drop (or, for a source that
+    /// started disconnected, the very first one). A closure rather than a
+    /// `T::open()` method because `HidTransport` has no such constructor —
+    /// only `HidRawDevice` knows how to find itself in sysfs.
+    reopen: Box<dyn FnMut() -> Result<T> + Send>,
 }
 
-impl HidSource {
-    pub fn open() -> Result<HidSource> {
-        let stream = EventStream::open()
-            .map_err(|e| crate::error::Error::Device(format!("opening the device: {e}")))?;
-        Ok(HidSource {
+impl<T: HidTransport + Send> HidSource<T> {
+    fn from_parts(
+        stream: Option<EventStream<T>>,
+        connected: bool,
+        reopen: Box<dyn FnMut() -> Result<T> + Send>,
+    ) -> Self {
+        HidSource {
             stream,
-            connected: true,
+            connected,
             backoff: Duration::ZERO,
-        })
+            reopen,
+        }
+    }
+
+    /// Test-only: start already connected to a fake `transport`, reopening via
+    /// `reopen` after a simulated drop.
+    #[cfg(test)]
+    fn with_transport(transport: T, reopen: Box<dyn FnMut() -> Result<T> + Send>) -> Self {
+        Self::from_parts(Some(EventStream::new(transport)), true, reopen)
+    }
+
+    /// Test-only: start disconnected, obtaining the first transport via `reopen`
+    /// once polled. Mirrors `HidSource::<HidRawDevice>::disconnected()` for a
+    /// fake transport.
+    #[cfg(test)]
+    fn disconnected_with(reopen: Box<dyn FnMut() -> Result<T> + Send>) -> Self {
+        Self::from_parts(None, false, reopen)
     }
 }
 
-impl Source for HidSource {
+fn open_hid_raw_device() -> Result<HidRawDevice> {
+    HidRawDevice::open()
+        .map_err(|e| crate::error::Error::Device(format!("opening the device: {e}")))
+}
+
+impl HidSource<HidRawDevice> {
+    pub fn open() -> Result<HidSource<HidRawDevice>> {
+        let transport = open_hid_raw_device()?;
+        Ok(Self::from_parts(
+            Some(EventStream::new(transport)),
+            true,
+            Box::new(open_hid_raw_device),
+        ))
+    }
+
+    /// Start without a device attached. `poll()` will retry on the usual backoff
+    /// until one appears. Lets the daemon autostart before the puck is plugged in.
+    pub fn disconnected() -> HidSource<HidRawDevice> {
+        Self::from_parts(None, false, Box::new(open_hid_raw_device))
+    }
+}
+
+impl<T: HidTransport + Send> Source for HidSource<T> {
     fn poll(&mut self) -> Vec<DeviceEvent> {
         if !self.connected {
             std::thread::sleep(self.backoff);
-            return match self.stream.reconnect() {
-                Ok(()) => {
+            return match (self.reopen)() {
+                Ok(transport) => {
+                    self.stream = Some(EventStream::new(transport));
                     self.connected = true;
                     self.backoff = Duration::ZERO;
                     vec![DeviceEvent::Reconnected]
@@ -102,11 +155,16 @@ impl Source for HidSource {
             };
         }
 
-        match self.stream.next_events() {
+        let stream = self
+            .stream
+            .as_mut()
+            .expect("connected == true implies a live stream");
+        match stream.next_events() {
             Ok(events) => events.iter().filter_map(DeviceEvent::from_spacemouse).collect(),
             Err(_) => {
                 // A read failure is a replug until proven otherwise. Never fatal.
                 self.connected = false;
+                self.stream = None;
                 self.backoff = next_backoff(Duration::ZERO);
                 vec![DeviceEvent::Disconnected]
             }
@@ -175,6 +233,62 @@ pub fn spacenavd_running() -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::sync::atomic::{AtomicBool, Ordering};
+    use std::sync::Arc;
+
+    /// A fake `HidTransport` for exercising `HidSource`'s reconnect/backoff
+    /// state machine without a real device. `read` succeeds (returning a report
+    /// that decodes to one motion event) while `healthy` is true, and fails
+    /// otherwise — standing in for a device that has been unplugged.
+    #[derive(Clone)]
+    struct FakeTransport {
+        healthy: Arc<AtomicBool>,
+    }
+
+    impl FakeTransport {
+        fn new(healthy: Arc<AtomicBool>) -> Self {
+            Self { healthy }
+        }
+
+        /// Build a `reopen` closure sharing this transport's `healthy` flag:
+        /// reopening succeeds (producing a fresh, equally healthy transport)
+        /// exactly when the device is currently present.
+        fn reopener(healthy: Arc<AtomicBool>) -> Box<dyn FnMut() -> Result<FakeTransport> + Send> {
+            Box::new(move || {
+                if healthy.load(Ordering::SeqCst) {
+                    Ok(FakeTransport::new(healthy.clone()))
+                } else {
+                    Err(crate::error::Error::Device("fake device absent".into()))
+                }
+            })
+        }
+    }
+
+    impl HidTransport for FakeTransport {
+        fn set_feature(&mut self, _data: &[u8]) -> spacemouse::Result<()> {
+            Ok(())
+        }
+
+        fn get_feature(&mut self, _id: u8, buf: &mut [u8]) -> spacemouse::Result<usize> {
+            Ok(buf.len())
+        }
+
+        fn write_output(&mut self, _data: &[u8]) -> spacemouse::Result<()> {
+            Ok(())
+        }
+
+        fn read(&mut self, buf: &mut [u8]) -> spacemouse::Result<usize> {
+            if !self.healthy.load(Ordering::SeqCst) {
+                return Err(spacemouse::Error::DeviceNotFound);
+            }
+            // A report that `Decoder` turns into exactly one Motion event (see
+            // `drains_queued_reports_in_order` in `spacemouse::input::stream`).
+            let report: [u8; 13] = [0x01, 0xf6, 0xff, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+            let n = report.len().min(buf.len());
+            buf[..n].copy_from_slice(&report[..n]);
+            Ok(n)
+        }
+    }
 
     #[test]
     fn a_scripted_source_yields_its_frames_in_order_then_stops() {
@@ -295,5 +409,117 @@ mod tests {
             Ok(true),
             "the device thread must survive a channel overflow without blocking or exiting"
         );
+    }
+
+    /// F3: the headline resilience property — unplug, then replug, without
+    /// dropping the WAMP session — exercised end to end against `HidSource`
+    /// itself (not just `next_backoff` or `ScriptedSource`) via a fake
+    /// transport: healthy reads, then a drop (exactly one `Disconnected`),
+    /// then backing off rather than spinning while the device stays absent,
+    /// then a `Reconnected` and normal events resuming once it comes back.
+    #[test]
+    fn hid_source_reconnect_state_machine() {
+        let healthy = Arc::new(AtomicBool::new(true));
+        let mut s: HidSource<FakeTransport> = HidSource::with_transport(
+            FakeTransport::new(healthy.clone()),
+            FakeTransport::reopener(healthy.clone()),
+        );
+
+        // Healthy: reads succeed, nothing spurious is reported.
+        for _ in 0..3 {
+            let events = s.poll();
+            assert!(
+                events
+                    .iter()
+                    .all(|e| !matches!(e, DeviceEvent::Disconnected | DeviceEvent::Reconnected)),
+                "healthy polling must not report a drop or a reconnect: {events:?}"
+            );
+        }
+
+        // The transport starts failing (the puck is unplugged).
+        healthy.store(false, Ordering::SeqCst);
+        let dropped = s.poll();
+        assert_eq!(
+            dropped,
+            vec![DeviceEvent::Disconnected],
+            "a single Disconnected must be emitted on drop"
+        );
+        let backoff_after_drop = s.backoff;
+        assert!(backoff_after_drop > Duration::ZERO, "backoff must start growing on drop");
+
+        // Subsequent polls while still absent must back off rather than spin:
+        // no repeated Disconnected, and the backoff keeps growing.
+        let empty1 = s.poll();
+        assert!(empty1.is_empty(), "Disconnected must not repeat while absent: {empty1:?}");
+        assert!(s.backoff > backoff_after_drop, "backoff did not grow: spinning instead of backing off");
+        let backoff_after_empty1 = s.backoff;
+
+        let empty2 = s.poll();
+        assert!(empty2.is_empty(), "Disconnected must not repeat while absent: {empty2:?}");
+        assert!(s.backoff > backoff_after_empty1, "backoff stopped growing: spinning instead of backing off");
+
+        // The transport recovers.
+        healthy.store(true, Ordering::SeqCst);
+        let recovered = s.poll();
+        assert_eq!(
+            recovered,
+            vec![DeviceEvent::Reconnected],
+            "must emit exactly one Reconnected on recovery"
+        );
+        assert_eq!(s.backoff, Duration::ZERO, "backoff must reset on reconnect");
+
+        // Normal events resume.
+        let events = s.poll();
+        assert!(
+            events.iter().any(|e| matches!(e, DeviceEvent::Motion { .. })),
+            "motion events must resume after reconnecting: {events:?}"
+        );
+    }
+
+    /// F4: an absent device at boot must never kill the daemon. A source built
+    /// with `disconnected_with` (the generic twin of
+    /// `HidSource::<HidRawDevice>::disconnected()`) must poll quietly — no
+    /// spurious `Disconnected`, no panic — until a device appears, at which
+    /// point `poll()`'s existing reconnect logic picks it up.
+    #[test]
+    fn a_source_starting_disconnected_is_quiet_until_a_device_appears() {
+        let healthy = Arc::new(AtomicBool::new(false)); // no device at boot
+        let mut s: HidSource<FakeTransport> =
+            HidSource::disconnected_with(FakeTransport::reopener(healthy.clone()));
+
+        for _ in 0..3 {
+            let events = s.poll();
+            assert!(
+                events.is_empty(),
+                "no device yet: polling must be quiet, not {events:?}"
+            );
+        }
+
+        // The device appears.
+        healthy.store(true, Ordering::SeqCst);
+        let events = s.poll();
+        assert_eq!(
+            events,
+            vec![DeviceEvent::Reconnected],
+            "must notice the device once it appears"
+        );
+
+        let events = s.poll();
+        assert!(
+            events.iter().any(|e| matches!(e, DeviceEvent::Motion { .. })),
+            "normal events must flow once connected: {events:?}"
+        );
+    }
+
+    /// Confirms the exact constructor another agent's autostart wiring depends
+    /// on — `HidSource::open().unwrap_or_else(|_| HidSource::disconnected())` —
+    /// exists with this name and returns the `HidRawDevice` flavour. It must
+    /// not touch a real device merely to construct (this machine has one at
+    /// /dev/hidraw4, and no test may depend on that), so this only builds it;
+    /// the reconnect/backoff behaviour itself is covered generically above via
+    /// `HidSource<FakeTransport>`.
+    #[test]
+    fn disconnected_builds_the_hidraw_flavour_without_touching_a_device() {
+        let _s: HidSource<HidRawDevice> = HidSource::disconnected();
     }
 }

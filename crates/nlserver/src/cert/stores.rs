@@ -147,14 +147,18 @@ fn certutil_del(db: &Path) -> (String, Vec<String>) {
     )
 }
 
-pub fn plan_install(stores: &[Store], ca_path: &Path) -> Plan {
+/// Build the install plan against an explicit Firefox profile list, so tests
+/// can exercise the `Store::Firefox` branch without touching the real
+/// `~/.mozilla/firefox`. `plan_install` is the real entry point; it just
+/// supplies `firefox_profiles()` here.
+pub fn plan_install_with_profiles(stores: &[Store], ca_path: &Path, profiles: &[PathBuf]) -> Plan {
     let mut steps = Vec::new();
     for store in stores {
         match store {
             Store::Nss => steps.push(certutil_add(&nss_dir(), ca_path)),
             Store::Firefox => {
-                for p in firefox_profiles() {
-                    steps.push(certutil_add(&p, ca_path));
+                for p in profiles {
+                    steps.push(certutil_add(p, ca_path));
                 }
             }
             Store::System => {
@@ -175,14 +179,21 @@ pub fn plan_install(stores: &[Store], ca_path: &Path) -> Plan {
     Plan { steps }
 }
 
-pub fn plan_uninstall(stores: &[Store]) -> Plan {
+pub fn plan_install(stores: &[Store], ca_path: &Path) -> Plan {
+    plan_install_with_profiles(stores, ca_path, &firefox_profiles())
+}
+
+/// Build the uninstall plan against an explicit Firefox profile list. See
+/// [`plan_install_with_profiles`] — the same runtime-discovery problem
+/// applies here: `plan_uninstall` supplies the live `firefox_profiles()`.
+pub fn plan_uninstall_with_profiles(stores: &[Store], profiles: &[PathBuf]) -> Plan {
     let mut steps = Vec::new();
     for store in stores {
         match store {
             Store::Nss => steps.push(certutil_del(&nss_dir())),
             Store::Firefox => {
-                for p in firefox_profiles() {
-                    steps.push(certutil_del(&p));
+                for p in profiles {
+                    steps.push(certutil_del(p));
                 }
             }
             Store::System => {
@@ -199,6 +210,10 @@ pub fn plan_uninstall(stores: &[Store]) -> Plan {
         }
     }
     Plan { steps }
+}
+
+pub fn plan_uninstall(stores: &[Store]) -> Plan {
+    plan_uninstall_with_profiles(stores, &firefox_profiles())
 }
 
 fn execute(plan: Plan, runner: &mut dyn Runner) -> Result<()> {
@@ -324,5 +339,98 @@ mod tests {
         let mut r = FailSecond::default();
         let err = install(&[Store::Nss, Store::System], &ca(), &mut r).unwrap_err();
         assert!(format!("{err}").contains("exploded"), "{err}");
+    }
+
+    fn two_firefox_profiles() -> Vec<PathBuf> {
+        vec![
+            PathBuf::from("/home/u/.mozilla/firefox/abc123.default"),
+            PathBuf::from("/home/u/.mozilla/firefox/xyz789.default-release"),
+        ]
+    }
+
+    #[test]
+    fn firefox_install_adds_every_profile_via_its_own_sql_db() {
+        let profiles = two_firefox_profiles();
+        let plan = plan_install_with_profiles(&[Store::Firefox], &ca(), &profiles);
+        assert_eq!(plan.steps.len(), profiles.len(), "one certutil call per profile: {plan:?}");
+        for (prog, args) in &plan.steps {
+            assert_eq!(prog, "certutil");
+            assert!(args.contains(&"-A".to_string()), "not an add: {args:?}");
+            assert!(args.contains(&CA_NICKNAME.to_string()));
+        }
+        let targets: std::collections::HashSet<String> = plan
+            .steps
+            .iter()
+            .flat_map(|(_, args)| args.iter().filter(|a| a.starts_with("sql:")).cloned())
+            .collect();
+        let expected: std::collections::HashSet<String> = profiles
+            .iter()
+            .map(|p| format!("sql:{}", p.display()))
+            .collect();
+        assert_eq!(targets, expected, "install did not target every Firefox profile's sql: db");
+    }
+
+    #[test]
+    fn firefox_uninstall_removes_from_every_profile_via_its_own_sql_db() {
+        let profiles = two_firefox_profiles();
+        let plan = plan_uninstall_with_profiles(&[Store::Firefox], &profiles);
+        assert_eq!(plan.steps.len(), profiles.len(), "one certutil call per profile: {plan:?}");
+        for (prog, args) in &plan.steps {
+            assert_eq!(prog, "certutil");
+            assert!(args.contains(&"-D".to_string()), "not a delete: {args:?}");
+            assert!(args.contains(&CA_NICKNAME.to_string()));
+        }
+        let targets: std::collections::HashSet<String> = plan
+            .steps
+            .iter()
+            .flat_map(|(_, args)| args.iter().filter(|a| a.starts_with("sql:")).cloned())
+            .collect();
+        let expected: std::collections::HashSet<String> = profiles
+            .iter()
+            .map(|p| format!("sql:{}", p.display()))
+            .collect();
+        assert_eq!(targets, expected, "uninstall did not target every Firefox profile's sql: db");
+    }
+
+    #[test]
+    fn firefox_install_and_uninstall_agree_on_the_same_profile_set() {
+        // The whole point of injecting the profile list: install and
+        // uninstall must target the identical set of `-d sql:<profile>`
+        // databases for the same profiles, so a run of one always undoes the
+        // other — regardless of what firefox_profiles() would return live if
+        // the profile set changed in between.
+        let profiles = two_firefox_profiles();
+        let install_plan = plan_install_with_profiles(&[Store::Firefox], &ca(), &profiles);
+        let uninstall_plan = plan_uninstall_with_profiles(&[Store::Firefox], &profiles);
+
+        let dbs_of = |plan: &Plan| -> std::collections::HashSet<String> {
+            plan.steps
+                .iter()
+                .flat_map(|(_, args)| args.iter().filter(|a| a.starts_with("sql:")).cloned())
+                .collect()
+        };
+        assert_eq!(
+            dbs_of(&install_plan),
+            dbs_of(&uninstall_plan),
+            "install and uninstall disagree on which Firefox profiles to touch"
+        );
+    }
+
+    #[test]
+    fn firefox_runs_through_install_and_uninstall_via_the_recording_runner() {
+        // Exercise the actual `install`/`uninstall` entry points (not just the
+        // plan builders) so RecordingRunner sees the real certutil calls for
+        // the Firefox branch, same as the Nss/System coverage above.
+        let profiles = two_firefox_profiles();
+        let plan = plan_install_with_profiles(&[Store::Firefox], &ca(), &profiles);
+        let mut r = RecordingRunner::default();
+        execute(plan, &mut r).unwrap();
+        assert_eq!(r.calls.len(), profiles.len());
+        assert!(r.calls.iter().all(|(p, _)| p == "certutil"));
+
+        let uninstall_plan = plan_uninstall_with_profiles(&[Store::Firefox], &profiles);
+        let mut r2 = RecordingRunner::default();
+        execute(uninstall_plan, &mut r2).unwrap();
+        assert_eq!(r2.calls.len(), profiles.len());
     }
 }

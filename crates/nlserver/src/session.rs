@@ -11,10 +11,19 @@ use std::time::{Duration, Instant};
 /// Axes must be at rest this long before a motion burst is closed.
 pub const IDLE_TIMEOUT: Duration = Duration::from_millis(250);
 
-/// How many tunnelled calls (`self:read` / `self:update`) may sit unanswered at
-/// once. A client that goes quiet mid-session must not grow `Session::reads` or
-/// `Correlator` without bound; past this many, the oldest is evicted.
+/// How many tunnelled `self:read` calls may sit unanswered at once. A client
+/// that goes quiet mid-session must not grow `Session::reads` or `Correlator`
+/// without bound; past this many, the oldest is evicted.
+///
+/// `self:update` is fire-and-forget and deliberately does not use this ring —
+/// see `issue_update`.
 const MAX_PENDING_CALLS: usize = 256;
+
+/// How long an issued `self:read` may go unanswered before it is evicted as
+/// though it had failed. The spec requires navigation to continue on the last
+/// known camera rather than wait forever for a browser that has gone quiet
+/// (e.g. a large model still parsing its JS).
+pub const READ_TIMEOUT: Duration = Duration::from_secs(10);
 
 /// Serialise a camera matrix in the convention the controller asked for.
 ///
@@ -78,15 +87,19 @@ pub struct Session {
     prefixes: Prefixes,
     correlator: Correlator,
     reads: HashMap<String, PendingRead>,
-    /// Insertion order of every call id issued via `issue_read`/`issue_update`, so
-    /// the oldest can be evicted once too many are outstanding. See
-    /// `MAX_PENDING_CALLS`.
-    pending_order: VecDeque<String>,
+    /// Insertion order and issue time of every `self:read` issued via
+    /// `issue_read`, so the oldest can be evicted once too many are outstanding
+    /// (`MAX_PENDING_CALLS`) or once it has been unanswered too long
+    /// (`READ_TIMEOUT`). `self:update` never appears here — see `issue_update`.
+    pending_order: VecDeque<(String, Instant)>,
     examine: Examine,
     session_id: String,
     moving: bool,
     last_motion: Option<Instant>,
     last_read_by_prop: HashMap<String, String>,
+    /// Id source for `self:update`, independent of `Correlator`: updates are
+    /// fire-and-forget and nothing ever awaits or evicts them. See `issue_update`.
+    update_counter: u64,
 }
 
 impl Session {
@@ -109,6 +122,7 @@ impl Session {
             moving: false,
             last_motion: None,
             last_read_by_prop: HashMap::new(),
+            update_counter: 0,
         }
     }
 
@@ -145,22 +159,36 @@ impl Session {
         self.objects.controller(inst).map(|c| c.row_major).unwrap_or(false)
     }
 
-    /// Remember an issued call id so an unanswered call cannot grow `reads` or
-    /// `correlator` without bound. Past `MAX_PENDING_CALLS` outstanding, the oldest
-    /// is evicted from both — `reads` directly, `correlator` via `fail`, which
-    /// releases its (already-dropped) waiter.
-    fn track_pending(&mut self, id: String) {
-        self.pending_order.push_back(id);
-        if self.pending_order.len() > MAX_PENDING_CALLS {
-            if let Some(oldest) = self.pending_order.pop_front() {
-                self.reads.remove(&oldest);
-                self.correlator.fail(&oldest);
+    /// Evict pending reads that are stale (`READ_TIMEOUT`) or that make the ring
+    /// too large (`MAX_PENDING_CALLS`), dropping each from both `reads` and
+    /// `correlator` — `correlator` via `fail`, which releases its
+    /// (already-dropped) waiter. The oldest read is always at the front of
+    /// `pending_order`, since `issue_read` only ever pushes to the back and
+    /// `Instant::now()` never runs backwards, so age-based eviction can stop at
+    /// the first entry still within the timeout.
+    fn prune_reads(&mut self, now: Instant) {
+        while let Some((_, issued)) = self.pending_order.front() {
+            if now.saturating_duration_since(*issued) < READ_TIMEOUT {
+                break;
             }
+            self.evict_oldest_read();
+        }
+        while self.pending_order.len() > MAX_PENDING_CALLS {
+            self.evict_oldest_read();
+        }
+    }
+
+    fn evict_oldest_read(&mut self) {
+        if let Some((oldest, _)) = self.pending_order.pop_front() {
+            self.reads.remove(&oldest);
+            self.correlator.fail(&oldest);
         }
     }
 
     /// Issue a tunnelled `self:read` and remember what it was for.
     fn issue_read(&mut self, inst: InstanceId, prop: &str) -> Message {
+        let now = Instant::now();
+        self.prune_reads(now);
         let (id, _rx) = self.correlator.issue();
         // The receiver is dropped: replies are routed through `handle` by call id,
         // not awaited, because the driver must never block on the browser.
@@ -173,15 +201,26 @@ impl Session {
         );
         self.last_read_by_prop.insert(prop.to_string(), id.clone());
         let msg = event_for(inst, read_call(&id, prop));
-        self.track_pending(id);
+        self.pending_order.push_back((id, now));
         msg
     }
 
+    /// Issue a tunnelled `self:update`. Fire-and-forget by design — the driver
+    /// never awaits or correlates a reply to one — so it gets its own id
+    /// sequence and never touches `correlator`, `reads`, or `pending_order`.
+    ///
+    /// It used to share `issue_read`'s eviction ring, which was a real bug:
+    /// motion issues a `self:update` per sample at roughly 50 Hz, so about five
+    /// seconds of continuous motion (256 samples) pushed the opening burst's five
+    /// still-unanswered reads (`view.affine`, `view.extents`, `model.extents`,
+    /// `view.target`, `view.perspective`) out of the ring before their replies
+    /// arrived. A late `view.affine` reply then found nothing in `self.reads`,
+    /// was dropped, and the camera was left at identity — a first-update
+    /// teleport with no recovery but refocusing.
     fn issue_update(&mut self, inst: InstanceId, prop: &str, value: Value) -> Message {
-        let (id, _rx) = self.correlator.issue();
-        let msg = event_for(inst, update_call(&id, prop, value));
-        self.track_pending(id);
-        msg
+        self.update_counter = self.update_counter.wrapping_add(1);
+        let id = format!("u{:016x}", self.update_counter);
+        event_for(inst, update_call(&id, prop, value))
     }
 
     pub fn handle(&mut self, msg: Message) -> Vec<Message> {
@@ -317,8 +356,14 @@ impl Session {
         match pending.prop.as_str() {
             "view.affine" => {
                 let rm = self.row_major(pending.instance);
-                if let Some(m) = matrix_from_value(&value, rm) {
-                    self.examine.set_camera(m);
+                match matrix_from_value(&value, rm) {
+                    Some(m) => self.examine.set_camera(m),
+                    // Reject the update, keep the last good matrix, log once —
+                    // a NaN or malformed reply must not corrupt the camera.
+                    None => self.log.note(
+                        &self.conn_id,
+                        "rejected non-finite view.affine matrix; keeping last camera",
+                    ),
                 }
             }
             "model.extents" | "view.extents" => {
@@ -389,8 +434,10 @@ impl Session {
         out
     }
 
-    /// Close a motion burst once the axes have been at rest long enough.
+    /// Close a motion burst once the axes have been at rest long enough, and
+    /// evict any `self:read` that has gone unanswered past `READ_TIMEOUT`.
     pub fn tick(&mut self, now: Instant) -> Vec<Message> {
+        self.prune_reads(now);
         if !self.moving {
             return Vec::new();
         }
@@ -796,7 +843,9 @@ mod tests {
     /// A client that never answers a single tunnelled call must not let `reads`
     /// or `Correlator` grow without bound for the life of the connection. Drive
     /// well over `MAX_PENDING_CALLS` motion samples — each issuing at least one
-    /// unanswered `self:update` — and confirm both stay capped.
+    /// fire-and-forget `self:update` — and confirm neither grows: updates do not
+    /// register anywhere (see `issue_update`), so this also guards against a
+    /// regression back to the bug fixed by keeping the ring read-only.
     #[test]
     fn pending_calls_stay_bounded_when_the_client_never_replies() {
         let mut s = sess();
@@ -823,5 +872,169 @@ mod tests {
             "pending_order grew unbounded: {}",
             s.pending_order.len()
         );
+    }
+
+    /// F1 regression: a flood of fire-and-forget `self:update`s (motion samples
+    /// at ~50 Hz) must never evict a still-outstanding `self:read` from the
+    /// opening burst. Before the fix, `issue_update` shared `issue_read`'s
+    /// eviction ring, so ~5 seconds of continuous motion (256 samples, exactly
+    /// `MAX_PENDING_CALLS`) pushed the five opening reads out before their
+    /// replies arrived; a late `view.affine` reply then found nothing in
+    /// `self.reads`, was silently dropped, and the camera was stuck at identity.
+    #[test]
+    fn a_flood_of_updates_never_evicts_a_still_pending_read() {
+        let mut s = sess();
+        open_to_focus(&mut s);
+        let call_id = s
+            .last_read_call_id("view.affine")
+            .expect("no view.affine read issued");
+        assert!(s.reads.contains_key(&call_id), "sanity: opening read is pending");
+        assert_eq!(s.correlator.pending(), 5, "sanity: five opening-burst reads pending");
+
+        let t0 = Instant::now();
+        // Far more than MAX_PENDING_CALLS worth of motion samples/updates.
+        for i in 0..(MAX_PENDING_CALLS as u64 * 2) {
+            s.on_motion(
+                DeviceEvent::Motion { x: 350, y: 0, z: 0, rx: 0, ry: 0, rz: 0 },
+                t0 + Duration::from_millis(i * 5),
+            );
+        }
+
+        assert!(
+            s.reads.contains_key(&call_id),
+            "a flood of fire-and-forget updates evicted a still-pending read"
+        );
+        assert_eq!(
+            s.correlator.pending(),
+            5,
+            "updates must never be tracked by the correlator"
+        );
+
+        // The delayed reply must still land rather than be dropped.
+        let mut m = Mat4::identity();
+        m.set_position(Vec3::new(0.0, 0.0, 7.0));
+        s.handle(Message::CallResult {
+            call_id,
+            result: matrix_to_value(&m, false),
+        });
+        assert_eq!(
+            s.examine().camera().position().z,
+            7.0,
+            "the delayed reply must still update the camera"
+        );
+    }
+
+    /// F2: an unanswered `self:read` must resolve on its own rather than linger
+    /// forever, so navigation keeps working off the last known camera even if
+    /// the browser never replies (e.g. a large model still parsing its JS).
+    #[test]
+    fn an_unanswered_read_times_out_and_a_late_reply_is_then_dropped() {
+        let mut s = sess();
+        let inst = open_to_focus(&mut s);
+        let call_id = s
+            .last_read_call_id("view.affine")
+            .expect("no view.affine read issued");
+        assert!(s.reads.contains_key(&call_id));
+
+        // Establish a known-good camera via a different, still-live read so we
+        // can tell whether the late reply below is honoured or dropped.
+        let mut good = Mat4::identity();
+        good.set_position(Vec3::new(0.0, 0.0, 5.0));
+        s.handle(Message::CallResult {
+            call_id: call_id.clone(),
+            result: matrix_to_value(&good, false),
+        });
+        assert_eq!(s.examine().camera().position().z, 5.0);
+
+        // Re-focus to get a fresh, still-outstanding view.affine read.
+        s.handle(call(
+            "c5",
+            "3dx_rpc:update",
+            vec![json!(inst.topic()), json!({"focus": true})],
+        ));
+        let stale_id = s
+            .last_read_call_id("view.affine")
+            .expect("no fresh view.affine read issued");
+        assert!(s.reads.contains_key(&stale_id));
+
+        let t0 = Instant::now();
+        // Idle ticking alone (no motion) must still time out a stale read.
+        let out = s.tick(t0 + READ_TIMEOUT + Duration::from_millis(1));
+        assert!(out.is_empty(), "ticking while idle must not itself emit frames");
+        assert!(
+            !s.reads.contains_key(&stale_id),
+            "a read older than READ_TIMEOUT must be evicted by tick"
+        );
+
+        // A late reply for the now-evicted call id must be dropped harmlessly,
+        // not corrupt the last known-good camera.
+        let mut late = Mat4::identity();
+        late.set_position(Vec3::new(0.0, 0.0, 99.0));
+        s.handle(Message::CallResult {
+            call_id: stale_id,
+            result: matrix_to_value(&late, false),
+        });
+        assert_eq!(
+            s.examine().camera().position().z,
+            5.0,
+            "a reply arriving after the timeout must not move the camera"
+        );
+    }
+
+    /// F5: a rejected (non-finite/malformed) `view.affine` reply must be logged
+    /// exactly once, and must leave the last good matrix in place.
+    #[test]
+    fn a_rejected_matrix_is_noted_in_the_log_and_leaves_the_camera_unchanged() {
+        #[derive(Clone, Default)]
+        struct RecordingSink(std::sync::Arc<std::sync::Mutex<Vec<u8>>>);
+        impl std::io::Write for RecordingSink {
+            fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> {
+                self.0.lock().unwrap().extend_from_slice(buf);
+                Ok(buf.len())
+            }
+            fn flush(&mut self) -> std::io::Result<()> {
+                Ok(())
+            }
+        }
+
+        let sink = RecordingSink::default();
+        let mut s = Session::new("c1".into(), ProtoLog::to_writer(Box::new(sink.clone())));
+        let inst = open_to_focus(&mut s);
+
+        // A known-good matrix first, so we can tell a rejection left it alone.
+        let mut good = Mat4::identity();
+        good.set_position(Vec3::new(0.0, 0.0, 5.0));
+        let call_id = s.last_read_call_id("view.affine").unwrap();
+        s.handle(Message::CallResult {
+            call_id,
+            result: matrix_to_value(&good, false),
+        });
+        assert_eq!(s.examine().camera().position().z, 5.0);
+
+        // Re-focus for a fresh read, then answer it with garbage.
+        s.handle(call(
+            "c6",
+            "3dx_rpc:update",
+            vec![json!(inst.topic()), json!({"focus": true})],
+        ));
+        let call_id = s.last_read_call_id("view.affine").unwrap();
+        s.handle(Message::CallResult {
+            call_id,
+            result: json!("garbage"),
+        });
+
+        assert_eq!(
+            s.examine().camera().position().z,
+            5.0,
+            "a rejected matrix must not corrupt the camera"
+        );
+
+        let text = String::from_utf8(sink.0.lock().unwrap().clone()).unwrap();
+        let notes: Vec<&str> = text
+            .lines()
+            .filter(|l| l.contains("\"dir\":\"note\""))
+            .collect();
+        assert_eq!(notes.len(), 1, "expected exactly one rejection note: {text}");
+        assert!(notes[0].contains("view.affine"), "{}", notes[0]);
     }
 }
