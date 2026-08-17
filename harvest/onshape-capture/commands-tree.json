@@ -1,0 +1,2422 @@
+{
+ "Default": {
+  "nodes": [
+   {
+    "id": "Sketch",
+    "label": "Sketch",
+    "nodes": [
+     {
+      "id": "Action_Id_Sketch",
+      "label": "Commands",
+      "nodes": [
+       {
+        "description": "",
+        "id": "extrude",
+        "label": "Extrude",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "revolve",
+        "label": "Revolve",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "LINESEGMENT",
+        "label": "Line",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "MIDPOINTLINE",
+        "label": "Midpoint line",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "RECTANGLE_TWO_CORNERS",
+        "label": "Corner rectangle",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "RECTANGLE_CENTER",
+        "label": "Center point rectangle",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "RECTANGLE_ALIGNED",
+        "label": "Aligned rectangle",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "CIRCLE_CENTER_RADIUS",
+        "label": "Center point circle",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "CIRCLE_PERIMETER",
+        "label": "3 point circle",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "ELLIPSE",
+        "label": "Ellipse",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "ARC_START_END_RADIUS",
+        "label": "3 point arc",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "ARC_TANGENT",
+        "label": "Tangent arc",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "CENTER_ARC",
+        "label": "Center point arc",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "ELLIPTICAL_ARC",
+        "label": "Elliptical arc",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "CONIC",
+        "label": "Conic",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "INSCRIBED_POLYGON",
+        "label": "Inscribed polygon",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "CIRCUMSCRIBED_POLYGON",
+        "label": "Circumscribed polygon",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "SPLINE",
+        "label": "Spline",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "BEZIER",
+        "label": "Bezier",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "ADD_SPLINE_POINT",
+        "label": "Spline control point",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "POINT",
+        "label": "Point",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "TEXT_RECTANGLE_TWO_CORNERS",
+        "label": "Text",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "USE",
+        "label": "Use",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "INTERSECTION",
+        "label": "Intersection",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "TOGGLE_CONSTRUCTION",
+        "label": "Construction",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "FILLET",
+        "label": "Fillet",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "CHAMFER",
+        "label": "Chamfer",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "TRIM",
+        "label": "Trim",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "EXTEND",
+        "label": "Extend",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "SPLIT",
+        "label": "Split",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "OFFSET",
+        "label": "Offset",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "SLOT",
+        "label": "Slot",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "SKETCHMIRROR",
+        "label": "Mirror",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "SKETCHLPATTERN",
+        "label": "Linear pattern",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "SKETCHCPATTERN",
+        "label": "Circular pattern",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "TRANSFORM",
+        "label": "Transform",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "INSERT_DXFDWG",
+        "label": "Insert DXF or DWG",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "IMAGE_RECTANGLE_TWO_CORNERS",
+        "label": "Insert image",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "DIMENSION",
+        "label": "Dimension",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "COINCIDENT",
+        "label": "Coincident",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "CONCENTRIC",
+        "label": "Concentric",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "PARALLEL",
+        "label": "Parallel",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "TANGENT",
+        "label": "Tangent",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "HORIZONTAL",
+        "label": "Horizontal",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "VERTICAL",
+        "label": "Vertical",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "PERPENDICULAR",
+        "label": "Perpendicular",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "EQUAL",
+        "label": "Equal",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "MIDPOINT",
+        "label": "Midpoint",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "NORMAL",
+        "label": "Normal",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "PIERCE",
+        "label": "Pierce",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "MIRROR",
+        "label": "Symmetric",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "FIX",
+        "label": "Fix",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "EQUAL_CURVATURE",
+        "label": "Curvature",
+        "type": 2
+       }
+      ],
+      "type": 1
+     }
+    ],
+    "type": 0
+   },
+   {
+    "id": "Part Studio",
+    "label": "Part Studio",
+    "nodes": [
+     {
+      "id": "Action_Id_Part Studio",
+      "label": "Commands",
+      "nodes": [
+       {
+        "description": "",
+        "id": "newSketch",
+        "label": "Sketch",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-extrude",
+        "label": "Extrude",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-revolve",
+        "label": "Revolve",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "sweep",
+        "label": "Sweep",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "loft",
+        "label": "Loft",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "thicken",
+        "label": "Thicken",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "enclose",
+        "label": "Enclose",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "fillet",
+        "label": "Fillet",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "faceBlend",
+        "label": "Face blend",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "chamfer",
+        "label": "Chamfer",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "draft",
+        "label": "Draft",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "bodyDraft",
+        "label": "Body draft",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "rib",
+        "label": "Rib",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "shell",
+        "label": "Shell",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "hole",
+        "label": "Hole",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "externalThread",
+        "label": "External thread",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "linearPattern",
+        "label": "Linear pattern",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "circularPattern",
+        "label": "Circular pattern",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "curvePattern",
+        "label": "Curve pattern",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "mirror",
+        "label": "Mirror",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "booleanBodies",
+        "label": "Boolean",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "splitPart",
+        "label": "Split",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "transform",
+        "label": "Transform",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "wrap",
+        "label": "Wrap",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "decal",
+        "label": "Decal",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "deleteBodies",
+        "label": "Delete part",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "modifyFillet",
+        "label": "Modify fillet",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "deleteFace",
+        "label": "Delete face",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "moveFace",
+        "label": "Move face",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "replaceFace",
+        "label": "Replace face",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "cPlane",
+        "label": "Plane",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "offsetSurface",
+        "label": "Offset surface",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "boundarySurface",
+        "label": "Boundary surface",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "fill",
+        "label": "Fill",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "extendSurface",
+        "label": "Move boundary",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "ruledSurface",
+        "label": "Ruled surface",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "mutualTrim",
+        "label": "Mutual trim",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "constrainedSurface",
+        "label": "Constrained surface",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "helix",
+        "label": "Helix",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "fitSpline",
+        "label": "3D fit spline",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "projectCurves",
+        "label": "Projected curve",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "bridgingCurve",
+        "label": "Bridging curve",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "compositeCurve",
+        "label": "Composite curve",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "intersectionCurve",
+        "label": "Intersection curve",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "trimCurve",
+        "label": "Trim curve",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "isocline",
+        "label": "Isocline",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "offsetCurveOnFace",
+        "label": "Offset curve",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "isoparametricCurve",
+        "label": "Isoparametric curve",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "editCurve",
+        "label": "Edit curve",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "routingCurve",
+        "label": "Routing curve",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-mateConnector",
+        "label": "Mate connector",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "importDerived",
+        "label": "Derived",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "assignVariable",
+        "label": "Variable",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "queryVariable",
+        "label": "Query variable",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "compositePart",
+        "label": "Composite part",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "tag",
+        "label": "Tag",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "frame",
+        "label": "Frame",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "frameTrim",
+        "label": "Frame trim",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "gusset",
+        "label": "Gusset",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "endcap",
+        "label": "End cap",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "cutlist",
+        "label": "Cut list",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "sheetMetalStart",
+        "label": "Sheet metal model",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "sheetMetalFlange",
+        "label": "Flange",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "sheetMetalHem",
+        "label": "Hem",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "sheetMetalTab",
+        "label": "Tab",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "sheetMetalBend",
+        "label": "Bend",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "sheetMetalFormed",
+        "label": "Form",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "sheetMetalLoft",
+        "label": "Sheet metal loft",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "sheetMetalMakeJoint",
+        "label": "Make joint",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "sheetMetalCorner",
+        "label": "Corner",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "sheetMetalBendRelief",
+        "label": "Bend relief",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "sheetMetalCornerBreak",
+        "label": "Corner break",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "sheetMetalEnd",
+        "label": "Finish sheet metal model",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "cycloid",
+        "label": "Cycloidal Drive",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "SpurGear",
+        "label": "Spur gear",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "bottomFillet",
+        "label": "Chamfillet",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "opBooleanPlus",
+        "label": "Boolean plus",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "bananaForScale",
+        "label": "Banana for Scale",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "timingBeltPulley",
+        "label": "Timing Belt Pulley",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "pointPattern",
+        "label": "Point Pattern",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Box",
+        "label": "Box",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "myFeature",
+        "label": "EZwire",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "makeChannel",
+        "label": "ElectricalChannel",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "ElectricalWire",
+        "label": "Electrical Cable",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-myFeature",
+        "label": "Hole Tag",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-myFeature",
+        "label": "Import ",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-myFeature",
+        "label": "Keep Middle",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-myFeature",
+        "label": "Loft Individual",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-myFeature",
+        "label": "Quick Mats",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-myFeature",
+        "label": "Rotate To",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-SpurGear",
+        "label": "Spur Gear +",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "StandardBearing",
+        "label": "Standard Bearing",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "beltFeature",
+        "label": "Belt",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "IntegerBelt",
+        "label": "C-C Belt",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-IntegerBelt",
+        "label": "C-C Distance",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "fillPattern",
+        "label": "Fill pattern",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "HeatSetInsert",
+        "label": "Heat Set Insert",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "heatSetInsert",
+        "label": "Heat Set Insert",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "lighteningGen",
+        "label": "Part Lighten+",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "lighten",
+        "label": "Lighten",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Rename",
+        "label": "Rename Beams",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "framePlus",
+        "label": "Frame+",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "autolayout",
+        "label": "Auto Layout",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "compareFrameAttributes",
+        "label": "Compare Frame Attributes",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "groupCompositeFrames",
+        "label": "Group Composite Frames",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-compareFrameAttributes",
+        "label": "Get Frame Cap",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "USER_FEATURES",
+        "label": "Add custom features",
+        "type": 2
+       }
+      ],
+      "type": 1
+     }
+    ],
+    "type": 0
+   },
+   {
+    "id": "Assembly",
+    "label": "Assembly",
+    "nodes": [
+     {
+      "id": "Action_Id_Assembly",
+      "label": "Commands",
+      "nodes": [
+       {
+        "description": "",
+        "id": "updateAllExternalReferences",
+        "label": "Update all references to latest versions",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "insertPartOrAssembly",
+        "label": "Insert",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "mateConnector",
+        "label": "Mate connector",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "mate_FASTENED",
+        "label": "Fastened mate",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "mate_REVOLUTE",
+        "label": "Revolute mate",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "mate_SLIDER",
+        "label": "Slider mate",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "mate_PLANAR",
+        "label": "Planar mate",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "mate_CYLINDRICAL",
+        "label": "Cylindrical mate",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "mate_PIN_SLOT",
+        "label": "Pin slot mate",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "mate_BALL",
+        "label": "Ball mate",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "mate_PARALLEL",
+        "label": "Parallel mate",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "geometryMate_TANGENT",
+        "label": "Tangent mate",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "widthMate_WIDTH",
+        "label": "Width mate",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "mateGroup_undefined",
+        "label": "Group",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "TOGGLE_ASSEMBLY_SNAP_MODE",
+        "label": "Snap mode",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "TOGGLE_SHOW_MATES_ON_SELECTION_MODE",
+        "label": "Show mates mode",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "replicate",
+        "label": "Replicate",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "replaceAssemblyPart",
+        "label": "Replace instance",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "assemblyLinearPattern",
+        "label": "Assembly linear pattern",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "assemblyCircularPattern",
+        "label": "Assembly circular pattern",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "assemblyMirror",
+        "label": "Assembly mirror",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "mateRelation_GEAR",
+        "label": "Gear relation",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "mateRelation_RACK_AND_PINION",
+        "label": "Rack and pinion relation",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "mateRelation_SCREW",
+        "label": "Screw relation",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "mateRelation_LINEAR",
+        "label": "Linear relation",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "assemblyDisplayStates",
+        "label": "Display states",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "createInContextPartStudio",
+        "label": "Create Part Studio in context",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "load_FORCE",
+        "label": "Force",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "load_MOMENT",
+        "label": "Moment",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "load_BEARING_LOAD",
+        "label": "Bearing",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "load_PRESSURE",
+        "label": "Pressure",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "load_ACCELERATION",
+        "label": "Acceleration",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "load_ANGULAR_VELOCITY",
+        "label": "Angular velocity",
+        "type": 2
+       }
+      ],
+      "type": 1
+     }
+    ],
+    "type": 0
+   },
+   {
+    "id": "Default",
+    "label": "Default",
+    "nodes": [],
+    "type": 0
+   }
+  ]
+ },
+ "Assembly": {
+  "nodes": [
+   {
+    "id": "Sketch",
+    "label": "Sketch",
+    "nodes": [
+     {
+      "id": "Action_Id_Sketch",
+      "label": "Commands",
+      "nodes": [
+       {
+        "description": "",
+        "id": "Sketch-extrude",
+        "label": "Extrude",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Sketch-revolve",
+        "label": "Revolve",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Sketch-LINESEGMENT",
+        "label": "Line",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Sketch-MIDPOINTLINE",
+        "label": "Midpoint line",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Sketch-RECTANGLE_TWO_CORNERS",
+        "label": "Corner rectangle",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Sketch-RECTANGLE_CENTER",
+        "label": "Center point rectangle",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Sketch-RECTANGLE_ALIGNED",
+        "label": "Aligned rectangle",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Sketch-CIRCLE_CENTER_RADIUS",
+        "label": "Center point circle",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Sketch-CIRCLE_PERIMETER",
+        "label": "3 point circle",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Sketch-ELLIPSE",
+        "label": "Ellipse",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Sketch-ARC_START_END_RADIUS",
+        "label": "3 point arc",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Sketch-ARC_TANGENT",
+        "label": "Tangent arc",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Sketch-CENTER_ARC",
+        "label": "Center point arc",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Sketch-ELLIPTICAL_ARC",
+        "label": "Elliptical arc",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Sketch-CONIC",
+        "label": "Conic",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Sketch-INSCRIBED_POLYGON",
+        "label": "Inscribed polygon",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Sketch-CIRCUMSCRIBED_POLYGON",
+        "label": "Circumscribed polygon",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Sketch-SPLINE",
+        "label": "Spline",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Sketch-BEZIER",
+        "label": "Bezier",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Sketch-ADD_SPLINE_POINT",
+        "label": "Spline control point",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Sketch-POINT",
+        "label": "Point",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Sketch-TEXT_RECTANGLE_TWO_CORNERS",
+        "label": "Text",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Sketch-USE",
+        "label": "Use",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Sketch-INTERSECTION",
+        "label": "Intersection",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Sketch-TOGGLE_CONSTRUCTION",
+        "label": "Construction",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Sketch-FILLET",
+        "label": "Fillet",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Sketch-CHAMFER",
+        "label": "Chamfer",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Sketch-TRIM",
+        "label": "Trim",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Sketch-EXTEND",
+        "label": "Extend",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Sketch-SPLIT",
+        "label": "Split",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Sketch-OFFSET",
+        "label": "Offset",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Sketch-SLOT",
+        "label": "Slot",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Sketch-SKETCHMIRROR",
+        "label": "Mirror",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Sketch-SKETCHLPATTERN",
+        "label": "Linear pattern",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Sketch-SKETCHCPATTERN",
+        "label": "Circular pattern",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Sketch-TRANSFORM",
+        "label": "Transform",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Sketch-INSERT_DXFDWG",
+        "label": "Insert DXF or DWG",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Sketch-IMAGE_RECTANGLE_TWO_CORNERS",
+        "label": "Insert image",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Sketch-DIMENSION",
+        "label": "Dimension",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Sketch-COINCIDENT",
+        "label": "Coincident",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Sketch-CONCENTRIC",
+        "label": "Concentric",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Sketch-PARALLEL",
+        "label": "Parallel",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Sketch-TANGENT",
+        "label": "Tangent",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Sketch-HORIZONTAL",
+        "label": "Horizontal",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Sketch-VERTICAL",
+        "label": "Vertical",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Sketch-PERPENDICULAR",
+        "label": "Perpendicular",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Sketch-EQUAL",
+        "label": "Equal",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Sketch-MIDPOINT",
+        "label": "Midpoint",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Sketch-NORMAL",
+        "label": "Normal",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Sketch-PIERCE",
+        "label": "Pierce",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Sketch-MIRROR",
+        "label": "Symmetric",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Sketch-FIX",
+        "label": "Fix",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Sketch-EQUAL_CURVATURE",
+        "label": "Curvature",
+        "type": 2
+       }
+      ],
+      "type": 1
+     }
+    ],
+    "type": 0
+   },
+   {
+    "id": "Part Studio",
+    "label": "Part Studio",
+    "nodes": [
+     {
+      "id": "Action_Id_Part Studio",
+      "label": "Commands",
+      "nodes": [
+       {
+        "description": "",
+        "id": "Part Studio-newSketch",
+        "label": "Sketch",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-extrude",
+        "label": "Extrude",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-revolve",
+        "label": "Revolve",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-sweep",
+        "label": "Sweep",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-loft",
+        "label": "Loft",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-thicken",
+        "label": "Thicken",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-enclose",
+        "label": "Enclose",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-fillet",
+        "label": "Fillet",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-faceBlend",
+        "label": "Face blend",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-chamfer",
+        "label": "Chamfer",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-draft",
+        "label": "Draft",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-bodyDraft",
+        "label": "Body draft",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-rib",
+        "label": "Rib",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-shell",
+        "label": "Shell",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-hole",
+        "label": "Hole",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-externalThread",
+        "label": "External thread",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-linearPattern",
+        "label": "Linear pattern",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-circularPattern",
+        "label": "Circular pattern",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-curvePattern",
+        "label": "Curve pattern",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-mirror",
+        "label": "Mirror",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-booleanBodies",
+        "label": "Boolean",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-splitPart",
+        "label": "Split",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-transform",
+        "label": "Transform",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-wrap",
+        "label": "Wrap",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-decal",
+        "label": "Decal",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-deleteBodies",
+        "label": "Delete part",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-modifyFillet",
+        "label": "Modify fillet",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-deleteFace",
+        "label": "Delete face",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-moveFace",
+        "label": "Move face",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-replaceFace",
+        "label": "Replace face",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-cPlane",
+        "label": "Plane",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-offsetSurface",
+        "label": "Offset surface",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-boundarySurface",
+        "label": "Boundary surface",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-fill",
+        "label": "Fill",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-extendSurface",
+        "label": "Move boundary",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-ruledSurface",
+        "label": "Ruled surface",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-mutualTrim",
+        "label": "Mutual trim",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-constrainedSurface",
+        "label": "Constrained surface",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-helix",
+        "label": "Helix",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-fitSpline",
+        "label": "3D fit spline",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-projectCurves",
+        "label": "Projected curve",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-bridgingCurve",
+        "label": "Bridging curve",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-compositeCurve",
+        "label": "Composite curve",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-intersectionCurve",
+        "label": "Intersection curve",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-trimCurve",
+        "label": "Trim curve",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-isocline",
+        "label": "Isocline",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-offsetCurveOnFace",
+        "label": "Offset curve",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-isoparametricCurve",
+        "label": "Isoparametric curve",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-editCurve",
+        "label": "Edit curve",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-routingCurve",
+        "label": "Routing curve",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-mateConnector",
+        "label": "Mate connector",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-importDerived",
+        "label": "Derived",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-assignVariable",
+        "label": "Variable",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-queryVariable",
+        "label": "Query variable",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-compositePart",
+        "label": "Composite part",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-tag",
+        "label": "Tag",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-frame",
+        "label": "Frame",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-frameTrim",
+        "label": "Frame trim",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-gusset",
+        "label": "Gusset",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-endcap",
+        "label": "End cap",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-cutlist",
+        "label": "Cut list",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-sheetMetalStart",
+        "label": "Sheet metal model",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-sheetMetalFlange",
+        "label": "Flange",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-sheetMetalHem",
+        "label": "Hem",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-sheetMetalTab",
+        "label": "Tab",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-sheetMetalBend",
+        "label": "Bend",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-sheetMetalFormed",
+        "label": "Form",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-sheetMetalLoft",
+        "label": "Sheet metal loft",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-sheetMetalMakeJoint",
+        "label": "Make joint",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-sheetMetalCorner",
+        "label": "Corner",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-sheetMetalBendRelief",
+        "label": "Bend relief",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-sheetMetalCornerBreak",
+        "label": "Corner break",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-sheetMetalEnd",
+        "label": "Finish sheet metal model",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-cycloid",
+        "label": "Cycloidal Drive",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-SpurGear",
+        "label": "Spur gear",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-bottomFillet",
+        "label": "Chamfillet",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-opBooleanPlus",
+        "label": "Boolean plus",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-bananaForScale",
+        "label": "Banana for Scale",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-timingBeltPulley",
+        "label": "Timing Belt Pulley",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-pointPattern",
+        "label": "Point Pattern",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-Box",
+        "label": "Box",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-myFeature",
+        "label": "EZwire",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-makeChannel",
+        "label": "ElectricalChannel",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-ElectricalWire",
+        "label": "Electrical Cable",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-myFeature",
+        "label": "Hole Tag",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-myFeature",
+        "label": "Import ",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-myFeature",
+        "label": "Keep Middle",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-myFeature",
+        "label": "Loft Individual",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-myFeature",
+        "label": "Quick Mats",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-myFeature",
+        "label": "Rotate To",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-SpurGear",
+        "label": "Spur Gear +",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-StandardBearing",
+        "label": "Standard Bearing",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-beltFeature",
+        "label": "Belt",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-IntegerBelt",
+        "label": "C-C Belt",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-IntegerBelt",
+        "label": "C-C Distance",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-fillPattern",
+        "label": "Fill pattern",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-HeatSetInsert",
+        "label": "Heat Set Insert",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-heatSetInsert",
+        "label": "Heat Set Insert",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-lighteningGen",
+        "label": "Part Lighten+",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-lighten",
+        "label": "Lighten",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-Rename",
+        "label": "Rename Beams",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-framePlus",
+        "label": "Frame+",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-autolayout",
+        "label": "Auto Layout",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-compareFrameAttributes",
+        "label": "Compare Frame Attributes",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-groupCompositeFrames",
+        "label": "Group Composite Frames",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-compareFrameAttributes",
+        "label": "Get Frame Cap",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Part Studio-USER_FEATURES",
+        "label": "Add custom features",
+        "type": 2
+       }
+      ],
+      "type": 1
+     }
+    ],
+    "type": 0
+   },
+   {
+    "id": "Assembly",
+    "label": "Assembly",
+    "nodes": [
+     {
+      "id": "Action_Id_Assembly",
+      "label": "Commands",
+      "nodes": [
+       {
+        "description": "",
+        "id": "Assembly-updateAllExternalReferences",
+        "label": "Update all references to latest versions",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Assembly-insertPartOrAssembly",
+        "label": "Insert",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Assembly-mateConnector",
+        "label": "Mate connector",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "mate_FASTENED",
+        "label": "Fastened mate",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "mate_REVOLUTE",
+        "label": "Revolute mate",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "mate_SLIDER",
+        "label": "Slider mate",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "mate_PLANAR",
+        "label": "Planar mate",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "mate_CYLINDRICAL",
+        "label": "Cylindrical mate",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "mate_PIN_SLOT",
+        "label": "Pin slot mate",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "mate_BALL",
+        "label": "Ball mate",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "mate_PARALLEL",
+        "label": "Parallel mate",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "geometryMate_TANGENT",
+        "label": "Tangent mate",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "widthMate_WIDTH",
+        "label": "Width mate",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "mateGroup_undefined",
+        "label": "Group",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Assembly-TOGGLE_ASSEMBLY_SNAP_MODE",
+        "label": "Snap mode",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Assembly-TOGGLE_SHOW_MATES_ON_SELECTION_MODE",
+        "label": "Show mates mode",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Assembly-replicate",
+        "label": "Replicate",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Assembly-replaceAssemblyPart",
+        "label": "Replace instance",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Assembly-assemblyLinearPattern",
+        "label": "Assembly linear pattern",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Assembly-assemblyCircularPattern",
+        "label": "Assembly circular pattern",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Assembly-assemblyMirror",
+        "label": "Assembly mirror",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "mateRelation_GEAR",
+        "label": "Gear relation",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "mateRelation_RACK_AND_PINION",
+        "label": "Rack and pinion relation",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "mateRelation_SCREW",
+        "label": "Screw relation",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "mateRelation_LINEAR",
+        "label": "Linear relation",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Assembly-assemblyDisplayStates",
+        "label": "Display states",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "Assembly-createInContextPartStudio",
+        "label": "Create Part Studio in context",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "load_FORCE",
+        "label": "Force",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "load_MOMENT",
+        "label": "Moment",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "load_BEARING_LOAD",
+        "label": "Bearing",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "load_PRESSURE",
+        "label": "Pressure",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "load_ACCELERATION",
+        "label": "Acceleration",
+        "type": 2
+       },
+       {
+        "description": "",
+        "id": "load_ANGULAR_VELOCITY",
+        "label": "Angular velocity",
+        "type": 2
+       }
+      ],
+      "type": 1
+     }
+    ],
+    "type": 0
+   },
+   {
+    "id": "Default",
+    "label": "Default",
+    "nodes": [],
+    "type": 0
+   }
+  ]
+ }
+}

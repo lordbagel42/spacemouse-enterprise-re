@@ -657,15 +657,44 @@ and takes focus, so close Onshape tabs before using it if you want to see motion
 
 ## 7. Open questions
 
-1. **Motion was never captured on the wire.** §3.4's `view.affine` path is from source, not
-   observation. Confirm the matrix convention and update rate against a real session.
-2. **What decides `rowMajorOrder`?** Onshape passes the flag; whether the driver transposes
-   or the client does was not established.
-3. **Index 3 of the tunnelled call is always `""`.** In a resource-addressed design it
-   ought to carry the target URI. Possibly vestigial.
-4. **Why does 8181 stop listening?** It was bound at first and later was not, with 8182
-   still serving. Timeout, client-count, or something else.
+Questions 1–3 were **answered on 2026-08-17** by running
+[`crates/nlserver`](crates/nlserver/README.md) — this repository's reimplementation of the
+server described in §5 — against a real `cad.onshape.com` Assembly tab in an unmodified
+Chrome on Arch Linux, and reading the frame log. The capture is in
+[`harvest/onshape-capture/`](harvest/onshape-capture/).
+
+1. ~~**Motion was never captured on the wire.**~~ **Answered.** Motion works, and the
+   convention in §3.4 is correct as written: `view.affine` is a 16-element array, column-major
+   when `rowMajorOrder` is false, and Onshape accepts it as the camera-to-world affine.
+   1278 `view.affine` updates drove the camera in one session with no rejections. Onshape
+   imposes no rate limit that was reachable — updates were sent as fast as the device
+   produced samples, bracketed by `motion` true/false and a `transaction` pair.
+2. ~~**What decides `rowMajorOrder`?**~~ **Answered.** The client passes
+   `{"rowMajorOrder": false}` at controller creation and expects the *server* to honour it.
+   Nothing transposes on Onshape's side; sending column-major to a controller created with
+   `false` is correct.
+3. ~~**Index 3 of the tunnelled call is always `""`.**~~ **Confirmed vestigial.** Every
+   tunnelled call in a live session carried `""` there, and Onshape's client never read it.
+   It must still be emitted — the client indexes positionally.
+4. **Why does 8181 stop listening?** Still open. Not reproduced against our own server,
+   which keeps both ports bound for the life of the process.
 5. **The two `SyncID`s** — filename vs `<AppInfo>` — are different counters and neither's
-   role is established.
-6. **Multiple viewports.** The model allows several `3dcontroller`s per connexion; Onshape
-   appears to use one. Behaviour with more was not tested.
+   role is established. Windows-only; not visible on the wire.
+6. **Multiple viewports.** Still open. Onshape created exactly one `3dcontroller` per tab
+   in the observed session. Two tabs produce two independent *connexions*, each with one
+   controller — which is why `smnld` arbitrates focus across connections, not just within
+   one.
+
+### Answered separately: how the command catalogue reaches the driver
+
+§4.1 documents the catalogue as `Cfg\Ext\*.xml` files, because on Windows that is where it
+was visible. Those files are 3DxService's rendering of it. **On the wire it is an ordinary
+`3dx_rpc:update` on the controller**, carrying `commands.tree` (nested `{id, label, nodes}`)
+and, in separate batches, `images` (`{id, index, type, data}` where `data` is base64 **SVG**).
+`images[].id` joins to a `commands.tree` node `id`. `commands.activeSet` carries the mode and
+is pushed on its own when the mode changes. Full detail and a capture:
+[`harvest/onshape-capture/README.md`](harvest/onshape-capture/README.md).
+
+This is what a Linux implementation needs in order to put Onshape's own button labels and
+icons on the SpaceMouse Enterprise's LCD, and it is not derivable from an installed copy of
+3DxWare — only from a live session.

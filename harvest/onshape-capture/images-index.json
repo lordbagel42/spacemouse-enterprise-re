@@ -1,0 +1,1482 @@
+{
+ "extrude": {
+  "id": "extrude",
+  "index": 0,
+  "type": 3
+ },
+ "revolve": {
+  "id": "revolve",
+  "index": 0,
+  "type": 3
+ },
+ "LINESEGMENT": {
+  "id": "LINESEGMENT",
+  "index": 0,
+  "type": 3
+ },
+ "MIDPOINTLINE": {
+  "id": "MIDPOINTLINE",
+  "index": 0,
+  "type": 3
+ },
+ "RECTANGLE_TWO_CORNERS": {
+  "id": "RECTANGLE_TWO_CORNERS",
+  "index": 0,
+  "type": 3
+ },
+ "RECTANGLE_CENTER": {
+  "id": "RECTANGLE_CENTER",
+  "index": 0,
+  "type": 3
+ },
+ "RECTANGLE_ALIGNED": {
+  "id": "RECTANGLE_ALIGNED",
+  "index": 0,
+  "type": 3
+ },
+ "CIRCLE_CENTER_RADIUS": {
+  "id": "CIRCLE_CENTER_RADIUS",
+  "index": 0,
+  "type": 3
+ },
+ "CIRCLE_PERIMETER": {
+  "id": "CIRCLE_PERIMETER",
+  "index": 0,
+  "type": 3
+ },
+ "ELLIPSE": {
+  "id": "ELLIPSE",
+  "index": 0,
+  "type": 3
+ },
+ "ARC_START_END_RADIUS": {
+  "id": "ARC_START_END_RADIUS",
+  "index": 0,
+  "type": 3
+ },
+ "ARC_TANGENT": {
+  "id": "ARC_TANGENT",
+  "index": 0,
+  "type": 3
+ },
+ "CENTER_ARC": {
+  "id": "CENTER_ARC",
+  "index": 0,
+  "type": 3
+ },
+ "ELLIPTICAL_ARC": {
+  "id": "ELLIPTICAL_ARC",
+  "index": 0,
+  "type": 3
+ },
+ "CONIC": {
+  "id": "CONIC",
+  "index": 0,
+  "type": 3
+ },
+ "INSCRIBED_POLYGON": {
+  "id": "INSCRIBED_POLYGON",
+  "index": 0,
+  "type": 3
+ },
+ "CIRCUMSCRIBED_POLYGON": {
+  "id": "CIRCUMSCRIBED_POLYGON",
+  "index": 0,
+  "type": 3
+ },
+ "SPLINE": {
+  "id": "SPLINE",
+  "index": 0,
+  "type": 3
+ },
+ "BEZIER": {
+  "id": "BEZIER",
+  "index": 0,
+  "type": 3
+ },
+ "ADD_SPLINE_POINT": {
+  "id": "ADD_SPLINE_POINT",
+  "index": 0,
+  "type": 3
+ },
+ "POINT": {
+  "id": "POINT",
+  "index": 0,
+  "type": 3
+ },
+ "TEXT_RECTANGLE_TWO_CORNERS": {
+  "id": "TEXT_RECTANGLE_TWO_CORNERS",
+  "index": 0,
+  "type": 3
+ },
+ "USE": {
+  "id": "USE",
+  "index": 0,
+  "type": 3
+ },
+ "INTERSECTION": {
+  "id": "INTERSECTION",
+  "index": 0,
+  "type": 3
+ },
+ "TOGGLE_CONSTRUCTION": {
+  "id": "TOGGLE_CONSTRUCTION",
+  "index": 0,
+  "type": 3
+ },
+ "FILLET": {
+  "id": "FILLET",
+  "index": 0,
+  "type": 3
+ },
+ "CHAMFER": {
+  "id": "CHAMFER",
+  "index": 0,
+  "type": 3
+ },
+ "TRIM": {
+  "id": "TRIM",
+  "index": 0,
+  "type": 3
+ },
+ "EXTEND": {
+  "id": "EXTEND",
+  "index": 0,
+  "type": 3
+ },
+ "SPLIT": {
+  "id": "SPLIT",
+  "index": 0,
+  "type": 3
+ },
+ "OFFSET": {
+  "id": "OFFSET",
+  "index": 0,
+  "type": 3
+ },
+ "SLOT": {
+  "id": "SLOT",
+  "index": 0,
+  "type": 3
+ },
+ "SKETCHMIRROR": {
+  "id": "SKETCHMIRROR",
+  "index": 0,
+  "type": 3
+ },
+ "SKETCHLPATTERN": {
+  "id": "SKETCHLPATTERN",
+  "index": 0,
+  "type": 3
+ },
+ "SKETCHCPATTERN": {
+  "id": "SKETCHCPATTERN",
+  "index": 0,
+  "type": 3
+ },
+ "TRANSFORM": {
+  "id": "TRANSFORM",
+  "index": 0,
+  "type": 3
+ },
+ "INSERT_DXFDWG": {
+  "id": "INSERT_DXFDWG",
+  "index": 0,
+  "type": 3
+ },
+ "IMAGE_RECTANGLE_TWO_CORNERS": {
+  "id": "IMAGE_RECTANGLE_TWO_CORNERS",
+  "index": 0,
+  "type": 3
+ },
+ "DIMENSION": {
+  "id": "DIMENSION",
+  "index": 0,
+  "type": 3
+ },
+ "COINCIDENT": {
+  "id": "COINCIDENT",
+  "index": 0,
+  "type": 3
+ },
+ "CONCENTRIC": {
+  "id": "CONCENTRIC",
+  "index": 0,
+  "type": 3
+ },
+ "PARALLEL": {
+  "id": "PARALLEL",
+  "index": 0,
+  "type": 3
+ },
+ "TANGENT": {
+  "id": "TANGENT",
+  "index": 0,
+  "type": 3
+ },
+ "HORIZONTAL": {
+  "id": "HORIZONTAL",
+  "index": 0,
+  "type": 3
+ },
+ "VERTICAL": {
+  "id": "VERTICAL",
+  "index": 0,
+  "type": 3
+ },
+ "PERPENDICULAR": {
+  "id": "PERPENDICULAR",
+  "index": 0,
+  "type": 3
+ },
+ "EQUAL": {
+  "id": "EQUAL",
+  "index": 0,
+  "type": 3
+ },
+ "MIDPOINT": {
+  "id": "MIDPOINT",
+  "index": 0,
+  "type": 3
+ },
+ "NORMAL": {
+  "id": "NORMAL",
+  "index": 0,
+  "type": 3
+ },
+ "PIERCE": {
+  "id": "PIERCE",
+  "index": 0,
+  "type": 3
+ },
+ "MIRROR": {
+  "id": "MIRROR",
+  "index": 0,
+  "type": 3
+ },
+ "FIX": {
+  "id": "FIX",
+  "index": 0,
+  "type": 3
+ },
+ "EQUAL_CURVATURE": {
+  "id": "EQUAL_CURVATURE",
+  "index": 0,
+  "type": 3
+ },
+ "newSketch": {
+  "id": "newSketch",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-extrude": {
+  "id": "Part Studio-extrude",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-revolve": {
+  "id": "Part Studio-revolve",
+  "index": 0,
+  "type": 3
+ },
+ "sweep": {
+  "id": "sweep",
+  "index": 0,
+  "type": 3
+ },
+ "loft": {
+  "id": "loft",
+  "index": 0,
+  "type": 3
+ },
+ "thicken": {
+  "id": "thicken",
+  "index": 0,
+  "type": 3
+ },
+ "enclose": {
+  "id": "enclose",
+  "index": 0,
+  "type": 3
+ },
+ "fillet": {
+  "id": "fillet",
+  "index": 0,
+  "type": 3
+ },
+ "faceBlend": {
+  "id": "faceBlend",
+  "index": 0,
+  "type": 3
+ },
+ "chamfer": {
+  "id": "chamfer",
+  "index": 0,
+  "type": 3
+ },
+ "draft": {
+  "id": "draft",
+  "index": 0,
+  "type": 3
+ },
+ "bodyDraft": {
+  "id": "bodyDraft",
+  "index": 0,
+  "type": 3
+ },
+ "rib": {
+  "id": "rib",
+  "index": 0,
+  "type": 3
+ },
+ "shell": {
+  "id": "shell",
+  "index": 0,
+  "type": 3
+ },
+ "hole": {
+  "id": "hole",
+  "index": 0,
+  "type": 3
+ },
+ "externalThread": {
+  "id": "externalThread",
+  "index": 0,
+  "type": 3
+ },
+ "linearPattern": {
+  "id": "linearPattern",
+  "index": 0,
+  "type": 3
+ },
+ "circularPattern": {
+  "id": "circularPattern",
+  "index": 0,
+  "type": 3
+ },
+ "curvePattern": {
+  "id": "curvePattern",
+  "index": 0,
+  "type": 3
+ },
+ "mirror": {
+  "id": "mirror",
+  "index": 0,
+  "type": 3
+ },
+ "booleanBodies": {
+  "id": "booleanBodies",
+  "index": 0,
+  "type": 3
+ },
+ "splitPart": {
+  "id": "splitPart",
+  "index": 0,
+  "type": 3
+ },
+ "transform": {
+  "id": "transform",
+  "index": 0,
+  "type": 3
+ },
+ "wrap": {
+  "id": "wrap",
+  "index": 0,
+  "type": 3
+ },
+ "decal": {
+  "id": "decal",
+  "index": 0,
+  "type": 3
+ },
+ "deleteBodies": {
+  "id": "deleteBodies",
+  "index": 0,
+  "type": 3
+ },
+ "modifyFillet": {
+  "id": "modifyFillet",
+  "index": 0,
+  "type": 3
+ },
+ "deleteFace": {
+  "id": "deleteFace",
+  "index": 0,
+  "type": 3
+ },
+ "moveFace": {
+  "id": "moveFace",
+  "index": 0,
+  "type": 3
+ },
+ "replaceFace": {
+  "id": "replaceFace",
+  "index": 0,
+  "type": 3
+ },
+ "cPlane": {
+  "id": "cPlane",
+  "index": 0,
+  "type": 3
+ },
+ "offsetSurface": {
+  "id": "offsetSurface",
+  "index": 0,
+  "type": 3
+ },
+ "boundarySurface": {
+  "id": "boundarySurface",
+  "index": 0,
+  "type": 3
+ },
+ "fill": {
+  "id": "fill",
+  "index": 0,
+  "type": 3
+ },
+ "extendSurface": {
+  "id": "extendSurface",
+  "index": 0,
+  "type": 3
+ },
+ "ruledSurface": {
+  "id": "ruledSurface",
+  "index": 0,
+  "type": 3
+ },
+ "mutualTrim": {
+  "id": "mutualTrim",
+  "index": 0,
+  "type": 3
+ },
+ "constrainedSurface": {
+  "id": "constrainedSurface",
+  "index": 0,
+  "type": 3
+ },
+ "helix": {
+  "id": "helix",
+  "index": 0,
+  "type": 3
+ },
+ "fitSpline": {
+  "id": "fitSpline",
+  "index": 0,
+  "type": 3
+ },
+ "projectCurves": {
+  "id": "projectCurves",
+  "index": 0,
+  "type": 3
+ },
+ "bridgingCurve": {
+  "id": "bridgingCurve",
+  "index": 0,
+  "type": 3
+ },
+ "compositeCurve": {
+  "id": "compositeCurve",
+  "index": 0,
+  "type": 3
+ },
+ "intersectionCurve": {
+  "id": "intersectionCurve",
+  "index": 0,
+  "type": 3
+ },
+ "trimCurve": {
+  "id": "trimCurve",
+  "index": 0,
+  "type": 3
+ },
+ "isocline": {
+  "id": "isocline",
+  "index": 0,
+  "type": 3
+ },
+ "offsetCurveOnFace": {
+  "id": "offsetCurveOnFace",
+  "index": 0,
+  "type": 3
+ },
+ "isoparametricCurve": {
+  "id": "isoparametricCurve",
+  "index": 0,
+  "type": 3
+ },
+ "editCurve": {
+  "id": "editCurve",
+  "index": 0,
+  "type": 3
+ },
+ "routingCurve": {
+  "id": "routingCurve",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-mateConnector": {
+  "id": "Part Studio-mateConnector",
+  "index": 0,
+  "type": 3
+ },
+ "importDerived": {
+  "id": "importDerived",
+  "index": 0,
+  "type": 3
+ },
+ "assignVariable": {
+  "id": "assignVariable",
+  "index": 0,
+  "type": 3
+ },
+ "queryVariable": {
+  "id": "queryVariable",
+  "index": 0,
+  "type": 3
+ },
+ "compositePart": {
+  "id": "compositePart",
+  "index": 0,
+  "type": 3
+ },
+ "tag": {
+  "id": "tag",
+  "index": 0,
+  "type": 3
+ },
+ "frame": {
+  "id": "frame",
+  "index": 0,
+  "type": 3
+ },
+ "frameTrim": {
+  "id": "frameTrim",
+  "index": 0,
+  "type": 3
+ },
+ "gusset": {
+  "id": "gusset",
+  "index": 0,
+  "type": 3
+ },
+ "endcap": {
+  "id": "endcap",
+  "index": 0,
+  "type": 3
+ },
+ "cutlist": {
+  "id": "cutlist",
+  "index": 0,
+  "type": 3
+ },
+ "sheetMetalStart": {
+  "id": "sheetMetalStart",
+  "index": 0,
+  "type": 3
+ },
+ "sheetMetalFlange": {
+  "id": "sheetMetalFlange",
+  "index": 0,
+  "type": 3
+ },
+ "sheetMetalHem": {
+  "id": "sheetMetalHem",
+  "index": 0,
+  "type": 3
+ },
+ "sheetMetalTab": {
+  "id": "sheetMetalTab",
+  "index": 0,
+  "type": 3
+ },
+ "sheetMetalBend": {
+  "id": "sheetMetalBend",
+  "index": 0,
+  "type": 3
+ },
+ "sheetMetalFormed": {
+  "id": "sheetMetalFormed",
+  "index": 0,
+  "type": 3
+ },
+ "sheetMetalLoft": {
+  "id": "sheetMetalLoft",
+  "index": 0,
+  "type": 3
+ },
+ "sheetMetalMakeJoint": {
+  "id": "sheetMetalMakeJoint",
+  "index": 0,
+  "type": 3
+ },
+ "sheetMetalCorner": {
+  "id": "sheetMetalCorner",
+  "index": 0,
+  "type": 3
+ },
+ "sheetMetalBendRelief": {
+  "id": "sheetMetalBendRelief",
+  "index": 0,
+  "type": 3
+ },
+ "sheetMetalCornerBreak": {
+  "id": "sheetMetalCornerBreak",
+  "index": 0,
+  "type": 3
+ },
+ "sheetMetalEnd": {
+  "id": "sheetMetalEnd",
+  "index": 0,
+  "type": 3
+ },
+ "USER_FEATURES": {
+  "id": "USER_FEATURES",
+  "index": 0,
+  "type": 3
+ },
+ "updateAllExternalReferences": {
+  "id": "updateAllExternalReferences",
+  "index": 0,
+  "type": 3
+ },
+ "insertPartOrAssembly": {
+  "id": "insertPartOrAssembly",
+  "index": 0,
+  "type": 3
+ },
+ "mateConnector": {
+  "id": "mateConnector",
+  "index": 0,
+  "type": 3
+ },
+ "mate_FASTENED": {
+  "id": "mate_FASTENED",
+  "index": 0,
+  "type": 3
+ },
+ "mate_REVOLUTE": {
+  "id": "mate_REVOLUTE",
+  "index": 0,
+  "type": 3
+ },
+ "mate_SLIDER": {
+  "id": "mate_SLIDER",
+  "index": 0,
+  "type": 3
+ },
+ "mate_PLANAR": {
+  "id": "mate_PLANAR",
+  "index": 0,
+  "type": 3
+ },
+ "mate_CYLINDRICAL": {
+  "id": "mate_CYLINDRICAL",
+  "index": 0,
+  "type": 3
+ },
+ "mate_PIN_SLOT": {
+  "id": "mate_PIN_SLOT",
+  "index": 0,
+  "type": 3
+ },
+ "mate_BALL": {
+  "id": "mate_BALL",
+  "index": 0,
+  "type": 3
+ },
+ "mate_PARALLEL": {
+  "id": "mate_PARALLEL",
+  "index": 0,
+  "type": 3
+ },
+ "geometryMate_TANGENT": {
+  "id": "geometryMate_TANGENT",
+  "index": 0,
+  "type": 3
+ },
+ "widthMate_WIDTH": {
+  "id": "widthMate_WIDTH",
+  "index": 0,
+  "type": 3
+ },
+ "mateGroup_undefined": {
+  "id": "mateGroup_undefined",
+  "index": 0,
+  "type": 3
+ },
+ "TOGGLE_ASSEMBLY_SNAP_MODE": {
+  "id": "TOGGLE_ASSEMBLY_SNAP_MODE",
+  "index": 0,
+  "type": 3
+ },
+ "TOGGLE_SHOW_MATES_ON_SELECTION_MODE": {
+  "id": "TOGGLE_SHOW_MATES_ON_SELECTION_MODE",
+  "index": 0,
+  "type": 3
+ },
+ "replicate": {
+  "id": "replicate",
+  "index": 0,
+  "type": 3
+ },
+ "replaceAssemblyPart": {
+  "id": "replaceAssemblyPart",
+  "index": 0,
+  "type": 3
+ },
+ "assemblyLinearPattern": {
+  "id": "assemblyLinearPattern",
+  "index": 0,
+  "type": 3
+ },
+ "assemblyCircularPattern": {
+  "id": "assemblyCircularPattern",
+  "index": 0,
+  "type": 3
+ },
+ "assemblyMirror": {
+  "id": "assemblyMirror",
+  "index": 0,
+  "type": 3
+ },
+ "mateRelation_GEAR": {
+  "id": "mateRelation_GEAR",
+  "index": 0,
+  "type": 3
+ },
+ "mateRelation_RACK_AND_PINION": {
+  "id": "mateRelation_RACK_AND_PINION",
+  "index": 0,
+  "type": 3
+ },
+ "mateRelation_SCREW": {
+  "id": "mateRelation_SCREW",
+  "index": 0,
+  "type": 3
+ },
+ "mateRelation_LINEAR": {
+  "id": "mateRelation_LINEAR",
+  "index": 0,
+  "type": 3
+ },
+ "assemblyDisplayStates": {
+  "id": "assemblyDisplayStates",
+  "index": 0,
+  "type": 3
+ },
+ "createInContextPartStudio": {
+  "id": "createInContextPartStudio",
+  "index": 0,
+  "type": 3
+ },
+ "load_FORCE": {
+  "id": "load_FORCE",
+  "index": 0,
+  "type": 3
+ },
+ "load_MOMENT": {
+  "id": "load_MOMENT",
+  "index": 0,
+  "type": 3
+ },
+ "load_BEARING_LOAD": {
+  "id": "load_BEARING_LOAD",
+  "index": 0,
+  "type": 3
+ },
+ "load_PRESSURE": {
+  "id": "load_PRESSURE",
+  "index": 0,
+  "type": 3
+ },
+ "load_ACCELERATION": {
+  "id": "load_ACCELERATION",
+  "index": 0,
+  "type": 3
+ },
+ "load_ANGULAR_VELOCITY": {
+  "id": "load_ANGULAR_VELOCITY",
+  "index": 0,
+  "type": 3
+ },
+ "Sketch-extrude": {
+  "id": "Sketch-extrude",
+  "index": 0,
+  "type": 3
+ },
+ "Sketch-revolve": {
+  "id": "Sketch-revolve",
+  "index": 0,
+  "type": 3
+ },
+ "Sketch-LINESEGMENT": {
+  "id": "Sketch-LINESEGMENT",
+  "index": 0,
+  "type": 3
+ },
+ "Sketch-MIDPOINTLINE": {
+  "id": "Sketch-MIDPOINTLINE",
+  "index": 0,
+  "type": 3
+ },
+ "Sketch-RECTANGLE_TWO_CORNERS": {
+  "id": "Sketch-RECTANGLE_TWO_CORNERS",
+  "index": 0,
+  "type": 3
+ },
+ "Sketch-RECTANGLE_CENTER": {
+  "id": "Sketch-RECTANGLE_CENTER",
+  "index": 0,
+  "type": 3
+ },
+ "Sketch-RECTANGLE_ALIGNED": {
+  "id": "Sketch-RECTANGLE_ALIGNED",
+  "index": 0,
+  "type": 3
+ },
+ "Sketch-CIRCLE_CENTER_RADIUS": {
+  "id": "Sketch-CIRCLE_CENTER_RADIUS",
+  "index": 0,
+  "type": 3
+ },
+ "Sketch-CIRCLE_PERIMETER": {
+  "id": "Sketch-CIRCLE_PERIMETER",
+  "index": 0,
+  "type": 3
+ },
+ "Sketch-ELLIPSE": {
+  "id": "Sketch-ELLIPSE",
+  "index": 0,
+  "type": 3
+ },
+ "Sketch-ARC_START_END_RADIUS": {
+  "id": "Sketch-ARC_START_END_RADIUS",
+  "index": 0,
+  "type": 3
+ },
+ "Sketch-ARC_TANGENT": {
+  "id": "Sketch-ARC_TANGENT",
+  "index": 0,
+  "type": 3
+ },
+ "Sketch-CENTER_ARC": {
+  "id": "Sketch-CENTER_ARC",
+  "index": 0,
+  "type": 3
+ },
+ "Sketch-ELLIPTICAL_ARC": {
+  "id": "Sketch-ELLIPTICAL_ARC",
+  "index": 0,
+  "type": 3
+ },
+ "Sketch-CONIC": {
+  "id": "Sketch-CONIC",
+  "index": 0,
+  "type": 3
+ },
+ "Sketch-INSCRIBED_POLYGON": {
+  "id": "Sketch-INSCRIBED_POLYGON",
+  "index": 0,
+  "type": 3
+ },
+ "Sketch-CIRCUMSCRIBED_POLYGON": {
+  "id": "Sketch-CIRCUMSCRIBED_POLYGON",
+  "index": 0,
+  "type": 3
+ },
+ "Sketch-SPLINE": {
+  "id": "Sketch-SPLINE",
+  "index": 0,
+  "type": 3
+ },
+ "Sketch-BEZIER": {
+  "id": "Sketch-BEZIER",
+  "index": 0,
+  "type": 3
+ },
+ "Sketch-ADD_SPLINE_POINT": {
+  "id": "Sketch-ADD_SPLINE_POINT",
+  "index": 0,
+  "type": 3
+ },
+ "Sketch-POINT": {
+  "id": "Sketch-POINT",
+  "index": 0,
+  "type": 3
+ },
+ "Sketch-TEXT_RECTANGLE_TWO_CORNERS": {
+  "id": "Sketch-TEXT_RECTANGLE_TWO_CORNERS",
+  "index": 0,
+  "type": 3
+ },
+ "Sketch-USE": {
+  "id": "Sketch-USE",
+  "index": 0,
+  "type": 3
+ },
+ "Sketch-INTERSECTION": {
+  "id": "Sketch-INTERSECTION",
+  "index": 0,
+  "type": 3
+ },
+ "Sketch-TOGGLE_CONSTRUCTION": {
+  "id": "Sketch-TOGGLE_CONSTRUCTION",
+  "index": 0,
+  "type": 3
+ },
+ "Sketch-FILLET": {
+  "id": "Sketch-FILLET",
+  "index": 0,
+  "type": 3
+ },
+ "Sketch-CHAMFER": {
+  "id": "Sketch-CHAMFER",
+  "index": 0,
+  "type": 3
+ },
+ "Sketch-TRIM": {
+  "id": "Sketch-TRIM",
+  "index": 0,
+  "type": 3
+ },
+ "Sketch-EXTEND": {
+  "id": "Sketch-EXTEND",
+  "index": 0,
+  "type": 3
+ },
+ "Sketch-SPLIT": {
+  "id": "Sketch-SPLIT",
+  "index": 0,
+  "type": 3
+ },
+ "Sketch-OFFSET": {
+  "id": "Sketch-OFFSET",
+  "index": 0,
+  "type": 3
+ },
+ "Sketch-SLOT": {
+  "id": "Sketch-SLOT",
+  "index": 0,
+  "type": 3
+ },
+ "Sketch-SKETCHMIRROR": {
+  "id": "Sketch-SKETCHMIRROR",
+  "index": 0,
+  "type": 3
+ },
+ "Sketch-SKETCHLPATTERN": {
+  "id": "Sketch-SKETCHLPATTERN",
+  "index": 0,
+  "type": 3
+ },
+ "Sketch-SKETCHCPATTERN": {
+  "id": "Sketch-SKETCHCPATTERN",
+  "index": 0,
+  "type": 3
+ },
+ "Sketch-TRANSFORM": {
+  "id": "Sketch-TRANSFORM",
+  "index": 0,
+  "type": 3
+ },
+ "Sketch-INSERT_DXFDWG": {
+  "id": "Sketch-INSERT_DXFDWG",
+  "index": 0,
+  "type": 3
+ },
+ "Sketch-IMAGE_RECTANGLE_TWO_CORNERS": {
+  "id": "Sketch-IMAGE_RECTANGLE_TWO_CORNERS",
+  "index": 0,
+  "type": 3
+ },
+ "Sketch-DIMENSION": {
+  "id": "Sketch-DIMENSION",
+  "index": 0,
+  "type": 3
+ },
+ "Sketch-COINCIDENT": {
+  "id": "Sketch-COINCIDENT",
+  "index": 0,
+  "type": 3
+ },
+ "Sketch-CONCENTRIC": {
+  "id": "Sketch-CONCENTRIC",
+  "index": 0,
+  "type": 3
+ },
+ "Sketch-PARALLEL": {
+  "id": "Sketch-PARALLEL",
+  "index": 0,
+  "type": 3
+ },
+ "Sketch-TANGENT": {
+  "id": "Sketch-TANGENT",
+  "index": 0,
+  "type": 3
+ },
+ "Sketch-HORIZONTAL": {
+  "id": "Sketch-HORIZONTAL",
+  "index": 0,
+  "type": 3
+ },
+ "Sketch-VERTICAL": {
+  "id": "Sketch-VERTICAL",
+  "index": 0,
+  "type": 3
+ },
+ "Sketch-PERPENDICULAR": {
+  "id": "Sketch-PERPENDICULAR",
+  "index": 0,
+  "type": 3
+ },
+ "Sketch-EQUAL": {
+  "id": "Sketch-EQUAL",
+  "index": 0,
+  "type": 3
+ },
+ "Sketch-MIDPOINT": {
+  "id": "Sketch-MIDPOINT",
+  "index": 0,
+  "type": 3
+ },
+ "Sketch-NORMAL": {
+  "id": "Sketch-NORMAL",
+  "index": 0,
+  "type": 3
+ },
+ "Sketch-PIERCE": {
+  "id": "Sketch-PIERCE",
+  "index": 0,
+  "type": 3
+ },
+ "Sketch-MIRROR": {
+  "id": "Sketch-MIRROR",
+  "index": 0,
+  "type": 3
+ },
+ "Sketch-FIX": {
+  "id": "Sketch-FIX",
+  "index": 0,
+  "type": 3
+ },
+ "Sketch-EQUAL_CURVATURE": {
+  "id": "Sketch-EQUAL_CURVATURE",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-newSketch": {
+  "id": "Part Studio-newSketch",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-sweep": {
+  "id": "Part Studio-sweep",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-loft": {
+  "id": "Part Studio-loft",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-thicken": {
+  "id": "Part Studio-thicken",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-enclose": {
+  "id": "Part Studio-enclose",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-fillet": {
+  "id": "Part Studio-fillet",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-faceBlend": {
+  "id": "Part Studio-faceBlend",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-chamfer": {
+  "id": "Part Studio-chamfer",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-draft": {
+  "id": "Part Studio-draft",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-bodyDraft": {
+  "id": "Part Studio-bodyDraft",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-rib": {
+  "id": "Part Studio-rib",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-shell": {
+  "id": "Part Studio-shell",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-hole": {
+  "id": "Part Studio-hole",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-externalThread": {
+  "id": "Part Studio-externalThread",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-linearPattern": {
+  "id": "Part Studio-linearPattern",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-circularPattern": {
+  "id": "Part Studio-circularPattern",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-curvePattern": {
+  "id": "Part Studio-curvePattern",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-mirror": {
+  "id": "Part Studio-mirror",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-booleanBodies": {
+  "id": "Part Studio-booleanBodies",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-splitPart": {
+  "id": "Part Studio-splitPart",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-transform": {
+  "id": "Part Studio-transform",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-wrap": {
+  "id": "Part Studio-wrap",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-decal": {
+  "id": "Part Studio-decal",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-deleteBodies": {
+  "id": "Part Studio-deleteBodies",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-modifyFillet": {
+  "id": "Part Studio-modifyFillet",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-deleteFace": {
+  "id": "Part Studio-deleteFace",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-moveFace": {
+  "id": "Part Studio-moveFace",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-replaceFace": {
+  "id": "Part Studio-replaceFace",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-cPlane": {
+  "id": "Part Studio-cPlane",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-offsetSurface": {
+  "id": "Part Studio-offsetSurface",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-boundarySurface": {
+  "id": "Part Studio-boundarySurface",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-fill": {
+  "id": "Part Studio-fill",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-extendSurface": {
+  "id": "Part Studio-extendSurface",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-ruledSurface": {
+  "id": "Part Studio-ruledSurface",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-mutualTrim": {
+  "id": "Part Studio-mutualTrim",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-constrainedSurface": {
+  "id": "Part Studio-constrainedSurface",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-helix": {
+  "id": "Part Studio-helix",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-fitSpline": {
+  "id": "Part Studio-fitSpline",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-projectCurves": {
+  "id": "Part Studio-projectCurves",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-bridgingCurve": {
+  "id": "Part Studio-bridgingCurve",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-compositeCurve": {
+  "id": "Part Studio-compositeCurve",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-intersectionCurve": {
+  "id": "Part Studio-intersectionCurve",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-trimCurve": {
+  "id": "Part Studio-trimCurve",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-isocline": {
+  "id": "Part Studio-isocline",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-offsetCurveOnFace": {
+  "id": "Part Studio-offsetCurveOnFace",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-isoparametricCurve": {
+  "id": "Part Studio-isoparametricCurve",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-editCurve": {
+  "id": "Part Studio-editCurve",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-routingCurve": {
+  "id": "Part Studio-routingCurve",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-importDerived": {
+  "id": "Part Studio-importDerived",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-assignVariable": {
+  "id": "Part Studio-assignVariable",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-queryVariable": {
+  "id": "Part Studio-queryVariable",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-compositePart": {
+  "id": "Part Studio-compositePart",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-tag": {
+  "id": "Part Studio-tag",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-frame": {
+  "id": "Part Studio-frame",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-frameTrim": {
+  "id": "Part Studio-frameTrim",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-gusset": {
+  "id": "Part Studio-gusset",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-endcap": {
+  "id": "Part Studio-endcap",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-cutlist": {
+  "id": "Part Studio-cutlist",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-sheetMetalStart": {
+  "id": "Part Studio-sheetMetalStart",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-sheetMetalFlange": {
+  "id": "Part Studio-sheetMetalFlange",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-sheetMetalHem": {
+  "id": "Part Studio-sheetMetalHem",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-sheetMetalTab": {
+  "id": "Part Studio-sheetMetalTab",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-sheetMetalBend": {
+  "id": "Part Studio-sheetMetalBend",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-sheetMetalFormed": {
+  "id": "Part Studio-sheetMetalFormed",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-sheetMetalLoft": {
+  "id": "Part Studio-sheetMetalLoft",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-sheetMetalMakeJoint": {
+  "id": "Part Studio-sheetMetalMakeJoint",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-sheetMetalCorner": {
+  "id": "Part Studio-sheetMetalCorner",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-sheetMetalBendRelief": {
+  "id": "Part Studio-sheetMetalBendRelief",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-sheetMetalCornerBreak": {
+  "id": "Part Studio-sheetMetalCornerBreak",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-sheetMetalEnd": {
+  "id": "Part Studio-sheetMetalEnd",
+  "index": 0,
+  "type": 3
+ },
+ "Part Studio-USER_FEATURES": {
+  "id": "Part Studio-USER_FEATURES",
+  "index": 0,
+  "type": 3
+ },
+ "Assembly-updateAllExternalReferences": {
+  "id": "Assembly-updateAllExternalReferences",
+  "index": 0,
+  "type": 3
+ },
+ "Assembly-insertPartOrAssembly": {
+  "id": "Assembly-insertPartOrAssembly",
+  "index": 0,
+  "type": 3
+ },
+ "Assembly-mateConnector": {
+  "id": "Assembly-mateConnector",
+  "index": 0,
+  "type": 3
+ },
+ "Assembly-TOGGLE_ASSEMBLY_SNAP_MODE": {
+  "id": "Assembly-TOGGLE_ASSEMBLY_SNAP_MODE",
+  "index": 0,
+  "type": 3
+ },
+ "Assembly-TOGGLE_SHOW_MATES_ON_SELECTION_MODE": {
+  "id": "Assembly-TOGGLE_SHOW_MATES_ON_SELECTION_MODE",
+  "index": 0,
+  "type": 3
+ },
+ "Assembly-replicate": {
+  "id": "Assembly-replicate",
+  "index": 0,
+  "type": 3
+ },
+ "Assembly-replaceAssemblyPart": {
+  "id": "Assembly-replaceAssemblyPart",
+  "index": 0,
+  "type": 3
+ },
+ "Assembly-assemblyLinearPattern": {
+  "id": "Assembly-assemblyLinearPattern",
+  "index": 0,
+  "type": 3
+ },
+ "Assembly-assemblyCircularPattern": {
+  "id": "Assembly-assemblyCircularPattern",
+  "index": 0,
+  "type": 3
+ },
+ "Assembly-assemblyMirror": {
+  "id": "Assembly-assemblyMirror",
+  "index": 0,
+  "type": 3
+ },
+ "Assembly-assemblyDisplayStates": {
+  "id": "Assembly-assemblyDisplayStates",
+  "index": 0,
+  "type": 3
+ },
+ "Assembly-createInContextPartStudio": {
+  "id": "Assembly-createInContextPartStudio",
+  "index": 0,
+  "type": 3
+ }
+}
