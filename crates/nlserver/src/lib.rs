@@ -16,7 +16,11 @@ pub mod objects;
 pub mod panel;
 pub mod protolog;
 pub mod reverse;
+pub mod focus;
+pub mod profiles;
 pub mod session;
+pub mod spnav;
+pub mod uinput;
 pub mod wamp;
 
 pub use error::{Error, Result};

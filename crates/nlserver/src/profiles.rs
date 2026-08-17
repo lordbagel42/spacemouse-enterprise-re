@@ -1,0 +1,553 @@
+//! Per-application configuration: what the SpaceMouse should do in whatever application
+//! currently has focus.
+//!
+//! `profiles.toml` has one `[default]` table plus one `[app.<class>]` table per known
+//! application, keyed by the window class `focus` reports:
+//!
+//! ```toml
+//! [default]
+//! motion = "uinput"
+//!
+//! [app.Blender]
+//! motion = "spnav"
+//!
+//! [app.BambuStudio]
+//! motion = "none"          # it opens the device itself; driving it too would double input
+//! V3DK_1 = "key:ctrl+z"
+//! ```
+//!
+//! `motion` picks which one of exactly four sinks receives motion while that application is
+//! focused (see [`MotionSink`]); everything else in the table is a button slot (`V3DK_1`,
+//! `V3DK_2`, ...) mapped to a [`ButtonAction`] via [`parse_button_action`].
+//!
+//! Parsed as a generic [`toml::Value`] tree rather than deriving `serde::Deserialize`
+//! directly onto `Profile`/`Profiles`: a profile table mixes one fixed field (`motion`) with
+//! an open-ended set of button-slot keys in the *same* table, and walking the value tree by
+//! hand keeps every error message specific ("`motion` must be a string", "unknown motion sink
+//! ...") instead of leaning on `serde`'s much more generic flatten diagnostics.
+
+use std::collections::BTreeMap;
+use std::path::PathBuf;
+
+use crate::error::{Error, Result};
+use crate::focus::FocusedApp;
+
+/// Which motion sink — if any — receives the device's translation/rotation reports while an
+/// application is focused. Exactly one is active at a time; the router (not this module) is
+/// what enforces that.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum MotionSink {
+    /// The WAMP session driving `cad.onshape.com`.
+    Onshape,
+    /// The spnav protocol socket, for Blender/FreeCAD.
+    Spnav,
+    /// Synthetic keyboard/mouse input via `/dev/uinput` — the harmless default: with no
+    /// button bindings configured, this maps to nothing at all.
+    Uinput,
+    /// No motion is routed anywhere. This is not "unconfigured" — it is a deliberate,
+    /// load-bearing choice for applications (BambuStudio, OrcaSlicer) that already read the
+    /// device themselves; sending them motion too would double every input the user makes.
+    None,
+}
+
+impl MotionSink {
+    /// The exact string this sink is spelled as in `profiles.toml`.
+    fn as_toml_str(self) -> &'static str {
+        match self {
+            MotionSink::Onshape => "onshape",
+            MotionSink::Spnav => "spnav",
+            MotionSink::Uinput => "uinput",
+            MotionSink::None => "none",
+        }
+    }
+
+    /// The inverse of [`Self::as_toml_str`]. `Err` for anything else, so a typo in the file
+    /// (`"onshpae"`) is reported rather than silently falling back to some default sink.
+    fn from_toml_str(s: &str) -> Result<MotionSink> {
+        match s {
+            "onshape" => Ok(MotionSink::Onshape),
+            "spnav" => Ok(MotionSink::Spnav),
+            "uinput" => Ok(MotionSink::Uinput),
+            "none" => Ok(MotionSink::None),
+            other => Err(Error::Protocol(format!(
+                "profiles.toml: unknown motion sink \"{other}\" (expected onshape, spnav, uinput, or none)"
+            ))),
+        }
+    }
+}
+
+/// What a single V3DK button slot does, independent of whatever the current `MotionSink` is —
+/// button actions (keystrokes, Onshape commands, navlib codes) are dispatched by the router
+/// regardless of where motion is going, which is exactly how Slack (`motion = "none"`) still
+/// gets working ctrl+c/ctrl+v bindings.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum ButtonAction {
+    /// Runs an Onshape command by id, via the WAMP session (existing behaviour).
+    Command(String),
+    /// Types a keyboard combination (e.g. `"ctrl+c"`, `"alt+Tab"`) via `uinput`.
+    Key(String),
+    /// Sends a navlib `events.keyPress` code — the physical button semantics Onshape (and the
+    /// real 3Dconnexion driver) know about, independent of any keyboard.
+    V3dk(u16),
+    /// The slot does nothing.
+    None,
+}
+
+impl ButtonAction {
+    /// The canonical `profiles.toml` spelling for this action. Always uses the explicit
+    /// `cmd:`/`key:`/`v3dk:`/`none` forms — never the bare-string shorthand — so a value this
+    /// module writes out always round-trips through [`parse_button_action`] to the same
+    /// variant, even though a bare string was also an accepted *input* spelling for
+    /// `Command`.
+    fn to_toml_str(&self) -> String {
+        match self {
+            ButtonAction::Command(id) => format!("cmd:{id}"),
+            ButtonAction::Key(combo) => format!("key:{combo}"),
+            ButtonAction::V3dk(n) => format!("v3dk:{n}"),
+            ButtonAction::None => "none".to_string(),
+        }
+    }
+}
+
+/// Parses one button-slot value.
+///
+/// - `"cmd:<id>"` — an Onshape command id.
+/// - `"key:<combo>"` — a keyboard combination through `uinput` (e.g. `"key:ctrl+c"`).
+/// - `"v3dk:<n>"` — a navlib button code (e.g. `"v3dk:31"`, FIT).
+/// - `"none"` or `""` — the slot does nothing.
+/// - anything else (a bare string with none of the above prefixes) — an Onshape command id,
+///   because every value in the pre-existing `bindings.toml` format was a bare command id
+///   with no prefix at all, and that file's values must keep meaning exactly what they always
+///   meant.
+///
+/// **Compatibility trap, read carefully before touching this function**: an older,
+/// pre-rename format used `"key:<number>"` to mean a navlib button code — what this module
+/// now spells `"v3dk:<n>"` — because at the time `key:` was the *only* prefix and had not yet
+/// been repurposed to mean "keyboard combination". A user's existing config may still say
+/// `key:31` meaning "FIT". If `key:` were now taken at face value, that config would silently
+/// start trying to type the literal digits `"31"` on every press instead of fitting the view —
+/// a config that used to work would quietly break. So: whenever a `key:` value's remainder
+/// parses as an integer, it is treated as `V3dk`, not `Key`, full stop. Only a remainder that
+/// is *not* purely numeric (`"ctrl+c"`, `"alt+Tab"`, even `"F5"`) is a real keyboard combo.
+pub fn parse_button_action(s: &str) -> ButtonAction {
+    let s = s.trim();
+
+    if s.is_empty() || s == "none" {
+        return ButtonAction::None;
+    }
+    if let Some(id) = s.strip_prefix("cmd:") {
+        return ButtonAction::Command(id.to_string());
+    }
+    if let Some(n) = s.strip_prefix("v3dk:") {
+        return match n.parse::<u16>() {
+            Ok(n) => ButtonAction::V3dk(n),
+            // Not a real navlib code; there is no sane numeric fallback, so keep the value
+            // visible (as a command id) rather than silently discarding it as `None`.
+            Err(_) => ButtonAction::Command(s.to_string()),
+        };
+    }
+    if let Some(rest) = s.strip_prefix("key:") {
+        // COMPATIBILITY: see this function's doc comment. `key:<integer>` is the old spelling
+        // of a navlib code and MUST keep meaning that, not "type these digits".
+        return match rest.parse::<u16>() {
+            Ok(n) => ButtonAction::V3dk(n),
+            Err(_) => ButtonAction::Key(rest.to_string()),
+        };
+    }
+    // Bare string, no recognised prefix: the existing bindings.toml shape.
+    ButtonAction::Command(s.to_string())
+}
+
+/// One application's (or the default's) configuration: where motion goes, and what each
+/// button slot does.
+///
+/// `buttons` is a `BTreeMap` so [`Profiles::to_toml`]'s output is always in sorted slot order,
+/// keeping the file diffable and repeated saves of unchanged content byte-identical — the
+/// same reasoning `bindings.rs`'s `Bindings` documents for the same choice.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Profile {
+    pub motion: MotionSink,
+    pub buttons: BTreeMap<String, ButtonAction>,
+}
+
+impl Profile {
+    fn to_toml_table(&self) -> toml::value::Table {
+        let mut table = toml::value::Table::new();
+        table.insert(
+            "motion".to_string(),
+            toml::Value::String(self.motion.as_toml_str().to_string()),
+        );
+        for (slot, action) in &self.buttons {
+            table.insert(slot.clone(), toml::Value::String(action.to_toml_str()));
+        }
+        table
+    }
+
+    /// Parses one `[default]` or `[app.<class>]` table. `context` names the table in error
+    /// messages (`"[default]"`, `"[app.Slack]"`) so a malformed file points at the right
+    /// place rather than a generic "profiles.toml" error.
+    fn from_toml_value(value: &toml::Value, context: &str) -> Result<Profile> {
+        let table = value
+            .as_table()
+            .ok_or_else(|| Error::Protocol(format!("profiles.toml: {context} must be a table")))?;
+
+        let motion = match table.get("motion") {
+            Some(toml::Value::String(s)) => MotionSink::from_toml_str(s)?,
+            Some(_) => {
+                return Err(Error::Protocol(format!(
+                    "profiles.toml: {context}.motion must be a string"
+                )))
+            }
+            // Omitting `motion` entirely is allowed for an app table (it inherits nothing
+            // automatically — see `Profiles::for_app` — but forcing every app entry to repeat
+            // `motion = "uinput"` just to get the harmless default would be pure noise).
+            None => MotionSink::Uinput,
+        };
+
+        let mut buttons = BTreeMap::new();
+        for (key, val) in table {
+            if key == "motion" {
+                continue;
+            }
+            let s = val.as_str().ok_or_else(|| {
+                Error::Protocol(format!("profiles.toml: {context}.{key} must be a string"))
+            })?;
+            buttons.insert(key.clone(), parse_button_action(s));
+        }
+
+        Ok(Profile { motion, buttons })
+    }
+}
+
+/// The full set of per-application profiles: a `[default]` plus zero or more `[app.<class>]`
+/// entries, matched by [`Profiles::for_app`].
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Profiles {
+    default: Profile,
+    apps: BTreeMap<String, Profile>,
+}
+
+impl Profiles {
+    /// Parses the documented shape (see the module docs). A missing `[default]` table is not
+    /// an error — it is filled in with the harmless built-in default (`motion = "uinput"`, no
+    /// buttons) — but anything actually malformed (invalid TOML syntax, a `motion` value that
+    /// isn't one of the four known sinks, a button value that isn't a string, an `[app.*]`
+    /// entry that isn't a table) is rejected with `Err` rather than silently producing
+    /// something wrong. This never panics on untrusted input.
+    pub fn parse(toml_str: &str) -> Result<Profiles> {
+        let value: toml::Value =
+            toml::from_str(toml_str).map_err(|e| Error::Protocol(format!("profiles.toml: {e}")))?;
+        let table = value
+            .as_table()
+            .ok_or_else(|| Error::Protocol("profiles.toml: expected a table at the top level".to_string()))?;
+
+        let default = match table.get("default") {
+            Some(v) => Profile::from_toml_value(v, "[default]")?,
+            None => Profile { motion: MotionSink::Uinput, buttons: BTreeMap::new() },
+        };
+
+        let mut apps = BTreeMap::new();
+        if let Some(app_section) = table.get("app") {
+            let app_table = app_section
+                .as_table()
+                .ok_or_else(|| Error::Protocol("profiles.toml: [app] must be a table of tables".to_string()))?;
+            for (class, v) in app_table {
+                let profile = Profile::from_toml_value(v, &format!("[app.{class}]"))?;
+                apps.insert(class.clone(), profile);
+            }
+        }
+
+        Ok(Profiles { default, apps })
+    }
+
+    /// Serialises back to the shape [`Self::parse`] accepts. `[app.*]` entries are emitted in
+    /// sorted class order (a property of the underlying `BTreeMap`), and each profile's
+    /// button slots are sorted the same way, so a round trip through `parse` -> `to_toml` of
+    /// unchanged content is byte-for-byte stable — though not necessarily byte-identical to a
+    /// hand-written original, since e.g. a bare command id is always written back out as the
+    /// explicit `cmd:` form (see [`ButtonAction::to_toml_str`]).
+    pub fn to_toml(&self) -> String {
+        let mut root = toml::value::Table::new();
+        root.insert("default".to_string(), toml::Value::Table(self.default.to_toml_table()));
+
+        if !self.apps.is_empty() {
+            let mut app_table = toml::value::Table::new();
+            for (class, profile) in &self.apps {
+                app_table.insert(class.clone(), toml::Value::Table(profile.to_toml_table()));
+            }
+            root.insert("app".to_string(), toml::Value::Table(app_table));
+        }
+
+        toml::to_string_pretty(&toml::Value::Table(root)).unwrap_or_default()
+    }
+
+    /// The profile for `app`: an exact match on window class, falling back to `[default]` for
+    /// any class this file has no entry for. `app.title` is not currently used for matching —
+    /// callers naturally have a full `FocusedApp` on hand from `focus::spawn`, so this takes
+    /// one rather than a bare `&str`, but only `class` is consulted.
+    pub fn for_app(&self, app: &FocusedApp) -> &Profile {
+        self.apps.get(&app.class).unwrap_or(&self.default)
+    }
+
+    /// `$XDG_CONFIG_HOME/smnld/profiles.toml`, falling back to `~/.config/smnld/profiles.toml`
+    /// — the same convention `bindings::BindingsFile::default_path` uses, so both
+    /// configuration files live side by side.
+    pub fn default_path() -> PathBuf {
+        let config_home = std::env::var_os("XDG_CONFIG_HOME")
+            .map(PathBuf::from)
+            .filter(|p| !p.as_os_str().is_empty())
+            .unwrap_or_else(|| {
+                let home = std::env::var_os("HOME")
+                    .map(PathBuf::from)
+                    .unwrap_or_else(|| PathBuf::from("."));
+                home.join(".config")
+            });
+        config_home.join("smnld").join("profiles.toml")
+    }
+
+    /// Sensible starting content, encoding exactly what the design doc verified about real
+    /// applications (see `docs/superpowers/specs/2026-08-17-per-application-driver-design.md`):
+    ///
+    /// - `[default]` routes motion through `uinput` — harmless with no buttons bound.
+    /// - `Blender` gets the spnav socket, since that's the protocol it actually speaks.
+    /// - `BambuStudio` and `OrcaSlicer` get `motion = None` — **the single most important
+    ///   line in this file**. Both open the SpaceMouse Enterprise's HID device themselves via
+    ///   hidapi (verified against the real AppImage binaries, not just their FUSE wrappers).
+    ///   Routing motion to them too would double every input the user makes; staying off
+    ///   their cap entirely is the only correct behaviour.
+    /// - `Slack` also gets `motion = None` (it has no 6-DoF concept at all) plus the three
+    ///   keystrokes 3Dconnexion's own driver would bind for it: copy, paste, and switch app.
+    /// - `Google-chrome` routes motion through the `Onshape` sink, since that's how an
+    ///   Onshape tab is actually driven — over the WAMP session, not a native protocol.
+    pub fn starter() -> Profiles {
+        let mut apps = BTreeMap::new();
+
+        apps.insert(
+            "Blender".to_string(),
+            Profile { motion: MotionSink::Spnav, buttons: BTreeMap::new() },
+        );
+
+        // See the doc comment above: this MUST stay `MotionSink::None`. Do not "fix" this to
+        // route motion somewhere — that would double every input BambuStudio's own hidapi
+        // connection to the device already delivers.
+        apps.insert(
+            "BambuStudio".to_string(),
+            Profile { motion: MotionSink::None, buttons: BTreeMap::new() },
+        );
+        // OrcaSlicer is a BambuStudio fork sharing the same hidapi behaviour — same reasoning,
+        // same setting.
+        apps.insert(
+            "OrcaSlicer".to_string(),
+            Profile { motion: MotionSink::None, buttons: BTreeMap::new() },
+        );
+
+        let mut slack_buttons = BTreeMap::new();
+        slack_buttons.insert("V3DK_1".to_string(), ButtonAction::Key("ctrl+c".to_string()));
+        slack_buttons.insert("V3DK_2".to_string(), ButtonAction::Key("ctrl+v".to_string()));
+        slack_buttons.insert("V3DK_3".to_string(), ButtonAction::Key("alt+Tab".to_string()));
+        apps.insert(
+            "Slack".to_string(),
+            Profile { motion: MotionSink::None, buttons: slack_buttons },
+        );
+
+        apps.insert(
+            "Google-chrome".to_string(),
+            Profile { motion: MotionSink::Onshape, buttons: BTreeMap::new() },
+        );
+
+        Profiles {
+            default: Profile { motion: MotionSink::Uinput, buttons: BTreeMap::new() },
+            apps,
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn app(class: &str) -> FocusedApp {
+        FocusedApp { class: class.to_string(), title: String::new() }
+    }
+
+    // -- parse_button_action -------------------------------------------------------------
+
+    #[test]
+    fn parses_cmd_prefix() {
+        assert_eq!(parse_button_action("cmd:extrude"), ButtonAction::Command("extrude".to_string()));
+    }
+
+    #[test]
+    fn parses_key_combo() {
+        assert_eq!(parse_button_action("key:ctrl+c"), ButtonAction::Key("ctrl+c".to_string()));
+        assert_eq!(parse_button_action("key:alt+Tab"), ButtonAction::Key("alt+Tab".to_string()));
+    }
+
+    #[test]
+    fn parses_v3dk_code() {
+        assert_eq!(parse_button_action("v3dk:31"), ButtonAction::V3dk(31));
+    }
+
+    #[test]
+    fn parses_none_and_empty() {
+        assert_eq!(parse_button_action("none"), ButtonAction::None);
+        assert_eq!(parse_button_action(""), ButtonAction::None);
+    }
+
+    #[test]
+    fn a_bare_string_is_a_command_id() {
+        // The existing bindings.toml shape: every value was a bare Onshape command id.
+        assert_eq!(parse_button_action("extrude"), ButtonAction::Command("extrude".to_string()));
+    }
+
+    /// The compatibility trap, spelled out exactly as the spec demands: `key:<number>` is the
+    /// old way to say "navlib code", and MUST keep meaning that — not "type these digits" —
+    /// or a user's existing `key:31` (FIT) would silently start typing "31" instead.
+    #[test]
+    fn key_with_a_purely_numeric_value_means_v3dk_not_a_literal_keystroke() {
+        assert_eq!(parse_button_action("key:31"), ButtonAction::V3dk(31));
+        assert_eq!(parse_button_action("key:0"), ButtonAction::V3dk(0));
+        // But a combo that merely contains digits alongside real key names is still a combo.
+        assert_eq!(parse_button_action("key:super+shift+4"), ButtonAction::Key("super+shift+4".to_string()));
+        assert_eq!(parse_button_action("key:F5"), ButtonAction::Key("F5".to_string()));
+    }
+
+    // -- Profiles::parse / to_toml --------------------------------------------------------
+
+    const GOOD: &str = r#"
+        [default]
+        motion = "uinput"
+
+        [app.Blender]
+        motion = "spnav"
+
+        [app.BambuStudio]
+        motion = "none"
+        V3DK_1 = "key:ctrl+z"
+    "#;
+
+    #[test]
+    fn parses_the_documented_shape() {
+        let p = Profiles::parse(GOOD).expect("parse");
+        assert_eq!(p.default.motion, MotionSink::Uinput);
+        assert_eq!(p.for_app(&app("Blender")).motion, MotionSink::Spnav);
+        let bambu = p.for_app(&app("BambuStudio"));
+        assert_eq!(bambu.motion, MotionSink::None);
+        assert_eq!(bambu.buttons.get("V3DK_1"), Some(&ButtonAction::Key("ctrl+z".to_string())));
+    }
+
+    #[test]
+    fn to_toml_round_trips_through_parse() {
+        let p = Profiles::parse(GOOD).expect("parse");
+        let s = p.to_toml();
+        let p2 = Profiles::parse(&s).expect("reparse");
+        assert_eq!(p, p2, "round trip through to_toml changed the profiles");
+    }
+
+    #[test]
+    fn class_match_beats_default() {
+        let p = Profiles::parse(GOOD).expect("parse");
+        assert_eq!(p.for_app(&app("Blender")).motion, MotionSink::Spnav);
+        assert_ne!(p.for_app(&app("Blender")).motion, p.default.motion);
+    }
+
+    #[test]
+    fn unknown_app_gets_default() {
+        let p = Profiles::parse(GOOD).expect("parse");
+        assert_eq!(p.for_app(&app("SomeRandomApp")), &p.default);
+    }
+
+    #[test]
+    fn malformed_file_errors_rather_than_panicking() {
+        assert!(Profiles::parse("[default\nmotion = \"uinput\"").is_err(), "bad TOML syntax");
+        assert!(
+            Profiles::parse("[default]\nmotion = \"not-a-real-sink\"").is_err(),
+            "unknown motion sink"
+        );
+        assert!(
+            Profiles::parse("[default]\nmotion = 5").is_err(),
+            "motion must be a string"
+        );
+        assert!(
+            Profiles::parse("[app]\nBlender = \"not-a-table\"").is_err(),
+            "an [app.*] entry must be a table"
+        );
+        assert!(Profiles::parse("").is_ok(), "an empty file just means all-default");
+    }
+
+    #[test]
+    fn missing_default_table_falls_back_to_the_built_in_default() {
+        let p = Profiles::parse(r#"[app.Blender]
+motion = "spnav"
+"#)
+        .expect("parse");
+        assert_eq!(p.default.motion, MotionSink::Uinput);
+        assert!(p.default.buttons.is_empty());
+    }
+
+    #[test]
+    fn an_app_table_may_omit_motion_and_still_get_the_harmless_default() {
+        let p = Profiles::parse(r#"[app.Slack]
+V3DK_1 = "key:ctrl+c"
+"#)
+        .expect("parse");
+        assert_eq!(p.for_app(&app("Slack")).motion, MotionSink::Uinput);
+    }
+
+    // -- starter() -------------------------------------------------------------------------
+
+    #[test]
+    fn starter_sets_bambustudio_and_orcaslicer_to_none() {
+        let p = Profiles::starter();
+        assert_eq!(
+            p.for_app(&app("BambuStudio")).motion,
+            MotionSink::None,
+            "BambuStudio opens the device itself via hidapi; routing motion to it doubles every input"
+        );
+        assert_eq!(
+            p.for_app(&app("OrcaSlicer")).motion,
+            MotionSink::None,
+            "OrcaSlicer is a BambuStudio fork with the same hidapi behaviour"
+        );
+    }
+
+    #[test]
+    fn starter_covers_the_rest_of_the_verified_applications() {
+        let p = Profiles::starter();
+        assert_eq!(p.default.motion, MotionSink::Uinput);
+        assert_eq!(p.for_app(&app("Blender")).motion, MotionSink::Spnav);
+        assert_eq!(p.for_app(&app("Slack")).motion, MotionSink::None);
+        assert_eq!(p.for_app(&app("Google-chrome")).motion, MotionSink::Onshape);
+
+        let slack = p.for_app(&app("Slack"));
+        assert_eq!(slack.buttons.get("V3DK_1"), Some(&ButtonAction::Key("ctrl+c".to_string())));
+        assert_eq!(slack.buttons.get("V3DK_2"), Some(&ButtonAction::Key("ctrl+v".to_string())));
+        assert_eq!(slack.buttons.get("V3DK_3"), Some(&ButtonAction::Key("alt+Tab".to_string())));
+    }
+
+    #[test]
+    fn starter_round_trips_through_to_toml() {
+        let p = Profiles::starter();
+        let s = p.to_toml();
+        let p2 = Profiles::parse(&s).expect("starter() output must itself be valid profiles.toml");
+        assert_eq!(p, p2);
+    }
+
+    #[test]
+    fn default_path_honours_xdg_config_home() {
+        let dir = std::env::temp_dir().join(format!("nlserver-profiles-test-xdg-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).expect("create scratch dir");
+        let previous = std::env::var_os("XDG_CONFIG_HOME");
+        std::env::set_var("XDG_CONFIG_HOME", &dir);
+
+        let p = Profiles::default_path();
+
+        match previous {
+            Some(v) => std::env::set_var("XDG_CONFIG_HOME", v),
+            None => std::env::remove_var("XDG_CONFIG_HOME"),
+        }
+
+        assert_eq!(p, dir.join("smnld").join("profiles.toml"));
+        std::fs::remove_dir_all(&dir).ok();
+    }
+}
