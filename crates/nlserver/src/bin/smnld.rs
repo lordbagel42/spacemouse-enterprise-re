@@ -1,17 +1,30 @@
 use clap::{Parser, Subcommand};
 use futures_util::{SinkExt, StreamExt};
+use nlserver::bindings::{Bindings, BindingsFile};
+use nlserver::catalogue::{Catalogue, CatalogueStore};
 use nlserver::cert::{self, stores, CaBundle, Store};
 use nlserver::device::{self, DeviceEvent};
 use nlserver::listen::{self, WsStream};
+use nlserver::panel::{build_model, PanelDriver};
 use nlserver::protolog::{Direction, ProtoLog};
 use nlserver::session::{Session, IDLE_TIMEOUT};
 use nlserver::wamp::Message;
 use nlserver::{Error, Result, DEFAULT_WS_PORT, DISCOVERY_PORT, NL_ADDR_STR};
+use std::collections::HashMap;
 use std::net::SocketAddr;
 use std::path::PathBuf;
 use std::sync::Arc;
+use std::time::Duration;
 use tokio::sync::{broadcast, Mutex};
 use tokio_tungstenite::tungstenite::Message as WsMessage;
+
+/// How often the daemon checks `bindings.toml` for edits made by `smconf` or by hand.
+/// Matches the module doc on `BindingsFile`: mtime polling once a second, not a watcher.
+const BINDINGS_POLL_INTERVAL: Duration = Duration::from_secs(1);
+
+/// How often the panel is resent regardless of whether its content changed — insurance
+/// against a dropped frame, not a stream. See the module docs on `nlserver::panel`.
+const PANEL_INSURANCE_INTERVAL: Duration = Duration::from_secs(30);
 
 #[derive(Parser)]
 #[command(name = "smnld", about = "Drive Onshape from a SpaceMouse Enterprise")]
@@ -49,6 +62,22 @@ enum Cmd {
         #[arg(long)]
         dir: Option<PathBuf>,
     },
+    /// Render the panel from the persisted catalogue and bindings, with no daemon running.
+    Panel {
+        /// Render to this PNG and exit. No USB at all — works with no device attached.
+        #[arg(long, value_name = "PATH")]
+        preview: Option<PathBuf>,
+        /// Render and send exactly one frame to the real device, then exit.
+        #[arg(long)]
+        once: bool,
+        /// Which persisted ActionSet to render. Defaults to the first persisted one, or
+        /// "Default" if nothing has ever been persisted.
+        #[arg(long)]
+        action_set: Option<String>,
+        /// "dark" or "light".
+        #[arg(long, default_value = "dark")]
+        theme: String,
+    },
 }
 
 fn main() {
@@ -72,6 +101,7 @@ fn run() -> Result<()> {
             rt.block_on(cmd_serve(dir, log, port))
         }
         Cmd::Status { dir } => cmd_status(dir),
+        Cmd::Panel { preview, once, action_set, theme } => cmd_panel(preview, once, action_set, &theme),
     }
 }
 
@@ -183,6 +213,70 @@ fn cmd_status(dir: Option<PathBuf>) -> Result<()> {
     Ok(())
 }
 
+/// `smnld panel`'s two modes: `--preview <path>` renders to a PNG with no USB at all, and
+/// `--once` sends exactly one real frame to the device. Exactly one of the two must be
+/// given — rendering to a file and hitting the device are different enough operations
+/// (one needs no hardware, the other needs it exclusively) that guessing which was meant
+/// would be worse than asking.
+fn cmd_panel(preview: Option<PathBuf>, once: bool, action_set: Option<String>, theme: &str) -> Result<()> {
+    if preview.is_some() == once {
+        return Err(Error::Protocol(
+            "smnld panel: pass exactly one of --preview <path.png> or --once".into(),
+        ));
+    }
+    let theme = parse_panel_theme(theme)?;
+
+    let store = CatalogueStore::new(CatalogueStore::default_root());
+    let action_set = action_set.unwrap_or_else(|| {
+        store
+            .list_action_sets()
+            .into_iter()
+            .next()
+            .unwrap_or_else(|| "Default".to_string())
+    });
+    // A catalogue that has never been persisted (or fails to parse) is not fatal here —
+    // `build_model` degrades to raw V3DK names with no icons, same as a fresh daemon.
+    let cat = store.load_catalogue(&action_set).ok();
+
+    let mut bindings_file = BindingsFile::new(BindingsFile::default_path());
+    let (_changed, err) = bindings_file.poll();
+    if let Some(e) = err {
+        eprintln!("smnld: bindings.toml: {e}");
+    }
+
+    let icons = lcd::IconStore::from_dir(&store.icons_dir());
+    let model = build_model(cat.as_ref(), bindings_file.current(), &action_set, None);
+
+    if let Some(path) = preview {
+        let mut icons = icons;
+        let frame = lcd::render::render(&model, &theme, lcd::Layout::keys12(), &mut icons);
+        frame.to_png(&path)?;
+        println!(
+            "wrote {} ({}x{}, ActionSet {action_set:?})",
+            path.display(),
+            lcd::PANEL_W,
+            lcd::PANEL_H
+        );
+        return Ok(());
+    }
+
+    debug_assert!(once);
+    let mut driver = PanelDriver::open(theme, icons)?;
+    driver.refresh(&model, true)?;
+    println!("sent one frame to the panel (ActionSet {action_set:?})");
+    Ok(())
+}
+
+fn parse_panel_theme(s: &str) -> Result<lcd::Theme> {
+    match s {
+        "dark" => Ok(lcd::Theme::dark()),
+        "light" => Ok(lcd::Theme::light()),
+        other => Err(Error::Protocol(format!(
+            "smnld panel: unknown --theme {other:?}, expected \"dark\" or \"light\""
+        ))),
+    }
+}
+
 /// Probe-bind `addr` and drop the probe immediately. Used to report a port
 /// conflict clearly and eagerly, before either real listener is spawned — the
 /// alternative (binding lazily inside a spawned task) lets discovery die
@@ -249,6 +343,55 @@ async fn cmd_serve(dir: Option<PathBuf>, log: Option<PathBuf>, port: u16) -> Res
         });
     }
 
+    // Panel plumbing. There is exactly one physical display and one bindings file, shared
+    // by every connection the same way `focus` below is — not one `PanelDriver` per
+    // browser tab, which would fight over the same USB interface. See `PanelState`.
+    let catalogue_store = CatalogueStore::new(CatalogueStore::default_root());
+    let mut bindings_file = BindingsFile::new(BindingsFile::default_path());
+    {
+        let (_changed, err) = bindings_file.poll();
+        if let Some(e) = err {
+            eprintln!("smnld: bindings.toml: {e}");
+        }
+    }
+    // Load whatever catalogues already made it to disk on a previous run, so the panel
+    // can show real labels immediately rather than raw V3DK names until Onshape pushes a
+    // fresh `commands.tree`.
+    let mut loaded_catalogues = HashMap::new();
+    for set in catalogue_store.list_action_sets() {
+        if let Ok(cat) = catalogue_store.load_catalogue(&set) {
+            loaded_catalogues.insert(set, cat);
+        }
+    }
+    // A missing or already-claimed LCD must never take navigation down with it — this is
+    // the one thing serve does not treat as fatal the way it does a port conflict or a
+    // missing certificate.
+    let panel_driver = match PanelDriver::open(lcd::Theme::dark(), lcd::IconStore::from_dir(&catalogue_store.icons_dir())) {
+        Ok(driver) => {
+            println!("panel: connected");
+            Some(driver)
+        }
+        Err(e) => {
+            println!("panel: no display ({e}); running without one");
+            None
+        }
+    };
+    let panel = Arc::new(PanelState {
+        store: catalogue_store,
+        catalogues: Mutex::new(loaded_catalogues),
+        bindings: Mutex::new(bindings_file),
+        driver: Mutex::new(panel_driver),
+    });
+    if let Some(driver) = panel.driver.lock().await.as_mut() {
+        // Show something correct immediately, before any browser has connected, rather
+        // than whatever the screen happened to be showing before this process started.
+        let cat = panel.catalogues.lock().await.get("Default").cloned();
+        let model = build_model(cat.as_ref(), panel.bindings.lock().await.current(), "Default", None);
+        if let Err(e) = driver.refresh(&model, true) {
+            eprintln!("smnld: initial panel refresh failed: {e}");
+        }
+    }
+
     let log_path = log.clone();
     let disc_addr: SocketAddr = format!("{NL_ADDR_STR}:{DISCOVERY_PORT}").parse().unwrap();
     let ws_addr: SocketAddr = format!("{NL_ADDR_STR}:{port}").parse().unwrap();
@@ -285,13 +428,92 @@ async fn cmd_serve(dir: Option<PathBuf>, log: Option<PathBuf>, port: u16) -> Res
         let motion_rx = motion_tx.subscribe();
         let log_path = log_path.clone();
         let focus = focus.clone();
+        let panel = panel.clone();
         async move {
-            if let Err(e) = drive(ws, conn_id, motion_rx, log_path, focus).await {
+            if let Err(e) = drive(ws, conn_id, motion_rx, log_path, focus, panel).await {
                 eprintln!("smnld: session ended: {e}");
             }
         }
     })
     .await
+}
+
+/// Everything the panel needs, shared by every connection the same way `focus` is: there
+/// is exactly one physical display and one `bindings.toml`, not one per browser tab.
+/// Bundled into a single struct (rather than four separate `Arc`s) so `drive` and its
+/// helpers take one handle instead of tripping `clippy::too_many_arguments`.
+struct PanelState {
+    store: CatalogueStore,
+    catalogues: Mutex<HashMap<String, Catalogue>>,
+    bindings: Mutex<BindingsFile>,
+    driver: Mutex<Option<PanelDriver>>,
+}
+
+/// Turns a `DeviceEvent::Button`'s raw HID-derived `v3dk` number into the
+/// [`lcd::SLOTS_KEYS12`] name it corresponds to, per
+/// `SpaceMouse-Enterprise-Protocol.md` §2.5 ("V3DK index = HID usage + 13"): the ten
+/// numbered function keys arrive this way, as `v3dk` 26..=35. `V3DK_11`/`V3DK_12` are only
+/// ever seen in report `0x1C` (`DeviceEvent::ScanCode`), which nothing here decodes, so
+/// they and anything outside the mapped range yield `None` rather than a guess.
+fn v3dk_slot_name(v3dk: u8) -> Option<&'static str> {
+    match v3dk {
+        26 => Some("V3DK_1"),
+        27 => Some("V3DK_2"),
+        28 => Some("V3DK_3"),
+        29 => Some("V3DK_4"),
+        30 => Some("V3DK_5"),
+        31 => Some("V3DK_6"),
+        32 => Some("V3DK_7"),
+        33 => Some("V3DK_8"),
+        34 => Some("V3DK_9"),
+        35 => Some("V3DK_10"),
+        _ => None,
+    }
+}
+
+/// Persists whatever `commands.tree` and icons Onshape pushed since the last drain, and
+/// keeps the in-memory catalogue cache — what `sync_panel` actually renders from — in
+/// step with disk. `Session` does no I/O itself; this is the drain point.
+async fn persist_pushed_catalogue_and_icons(session: &Arc<Mutex<Session>>, panel: &PanelState) {
+    let (pushed_catalogue, pushed_icons) = {
+        let mut guard = session.lock().await;
+        (guard.take_pushed_catalogue(), guard.take_pushed_icons())
+    };
+
+    if let Some((action_set, tree)) = pushed_catalogue {
+        let cat = Catalogue::from_tree(&action_set, &tree);
+        if let Err(e) = panel.store.save_catalogue(&cat) {
+            eprintln!("smnld: saving catalogue for {action_set:?}: {e}");
+        }
+        panel.catalogues.lock().await.insert(action_set, cat);
+    }
+
+    for (id, bytes) in pushed_icons {
+        if let Err(e) = panel.store.save_icon(&id, &bytes) {
+            eprintln!("smnld: saving icon {id:?}: {e}");
+        }
+    }
+}
+
+/// Rebuilds the panel model for `session`'s current ActionSet and writes it through
+/// `panel`'s display, if one is attached. A panel failure is logged and never propagated —
+/// exactly like a missing display at startup, driving Onshape must not depend on the LCD.
+async fn sync_panel(
+    session: &Arc<Mutex<Session>>,
+    panel: &PanelState,
+    bindings: &Bindings,
+    pressed: Option<&str>,
+    force: bool,
+) {
+    let active_set = session.lock().await.active_set().to_string();
+    let cat = panel.catalogues.lock().await.get(&active_set).cloned();
+    let model = build_model(cat.as_ref(), bindings, &active_set, pressed);
+
+    if let Some(driver) = panel.driver.lock().await.as_mut() {
+        if let Err(e) = driver.refresh(&model, force) {
+            eprintln!("smnld: panel refresh failed: {e}");
+        }
+    }
 }
 
 /// One connection's read loop, motion pump and idle tick.
@@ -301,6 +523,7 @@ async fn drive(
     mut motion: broadcast::Receiver<DeviceEvent>,
     log_path: Option<PathBuf>,
     focus: Arc<Mutex<Option<String>>>,
+    panel: Arc<PanelState>,
 ) -> Result<()> {
     let log = match &log_path {
         Some(p) => ProtoLog::to_file(p)?,
@@ -329,6 +552,12 @@ async fn drive(
         .map_err(|e| Error::Protocol(e.to_string()))?;
 
     let mut ticker = tokio::time::interval(IDLE_TIMEOUT / 2);
+    let mut bindings_ticker = tokio::time::interval(BINDINGS_POLL_INTERVAL);
+    let mut panel_ticker = tokio::time::interval(PANEL_INSURANCE_INTERVAL);
+    // The physical key currently held down, if any and if this connection holds focus —
+    // mirrored on the panel as the pressed tile's highlight (see `build_model`'s `pressed`
+    // rule) and cleared on release.
+    let mut pressed_slot: Option<String> = None;
 
     loop {
         let mut to_send: Vec<Message> = Vec::new();
@@ -349,6 +578,15 @@ async fn drive(
                                         let has_focus = guard.focused_instance().is_some();
                                         drop(guard);
                                         update_process_focus(&focus, &conn_id, has_focus).await;
+
+                                        // Whatever this frame carried — a fresh catalogue
+                                        // push, new icons, a bare ActionSet change — persist
+                                        // it and let the panel catch up. `sync_panel` is
+                                        // cheap to call unconditionally: `PanelDriver::refresh`
+                                        // skips the USB write when nothing actually changed.
+                                        persist_pushed_catalogue_and_icons(&session, &panel).await;
+                                        let bindings_snapshot = panel.bindings.lock().await.current().clone();
+                                        sync_panel(&session, &panel, &bindings_snapshot, pressed_slot.as_deref(), false).await;
                                     }
                                     // Malformed but parseable: log and carry on
                                     // rather than dropping a session over one bad
@@ -383,6 +621,26 @@ async fn drive(
             }
             ev = motion.recv() => {
                 match ev {
+                    // Function-key presses are handled separately from motion: they
+                    // drive the panel's press highlight and, on press, dispatch a bound
+                    // command — neither of which `Session::on_motion` does (it treats
+                    // `Button` as a no-op). Gated on process focus for the same reason
+                    // motion is: only the connection Onshape currently has focused
+                    // should be the one driving anything from this one physical device.
+                    Ok(DeviceEvent::Button { v3dk, pressed: is_pressed }) => {
+                        if let Some(slot) = v3dk_slot_name(v3dk) {
+                            let holds_focus =
+                                focus.lock().await.as_deref() == Some(conn_id.as_str());
+                            if holds_focus {
+                                pressed_slot = if is_pressed { Some(slot.to_string()) } else { None };
+                                let bindings_snapshot = panel.bindings.lock().await.current().clone();
+                                if is_pressed {
+                                    to_send = session.lock().await.press(slot, &bindings_snapshot);
+                                }
+                                sync_panel(&session, &panel, &bindings_snapshot, pressed_slot.as_deref(), false).await;
+                            }
+                        }
+                    }
                     Ok(ev) => {
                         // Only the connection currently holding process-wide focus
                         // may integrate motion; every other connection drops the
@@ -402,6 +660,27 @@ async fn drive(
             }
             _ = ticker.tick() => {
                 to_send = session.lock().await.tick(tokio::time::Instant::now().into_std());
+            }
+            _ = bindings_ticker.tick() => {
+                // A parse error is reported at most once per bad edit: `BindingsFile::poll`
+                // records the file's mtime whether or not it parsed, so an unchanged
+                // (still-broken) file returns `None` on every subsequent tick rather than
+                // repeating the same error every second.
+                let (changed, err) = panel.bindings.lock().await.poll();
+                if let Some(e) = err {
+                    eprintln!("smnld: bindings.toml: {e}");
+                }
+                if changed {
+                    let bindings_snapshot = panel.bindings.lock().await.current().clone();
+                    sync_panel(&session, &panel, &bindings_snapshot, pressed_slot.as_deref(), false).await;
+                }
+            }
+            _ = panel_ticker.tick() => {
+                // Insurance against a lost frame, not a stream — see the module docs on
+                // `nlserver::panel`. `force: true` is what makes this send even though
+                // nothing may have changed.
+                let bindings_snapshot = panel.bindings.lock().await.current().clone();
+                sync_panel(&session, &panel, &bindings_snapshot, pressed_slot.as_deref(), true).await;
             }
         }
 

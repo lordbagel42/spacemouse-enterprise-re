@@ -8,8 +8,9 @@ would to the real thing, and the SpaceMouse Enterprise's six axes drive the Onsh
 Protocol reference: [`Onshape-3DxWare-Protocol.md`](../../Onshape-3DxWare-Protocol.md).
 Device layer: [`crates/spacemouse`](../spacemouse/README.md).
 
-**Status: stage 1.** Navigation works. The LCD is not driven by this crate yet — see
-[what is not here](#what-is-not-here-yet).
+**Status: stage 2.** Navigation works, and so does the 640×150 LCD: `smnld serve` shows
+Onshape's own command labels and icons on the panel and runs the twelve function keys. See
+[what is not here](#what-is-not-here-yet) for what's still missing.
 
 ## The trust anchor — read this before running `setup`
 
@@ -50,6 +51,7 @@ what Chrome or Firefox read anyway, since both keep their own NSS databases. Use
 smnld setup                          # generate the CA and trust it (prompts first)
 smnld serve --log frames.ndjson      # run the daemon
 smnld status                         # ports, trust state, device presence
+smnld panel --preview /tmp/x.png     # see the panel with no daemon and no device
 ```
 
 Then restart your browser so it re-reads the NSS database, and open an Onshape document.
@@ -61,6 +63,82 @@ rather than half-serving and reporting success.
 The daemon is built not to need a manual restart: if the device is unplugged it keeps the
 browser session alive and reconnects on a capped backoff; if it is absent at boot it waits
 for one to appear rather than exiting.
+
+## The panel
+
+`serve` drives the SpaceMouse Enterprise's 640×150 LCD with Onshape's own command labels
+and icons, and runs the twelve function keys against whatever you've bound them to. All the
+actual drawing is in [`crates/lcd`](../lcd/README.md) — read that for what a frame looks
+like and why the daemon and `smconf` (the configurator) share it. This crate is the I/O
+around it: persisting what Onshape pushes, loading what you've bound, and deciding when a
+frame is worth sending.
+
+**A missing or already-claimed display is not fatal.** `serve` logs one line
+(`panel: no display (...); running without one`) and keeps navigating exactly as before —
+the LCD is a bonus, not a dependency of the thing that actually matters. Nothing about
+motion, focus arbitration or the protocol log changes if there is no panel at all.
+
+**The catalogue** — Onshape's command tree and SVG icons, pushed live over the same
+WebSocket — is captured by `Session` (`take_pushed_catalogue`/`take_pushed_icons`) and
+persisted by `smnld serve` under `$XDG_DATA_HOME/smnld/catalogue` (`~/.local/share/smnld/catalogue`
+if unset): one `catalogues/<ActionSet>.json` per ActionSet Onshape has ever announced, plus
+every icon's raw SVG under `icons/<id>.svg`. Writes are atomic (`<file>.tmp` then rename),
+because `smconf` may be reading these files while the daemon writes them. Icons persisted
+this way are picked up by `smnld panel` and by `smconf` immediately; the *running daemon's*
+own panel only rasterises icons that existed in that directory when it opened the display,
+since there is no supported way to hand a new icon to an already-open panel without
+reclaiming the USB interface — a fresh push shows up on the LCD after the next `smnld serve`
+restart, not mid-session. Command **labels**, by contrast, do update live: the daemon keeps
+its own in-memory catalogue cache in step with every push, and `build_model` reads through
+that, not through a stale on-disk snapshot.
+
+**`bindings.toml`** maps a physical key to a command id, per ActionSet, at
+`$XDG_CONFIG_HOME/smnld/bindings.toml` (`~/.config/smnld/bindings.toml` if unset):
+
+```toml
+[Assembly]
+V3DK_1 = "extrude"
+V3DK_2 = "revolve"
+
+[Default]
+V3DK_1 = "extrude"
+```
+
+`smnld serve` polls this file's mtime about once a second and reloads on change — no
+restart needed after editing it by hand or through `smconf`. A malformed file **never**
+blanks the panel: the previous good bindings stay in effect, and the parse error is printed
+once, not on every poll. `Default` and `Assembly` use different id namespaces (plain ids
+like `extrude` vs. prefixed ones like `Sketch-extrude`), so a binding is always looked up
+under the ActionSet Onshape most recently announced — never blind, never crossed.
+
+Pressing a bound key sends Onshape a tunnelled `commands.activeCommand` update carrying that
+command's id, the same way the panel highlights the pressed tile; pressing an unbound key
+does nothing, on purpose — guessing at an unassigned key would be worse than silence. Both
+only happen for whichever connection currently holds process focus (the same rule that
+already governs motion), since there is exactly one puck and it should drive exactly one
+tab at a time.
+
+**Frames are event-driven, never streamed**, by design: the panel is refreshed after every
+handled inbound frame, on a `bindings.toml` change, and on each key press/release, but
+`PanelDriver::refresh` hashes the rendered bytes and skips the USB write whenever nothing
+actually changed. A 30-second insurance resend (forced, bypassing that check) covers a
+frame that got lost. This isn't optional politeness — the display is a full-speed USB
+device, and saturating it can starve every other USB device sharing its controller.
+
+### `smnld panel`
+
+Renders the panel from whatever is already persisted, without running the daemon:
+
+```sh
+smnld panel --preview /tmp/panel.png              # render to a PNG; no USB at all
+smnld panel --once                                # render and send exactly one real frame
+smnld panel --preview /tmp/panel.png --action-set Assembly --theme light
+```
+
+`--preview` is the offline way to see the panel — on a machine with no SpaceMouse attached,
+in CI, or just to check a binding without waking the device. `--once` is the online
+equivalent for confirming the real display actually works. Both default to the first
+persisted ActionSet (or `"Default"` if nothing has ever been persisted) and the dark theme.
 
 ## The protocol log
 
@@ -80,9 +158,12 @@ looking for.
 
 Named so nothing is assumed:
 
-- **The LCD.** Driving the 640×150 panel with Onshape's own button labels and icons is
-  stage 2, and it depends on what the protocol log reveals about the catalogue push.
-- **Buttons → Onshape commands.** Stage 3.
+- **Icons pushed mid-session don't reach the running panel.** They're persisted to disk
+  immediately (see [The panel](#the-panel)), but the daemon's own `PanelDriver` only
+  rasterises whatever was already on disk when it opened the display — showing up on the
+  LCD after the next restart, not live. Labels are unaffected; only icon artwork is.
+- **`smconf`, the native configurator**, lives in `crates/smconf` — a GUI for binding keys
+  without hand-editing `bindings.toml`.
 - Hit-test auto-pivot, `pivot.visible`, lock-horizon, first-person motion.
 - Multiple simultaneous viewports per connexion. Onshape appears to use one.
 - Onshape Drawings, which is a separate application identity with its own profile.
@@ -122,7 +203,11 @@ cargo test -p nlserver
 cargo clippy -p nlserver --all-targets -- -D warnings
 ```
 
-122 tests, none requiring the hardware or a browser. The trust-store tests run against a
-recording double and never touch real stores. One test shells out to
-`openssl verify -x509_strict` to check the certificate chain actually validates — the
-byte-inspecting tests around it cannot catch a chain that has stopped verifying.
+164 tests, none requiring the hardware or a browser (one `#[ignore]`d test drives a real
+panel and is skipped by default). The trust-store tests run against a recording double and
+never touch real stores. One test shells out to `openssl verify -x509_strict` to check the
+certificate chain actually validates — the byte-inspecting tests around it cannot catch a
+chain that has stopped verifying. `panel::build_model` is a pure function and its five
+error-handling rules (no catalogue, unbound slot, bound-and-known, bound-but-stale, pressed)
+are each covered with no device attached; `panel --preview` is itself a test fixture you can
+run by hand with no hardware and no daemon.
