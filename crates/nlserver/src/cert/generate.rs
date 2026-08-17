@@ -4,6 +4,7 @@ use rcgen::{
     BasicConstraints, CertificateParams, CidrSubnet, DnType, GeneralSubtree, IsCa, Issuer,
     KeyPair, KeyUsagePurpose, NameConstraints, SanType,
 };
+use std::io::Write as _;
 use std::net::{IpAddr, Ipv4Addr};
 use std::path::{Path, PathBuf};
 
@@ -139,7 +140,21 @@ fn write_public(path: PathBuf, contents: &str) -> Result<()> {
 }
 
 fn write_private(path: PathBuf, contents: &str) -> Result<()> {
-    std::fs::write(&path, contents)?;
+    use std::os::unix::fs::OpenOptionsExt;
+    // Set the restrictive mode AT CREATION so the key is never briefly
+    // world/group-readable at the process default mode (TOCTOU: a local user
+    // could otherwise race the daemon's first run and read the CA private key).
+    let mut f = std::fs::OpenOptions::new()
+        .write(true)
+        .create(true)
+        .truncate(true)
+        .mode(0o600)
+        .open(&path)?;
+    f.write_all(contents.as_bytes())?;
+    drop(f);
+    // `.mode()` above only governs newly-created files; if the file already
+    // existed from an earlier run at a looser mode, tighten it explicitly too.
+    // Belt and braces — there must be no window at anything looser than 0600.
     set_mode(&path, 0o600)
 }
 
@@ -239,12 +254,17 @@ mod tests {
         let b = generate().unwrap();
         b.write_to(&dir).unwrap();
 
-        let mode = std::fs::metadata(dir.join("ca.key.pem"))
-            .unwrap()
-            .permissions()
-            .mode()
-            & 0o777;
-        assert_eq!(mode, 0o600, "private key is readable by others");
+        let mode_of = |name: &str| {
+            std::fs::metadata(dir.join(name))
+                .unwrap()
+                .permissions()
+                .mode()
+                & 0o777
+        };
+        assert_eq!(mode_of("ca.key.pem"), 0o600, "CA private key is readable by others");
+        assert_eq!(mode_of("leaf.key.pem"), 0o600, "leaf private key is readable by others");
+        assert_eq!(mode_of("ca.pem"), 0o644, "CA cert has the wrong mode");
+        assert_eq!(mode_of("leaf.pem"), 0o644, "leaf cert has the wrong mode");
 
         let back = CaBundle::read_from(&dir).unwrap();
         assert_eq!(back.ca_pem, b.ca_pem);
