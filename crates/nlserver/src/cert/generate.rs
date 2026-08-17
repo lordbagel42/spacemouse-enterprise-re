@@ -1,9 +1,8 @@
 use crate::error::{Error, Result};
 use crate::NL_ADDR_STR;
 use rcgen::{
-    BasicConstraints, CertificateParams, CidrSubnet, DistinguishedName, DnType,
-    ExtendedKeyUsagePurpose, GeneralSubtree, IsCa, Issuer, KeyPair, KeyUsagePurpose,
-    NameConstraints, SanType,
+    BasicConstraints, CertificateParams, CidrSubnet, DnType, ExtendedKeyUsagePurpose,
+    GeneralSubtree, IsCa, Issuer, KeyPair, KeyUsagePurpose, NameConstraints, SanType,
 };
 use std::io::Write as _;
 use std::net::{IpAddr, Ipv4Addr};
@@ -76,11 +75,24 @@ pub fn generate() -> Result<CaBundle> {
     // RFC 5280 §4.2.1.10 leaves a name form UNCONSTRAINED unless a permitted
     // subtree restricts it — it does not treat "no permitted subtree" as
     // "deny all". Only ipAddress and dNSName are constrained above, so
-    // without the exclusions below a leaked CA key could still mint a
-    // trusted rfc822Name (S/MIME) identity, or a directoryName/CN identity
-    // that SAN-less clients (curl, git, some Python stacks) fall back to.
-    // The EKU further limits the whole chain to TLS server authentication,
-    // so the key is useless for S/MIME or client-auth even before that.
+    // without the exclusion below a leaked CA key could still mint a
+    // trusted rfc822Name (S/MIME) identity. The EKU further limits the
+    // whole chain to TLS server authentication, so the key is useless for
+    // S/MIME or client-auth even before that.
+    //
+    // directoryName is deliberately NOT excluded here, even though it is
+    // just as unconstrained: RFC 5280 directoryName matching applies to a
+    // certificate's *subject* field, not only to subjectAltName entries, and
+    // our own leaf's subject is `CN=127.51.68.120` (kept for SAN-less
+    // clients that fall back to CN). Excluding all directoryNames — the
+    // empty/root name is "falls within" for every non-empty DN — would
+    // therefore also exclude our own leaf's subject, making the CA reject
+    // the very certificate it just signed (confirmed with `openssl verify
+    // -x509_strict`: "excluded subtree violation"). Properly constraining
+    // directoryName to exactly `CN=127.51.68.120` would need a *permitted*
+    // subtree, which is a bigger change than this hardening pass is scoped
+    // to; leaving it unconstrained is deliberate here rather than an
+    // oversight.
     ca_params.extended_key_usages = vec![ExtendedKeyUsagePurpose::ServerAuth];
     ca_params.name_constraints = Some(NameConstraints {
         permitted_subtrees: vec![
@@ -88,16 +100,12 @@ pub fn generate() -> Result<CaBundle> {
             GeneralSubtree::DnsName(NL_ADDR_STR.into()),
         ],
         excluded_subtrees: vec![
-            // An empty name of either form is the root of that form's
-            // namespace; excluding it excludes everything under it, since
-            // every non-empty name of that form is a strict subordinate of
-            // the empty one. This is the standard technique (also used by
-            // CA/Browser-Forum-style technically-constrained sub-CAs) for
-            // "this CA may mint no names of this form at all", for name
-            // forms rcgen does not let us restrict via a permitted subtree
-            // of a more specific base.
+            // An empty rfc822Name is the root of that namespace; excluding
+            // it excludes every email address, since every non-empty
+            // rfc822Name is a strict subordinate of the empty one. Safe
+            // because neither the CA nor the leaf ever carries an
+            // rfc822Name, so this can never collide with a name we issue.
             GeneralSubtree::Rfc822Name(String::new()),
-            GeneralSubtree::DirectoryName(DistinguishedName::new()),
         ],
     });
     let ca_cert = ca_params
@@ -554,15 +562,6 @@ mod tests {
     }
 
     #[test]
-    #[ignore]
-    fn dbg_dump_bundle_to_tmp_smnld_h1() {
-        let dir = PathBuf::from("/tmp/smnld-h1");
-        std::fs::remove_dir_all(&dir).ok();
-        let b = generate().unwrap();
-        b.write_to(&dir).unwrap();
-    }
-
-    #[test]
     fn debug_redacts_key_material() {
         let b = generate().unwrap();
         let printed = format!("{b:?}");
@@ -586,7 +585,7 @@ mod tests {
     }
 
     #[test]
-    fn the_ca_excludes_rfc822_and_directory_names() {
+    fn the_ca_excludes_rfc822_names_but_not_directory_names() {
         let b = generate().expect("generate");
         let der = pem_to_der(&b.ca_pem);
         let extensions = find_extensions(&der).expect("no extensions block");
@@ -612,13 +611,12 @@ mod tests {
 
         // excludedSubtrees is `[1] IMPLICIT SEQUENCE OF GeneralSubtree` — the
         // IMPLICIT tag *replaces* the SEQUENCE's own universal tag rather
-        // than wrapping it, so this content IS the sequence-of already
-        // (unlike directoryName below, which is EXPLICIT and does nest).
+        // than wrapping it, so this content IS the sequence-of already.
         let excluded = der_children(nc_seq)
             .into_iter()
             .find(|&(tag, _)| tag == 0xa1)
             .map(|(_, v)| v)
-            .expect("no excludedSubtrees — rfc822Name/directoryName are left unconstrained");
+            .expect("no excludedSubtrees — rfc822Name is left unconstrained");
 
         let mut saw_rfc822 = false;
         let mut saw_directory = false;
@@ -640,9 +638,56 @@ mod tests {
             saw_rfc822,
             "rfc822Name is not excluded — a leaked key could mint a trusted S/MIME identity"
         );
+        // directoryName is deliberately NOT excluded: the leaf's own subject
+        // is a directoryName (`CN=127.51.68.120`), and excluding all
+        // directoryNames also excludes that subject, so the CA would reject
+        // the very leaf it signed (see `the_full_chain_verifies_with_openssl`
+        // and the comment in `generate()`).
         assert!(
-            saw_directory,
-            "directoryName is not excluded — a leaked key could mint a SAN-less CN-fallback leaf"
+            !saw_directory,
+            "directoryName is excluded — this makes the CA reject its own leaf's subject DN"
+        );
+    }
+
+    #[test]
+    fn the_full_chain_verifies_with_openssl() {
+        // The DER-inspecting tests above check that specific bytes are
+        // present, but that is exactly why a self-defeating name constraint
+        // slipped through once already: an empty `directoryName` in
+        // excludedSubtrees is well-formed DER and "looks right" byte-wise,
+        // but OpenSSL's strict path validator rejects the leaf because a
+        // certificate's subject *is* a directoryName. Only actually running
+        // path validation catches that. Skips (not fails) if `openssl` is
+        // not on PATH.
+        if std::process::Command::new("openssl")
+            .arg("version")
+            .output()
+            .is_err()
+        {
+            eprintln!("openssl not on PATH — skipping chain verification test");
+            return;
+        }
+
+        let dir = std::env::temp_dir().join(format!("smnld-cert-chain-{}", std::process::id()));
+        std::fs::remove_dir_all(&dir).ok();
+        let b = generate().unwrap();
+        b.write_to(&dir).unwrap();
+
+        let output = std::process::Command::new("openssl")
+            .arg("verify")
+            .arg("-x509_strict")
+            .arg("-CAfile")
+            .arg(dir.join("ca.pem"))
+            .arg(dir.join("leaf.pem"))
+            .output()
+            .expect("failed to run openssl verify");
+        let stdout = String::from_utf8_lossy(&output.stdout);
+        let stderr = String::from_utf8_lossy(&output.stderr);
+        std::fs::remove_dir_all(&dir).ok();
+
+        assert!(
+            output.status.success() && stdout.contains("OK"),
+            "openssl verify -x509_strict did not accept the leaf against our own CA\nstdout: {stdout}\nstderr: {stderr}"
         );
     }
 
