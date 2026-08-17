@@ -277,4 +277,30 @@ mod tests {
         assert!(!b.is_zero());
         assert!((b.tx - 1.0).abs() < 1e-12);
     }
+
+    #[test]
+    fn translation_uses_the_new_rotation_not_the_old() {
+        // Rotation and translation in the SAME step() call -- the case that would
+        // expose a "translate in the OLD camera frame" bug. The camera starts AT the
+        // pivot, so the orbit term (which moves pos toward/around the pivot) is
+        // exactly zero; any resulting displacement comes purely from mapping `v`
+        // through a rotation. A quarter turn about z combined with translation along
+        // local x gives two predictions that differ by more than rounding: the new
+        // frame (R' = R*deltaR) puts the displacement on +y, the old frame (R) would
+        // leave it on +x.
+        let mut e = Examine::new();
+        e.set_scene(Scene::new(Vec3::zero(), 1.0));
+        e.set_camera(Mat4::identity()); // camera at the pivot, identity rotation
+        let dt = 1.0;
+        // Choose rz so that K_R * dt * rz is exactly a quarter turn.
+        let rz = std::f64::consts::FRAC_PI_2 / (Examine::K_R * dt);
+        e.step(Axes { tx: 1.0, rz, ..Default::default() }, dt);
+        let pos = e.camera().position();
+        // Correct (new-frame) prediction: local-x displacement of K_T*diagonal*dt =
+        // 0.5, rotated by the quarter turn onto +y. Buggy (old-frame) code would
+        // instead leave it at (0.5, 0.0, 0.0).
+        assert!((pos.x - 0.0).abs() < 1e-9, "x was {}", pos.x);
+        assert!((pos.y - 0.5).abs() < 1e-9, "y was {}", pos.y);
+        assert!((pos.z - 0.0).abs() < 1e-9, "z was {}", pos.z);
+    }
 }
