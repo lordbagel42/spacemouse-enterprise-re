@@ -5,18 +5,22 @@ use nlserver::catalogue::{Catalogue, CatalogueStore};
 use nlserver::cert::{self, stores, CaBundle, Store};
 use nlserver::defaults;
 use nlserver::device::{self, DeviceEvent};
+use nlserver::focus::{self, FocusedApp};
 use nlserver::listen::{self, WsStream};
 use nlserver::panel::{build_model, PanelDriver};
+use nlserver::profiles::{ButtonAction, MotionSink, Profiles};
 use nlserver::protolog::{Direction, ProtoLog};
 use nlserver::session::{Session, IDLE_TIMEOUT};
+use nlserver::spnav::{self, SpnavServer};
+use nlserver::uinput::{self, VirtualKeyboard};
 use nlserver::wamp::Message;
 use nlserver::{Error, Result, DEFAULT_WS_PORT, DISCOVERY_PORT, NL_ADDR_STR};
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::net::SocketAddr;
 use std::path::PathBuf;
 use std::sync::{mpsc, Arc};
-use std::time::{Duration, Instant};
-use tokio::sync::{broadcast, Mutex};
+use std::time::{Duration, Instant, SystemTime};
+use tokio::sync::{broadcast, watch, Mutex};
 use tokio_tungstenite::tungstenite::Message as WsMessage;
 
 /// How often the daemon checks `bindings.toml` for edits made by `smconf` or by hand.
@@ -136,6 +140,12 @@ enum Cmd {
         #[arg(long)]
         force: bool,
     },
+    /// Diagnose the per-application router: which app the compositor currently reports
+    /// focused, how focus is being tracked (Hyprland socket, `hyprctl` polling, or
+    /// unavailable), the profile that resolves to, and the spnav socket's path and whether
+    /// it is currently reachable. Read-only — never touches `/dev/uinput` and never binds
+    /// the discovery or WebSocket ports, so it is safe to run next to a live `smnld serve`.
+    Apps,
 }
 
 fn main() {
@@ -166,6 +176,10 @@ fn run() -> Result<()> {
         }
         Cmd::Bindings { defaults: use_defaults, action_set, force } => {
             cmd_bindings(use_defaults, action_set, force)
+        }
+        Cmd::Apps => {
+            let rt = tokio::runtime::Runtime::new()?;
+            rt.block_on(cmd_apps())
         }
     }
 }
@@ -275,6 +289,83 @@ fn cmd_status(dir: Option<PathBuf>) -> Result<()> {
             if free { "free" } else { "IN USE" }
         );
     }
+    Ok(())
+}
+
+/// `smnld apps`: the one diagnostic for the whole per-application router (see
+/// `docs/superpowers/specs/2026-08-17-per-application-driver-design.md`). Prints exactly
+/// what a running `serve` would resolve right now, with no daemon, no USB and no WebSocket
+/// ports touched — safe to run next to a real `smnld serve`, including the one this feature
+/// was built against.
+async fn cmd_apps() -> Result<()> {
+    let source = focus::detect_source();
+    println!("focus source: {source:?}");
+
+    // A short-lived watcher, exactly like `spawn` inside `cmd_serve` — just given a moment
+    // to report the one `FocusedApp` it already knows (or its single `Unavailable` default)
+    // before this short-lived command reports it and exits.
+    let (tx, mut rx) = tokio::sync::mpsc::channel::<FocusedApp>(4);
+    let _handle = focus::spawn(tx);
+    let app = match tokio::time::timeout(Duration::from_millis(500), rx.recv()).await {
+        Ok(Some(app)) => app,
+        _ => FocusedApp::default(),
+    };
+    if app.class.is_empty() {
+        println!("focused app: (none)");
+    } else {
+        println!("focused app: {} — {:?}", app.class, app.title);
+    }
+
+    let profiles_path = Profiles::default_path();
+    let profiles = match std::fs::read_to_string(&profiles_path) {
+        Ok(contents) => match Profiles::parse(&contents) {
+            Ok(p) => p,
+            Err(e) => {
+                eprintln!("smnld: {}: {e}; showing the built-in starter profile instead", profiles_path.display());
+                Profiles::starter()
+            }
+        },
+        Err(_) => {
+            println!(
+                "profiles: no {} yet (a real `smnld serve` writes one on first run); showing \
+                 what the built-in starter would resolve to",
+                profiles_path.display()
+            );
+            Profiles::starter()
+        }
+    };
+    let profile = profiles.for_app(&app);
+    println!("resolved profile: motion = {:?}", profile.motion);
+    if profile.buttons.is_empty() {
+        println!("  no button overrides for this app — falls back to bindings.toml");
+    } else {
+        for (slot, action) in &profile.buttons {
+            println!("  {slot} = {action:?}");
+        }
+    }
+
+    let spnav_path = spnav::default_socket_path();
+    println!("{}", spnav::export_line(&spnav_path));
+    match SpnavServer::bind(&spnav_path) {
+        Ok(mut server) => {
+            // Nothing has had a chance to connect to a socket this command only just
+            // bound, so 0 is the honest answer here, not a placeholder.
+            server.poll_clients();
+            println!(
+                "spnav socket: {} — reachable ({} client(s))",
+                spnav_path.display(),
+                server.client_count()
+            );
+        }
+        Err(_) => {
+            println!(
+                "spnav socket: {} — already bound (likely a running smnld serve); client \
+                 count is only visible from inside that process",
+                spnav_path.display()
+            );
+        }
+    }
+
     Ok(())
 }
 
@@ -575,6 +666,543 @@ fn preflight_bind(addr: SocketAddr, what: &str) -> Result<()> {
     })
 }
 
+// =================================================================================================
+// The per-application router.
+//
+// Wires the four backends this feature was built around (`focus`, `profiles`, `spnav`,
+// `uinput`) into the daemon so a SpaceMouse button does something useful in every
+// application, not only Onshape. See
+// `docs/superpowers/specs/2026-08-17-per-application-driver-design.md` for the design this
+// implements; the correctness rules there (exactly one motion sink at a time, a gesture
+// always ends cleanly before a switch, every synthetic press gets a release, no sink is
+// fatal) are what the split below is shaped around.
+//
+// The split mirrors `spawn_panel_owner`/`spawn_catalogue_persistence_owner`: an async
+// *decision* task (`spawn_router`) that only ever touches cheap, in-memory state (a
+// `broadcast::Receiver<DeviceEvent>`, two `watch::Receiver`s, and a `tokio::sync::Mutex`
+// already used elsewhere), and a plain `std::thread` *IO* owner (`spawn_router_io`) that is
+// the only thing ever allowed to write to `/dev/uinput` or the spnav socket. Nothing that
+// can block a uinput or spnav write is ever awaited from the decision task.
+// =================================================================================================
+
+/// What the router intends to do with one motion-shaped device event, given only the
+/// currently focused app and the loaded profiles — no session, no socket, no device, so
+/// this is exactly the seam the design doc's test matrix (BambuStudio/Blender/Chrome/an
+/// unknown app) exercises directly, with nothing real involved.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum MotionRoute {
+    /// `drive()` forwards this sample into the Onshape WAMP session itself, exactly as
+    /// before this feature existed — the router does not touch Onshape motion at all.
+    Onshape,
+    /// The router forwards this sample to the spnav socket.
+    Spnav,
+    /// Neither `Uinput` (no virtual-mouse mapping exists) nor `None` (deliberately passive,
+    /// e.g. BambuStudio) has anything to do with a motion sample.
+    Nothing,
+}
+
+/// Pure routing decision for a motion-shaped event (`Motion` or `Disconnected`; anything
+/// else is never motion, regardless of focus or profile). See [`MotionRoute`].
+fn route_motion(app: &FocusedApp, profiles: &Profiles, ev: &DeviceEvent) -> MotionRoute {
+    if !matches!(ev, DeviceEvent::Motion { .. } | DeviceEvent::Disconnected) {
+        return MotionRoute::Nothing;
+    }
+    match profiles.for_app(app).motion {
+        MotionSink::Onshape => MotionRoute::Onshape,
+        MotionSink::Spnav => MotionRoute::Spnav,
+        MotionSink::Uinput | MotionSink::None => MotionRoute::Nothing,
+    }
+}
+
+/// Whether switching the active motion sink from `old` to `new` requires ending a gesture
+/// in progress on `old` first — the design doc's "leaving a sink believing motion is still
+/// happening is the bug this rule exists to prevent" rule, reduced to a pure decision so it
+/// can be tested with no session, socket, or device involved.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum GestureEnd {
+    /// Nothing to end: either the sink did not actually change, or the old sink
+    /// (`Uinput`/`None`) never had a gesture in progress to begin with.
+    None,
+    /// `drive()`'s existing `motion=false` path (`Session::on_motion(Disconnected, ..)`,
+    /// which flushes any coalesced tail and then emits `motion=false` — see
+    /// `Session::end_burst`) must run before the new sink starts receiving samples.
+    EndOnshape,
+    /// A zero-motion spnav packet must be sent before the new sink starts receiving
+    /// samples.
+    EndSpnav,
+}
+
+fn gesture_end_for_switch(old: MotionSink, new: MotionSink) -> GestureEnd {
+    if old == new {
+        return GestureEnd::None;
+    }
+    match old {
+        MotionSink::Onshape => GestureEnd::EndOnshape,
+        MotionSink::Spnav => GestureEnd::EndSpnav,
+        MotionSink::Uinput | MotionSink::None => GestureEnd::None,
+    }
+}
+
+/// What the focused app's profile says about `slot`, or `None` if it has no entry for that
+/// slot at all — in which case the caller (`drive`'s button arms) falls back to
+/// `bindings.toml`, exactly as before this feature existed. An explicit
+/// `ButtonAction::None` is NOT the same as an absent entry: it is the profile author
+/// deliberately saying "nothing", and must not fall back either. A thin, named wrapper
+/// around `Profiles::for_app` purely so this exact rule has one place to be tested against.
+fn resolve_button_action(app: &FocusedApp, profiles: &Profiles, slot: &str) -> Option<ButtonAction> {
+    profiles.for_app(app).buttons.get(slot).cloned()
+}
+
+/// How often the router's IO thread accepts new spnav connections and drops dead ones,
+/// independent of whether any motion sample has arrived recently — Blender can open the
+/// socket at any time, not just while the puck happens to be moving.
+const SPNAV_POLL_INTERVAL: Duration = Duration::from_millis(200);
+
+/// One already-decided unit of work for the router's IO thread (see `spawn_router_io`).
+/// Every routing DECISION happens on the async side (`spawn_router`); this thread only ever
+/// carries it out, which is what keeps a blocking uinput/spnav write off the motion path.
+enum RouterJob {
+    KeyPress(uinput::Combo),
+    KeyRelease(uinput::Combo),
+    /// Sent on every OS-level focus change (see `spawn_router`) so a modifier held for one
+    /// application is never carried into the next, and once more when the daemon receives
+    /// `SIGINT` so a synthetic key never outlives the process.
+    KeyReleaseAll,
+    /// `[x, y, z, rx, ry, rz, period_ms]`, exactly `SpnavServer::send_motion`'s argument
+    /// order collapsed into one array so this variant does not itself need the same
+    /// `#[allow(clippy::too_many_arguments)]` that method already carries.
+    SpnavMotion([i32; 7]),
+}
+
+/// Non-blocking handle to the router's IO thread. Every method here only ever pushes onto
+/// an `mpsc::Sender`'s unbounded queue — never touches `/dev/uinput` or the spnav socket
+/// itself — so it is always safe to call from the router's async decision task.
+#[derive(Clone)]
+struct RouterIoHandle {
+    jobs_tx: mpsc::Sender<RouterJob>,
+}
+
+impl RouterIoHandle {
+    fn send(&self, job: RouterJob) {
+        // The receiver lives on the IO thread for the life of the daemon; a closed channel
+        // only happens while the process itself is going down, in which case dropping the
+        // job is fine.
+        let _ = self.jobs_tx.send(job);
+    }
+}
+
+/// Opens the spnav socket eagerly (Blender may connect at any moment, not only once the
+/// first motion sample arrives) and `/dev/uinput` lazily, only once a `Key` binding is
+/// actually pressed — requirement #5. Spawns the one thread ever allowed to touch either,
+/// the same "one owner, off the async task" pattern `spawn_panel_owner` and
+/// `spawn_catalogue_persistence_owner` already use, and for the same reason: a uinput or
+/// spnav write is a blocking syscall, and nothing that can block may ever share a tokio
+/// worker with `drive`'s motion pump. A missing `/dev/uinput` node or a bind failure on the
+/// spnav path is logged once here and never retried into a busy loop — each sink degrades
+/// independently, per the design doc's "no sink may be fatal" rule.
+fn spawn_router_io(spnav_path: PathBuf) -> RouterIoHandle {
+    let (jobs_tx, jobs_rx) = mpsc::channel::<RouterJob>();
+
+    std::thread::spawn(move || {
+        let mut keyboard: Option<VirtualKeyboard> = None;
+        let mut keyboard_open_failed = false;
+
+        let mut spnav = match SpnavServer::bind(&spnav_path) {
+            Ok(s) => {
+                println!("spnav: listening on {}", s.path().display());
+                println!("{}", spnav::export_line(&spnav_path));
+                Some(s)
+            }
+            Err(e) => {
+                eprintln!(
+                    "smnld: spnav socket unavailable ({e}); Blender/FreeCAD will not see \
+                     motion this session"
+                );
+                None
+            }
+        };
+
+        let mut next_poll = Instant::now();
+        loop {
+            let wait = next_poll.saturating_duration_since(Instant::now());
+            match jobs_rx.recv_timeout(wait) {
+                Ok(RouterJob::KeyPress(combo)) => {
+                    if keyboard.is_none() && !keyboard_open_failed {
+                        keyboard_open_failed = true;
+                        match VirtualKeyboard::open() {
+                            Ok(kb) => keyboard = Some(kb),
+                            Err(e) => eprintln!(
+                                "smnld: uinput unavailable ({e}); Key bindings are no-ops \
+                                 this session"
+                            ),
+                        }
+                    }
+                    if let Some(kb) = &mut keyboard {
+                        if let Err(e) = kb.press(&combo) {
+                            eprintln!("smnld: uinput key press failed: {e}");
+                        }
+                    }
+                }
+                Ok(RouterJob::KeyRelease(combo)) => {
+                    if let Some(kb) = &mut keyboard {
+                        if let Err(e) = kb.release(&combo) {
+                            eprintln!("smnld: uinput key release failed: {e}");
+                        }
+                    }
+                }
+                Ok(RouterJob::KeyReleaseAll) => {
+                    if let Some(kb) = &mut keyboard {
+                        if let Err(e) = kb.release_all() {
+                            eprintln!("smnld: uinput release_all failed: {e}");
+                        }
+                    }
+                }
+                Ok(RouterJob::SpnavMotion([x, y, z, rx, ry, rz, period_ms])) => {
+                    if let Some(s) = &mut spnav {
+                        s.send_motion(x, y, z, rx, ry, rz, period_ms);
+                    }
+                }
+                Err(mpsc::RecvTimeoutError::Timeout) => {}
+                // Every sender lives inside a `RouterIoHandle` held for the life of the
+                // daemon; a closed channel means the process is going down.
+                Err(mpsc::RecvTimeoutError::Disconnected) => return,
+            }
+
+            if Instant::now() >= next_poll {
+                if let Some(s) = &mut spnav {
+                    s.poll_clients();
+                }
+                next_poll = Instant::now() + SPNAV_POLL_INTERVAL;
+            }
+        }
+    });
+
+    RouterIoHandle { jobs_tx }
+}
+
+/// The three pieces of live router state each `drive()` connection needs: the currently
+/// focused app and loaded profiles (to resolve a button's profile action, same as the
+/// router itself does) and the currently active motion sink (to know whether *this*
+/// connection, not the router's own spnav/uinput sinks, is allowed to drive Onshape's
+/// camera right now). Bundled into one struct for the same `clippy::too_many_arguments`
+/// reason `PanelState` already is.
+#[derive(Clone)]
+struct RouterContext {
+    app: watch::Receiver<FocusedApp>,
+    profiles: watch::Receiver<Profiles>,
+    sink: watch::Receiver<MotionSink>,
+}
+
+/// Renders the panel from the focused app's own profile — requirement #6 — but only when
+/// that app is not currently being driven over the Onshape WAMP session: `sync_panel`
+/// already owns the shared display in that case (real command labels and icons from the
+/// live catalogue), and repainting it from here too would just fight over the same panel
+/// with strictly less information. `handle` is a plain `PanelHandle`, not the whole
+/// `PanelState`, precisely so this function cannot reach for that catalogue-driven path
+/// itself.
+fn render_focus_panel(handle: &PanelHandle, app: &FocusedApp, profiles: &Profiles, sink: MotionSink, pressed: Option<&str>) {
+    if sink == MotionSink::Onshape {
+        return;
+    }
+    let profile = profiles.for_app(app);
+    let slots = lcd::SLOTS_KEYS12
+        .iter()
+        .map(|&v3dk| {
+            let label = match profile.buttons.get(v3dk) {
+                Some(ButtonAction::Command(id)) => id.clone(),
+                Some(ButtonAction::V3dk(n)) => format!("v3dk:{n}"),
+                Some(ButtonAction::Key(combo)) => combo.clone(),
+                Some(ButtonAction::None) | None => String::new(),
+            };
+            lcd::Slot { v3dk: v3dk.to_string(), label, icon: None, pressed: pressed == Some(v3dk) }
+        })
+        .collect();
+    let app_name = if app.class.is_empty() { "(no app focused)".to_string() } else { app.class.clone() };
+    handle.render(lcd::PanelModel {
+        info: lcd::InfoLine { app: app_name, mode: motion_sink_label(sink).to_string() },
+        slots,
+    });
+}
+
+fn motion_sink_label(sink: MotionSink) -> &'static str {
+    match sink {
+        MotionSink::Onshape => "Onshape",
+        MotionSink::Spnav => "spnav",
+        MotionSink::Uinput => "keyboard",
+        MotionSink::None => "passive",
+    }
+}
+
+/// Applies [`gesture_end_for_switch`]'s decision for a sink switch the router itself just
+/// made. `EndOnshape` is not handled here: the router has no direct handle to any
+/// connection's `Session`, so `drive()` reacts to it itself by watching `RouterContext.sink`
+/// — see that function's `sink.changed()` branch.
+fn end_gesture_on_switch(old: MotionSink, new: MotionSink, io: &RouterIoHandle) {
+    if gesture_end_for_switch(old, new) == GestureEnd::EndSpnav {
+        io.send(RouterJob::SpnavMotion([0, 0, 0, 0, 0, 0, 0]));
+    }
+}
+
+/// Resolves and, if it is a `Key` binding, dispatches `slot`'s profile action through the
+/// router's own IO thread. This is the ONLY button-action kind the router ever acts on:
+/// `Command`/`V3dk` need the Onshape session and are handled by whichever connection
+/// currently holds process focus (see `drive`'s button arms), and an explicit `None` or an
+/// absent profile entry are not this function's concern either. `held` tracks exactly which
+/// combo was pressed for `slot`, so a release always lets go of that same combo even if
+/// focus or `profiles.toml` changed in between — never whatever the *current* profile says
+/// now, which is what makes "every press has a matching release" hold even across a
+/// mid-press focus change.
+fn route_button(
+    app: &FocusedApp,
+    profiles: &Profiles,
+    slot: &str,
+    pressed: bool,
+    io: &RouterIoHandle,
+    held: &mut HashMap<String, uinput::Combo>,
+) {
+    if pressed {
+        let Some(ButtonAction::Key(combo_str)) = resolve_button_action(app, profiles, slot) else {
+            return;
+        };
+        match uinput::parse_combo(&combo_str) {
+            Ok(combo) => {
+                io.send(RouterJob::KeyPress(combo.clone()));
+                held.insert(slot.to_string(), combo);
+            }
+            Err(e) => eprintln!(
+                "smnld: profiles.toml: bad key combination {combo_str:?} for {slot}: {e}"
+            ),
+        }
+    } else if let Some(combo) = held.remove(slot) {
+        io.send(RouterJob::KeyRelease(combo));
+    }
+}
+
+/// Spawns the router's async decision task: the one place that watches OS focus and
+/// `profiles.toml` together and decides, for every device event, which motion sink is
+/// active and what a button slot's profile action is. Never touches `/dev/uinput` or the
+/// spnav socket directly (see `spawn_router_io`), so nothing here ever blocks.
+fn spawn_router(
+    mut events: broadcast::Receiver<DeviceEvent>,
+    mut app_rx: watch::Receiver<FocusedApp>,
+    mut profiles_rx: watch::Receiver<Profiles>,
+    sink_tx: watch::Sender<MotionSink>,
+    io: RouterIoHandle,
+    panel: Arc<PanelState>,
+) {
+    tokio::spawn(async move {
+        let mut app = app_rx.borrow().clone();
+        let mut profiles = profiles_rx.borrow().clone();
+        let mut sink = profiles.for_app(&app).motion;
+        let _ = sink_tx.send(sink);
+        if let Some(handle) = &panel.handle {
+            render_focus_panel(handle, &app, &profiles, sink, None);
+        }
+        // slot -> the exact combo currently held for it, so a release always lets go of
+        // exactly what was pressed — see `route_button`.
+        let mut held: HashMap<String, uinput::Combo> = HashMap::new();
+
+        loop {
+            tokio::select! {
+                changed = app_rx.changed() => {
+                    if changed.is_err() {
+                        break; // the sender side shut down: the daemon is exiting
+                    }
+                    let new_app = app_rx.borrow_and_update().clone();
+                    if new_app == app {
+                        continue;
+                    }
+                    let new_sink = profiles.for_app(&new_app).motion;
+                    end_gesture_on_switch(sink, new_sink, &io);
+                    // Every synthetic key press must have a matching release, including
+                    // when focus changes mid-press — release everything unconditionally
+                    // rather than trying to reconcile `held` against the new app's profile.
+                    held.clear();
+                    io.send(RouterJob::KeyReleaseAll);
+                    app = new_app;
+                    sink = new_sink;
+                    let _ = sink_tx.send(sink);
+                    if let Some(handle) = &panel.handle {
+                        render_focus_panel(handle, &app, &profiles, sink, None);
+                    }
+                }
+                changed = profiles_rx.changed() => {
+                    if changed.is_err() {
+                        break;
+                    }
+                    profiles = profiles_rx.borrow_and_update().clone();
+                    let new_sink = profiles.for_app(&app).motion;
+                    end_gesture_on_switch(sink, new_sink, &io);
+                    sink = new_sink;
+                    let _ = sink_tx.send(sink);
+                    if let Some(handle) = &panel.handle {
+                        render_focus_panel(handle, &app, &profiles, sink, None);
+                    }
+                }
+                ev = events.recv() => {
+                    match ev {
+                        Ok(DeviceEvent::Motion { x, y, z, rx, ry, rz }) => {
+                            let motion_ev = DeviceEvent::Motion { x, y, z, rx, ry, rz };
+                            if route_motion(&app, &profiles, &motion_ev) == MotionRoute::Spnav {
+                                io.send(RouterJob::SpnavMotion([
+                                    i32::from(x), i32::from(y), i32::from(z),
+                                    i32::from(rx), i32::from(ry), i32::from(rz),
+                                    16,
+                                ]));
+                            }
+                            // Onshape: `drive()` forwards it on its own connection. Uinput
+                            // and None: no motion behaviour exists for either today — see
+                            // `MotionSink`'s doc comment.
+                        }
+                        Ok(DeviceEvent::Disconnected) => {
+                            if route_motion(&app, &profiles, &DeviceEvent::Disconnected) == MotionRoute::Spnav {
+                                io.send(RouterJob::SpnavMotion([0, 0, 0, 0, 0, 0, 0]));
+                            }
+                        }
+                        Ok(DeviceEvent::Button { v3dk, pressed }) => {
+                            if let Some(slot) = v3dk_slot_name(v3dk) {
+                                route_button(&app, &profiles, &slot, pressed, &io, &mut held);
+                            }
+                        }
+                        Ok(DeviceEvent::ScanCode { code }) => {
+                            // Momentary only — see `drive`'s identical `ScanCode` handling
+                            // for why a real key-up is not observable at this layer at all.
+                            let overrides = panel.extended_keys.lock().await.clone();
+                            if let Some(slot) = scancode_slot_name(code, &overrides) {
+                                route_button(&app, &profiles, &slot, true, &io, &mut held);
+                                route_button(&app, &profiles, &slot, false, &io, &mut held);
+                            }
+                        }
+                        Ok(DeviceEvent::Reconnected) => {}
+                        Err(broadcast::error::RecvError::Lagged(_)) => {}
+                        Err(broadcast::error::RecvError::Closed) => break,
+                    }
+                }
+            }
+        }
+    });
+}
+
+/// A `profiles.toml` on disk, hot-reloaded by mtime polling — mirrors
+/// `bindings::BindingsFile::poll` exactly (a missing file keeps whatever was last loaded, a
+/// malformed edit leaves the previous good `Profiles` completely untouched and is reported
+/// once), just for `Profiles` instead of `Bindings`. Kept here rather than in
+/// `nlserver::profiles` for the same reason `bindings.rs` separates `Bindings` (pure model)
+/// from `BindingsFile` (the on-disk, polled wrapper): `profiles.rs` is a pure parser/model
+/// with no file-watching concept of its own.
+struct ProfilesFile {
+    path: PathBuf,
+    mtime: Option<SystemTime>,
+    profiles: Profiles,
+}
+
+impl ProfilesFile {
+    fn new(path: PathBuf) -> ProfilesFile {
+        ProfilesFile { path, mtime: None, profiles: Profiles::starter() }
+    }
+
+    fn stat_mtime(path: &std::path::Path) -> std::io::Result<Option<SystemTime>> {
+        match std::fs::metadata(path) {
+            Ok(meta) => meta.modified().map(Some),
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(None),
+            Err(e) => Err(e),
+        }
+    }
+
+    /// Re-reads `profiles.toml` if its mtime changed since the last check. Same `(changed,
+    /// error)` contract as `BindingsFile::poll`.
+    fn poll(&mut self) -> (bool, Option<String>) {
+        let mtime = match Self::stat_mtime(&self.path) {
+            Ok(m) => m,
+            Err(e) => return (false, Some(e.to_string())),
+        };
+        let Some(new_mtime) = mtime else {
+            // No file on disk: keep whatever was last loaded. `cmd_serve` only ever polls
+            // this after `ensure_profiles_file` has already made sure the file exists, so
+            // this path means "briefly missing mid-edit", not "never existed".
+            return (false, None);
+        };
+        if self.mtime == Some(new_mtime) {
+            return (false, None);
+        }
+        let contents = match std::fs::read_to_string(&self.path) {
+            Ok(c) => c,
+            Err(e) => return (false, Some(e.to_string())),
+        };
+        self.mtime = Some(new_mtime);
+        match Profiles::parse(&contents) {
+            Ok(p) => {
+                let changed = p != self.profiles;
+                self.profiles = p;
+                (changed, None)
+            }
+            Err(e) => (false, Some(e.to_string())),
+        }
+    }
+
+    fn current(&self) -> &Profiles {
+        &self.profiles
+    }
+}
+
+/// Writes a starter `profiles.toml` the first time a daemon runs against a given config
+/// directory. Unlike `bindings.toml`, an EMPTY profiles file is not a sensible starting
+/// point — it would mean `motion = "uinput"` and no button bindings for every application,
+/// harmless but useless — so the user needs `Profiles::starter()`'s concrete, verified
+/// example on disk to see and edit. Returns whether it actually wrote one, so the caller
+/// can say so exactly once.
+fn ensure_profiles_file(path: &std::path::Path) -> Result<bool> {
+    if path.exists() {
+        return Ok(false);
+    }
+    if let Some(parent) = path.parent() {
+        if !parent.as_os_str().is_empty() {
+            std::fs::create_dir_all(parent)?;
+        }
+    }
+    std::fs::write(path, Profiles::starter().to_toml())?;
+    Ok(true)
+}
+
+/// Polls `profiles.toml` on its own schedule, independent of every connection — mirrors
+/// `spawn_bindings_ticker` exactly, for `profiles.toml` instead of `bindings.toml` — and
+/// publishes every real change to `tx` so `spawn_router` can react without polling the file
+/// itself.
+fn spawn_profiles_ticker(file: Arc<Mutex<ProfilesFile>>, tx: watch::Sender<Profiles>) {
+    tokio::spawn(async move {
+        let mut ticker = tokio::time::interval(BINDINGS_POLL_INTERVAL);
+        ticker.tick().await; // `interval` fires immediately; skip that first, redundant tick.
+        loop {
+            ticker.tick().await;
+            let mut guard = file.lock().await;
+            let (changed, err) = guard.poll();
+            if let Some(e) = err {
+                eprintln!("smnld: profiles.toml: {e}");
+            }
+            if changed {
+                let _ = tx.send(guard.current().clone());
+            }
+        }
+    });
+}
+
+/// Dispatches a single profile-resolved `Command`/`V3dk` button action through the exact
+/// same `Session::press`/`release` path a `bindings.toml` entry already uses — built as a
+/// throwaway single-entry `Bindings` so no change to `session.rs` is needed to accept a
+/// profile-sourced value instead of a file-backed one. `raw` is `Bindings`' own on-disk
+/// spelling (a bare command id, or `"key:<n>"` for a navlib code — see
+/// `session::parse_binding_value`), not `ButtonAction::to_toml_str`'s.
+async fn dispatch_profile_binding(session: &Arc<Mutex<Session>>, slot: &str, raw: &str, is_pressed: bool) -> Vec<Message> {
+    let active_set = session.lock().await.active_set().to_string();
+    let mut ephemeral = Bindings::empty();
+    ephemeral.set(&active_set, slot, raw);
+    if is_pressed {
+        session.lock().await.press(slot, &ephemeral)
+    } else {
+        session.lock().await.release(slot, &ephemeral)
+    }
+}
+
 async fn cmd_serve(dir: Option<PathBuf>, log: Option<PathBuf>, port: u16, motion_hz: u32) -> Result<()> {
     let dir = resolve_dir(dir);
     let motion_hz = resolve_motion_hz(motion_hz).map_err(Error::Device)?;
@@ -710,6 +1338,72 @@ async fn cmd_serve(dir: Option<PathBuf>, log: Option<PathBuf>, port: u16, motion
     // connected — see `spawn_bindings_ticker`.
     spawn_bindings_ticker(panel.clone());
 
+    // Per-application router setup: OS focus + profiles.toml + spnav + uinput. See the big
+    // comment block above `cmd_serve` for how the pieces fit together.
+    let profiles_path = Profiles::default_path();
+    match ensure_profiles_file(&profiles_path) {
+        Ok(true) => println!(
+            "smnld: wrote a starter profiles.toml to {} — edit it to customise per-application behaviour",
+            profiles_path.display()
+        ),
+        Ok(false) => {}
+        Err(e) => eprintln!(
+            "smnld: could not write a starter profiles.toml to {}: {e}",
+            profiles_path.display()
+        ),
+    }
+    let mut profiles_file = ProfilesFile::new(profiles_path);
+    if let (_changed, Some(e)) = profiles_file.poll() {
+        eprintln!("smnld: profiles.toml: {e}");
+    }
+    let initial_profiles = profiles_file.current().clone();
+
+    println!("focus: tracking via {:?}", focus::detect_source());
+    let (app_focus_tx, app_focus_rx) = watch::channel(FocusedApp::default());
+    {
+        let (focus_events_tx, mut focus_events_rx) = tokio::sync::mpsc::channel::<FocusedApp>(16);
+        // Dropped immediately: like `device::spawn`'s reader and the panel-owner thread,
+        // this background watcher runs for the life of the process with no graceful join —
+        // the existing pattern every other always-on thread in this daemon already follows.
+        let _ = focus::spawn(focus_events_tx);
+        tokio::spawn(async move {
+            while let Some(app) = focus_events_rx.recv().await {
+                let _ = app_focus_tx.send(app);
+            }
+        });
+    }
+
+    let (profiles_watch_tx, profiles_watch_rx) = watch::channel(initial_profiles);
+    spawn_profiles_ticker(Arc::new(Mutex::new(profiles_file)), profiles_watch_tx);
+
+    let (sink_tx, sink_rx) = watch::channel(MotionSink::Uinput);
+    let router_io = spawn_router_io(spnav::default_socket_path());
+    spawn_router(
+        motion_tx.subscribe(),
+        app_focus_rx.clone(),
+        profiles_watch_rx.clone(),
+        sink_tx,
+        router_io.clone(),
+        panel.clone(),
+    );
+    let router_ctx = RouterContext { app: app_focus_rx, profiles: profiles_watch_rx, sink: sink_rx };
+
+    {
+        // Best-effort: a stuck modifier ruins the user's whole desktop session, so `Ctrl+C`
+        // gets one chance to let go of everything uinput is currently holding before the
+        // process actually exits. Not a full graceful shutdown — nothing else in this
+        // daemon has one either — just the one cleanup the design doc's hard rules call out
+        // by name ("on focus change and on exit").
+        let router_io = router_io.clone();
+        tokio::spawn(async move {
+            if tokio::signal::ctrl_c().await.is_ok() {
+                router_io.send(RouterJob::KeyReleaseAll);
+                tokio::time::sleep(Duration::from_millis(150)).await;
+                std::process::exit(0);
+            }
+        });
+    }
+
     let log_path = log.clone();
     let disc_addr: SocketAddr = format!("{NL_ADDR_STR}:{DISCOVERY_PORT}").parse().unwrap();
     let ws_addr: SocketAddr = format!("{NL_ADDR_STR}:{port}").parse().unwrap();
@@ -748,8 +1442,9 @@ async fn cmd_serve(dir: Option<PathBuf>, log: Option<PathBuf>, port: u16, motion
         let log_path = log_path.clone();
         let focus = focus.clone();
         let panel = panel.clone();
+        let router = router_ctx.clone();
         async move {
-            if let Err(e) = drive(ws, conn_id, motion_rx, log_path, focus, panel, min_emit_interval).await {
+            if let Err(e) = drive(ws, conn_id, motion_rx, log_path, focus, panel, min_emit_interval, router).await {
                 eprintln!("smnld: session ended: {e}");
             }
         }
@@ -1273,6 +1968,7 @@ async fn sync_panel(session: &Arc<Mutex<Session>>, panel: &PanelState, bindings:
 }
 
 /// One connection's read loop, motion pump and idle tick.
+#[allow(clippy::too_many_arguments)] // `router` bundles three more so this isn't seven separate params
 async fn drive(
     ws: WsStream,
     conn_id: String,
@@ -1281,6 +1977,7 @@ async fn drive(
     focus: Arc<Mutex<Option<String>>>,
     panel: Arc<PanelState>,
     min_emit_interval: Duration,
+    mut router: RouterContext,
 ) -> Result<()> {
     let log = match &log_path {
         Some(p) => ProtoLog::to_file(p)?,
@@ -1398,15 +2095,38 @@ async fn drive(
                                 focus.lock().await.as_deref() == Some(conn_id.as_str());
                             if holds_focus {
                                 pressed_slot = if is_pressed { Some(slot.clone()) } else { None };
+                                // The focused app's own profile takes priority over
+                                // bindings.toml -- see `resolve_button_action`. `Key`
+                                // bindings are the router's own concern (it dispatches them
+                                // itself, on its own subscription, so every browser tab
+                                // does not also fire the same keystroke); an explicit
+                                // `None` really means nothing.
+                                let app_now = router.app.borrow().clone();
+                                let profiles_now = router.profiles.borrow().clone();
+                                let profile_action = resolve_button_action(&app_now, &profiles_now, &slot);
                                 let bindings_snapshot = panel.bindings.lock().await.current().clone();
-                                // A command binding has nothing to do on release (`Session::release`
-                                // is a no-op for it); a `key:<n>` binding needs the matching
-                                // `events.keyRelease` sent, so both directions go through `Session`
-                                // rather than only ever calling `press`.
-                                to_send = if is_pressed {
-                                    session.lock().await.press(&slot, &bindings_snapshot)
-                                } else {
-                                    session.lock().await.release(&slot, &bindings_snapshot)
+                                to_send = match profile_action {
+                                    Some(ButtonAction::Key(_)) | Some(ButtonAction::None) => Vec::new(),
+                                    Some(ButtonAction::Command(id)) => {
+                                        dispatch_profile_binding(&session, &slot, &id, is_pressed).await
+                                    }
+                                    Some(ButtonAction::V3dk(n)) => {
+                                        dispatch_profile_binding(&session, &slot, &format!("key:{n}"), is_pressed).await
+                                    }
+                                    // No profile entry for this slot at all: the
+                                    // pre-existing bindings.toml behaviour, unchanged. A
+                                    // command binding has nothing to do on release
+                                    // (`Session::release` is a no-op for it); a `key:<n>`
+                                    // binding needs the matching `events.keyRelease` sent,
+                                    // so both directions go through `Session` rather than
+                                    // only ever calling `press`.
+                                    None => {
+                                        if is_pressed {
+                                            session.lock().await.press(&slot, &bindings_snapshot)
+                                        } else {
+                                            session.lock().await.release(&slot, &bindings_snapshot)
+                                        }
+                                    }
                                 };
                                 sync_panel(&session, &panel, &bindings_snapshot, pressed_slot.as_deref()).await;
                             }
@@ -1429,18 +2149,47 @@ async fn drive(
                             let holds_focus =
                                 focus.lock().await.as_deref() == Some(conn_id.as_str());
                             if holds_focus {
+                                let app_now = router.app.borrow().clone();
+                                let profiles_now = router.profiles.borrow().clone();
+                                let profile_action = resolve_button_action(&app_now, &profiles_now, &slot);
                                 let bindings_snapshot = panel.bindings.lock().await.current().clone();
-                                to_send = session.lock().await.press(&slot, &bindings_snapshot);
+                                to_send = match profile_action {
+                                    Some(ButtonAction::Key(_)) | Some(ButtonAction::None) => Vec::new(),
+                                    Some(ButtonAction::Command(id)) => {
+                                        dispatch_profile_binding(&session, &slot, &id, true).await
+                                    }
+                                    Some(ButtonAction::V3dk(n)) => {
+                                        dispatch_profile_binding(&session, &slot, &format!("key:{n}"), true).await
+                                    }
+                                    None => session.lock().await.press(&slot, &bindings_snapshot),
+                                };
                                 sync_panel(&session, &panel, &bindings_snapshot, Some(slot.as_str())).await;
                                 sync_panel(&session, &panel, &bindings_snapshot, pressed_slot.as_deref()).await;
                             }
                         }
                     }
+                    Ok(DeviceEvent::Motion { x, y, z, rx, ry, rz }) => {
+                        // Only the connection currently holding process-wide Onshape focus
+                        // may integrate motion, AND only while the app-level router says
+                        // Onshape is the active motion sink right now -- otherwise this
+                        // connection would keep driving the camera even after the user's
+                        // OS-level focus moved to, say, Blender. See `MotionRoute`.
+                        let holds_focus =
+                            focus.lock().await.as_deref() == Some(conn_id.as_str());
+                        let onshape_is_active_sink = *router.sink.borrow() == MotionSink::Onshape;
+                        if holds_focus && onshape_is_active_sink {
+                            to_send = session.lock().await.on_motion(
+                                DeviceEvent::Motion { x, y, z, rx, ry, rz },
+                                tokio::time::Instant::now().into_std(),
+                            );
+                        }
+                    }
                     Ok(ev) => {
-                        // Only the connection currently holding process-wide focus
-                        // may integrate motion; every other connection drops the
-                        // sample rather than each independently believing it is
-                        // the one in control.
+                        // Disconnected/Reconnected: always let the focused connection's
+                        // Session react (e.g. flush + motion=false on an actual unplug),
+                        // regardless of which app-level sink currently owns fresh motion
+                        // samples -- an unplug must stop everything, not just whichever
+                        // sink happens to be selected right now.
                         let holds_focus =
                             focus.lock().await.as_deref() == Some(conn_id.as_str());
                         if holds_focus {
@@ -1451,6 +2200,22 @@ async fn drive(
                     // is the correct thing to do: stale motion is worse than none.
                     Err(broadcast::error::RecvError::Lagged(_)) => {}
                     Err(broadcast::error::RecvError::Closed) => break,
+                }
+            }
+            // The app-level router switched the active motion sink away from Onshape (or
+            // back to it). If it just left Onshape, end this connection's gesture cleanly
+            // -- `on_motion(Disconnected, ..)` is the existing flush-then-`motion=false`
+            // path (see `Session::end_burst`), exactly like a real device unplug already
+            // forces today. A no-op if this connection was not moving.
+            changed = router.sink.changed() => {
+                if changed.is_ok() {
+                    let new_sink = *router.sink.borrow_and_update();
+                    if new_sink != MotionSink::Onshape {
+                        to_send = session.lock().await.on_motion(
+                            DeviceEvent::Disconnected,
+                            tokio::time::Instant::now().into_std(),
+                        );
+                    }
                 }
             }
             _ = ticker.tick() => {
@@ -1884,6 +2649,157 @@ mod persistence_handoff_tests {
         assert!(
             jobs_rx.try_recv().is_err(),
             "an empty drain must not bother the persistence worker at all"
+        );
+    }
+}
+
+/// The per-application router's routing decisions, reduced to pure functions of
+/// `(FocusedApp, Profiles[, DeviceEvent])` with no device, session, socket, or `/dev/uinput`
+/// involved — exactly the design doc's test matrix: BambuStudio gets no motion action,
+/// Blender gets spnav, Chrome gets onshape, an unknown app falls back to `[default]`, and
+/// switching sinks ends a gesture in progress on the old one first.
+#[cfg(test)]
+mod router_tests {
+    use super::*;
+
+    fn app(class: &str) -> FocusedApp {
+        FocusedApp { class: class.to_string(), title: String::new() }
+    }
+
+    fn motion_ev() -> DeviceEvent {
+        DeviceEvent::Motion { x: 1, y: 0, z: 0, rx: 0, ry: 0, rz: 0 }
+    }
+
+    // -- route_motion ------------------------------------------------------------------------
+
+    #[test]
+    fn bambustudio_yields_no_motion_action() {
+        let profiles = Profiles::starter();
+        assert_eq!(
+            route_motion(&app("BambuStudio"), &profiles, &motion_ev()),
+            MotionRoute::Nothing,
+            "BambuStudio opens the device itself; routing motion to it too would double every input"
+        );
+    }
+
+    #[test]
+    fn blender_yields_spnav() {
+        let profiles = Profiles::starter();
+        assert_eq!(route_motion(&app("Blender"), &profiles, &motion_ev()), MotionRoute::Spnav);
+    }
+
+    #[test]
+    fn chrome_yields_onshape() {
+        let profiles = Profiles::starter();
+        assert_eq!(route_motion(&app("Google-chrome"), &profiles, &motion_ev()), MotionRoute::Onshape);
+    }
+
+    #[test]
+    fn an_unknown_app_falls_back_to_the_default_profile() {
+        let profiles = Profiles::starter();
+        // `[default]` routes motion through `uinput`, which -- with no virtual-mouse mapping
+        // implemented -- means no motion action, same as `BambuStudio`'s explicit `none`.
+        assert_eq!(route_motion(&app("SomeRandomApp"), &profiles, &motion_ev()), MotionRoute::Nothing);
+    }
+
+    #[test]
+    fn a_disconnected_event_is_motion_shaped_too() {
+        let profiles = Profiles::starter();
+        assert_eq!(
+            route_motion(&app("Blender"), &profiles, &DeviceEvent::Disconnected),
+            MotionRoute::Spnav,
+            "a device unplug must route to the same sink a real motion sample would, so the \
+             gesture-ending logic downstream sees a consistent picture"
+        );
+    }
+
+    #[test]
+    fn a_button_event_never_routes_as_motion() {
+        let profiles = Profiles::starter();
+        let ev = DeviceEvent::Button { v3dk: 14, pressed: true };
+        assert_eq!(route_motion(&app("Blender"), &profiles, &ev), MotionRoute::Nothing);
+    }
+
+    // -- gesture_end_for_switch ----------------------------------------------------------------
+
+    #[test]
+    fn switching_away_from_onshape_must_end_its_gesture_first() {
+        assert_eq!(
+            gesture_end_for_switch(MotionSink::Onshape, MotionSink::Spnav),
+            GestureEnd::EndOnshape
+        );
+    }
+
+    #[test]
+    fn switching_away_from_spnav_sends_a_zero_motion_event_first() {
+        assert_eq!(
+            gesture_end_for_switch(MotionSink::Spnav, MotionSink::Uinput),
+            GestureEnd::EndSpnav
+        );
+    }
+
+    #[test]
+    fn switching_between_the_two_harmless_sinks_ends_nothing() {
+        assert_eq!(gesture_end_for_switch(MotionSink::Uinput, MotionSink::None), GestureEnd::None);
+        assert_eq!(gesture_end_for_switch(MotionSink::None, MotionSink::Uinput), GestureEnd::None);
+    }
+
+    #[test]
+    fn staying_on_the_same_sink_ends_nothing() {
+        assert_eq!(gesture_end_for_switch(MotionSink::Onshape, MotionSink::Onshape), GestureEnd::None);
+        assert_eq!(gesture_end_for_switch(MotionSink::Spnav, MotionSink::Spnav), GestureEnd::None);
+    }
+
+    #[test]
+    fn switching_into_onshape_or_spnav_ends_nothing_on_the_new_side() {
+        // Only the OLD sink's gesture is ever ended; the new sink has nothing running yet.
+        assert_eq!(gesture_end_for_switch(MotionSink::Uinput, MotionSink::Onshape), GestureEnd::None);
+        assert_eq!(gesture_end_for_switch(MotionSink::None, MotionSink::Spnav), GestureEnd::None);
+    }
+
+    // -- resolve_button_action -----------------------------------------------------------------
+
+    #[test]
+    fn a_profiles_explicit_key_binding_wins_over_bindings_toml() {
+        let profiles = Profiles::starter();
+        // Slack's starter profile binds V3DK_1 to ctrl+c -- BambuStudio's own starter entry
+        // deliberately has no button overrides at all (see `Profiles::starter`'s doc
+        // comment), only `motion = "none"`.
+        assert_eq!(
+            resolve_button_action(&app("Slack"), &profiles, "V3DK_1"),
+            Some(ButtonAction::Key("ctrl+c".to_string()))
+        );
+    }
+
+    #[test]
+    fn an_app_with_no_entry_for_a_slot_falls_back_to_bindings_toml() {
+        let profiles = Profiles::starter();
+        // The starter's Google-chrome profile routes motion through Onshape but binds no
+        // buttons of its own -- every slot must fall back.
+        assert_eq!(resolve_button_action(&app("Google-chrome"), &profiles, "V3DK_1"), None);
+    }
+
+    #[test]
+    fn an_unknown_app_falls_back_too() {
+        let profiles = Profiles::starter();
+        assert_eq!(resolve_button_action(&app("SomeRandomApp"), &profiles, "V3DK_1"), None);
+    }
+
+    #[test]
+    fn an_explicit_none_is_not_an_absent_entry_and_must_not_fall_back() {
+        let profiles = Profiles::parse(
+            r#"
+            [app.Test]
+            motion = "none"
+            V3DK_1 = "none"
+            "#,
+        )
+        .expect("parse");
+        assert_eq!(
+            resolve_button_action(&app("Test"), &profiles, "V3DK_1"),
+            Some(ButtonAction::None),
+            "an explicit `none` must be a real, dispatchable answer, not treated the same as \
+             no entry at all"
         );
     }
 }

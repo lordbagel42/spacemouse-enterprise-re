@@ -12,8 +12,9 @@ Device layer: [`crates/spacemouse`](../spacemouse/README.md).
 Onshape's own command labels and icons on the panel and runs the twelve function keys. Every
 other physical button — MENU, FIT, the view keys, ISO1/2, ROLL_CW/CCW, ESC/ALT/SHIFT/CTRL,
 and the rest — is now reachable too; see [Every other button](#every-other-button) for what
-that does and does not mean in practice. See [what is not here](#what-is-not-here-yet) for
-what's still missing.
+that does and does not mean in practice. `smnld` also now drives **every other application**,
+not only Onshape — see [Every application, not only Onshape](#every-application-not-only-onshape).
+See [what is not here](#what-is-not-here-yet) for what's still missing.
 
 ## The trust anchor — read this before running `setup`
 
@@ -57,6 +58,7 @@ smnld serve --motion-hz 200          # ...at up to 200 view.affine updates/secon
 smnld status                         # ports, trust state, device presence
 smnld panel --preview /tmp/x.png     # see the panel with no daemon and no device
 smnld learn-keys                     # identify any button/scan code by pressing it
+smnld apps                           # diagnose the per-application router (read-only)
 ```
 
 Then restart your browser so it re-reads the NSS database, and open an Onshape document.
@@ -287,6 +289,110 @@ smnld panel --preview /tmp/panel.png --action-set Assembly --theme light
 in CI, or just to check a binding without waking the device. `--once` is the online
 equivalent for confirming the real display actually works. Both default to the first
 persisted ActionSet (or `"Default"` if nothing has ever been persisted) and the dark theme.
+
+## Every application, not only Onshape
+
+3Dconnexion's own Windows driver is useful in Chrome and Slack — applications with no 6-DoF
+support at all — because the puck is not only a 3D mouse: its buttons send keystrokes and
+macros to whatever window has focus, and the LCD shows what those buttons currently do.
+`smnld serve` now does the same thing on Linux, routed by whichever application the
+compositor reports focused. See
+[`docs/superpowers/specs/2026-08-17-per-application-driver-design.md`](../../docs/superpowers/specs/2026-08-17-per-application-driver-design.md)
+for the design this implements.
+
+**Focus tracking.** `serve` connects to Hyprland's `.socket2.sock` for push-based focus
+change events, falls back to polling `hyprctl activewindow -j` if the socket is not there,
+and degrades to a single fixed "no app focused" state if neither is available — a
+compositor other than Hyprland (or none at all) never keeps the daemon from starting, it
+just runs without per-application profiles. `smnld apps` reports which of the three is
+active.
+
+**`profiles.toml`**, at `$XDG_CONFIG_HOME/smnld/profiles.toml`
+(`~/.config/smnld/profiles.toml` if unset), says what the SpaceMouse should do per
+application, matched on window class:
+
+```toml
+[default]
+motion = "uinput"          # harmless: no motion mapping unless keys are bound
+
+[app.Blender]
+motion = "spnav"
+
+[app.BambuStudio]
+motion = "none"             # it opens the device itself; routing motion too would double input
+V3DK_1 = "key:ctrl+z"
+
+[app.Slack]
+motion = "none"
+V3DK_1 = "key:ctrl+c"
+V3DK_2 = "key:ctrl+v"
+V3DK_3 = "key:alt+Tab"
+
+[app."Google-chrome"]
+motion = "onshape"          # the WAMP session takes over when an Onshape tab has focus
+```
+
+`serve` writes a starter file with exactly this content the first time it runs against a
+config directory that has none, and says so once.
+
+`motion` picks exactly one of four sinks — the router guarantees only one is ever active at
+a time, and switching applications ends a gesture in progress on the old sink cleanly first
+(Onshape's own `motion=false` path, or a zero-motion spnav packet) before the new one starts:
+
+- `"onshape"` — the WAMP session driving `cad.onshape.com`, exactly as described above.
+- `"spnav"` — an spnav-protocol Unix socket `serve` also opens at startup (see below), for
+  Blender and FreeCAD.
+- `"uinput"` — no motion mapping exists today; this is the harmless default for anything
+  with no native 6-DoF support and no spnav client, so buttons still work.
+- `"none"` — **deliberately nothing**, not even integration. This is what keeps BambuStudio
+  and OrcaSlicer working correctly: both open the SpaceMouse Enterprise's HID device
+  themselves via `hidapi`, so routing motion to them as well would double every input.
+
+Every other key in an app's table is a button slot (`V3DK_1`, `V3DK_MENU`, ..., the same
+names `bindings.toml` uses), bound to one of:
+
+- `cmd:<id>` — an Onshape command id, dispatched via `commands.activeCommand` exactly like a
+  `bindings.toml` entry.
+- `v3dk:<n>` — a raw navlib key code, dispatched via `events.keyPress`/`keyRelease`.
+- `key:<combo>` — a real keystroke (`"ctrl+c"`, `"alt+Tab"`, `"super+shift+4"`, a bare
+  `"F5"`) typed into whatever window has focus, via a virtual keyboard created through
+  `/dev/uinput`. Works in any application, no browser or Onshape session required.
+- `none`, or a slot simply omitted from the app's table — see below.
+
+A slot with **no entry at all** for the focused app falls back to `bindings.toml`, so a
+`profiles.toml` with nothing but `[default]` behaves exactly as before this feature existed.
+An **explicit** `"none"` is different from an absent entry: it means the profile author
+deliberately wants nothing there, and does not fall back either. `serve` polls
+`profiles.toml`'s mtime the same way it polls `bindings.toml`, so edits apply live.
+
+**The LCD follows focus.** While an app's `motion` is `"onshape"`, the panel shows Onshape's
+own command labels and icons exactly as described above. For every other application, the
+panel's info line names the focused app and its tiles show that app's own button bindings
+instead (a plain `Key`/`V3dk`/`Command` label, no icon) — this is the whole point for
+BambuStudio, which cannot drive the LCD itself.
+
+**Every synthetic key press gets a release**, including when focus changes mid-press
+(`VirtualKeyboard::release_all` runs on every focus change) and when the daemon receives
+`Ctrl+C`. `/dev/uinput` is opened lazily, only once a `key:` binding is actually pressed; if
+it is unavailable, `serve` logs once and every `key:` binding becomes a silent no-op for the
+rest of the session rather than failing to start.
+
+**Blender/FreeCAD**: `serve` opens an spnav-protocol Unix socket at
+`$XDG_RUNTIME_DIR/smnld/spnav.sock` and prints the export line to use once at startup:
+
+```sh
+export SPNAV_SOCKET=/run/user/1000/smnld/spnav.sock
+```
+
+Run that in the shell Blender starts from (or add it to your shell profile) before
+launching it. A bind failure (permission issue, path already in use) is logged once and
+never fatal — Blender support is simply off for that session while every other sink keeps
+working.
+
+**`smnld apps`** is the diagnostic for all of this: it prints the currently focused app, how
+focus is being tracked, the profile that resolves to, and the spnav socket's path and
+reachability — with no daemon, no USB, and no port bound, so it is safe to run next to a
+live `smnld serve`.
 
 ## The protocol log
 
