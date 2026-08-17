@@ -223,12 +223,12 @@ impl Session {
         event_for(inst, update_call(&id, prop, value))
     }
 
+    /// Inbound frames are logged once, before decoding, by the binary's raw
+    /// pre-decode capture (`bin/smnld.rs`'s `raw_log`) — that path also catches
+    /// frames the decoder rejects, which `Session` never sees at all. Logging
+    /// `Direction::Rx` here too would double every successfully-decoded frame,
+    /// so `Session` logs outbound (`Direction::Tx`) frames only.
     pub fn handle(&mut self, msg: Message) -> Vec<Message> {
-        self.log.record(
-            crate::protolog::Direction::Rx,
-            &self.conn_id,
-            &msg.encode(),
-        );
         let out = self.dispatch(msg);
         for m in &out {
             self.log
@@ -1036,5 +1036,108 @@ mod tests {
             .collect();
         assert_eq!(notes.len(), 1, "expected exactly one rejection note: {text}");
         assert!(notes[0].contains("view.affine"), "{}", notes[0]);
+    }
+
+    /// Regression for the double-logging defect found against a live Onshape
+    /// session: every successfully-decoded inbound frame was recorded twice —
+    /// once by `bin/smnld.rs`'s pre-decode `raw_log`, and again by
+    /// `Session::handle`. `Session` must log outbound frames only; inbound
+    /// logging (including of frames the decoder rejects, which `Session` never
+    /// even sees) is the binary's job alone.
+    #[test]
+    fn handle_logs_no_inbound_frames_and_each_outbound_frame_exactly_once() {
+        #[derive(Clone, Default)]
+        struct RecordingSink(std::sync::Arc<std::sync::Mutex<Vec<u8>>>);
+        impl std::io::Write for RecordingSink {
+            fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> {
+                self.0.lock().unwrap().extend_from_slice(buf);
+                Ok(buf.len())
+            }
+            fn flush(&mut self) -> std::io::Result<()> {
+                Ok(())
+            }
+        }
+
+        let sink = RecordingSink::default();
+        let mut s = Session::new("c1".into(), ProtoLog::to_writer(Box::new(sink.clone())));
+
+        // Drive the same create + focus sequence as `open_to_focus`, but keep
+        // every `Vec<Message>` that `handle` actually returns so we have ground
+        // truth for what "logged exactly once" means, independent of the log.
+        let mut expected_tx: Vec<Value> = Vec::new();
+        s.handle(Message::Prefix {
+            prefix: "3dx_rpc".into(),
+            uri: "wss://127.51.68.120/3dconnexion#".into(),
+        });
+        let out = s.handle(call(
+            "c1",
+            "3dx_rpc:create",
+            vec![json!("3dconnexion:3dmouse"), json!("1.0")],
+        ));
+        expected_tx.extend(out.iter().map(Message::encode));
+        let conn = match &out[0] {
+            Message::CallResult { result, .. } => result["connexion"].as_str().unwrap().to_string(),
+            other => panic!("{other:?}"),
+        };
+        let out = s.handle(call(
+            "c2",
+            "3dx_rpc:create",
+            vec![
+                json!("3dconnexion:3dcontroller"),
+                json!(conn),
+                json!({"version": 1.0, "name": "probe", "rowMajorOrder": false}),
+            ],
+        ));
+        expected_tx.extend(out.iter().map(Message::encode));
+        let inst = match &out[0] {
+            Message::CallResult { result, .. } => {
+                InstanceId::from_raw(result["instance"].as_u64().unwrap() as u32)
+            }
+            other => panic!("{other:?}"),
+        };
+        s.handle(Message::Subscribe { topic: inst.topic() });
+        let out = s.handle(call(
+            "c3",
+            "3dx_rpc:update",
+            vec![json!(inst.topic()), json!({"focus": true})],
+        ));
+        expected_tx.extend(out.iter().map(Message::encode));
+        assert!(
+            expected_tx.len() > 5,
+            "sanity: the focus burst should have produced several outbound frames"
+        );
+
+        let text = String::from_utf8(sink.0.lock().unwrap().clone()).unwrap();
+        let records: Vec<Value> = text
+            .lines()
+            .map(|l| serde_json::from_str(l).unwrap())
+            .collect();
+
+        let rx_records: Vec<&Value> = records.iter().filter(|r| r["dir"] == json!("rx")).collect();
+        assert!(
+            rx_records.is_empty(),
+            "Session::handle must not log inbound frames — that is bin/smnld.rs's \
+             job alone (it also captures frames the decoder rejects, which \
+             Session never sees): {text}"
+        );
+
+        let mut logged_tx: Vec<String> = records
+            .iter()
+            .filter(|r| r["dir"] == json!("tx"))
+            .map(|r| r["frame"].to_string())
+            .collect();
+        let mut expected: Vec<String> = expected_tx.iter().map(|f| f.to_string()).collect();
+        logged_tx.sort();
+        expected.sort();
+        assert_eq!(
+            logged_tx.len(),
+            expected.len(),
+            "logged tx record count must match the number of outbound frames \
+             handle actually returned (no frame doubled, none missing): {text}"
+        );
+        assert_eq!(
+            logged_tx, expected,
+            "every outbound frame must appear exactly once as a tx record: {text}"
+        );
     }
 }
