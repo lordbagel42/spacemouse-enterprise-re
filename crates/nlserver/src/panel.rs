@@ -50,7 +50,7 @@ pub fn build_model(cat: Option<&Catalogue>, b: &Bindings, action_set: &str, pres
                 Some(catalogue) => match b.get(action_set, v3dk) {
                     None => (String::new(), None),
                     Some(id) => match catalogue.commands.iter().find(|c| c.id == id) {
-                        Some(cmd) => (labelled(cmd, action_set), Some(id.to_string())),
+                        Some(cmd) => (labelled(cmd, catalogue), Some(id.to_string())),
                         None => (id.to_string(), None),
                     },
                 },
@@ -66,18 +66,31 @@ pub fn build_model(cat: Option<&Catalogue>, b: &Bindings, action_set: &str, pres
 }
 
 /// The label for a bound-and-known command's tile: normally just `cmd.label`, but prefixed
-/// with `"{group}: "` whenever `cmd.group` is non-empty and differs from `action_set`.
+/// with `"{group}: "` whenever `cmd.group` is non-empty, differs from `cat.action_set`, AND
+/// `cat` actually has a group named after its own ActionSet — i.e. there is a "native"
+/// context to contrast against.
 ///
 /// That mismatch is the exact footgun that motivated tracking `group` at all: a command
 /// found in the catalogue under, say, the `"Sketch"` context group does nothing while an
-/// `"Assembly"` ActionSet is active, and a tile that just showed "Extrude" would look
-/// identical to a working binding. Surfacing the origin group inline — short, since the
-/// tile is ~100px wide and the renderer truncates with an ellipsis — makes a stale or
+/// `"Assembly"` ActionSet is active (that catalogue's tree nests an `"Assembly"` group
+/// alongside `"Sketch"` and `"Part Studio"`), and a tile that just showed "Extrude" would
+/// look identical to a working binding. Surfacing the origin group inline — short, since
+/// the tile is ~100px wide and the renderer truncates with an ellipsis — makes a stale or
 /// wrong-context binding visible at a glance instead of silently doing nothing when
-/// pressed. A command with no group (including anything loaded from a pre-`group` on-disk
-/// catalogue) or whose group already matches the current ActionSet is never prefixed.
-fn labelled(cmd: &Command, action_set: &str) -> String {
-    if !cmd.group.is_empty() && cmd.group != action_set {
+/// pressed.
+///
+/// But the real `Default` ActionSet's catalogue has no `"Default"` group at all — every one
+/// of its commands is necessarily filed under some other group (`Sketch`, `Part Studio`,
+/// `Assembly`, ...), so every tile would mismatch and the prefix would fire on all of them,
+/// eating the whole label for zero information (see the regression this fixes: every
+/// `Default` tile rendering as `"Part Studio: Sk…"` instead of `"Sketch"`). Requiring
+/// `cat.groups()` to actually contain `cat.action_set` is what tells "no native group
+/// exists, so nothing is out of place" apart from "a native group exists, and this command
+/// isn't in it". A command with no group (including anything loaded from a pre-`group`
+/// on-disk catalogue) is never prefixed either way.
+fn labelled(cmd: &Command, cat: &Catalogue) -> String {
+    let has_native_group = cat.groups().contains(&cat.action_set.as_str());
+    if has_native_group && !cmd.group.is_empty() && cmd.group != cat.action_set {
         format!("{}: {}", cmd.group, cmd.label)
     } else {
         cmd.label.clone()
@@ -193,20 +206,24 @@ mod tests {
         }
     }
 
-    /// Like [`catalogue`], but each entry also carries the group it was found under, for
-    /// exercising [`labelled`]'s group-mismatch prefix.
-    fn catalogue_with_groups(commands: &[(&str, &str, &str)]) -> Catalogue {
-        Catalogue {
-            action_set: "Assembly".to_string(),
-            commands: commands
-                .iter()
-                .map(|&(id, label, group)| Command {
-                    id: id.to_string(),
-                    label: label.to_string(),
-                    group: group.to_string(),
-                })
-                .collect(),
-        }
+    /// Loads and flattens one ActionSet's tree from the real, committed Onshape capture —
+    /// the artifact that actually exposed the group-prefix regression this module's
+    /// `labelled` tests guard against. A hand-written fixture can assert whatever shape a
+    /// test wants it to have; only the real capture proves the structural fact the bug
+    /// turned on: `Default`'s tree nests `Sketch`/`Part Studio`/`Assembly` context groups
+    /// but has no `"Default"` group of its own, while `Assembly`'s tree does have an
+    /// `"Assembly"` group alongside those same two others.
+    fn real_catalogue(action_set: &str) -> Catalogue {
+        let path = concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../harvest/onshape-capture/commands-tree.json"
+        );
+        let raw = std::fs::read_to_string(path).expect("read committed capture; is it still there?");
+        let doc: serde_json::Value = serde_json::from_str(&raw).expect("parse capture json");
+        let tree = doc
+            .get(action_set)
+            .unwrap_or_else(|| panic!("capture must have a {action_set:?} ActionSet"));
+        Catalogue::from_tree(action_set, tree)
     }
 
     #[test]
@@ -246,46 +263,72 @@ mod tests {
         assert_eq!(slot.icon.as_deref(), Some("extrude"));
     }
 
-    /// The exact footgun that motivated tracking `group`: a command found under a
-    /// different context group than the current ActionSet does nothing when pressed, so
-    /// its origin must be visible on the tile rather than looking like any other binding.
+    /// This is the actual bug: the real `Default` ActionSet's catalogue nests every one of
+    /// its commands under some other context group (`Sketch`, `Part Studio`, `Assembly`)
+    /// and has no `"Default"` group of its own — so under the old, unconditional rule every
+    /// single tile mismatched and got prefixed, truncating every label down to its group
+    /// name (`"Part Studio: Sk…"` instead of `"Sketch"`). With no native group to contrast
+    /// against, a mismatch carries no information, so nothing may be prefixed here.
     #[test]
-    fn bound_id_whose_group_differs_from_the_action_set_is_prefixed_with_its_group() {
-        let cat = catalogue_with_groups(&[("Sketch-extrude", "Extrude", "Sketch")]);
+    fn default_action_set_has_no_self_named_group_so_nothing_is_prefixed() {
+        let cat = real_catalogue("Default");
+        assert!(
+            !cat.groups().contains(&"Default"),
+            "test premise: the real Default catalogue must have no self-named group"
+        );
+        let extrude = cat.commands.iter().find(|c| c.id == "extrude").expect("real capture has extrude");
+        assert!(!extrude.group.is_empty(), "test premise: extrude must carry some other group");
+
+        let mut b = Bindings::empty();
+        b.set("Default", "V3DK_1", "extrude");
+        let model = build_model(Some(&cat), &b, "Default", None);
+
+        let slot = model.slots.iter().find(|s| s.v3dk == "V3DK_1").expect("slot exists");
+        assert_eq!(slot.label, extrude.label, "no native group exists, so nothing is out of place");
+    }
+
+    /// The exact footgun that motivated tracking `group`, still guarded now that a native
+    /// group must exist for the mismatch to mean anything: the real `Assembly` catalogue
+    /// does have a self-named `"Assembly"` group, so a command found under `Sketch` instead
+    /// does nothing when pressed and must say so on the tile. The same catalogue's own
+    /// `mate_FASTENED`, filed directly under `"Assembly"`, is the normal working case and
+    /// must show its plain label with no noisy prefix eating into the ~100px tile.
+    #[test]
+    fn assembly_action_set_prefixes_a_foreign_group_but_not_its_own() {
+        let cat = real_catalogue("Assembly");
+        assert!(
+            cat.groups().contains(&"Assembly"),
+            "test premise: the real Assembly catalogue must have a self-named group"
+        );
+
         let mut b = Bindings::empty();
         b.set("Assembly", "V3DK_1", "Sketch-extrude");
+        b.set("Assembly", "V3DK_2", "mate_FASTENED");
         let model = build_model(Some(&cat), &b, "Assembly", None);
 
-        let slot = model.slots.iter().find(|s| s.v3dk == "V3DK_1").expect("slot exists");
-        assert_eq!(slot.label, "Sketch: Extrude", "a Sketch command bound while in Assembly must say so");
+        let foreign = model.slots.iter().find(|s| s.v3dk == "V3DK_1").expect("slot exists");
+        assert_eq!(foreign.label, "Sketch: Extrude", "a Sketch command bound while in Assembly must say so");
+
+        let native = model.slots.iter().find(|s| s.v3dk == "V3DK_2").expect("slot exists");
+        assert_eq!(native.label, "Fastened mate", "a command native to Assembly must not be prefixed");
     }
 
-    /// The inverse of the mismatch case: a command whose group matches the current
-    /// ActionSet is the normal, working case and must show its plain label, with no noisy
-    /// prefix eating into the ~100px tile.
+    /// A command with no group at all — every top-level heading itself, plus anything
+    /// loaded from a pre-`group` on-disk catalogue — carries no information about where it
+    /// applies, so it must never be prefixed either, even in an ActionSet (like the real
+    /// `Assembly`) that does have a self-named group to contrast against.
     #[test]
-    fn bound_id_whose_group_matches_the_action_set_is_not_prefixed() {
-        let cat = catalogue_with_groups(&[("mate_FASTENED", "Fastened mate", "Assembly")]);
+    fn command_with_empty_group_is_never_prefixed() {
+        let cat = real_catalogue("Assembly");
+        let heading = cat.commands.iter().find(|c| c.id == "Sketch").expect("real capture has a Sketch heading");
+        assert_eq!(heading.group, "", "test premise: a top-level heading carries no group");
+
         let mut b = Bindings::empty();
-        b.set("Assembly", "V3DK_1", "mate_FASTENED");
+        b.set("Assembly", "V3DK_1", "Sketch");
         let model = build_model(Some(&cat), &b, "Assembly", None);
 
         let slot = model.slots.iter().find(|s| s.v3dk == "V3DK_1").expect("slot exists");
-        assert_eq!(slot.label, "Fastened mate", "a matching group must not be prefixed");
-    }
-
-    /// A command with no group at all — e.g. loaded from a pre-`group` on-disk catalogue —
-    /// carries no information about where it applies, so it must never be prefixed either;
-    /// there is nothing to warn about.
-    #[test]
-    fn bound_id_with_no_group_is_not_prefixed() {
-        let cat = catalogue(&[("extrude", "Extrude")]);
-        let mut b = Bindings::empty();
-        b.set("Assembly", "V3DK_1", "extrude");
-        let model = build_model(Some(&cat), &b, "Assembly", None);
-
-        let slot = model.slots.iter().find(|s| s.v3dk == "V3DK_1").expect("slot exists");
-        assert_eq!(slot.label, "Extrude");
+        assert_eq!(slot.label, heading.label, "an empty group must never be prefixed");
     }
 
     /// `PanelDriver::add_icon` is a one-line forward to `IconStore::insert_svg`, and
