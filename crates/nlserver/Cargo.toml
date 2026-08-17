@@ -8,9 +8,11 @@ description = "Local 3DxNLServer reimplementation: drives Onshape from a SpaceMo
 [dependencies]
 clap = { version = "4", features = ["derive"] }
 futures-util = "0.3"
+lcd = { version = "0.1.0", path = "../lcd" }
 rcgen = "0.14"
 rustls = "0.23"
 rustls-pemfile = "2"
+serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 spacemouse = { path = "../spacemouse" }
 thiserror = "2"
@@ -26,6 +28,7 @@ tokio = { version = "1.53", features = [
 ] }
 tokio-rustls = "0.26"
 tokio-tungstenite = "0.30"
+toml = "1"
 
 [[bin]]
 name = "smnld"

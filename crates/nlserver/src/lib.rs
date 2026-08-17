@@ -3,6 +3,8 @@
 //!
 //! Protocol reference: `Onshape-3DxWare-Protocol.md` in the repository root.
 
+pub mod bindings;
+pub mod catalogue;
 pub mod cert;
 pub mod device;
 pub mod discovery;
@@ -10,6 +12,7 @@ pub mod error;
 pub mod listen;
 pub mod nav;
 pub mod objects;
+pub mod panel;
 pub mod protolog;
 pub mod reverse;
 pub mod session;

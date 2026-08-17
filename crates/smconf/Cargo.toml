@@ -1,0 +1,15 @@
+[package]
+name = "smconf"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+description = "Configurator for SpaceMouse Enterprise button bindings and panel theme"
+
+[dependencies]
+eframe = "0.32"
+lcd = { path = "../lcd" }
+nlserver = { path = "../nlserver" }
+
+[[bin]]
+name = "smconf"
+path = "src/main.rs"
