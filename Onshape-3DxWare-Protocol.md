@@ -521,7 +521,16 @@ Step 3 is where Linux differs from Windows, because there is no single root stor
 |---|---|
 | Chrome / Chromium / Edge | NSS user DB: `certutil -d sql:$HOME/.pki/nssdb -A -t "C,," -n "3Dx Local CA" -i ca.pem` |
 | Firefox | its own NSS DB, per profile: `~/.mozilla/firefox/<profile>/` |
-| curl, most CLI tooling | `/usr/local/share/ca-certificates/` + `update-ca-certificates` |
+| curl, most CLI tooling (Debian, Ubuntu) | `/usr/local/share/ca-certificates/` + `update-ca-certificates` |
+| curl, most CLI tooling (Arch, Fedora, SUSE) | `/etc/ca-certificates/trust-source/anchors/` + `update-ca-trust` |
+
+The last two rows are not interchangeable, and the distribution split is the easy mistake:
+running Debian's `update-ca-certificates` on Arch silently does nothing useful. `smnld`
+targets Arch and uses the `trust-source/anchors` path.
+
+Note also that the system store is **not** what Chrome or Firefox read — both keep their
+own NSS databases. A system-wide install therefore never removes the need for the
+`certutil` line above; the two are additive, not alternatives.
 
 This is a system trust-store operation, not a browser modification: no extension is
 installed, no browser flag is set, and the browser is not patched or relaunched with
