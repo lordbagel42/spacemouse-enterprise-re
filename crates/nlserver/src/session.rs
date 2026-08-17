@@ -1,3 +1,4 @@
+use crate::bindings::Bindings;
 use crate::device::DeviceEvent;
 use crate::nav::{Axes, Examine, Mat4, Vec3};
 use crate::objects::{ConnexionId, InstanceId, ObjectStore};
@@ -100,6 +101,22 @@ pub struct Session {
     /// Id source for `self:update`, independent of `Correlator`: updates are
     /// fire-and-forget and nothing ever awaits or evicts them. See `issue_update`.
     update_counter: u64,
+    /// The ActionSet Onshape most recently announced via `commands.activeSet`
+    /// (a full `commands.tree` push carries one too). `Default` until Onshape
+    /// says otherwise — the two ActionSets use different id namespaces (plain
+    /// ids like `extrude` under `Default`, prefixed ones like `Sketch-extrude`
+    /// under `Assembly`), so every binding lookup goes through this.
+    active_set: String,
+    /// The most recently pushed `commands.tree`, paired with the ActionSet it
+    /// belongs to, waiting to be persisted by the caller. `Session` does no
+    /// I/O itself; `take_pushed_catalogue` is the drain point a daemon polls
+    /// to hand the tree to `CatalogueStore`. A bare `activeSet` change (no
+    /// tree) leaves whatever is here untouched — see `capture_commands_push`.
+    pushed_catalogue: Option<(String, Value)>,
+    /// Icons pushed since the last drain, decoded from base64 to raw SVG
+    /// bytes and waiting for `take_pushed_icons` to hand them to the caller
+    /// for persistence, for the same reason `pushed_catalogue` exists.
+    pushed_icons: Vec<(String, Vec<u8>)>,
 }
 
 impl Session {
@@ -123,11 +140,35 @@ impl Session {
             last_motion: None,
             last_read_by_prop: HashMap::new(),
             update_counter: 0,
+            active_set: "Default".to_string(),
+            pushed_catalogue: None,
+            pushed_icons: Vec::new(),
         }
     }
 
     pub fn examine(&self) -> &Examine {
         &self.examine
+    }
+
+    /// The ActionSet currently in effect (`"Default"` until Onshape says
+    /// otherwise). Bindings are looked up under this, never blind — see the
+    /// module-level note on `active_set`.
+    pub fn active_set(&self) -> &str {
+        &self.active_set
+    }
+
+    /// Takes the most recently pushed `commands.tree`, if any is waiting.
+    /// `None` both before the first push and immediately after a drain, until
+    /// Onshape pushes a fresh one. `Session` never persists this itself — see
+    /// the struct-level note on `pushed_catalogue`.
+    pub fn take_pushed_catalogue(&mut self) -> Option<(String, Value)> {
+        self.pushed_catalogue.take()
+    }
+
+    /// Takes every icon pushed since the last drain, decoded from base64 to
+    /// raw SVG bytes. Empty when nothing new has arrived.
+    pub fn take_pushed_icons(&mut self) -> Vec<(String, Vec<u8>)> {
+        std::mem::take(&mut self.pushed_icons)
     }
 
     pub fn focused_instance(&self) -> Option<InstanceId> {
@@ -306,6 +347,12 @@ impl Session {
                         out.extend(self.opening_burst(inst));
                     }
                 }
+                // Onshape also uses this same call shape to push the command
+                // catalogue and its icons, unprompted. Both are captured
+                // without disturbing the ack above — Onshape expects one
+                // regardless of whether we recognised anything inside `body`.
+                self.capture_commands_push(&body);
+                self.capture_images_push(&body);
                 out
             }
             "3dx_rpc:read" => {
@@ -384,6 +431,62 @@ impl Session {
                 }
             }
             _ => {}
+        }
+    }
+
+    /// A function key was pressed. If `v3dk` is bound under the current
+    /// `active_set`, dispatches exactly one tunnelled `commands.activeCommand`
+    /// update carrying that command id. An unbound slot produces nothing —
+    /// guessing at an unassigned key would be worse than doing nothing — and
+    /// so does a press with no focused controller to address it to.
+    pub fn press(&mut self, v3dk: &str, bindings: &Bindings) -> Vec<Message> {
+        let Some(command_id) = bindings.get(self.active_set(), v3dk) else {
+            return Vec::new();
+        };
+        let command_id = command_id.to_string();
+        let Some(inst) = self.objects.focused() else {
+            return Vec::new();
+        };
+        let msg = self.issue_update(inst, "commands.activeCommand", json!(command_id));
+        self.log
+            .record(crate::protolog::Direction::Tx, &self.conn_id, &msg.encode());
+        vec![msg]
+    }
+
+    /// Onshape pushes its command catalogue as `{"commands": {"activeSet": ...,
+    /// "tree": ...}}` on an ordinary `3dx_rpc:update`. `activeSet` can also
+    /// arrive alone, as a bare mode change with no tree — that updates
+    /// `active_set` without disturbing whatever tree is still waiting in
+    /// `pushed_catalogue` for `take_pushed_catalogue` to drain.
+    fn capture_commands_push(&mut self, body: &Value) {
+        let Some(commands) = body.get("commands") else {
+            return;
+        };
+        if let Some(set) = commands.get("activeSet").and_then(|v| v.as_str()) {
+            self.active_set = set.to_string();
+        }
+        if let Some(tree) = commands.get("tree") {
+            self.pushed_catalogue = Some((self.active_set.clone(), tree.clone()));
+        }
+    }
+
+    /// Onshape pushes icons in batches as `{"images": [{"id", "data": "<base64
+    /// SVG>", ...}, ...]}`. An entry missing `id`/`data`, or whose `data`
+    /// fails to decode, is skipped rather than rejecting the whole batch —
+    /// icons are external, untrusted input and must never be able to panic
+    /// the session.
+    fn capture_images_push(&mut self, body: &Value) {
+        let Some(images) = body.get("images").and_then(|v| v.as_array()) else {
+            return;
+        };
+        for img in images {
+            let id = img.get("id").and_then(|v| v.as_str());
+            let data = img.get("data").and_then(|v| v.as_str());
+            if let (Some(id), Some(data)) = (id, data) {
+                if let Some(bytes) = decode_base64(data) {
+                    self.pushed_icons.push((id.to_string(), bytes));
+                }
+            }
         }
     }
 
@@ -512,6 +615,46 @@ fn extents_centre(v: &Value) -> Option<Vec3> {
         (n[1] + n[4]) / 2.0,
         (n[2] + n[5]) / 2.0,
     ))
+}
+
+/// A small hand-written RFC 4648 base64 decoder, so `nlserver` does not need
+/// to take on a whole crate just to unwrap the icons Onshape pushes. Returns
+/// `None` on any malformed input (bad alphabet, or a final group that is not
+/// a multiple of four characters) rather than panicking — icon data is
+/// external, untrusted input.
+fn decode_base64(s: &str) -> Option<Vec<u8>> {
+    fn sextet(b: u8) -> Option<u8> {
+        match b {
+            b'A'..=b'Z' => Some(b - b'A'),
+            b'a'..=b'z' => Some(b - b'a' + 26),
+            b'0'..=b'9' => Some(b - b'0' + 52),
+            b'+' => Some(62),
+            b'/' => Some(63),
+            _ => None,
+        }
+    }
+
+    let bytes: Vec<u8> = s.bytes().filter(|b| !b.is_ascii_whitespace()).collect();
+    if bytes.is_empty() || bytes.len() % 4 != 0 {
+        return None;
+    }
+
+    let mut out = Vec::with_capacity(bytes.len() / 4 * 3);
+    for group in bytes.chunks_exact(4) {
+        let pad = group.iter().filter(|&&b| b == b'=').count();
+        let mut sextets = [0u8; 4];
+        for (i, &b) in group.iter().enumerate() {
+            sextets[i] = if b == b'=' { 0 } else { sextet(b)? };
+        }
+        out.push((sextets[0] << 2) | (sextets[1] >> 4));
+        if pad < 2 {
+            out.push((sextets[1] << 4) | (sextets[2] >> 2));
+        }
+        if pad < 1 {
+            out.push((sextets[2] << 6) | sextets[3]);
+        }
+    }
+    Some(out)
 }
 
 fn point_from_value(v: &Value) -> Option<Vec3> {
@@ -1139,5 +1282,185 @@ mod tests {
             logged_tx, expected,
             "every outbound frame must appear exactly once as a tx record: {text}"
         );
+    }
+
+    /// A real base64 SVG, of the shape Onshape's `images[].data` carries
+    /// (`<?xml ...?><svg ...>...</svg>`), encoded independently with Python's
+    /// standard `base64` module — not with `decode_base64` itself, so the
+    /// test is not circular.
+    const SAMPLE_SVG: &str = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><rect width=\"16\" height=\"16\"/></svg>";
+    const SAMPLE_SVG_B64: &str = "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2Ij48cmVjdCB3aWR0aD0iMTYiIGhlaWdodD0iMTYiLz48L3N2Zz4=";
+
+    /// A well-formed instance topic, valid for `3dx_rpc:update` regardless of
+    /// whether any controller was ever registered under it — catalogue and
+    /// icon pushes need only a topic that parses, per
+    /// `ObjectStore::parse_instance_topic`.
+    fn bare_topic() -> String {
+        InstanceId::from_raw(56363433).topic()
+    }
+
+    #[test]
+    fn a_commands_tree_push_sets_active_set_and_drains_exactly_once() {
+        let mut s = sess();
+        assert_eq!(s.active_set(), "Default", "must default to Default");
+
+        let tree = json!({"nodes": [{"id": "extrude", "label": "Extrude"}]});
+        let out = s.handle(call(
+            "c1",
+            "3dx_rpc:update",
+            vec![
+                json!(bare_topic()),
+                json!({"commands": {"activeSet": "Assembly", "tree": tree}}),
+            ],
+        ));
+        assert!(
+            matches!(out[0], Message::CallResult { .. }),
+            "a commands.tree push must still be acked: {out:?}"
+        );
+        assert_eq!(s.active_set(), "Assembly");
+
+        let (action_set, drained_tree) =
+            s.take_pushed_catalogue().expect("catalogue should have been captured");
+        assert_eq!(action_set, "Assembly");
+        assert_eq!(drained_tree, json!({"nodes": [{"id": "extrude", "label": "Extrude"}]}));
+
+        assert!(
+            s.take_pushed_catalogue().is_none(),
+            "a second drain must yield None"
+        );
+    }
+
+    #[test]
+    fn a_bare_active_set_change_does_not_clobber_a_captured_tree() {
+        let mut s = sess();
+        let tree = json!({"nodes": [{"id": "extrude", "label": "Extrude"}]});
+        s.handle(call(
+            "c1",
+            "3dx_rpc:update",
+            vec![
+                json!(bare_topic()),
+                json!({"commands": {"activeSet": "Default", "tree": tree.clone()}}),
+            ],
+        ));
+
+        // A mode change with no tree at all — must update the mode but leave
+        // the still-undrained tree above sitting exactly where it was.
+        let out = s.handle(call(
+            "c2",
+            "3dx_rpc:update",
+            vec![json!(bare_topic()), json!({"commands": {"activeSet": "Assembly"}})],
+        ));
+        assert!(
+            matches!(out[0], Message::CallResult { .. }),
+            "a bare mode change must still be acked: {out:?}"
+        );
+        assert_eq!(s.active_set(), "Assembly", "mode must have changed");
+
+        let (action_set, drained_tree) = s
+            .take_pushed_catalogue()
+            .expect("the earlier tree must still be there to drain");
+        assert_eq!(
+            action_set, "Default",
+            "the captured tree keeps the ActionSet it was pushed under"
+        );
+        assert_eq!(drained_tree, tree);
+    }
+
+    #[test]
+    fn an_images_push_drains_decoded_svg_bytes() {
+        let mut s = sess();
+        let out = s.handle(call(
+            "c1",
+            "3dx_rpc:update",
+            vec![
+                json!(bare_topic()),
+                json!({"images": [{"id": "extrude", "index": 0, "type": 3, "data": SAMPLE_SVG_B64}]}),
+            ],
+        ));
+        assert!(
+            matches!(out[0], Message::CallResult { .. }),
+            "an images push must still be acked: {out:?}"
+        );
+
+        let icons = s.take_pushed_icons();
+        assert_eq!(icons.len(), 1);
+        assert_eq!(icons[0].0, "extrude");
+        let decoded = String::from_utf8(icons[0].1.clone()).expect("valid utf8");
+        assert_eq!(decoded, SAMPLE_SVG);
+        assert!(
+            decoded.starts_with("<?xml") || decoded.contains("<svg"),
+            "decoded bytes do not look like SVG: {decoded}"
+        );
+
+        assert!(
+            s.take_pushed_icons().is_empty(),
+            "a second drain must yield nothing new"
+        );
+    }
+
+    #[test]
+    fn press_on_a_bound_slot_dispatches_exactly_one_active_command() {
+        let mut s = sess();
+        open_to_focus(&mut s);
+        let mut b = Bindings::empty();
+        b.set("Default", "V3DK_1", "extrude");
+
+        let out = s.press("V3DK_1", &b);
+        assert_eq!(out.len(), 1, "expected exactly one dispatched frame: {out:?}");
+        match &out[0] {
+            Message::Event { payload, .. } => {
+                assert_eq!(payload[2], json!("self:update"));
+                assert_eq!(payload[4], json!("commands.activeCommand"));
+                assert_eq!(payload[5], json!("extrude"));
+            }
+            other => panic!("expected a tunnelled self:update event, got {other:?}"),
+        }
+    }
+
+    #[test]
+    fn press_on_an_unbound_slot_dispatches_nothing() {
+        let mut s = sess();
+        open_to_focus(&mut s);
+        let b = Bindings::empty();
+
+        let out = s.press("V3DK_1", &b);
+        assert!(out.is_empty(), "an unbound slot must never guess a command: {out:?}");
+    }
+
+    #[test]
+    fn press_respects_the_active_action_set() {
+        let mut s = sess();
+        open_to_focus(&mut s);
+        let mut b = Bindings::empty();
+        b.set("Default", "V3DK_1", "extrude");
+        b.set("Assembly", "V3DK_1", "Sketch-extrude");
+
+        let out = s.press("V3DK_1", &b);
+        match &out[0] {
+            Message::Event { payload, .. } => assert_eq!(payload[5], json!("extrude")),
+            other => panic!("{other:?}"),
+        }
+
+        // Switch modes the same way Onshape does, with a bare activeSet push.
+        s.handle(call(
+            "c9",
+            "3dx_rpc:update",
+            vec![json!(bare_topic()), json!({"commands": {"activeSet": "Assembly"}})],
+        ));
+        assert_eq!(s.active_set(), "Assembly");
+
+        let out = s.press("V3DK_1", &b);
+        match &out[0] {
+            Message::Event { payload, .. } => assert_eq!(payload[5], json!("Sketch-extrude")),
+            other => panic!("{other:?}"),
+        }
+    }
+
+    #[test]
+    fn decode_base64_rejects_malformed_input_without_panicking() {
+        assert!(decode_base64("").is_none(), "empty input has nothing to decode");
+        assert!(decode_base64("abc").is_none(), "not a multiple of four");
+        assert!(decode_base64("!!!!").is_none(), "not in the base64 alphabet");
+        assert_eq!(decode_base64(SAMPLE_SVG_B64).unwrap(), SAMPLE_SVG.as_bytes());
     }
 }
