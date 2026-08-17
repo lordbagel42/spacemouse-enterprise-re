@@ -126,17 +126,42 @@ impl Examine {
         let pos = r.position();
         let p = self.scene.pivot;
 
+        // --- device frame -> camera frame ---
+        //
+        // SpaceMouse-Enterprise-Protocol.md §2.1: "the `Buttons.strings` table in the
+        // macOS bundle names the twelve directions (Right/In/Down/Tilt-Back/Roll-Left/
+        // Spin-CW and their opposites)". So for the six values in report 0x01 (X, Y, Z,
+        // Rx, Ry, Rz):
+        //
+        //   X+  = Right       Rx+ = Tilt-Back (pitch)
+        //   Y+  = In          Ry+ = Roll-Left (roll about the view axis)
+        //   Z+  = Down        Rz+ = Spin-CW   (yaw)
+        //
+        // `Mat4`'s camera frame (nav/math.rs) is column 0 = right, column 1 = up,
+        // column 2 = back — the camera looks down its own -Z. The two frames do not
+        // line up axis-for-axis, so both translation and rotation need remapping:
+        //
+        //   camera right (+X_cam) =  device X    (tx)
+        //   camera up    (+Y_cam) = -device Z    (tz is Down, so up is -Z)
+        //   camera back  (+Z_cam) = -device Y    (ty is In, i.e. toward -back)
+        //
+        //   rotation about camera right = device Rx  (Tilt-Back -> pitch)
+        //   rotation about camera up    = device Rz  (Spin      -> yaw)
+        //   rotation about camera back  = device Ry  (Roll      -> roll about the view axis)
+
         // --- rotation, composed in the camera frame ---
-        let w = Vec3::new(axes.rx, axes.ry, axes.rz).scale(Self::K_R * dt);
+        let w_right = axes.rx * Self::K_R * dt;
+        let w_up = axes.rz * Self::K_R * dt;
+        let w_back = axes.ry * Self::K_R * dt;
         let mut d_r = Mat4::identity();
-        if w.x != 0.0 {
-            d_r = d_r.rot_compose(&Mat4::from_axis_angle(Vec3::new(1.0, 0.0, 0.0), w.x));
+        if w_right != 0.0 {
+            d_r = d_r.rot_compose(&Mat4::from_axis_angle(Vec3::new(1.0, 0.0, 0.0), w_right));
         }
-        if w.y != 0.0 {
-            d_r = d_r.rot_compose(&Mat4::from_axis_angle(Vec3::new(0.0, 1.0, 0.0), w.y));
+        if w_up != 0.0 {
+            d_r = d_r.rot_compose(&Mat4::from_axis_angle(Vec3::new(0.0, 1.0, 0.0), w_up));
         }
-        if w.z != 0.0 {
-            d_r = d_r.rot_compose(&Mat4::from_axis_angle(Vec3::new(0.0, 0.0, 1.0), w.z));
+        if w_back != 0.0 {
+            d_r = d_r.rot_compose(&Mat4::from_axis_angle(Vec3::new(0.0, 0.0, 1.0), w_back));
         }
 
         // R' = R * ΔR
@@ -150,7 +175,10 @@ impl Examine {
         let mut new_pos = p.add(rotated);
 
         // --- translation, in the new camera frame ---
-        let v = Vec3::new(axes.tx, axes.ty, axes.tz).scale(Self::K_T * self.scene.diagonal * dt);
+        // Same device -> camera remap as above: right = X, up = -Z (Down means -up),
+        // back = -Y (In means -back, i.e. toward the pivot).
+        let v = Vec3::new(axes.tx, -axes.tz, -axes.ty)
+            .scale(Self::K_T * self.scene.diagonal * dt);
         new_pos = new_pos.add(next.rot_mul(v));
         next.set_position(new_pos);
 
@@ -189,6 +217,12 @@ mod tests {
         Axes { tx: 0.0, ty: 0.0, tz: 0.0, rx, ry, rz }
     }
 
+    /// Column `c` of `m` (0 = right, 1 = up, 2 = back) as a `Vec3`.
+    fn col(m: &Mat4, c: usize) -> Vec3 {
+        let s = m.as_slice();
+        Vec3::new(s[c * 4], s[c * 4 + 1], s[c * 4 + 2])
+    }
+
     #[test]
     fn zero_input_does_not_move_the_camera() {
         let mut e = Examine::new();
@@ -211,12 +245,14 @@ mod tests {
 
     #[test]
     fn zoom_introduces_no_rotation() {
+        // Zooming is driven by device Y ("In"), which maps to camera -back (forward,
+        // toward what the camera is looking at) -- see the mapping block in `step`.
         let mut e = Examine::new();
         e.set_scene(Scene::new(Vec3::zero(), 4.0));
         e.set_camera(camera_at(10.0));
         let before = *e.camera().as_slice();
         for _ in 0..50 {
-            e.step(Axes { tz: 0.6, ..Default::default() }, 0.016);
+            e.step(Axes { ty: 0.6, ..Default::default() }, 0.016);
         }
         let after = *e.camera().as_slice();
         // The 3x3 rotation block is untouched; only the position column moved.
@@ -226,7 +262,10 @@ mod tests {
                 assert!((before[i] - after[i]).abs() < 1e-12, "rotation changed at {i}");
             }
         }
-        assert!((before[14] - after[14]).abs() > 1e-6, "camera did not move");
+        // The camera starts at (0,0,10) with identity rotation (back = +Z) looking at
+        // the pivot at the origin. Positive ty ("In") should move it toward the pivot,
+        // i.e. its z position should have decreased.
+        assert!(before[14] - after[14] > 1e-6, "camera did not move toward the pivot");
     }
 
     #[test]
@@ -284,17 +323,18 @@ mod tests {
         // expose a "translate in the OLD camera frame" bug. The camera starts AT the
         // pivot, so the orbit term (which moves pos toward/around the pivot) is
         // exactly zero; any resulting displacement comes purely from mapping `v`
-        // through a rotation. A quarter turn about z combined with translation along
-        // local x gives two predictions that differ by more than rounding: the new
-        // frame (R' = R*deltaR) puts the displacement on +y, the old frame (R) would
-        // leave it on +x.
+        // through a rotation. A quarter turn about the camera's back axis (driven by
+        // device Ry -- see the mapping block in `step`) combined with translation
+        // along local right (device X) gives two predictions that differ by more than
+        // rounding: the new frame (R' = R*deltaR) puts the displacement on +y, the old
+        // frame (R) would leave it on +x.
         let mut e = Examine::new();
         e.set_scene(Scene::new(Vec3::zero(), 1.0));
         e.set_camera(Mat4::identity()); // camera at the pivot, identity rotation
         let dt = 1.0;
-        // Choose rz so that K_R * dt * rz is exactly a quarter turn.
-        let rz = std::f64::consts::FRAC_PI_2 / (Examine::K_R * dt);
-        e.step(Axes { tx: 1.0, rz, ..Default::default() }, dt);
+        // Choose ry so that K_R * dt * ry is exactly a quarter turn about back.
+        let ry = std::f64::consts::FRAC_PI_2 / (Examine::K_R * dt);
+        e.step(Axes { tx: 1.0, ry, ..Default::default() }, dt);
         let pos = e.camera().position();
         // Correct (new-frame) prediction: local-x displacement of K_T*diagonal*dt =
         // 0.5, rotated by the quarter turn onto +y. Buggy (old-frame) code would
@@ -302,5 +342,123 @@ mod tests {
         assert!((pos.x - 0.0).abs() < 1e-9, "x was {}", pos.x);
         assert!((pos.y - 0.5).abs() < 1e-9, "y was {}", pos.y);
         assert!((pos.z - 0.0).abs() < 1e-9, "z was {}", pos.z);
+    }
+
+    // --- axis-isolation tests: each drives exactly one device axis and checks that
+    // exactly one camera axis responds, per the mapping documented in `step`. ---
+
+    #[test]
+    fn device_x_translates_along_camera_right_only() {
+        let mut e = Examine::new();
+        e.set_scene(Scene::new(Vec3::zero(), 1.0));
+        e.set_camera(Mat4::identity());
+        let before = e.camera().position();
+        e.step(Axes { tx: 1.0, ..Default::default() }, 1.0);
+        let delta = e.camera().position().sub(before);
+        assert!(delta.x > 1e-9, "did not move along +right: {delta:?}");
+        assert!(delta.y.abs() < 1e-9, "moved along up: {delta:?}");
+        assert!(delta.z.abs() < 1e-9, "moved along back: {delta:?}");
+    }
+
+    #[test]
+    fn device_y_in_translates_along_minus_back_only() {
+        // Y+ is "In": push the cap in and the camera should move forward, toward what
+        // it's looking at, i.e. along -back. It must not leak onto right or up.
+        let mut e = Examine::new();
+        e.set_scene(Scene::new(Vec3::zero(), 1.0));
+        e.set_camera(Mat4::identity());
+        let before = e.camera().position();
+        e.step(Axes { ty: 1.0, ..Default::default() }, 1.0);
+        let delta = e.camera().position().sub(before);
+        assert!(delta.x.abs() < 1e-9, "moved along right: {delta:?}");
+        assert!(delta.y.abs() < 1e-9, "moved along up: {delta:?}");
+        assert!(delta.z < -1e-9, "did not move along -back: {delta:?}");
+    }
+
+    #[test]
+    fn device_z_down_translates_along_minus_up_only() {
+        // Z+ is "Down": push the cap down and the camera should move along -up. It
+        // must not leak onto right or back.
+        let mut e = Examine::new();
+        e.set_scene(Scene::new(Vec3::zero(), 1.0));
+        e.set_camera(Mat4::identity());
+        let before = e.camera().position();
+        e.step(Axes { tz: 1.0, ..Default::default() }, 1.0);
+        let delta = e.camera().position().sub(before);
+        assert!(delta.x.abs() < 1e-9, "moved along right: {delta:?}");
+        assert!(delta.z.abs() < 1e-9, "moved along back: {delta:?}");
+        assert!(delta.y < -1e-9, "did not move along -up: {delta:?}");
+    }
+
+    #[test]
+    fn device_rx_tilt_rotates_about_camera_right_only() {
+        // Rx is "Tilt-Back" (pitch): rotation happens about camera right, so right
+        // itself must stay (nearly) fixed while up and back rotate.
+        let mut e = Examine::new();
+        e.set_scene(Scene::new(Vec3::zero(), 4.0));
+        e.set_camera(camera_at(10.0));
+        let before = e.camera();
+        e.step(rot_only(0.4, 0.0, 0.0), 0.016);
+        let after = e.camera();
+        assert!(
+            col(&before, 0).sub(col(&after, 0)).length() < 1e-9,
+            "right vector moved"
+        );
+        assert!(
+            col(&before, 1).sub(col(&after, 1)).length() > 1e-3,
+            "up vector did not rotate"
+        );
+        assert!(
+            col(&before, 2).sub(col(&after, 2)).length() > 1e-3,
+            "back vector did not rotate"
+        );
+    }
+
+    #[test]
+    fn device_ry_roll_rotates_about_camera_back_only() {
+        // Ry is "Roll-Left": rotation happens about camera back (the view axis), so
+        // back itself must stay (nearly) fixed while right and up rotate.
+        let mut e = Examine::new();
+        e.set_scene(Scene::new(Vec3::zero(), 4.0));
+        e.set_camera(camera_at(10.0));
+        let before = e.camera();
+        e.step(rot_only(0.0, 0.4, 0.0), 0.016);
+        let after = e.camera();
+        assert!(
+            col(&before, 2).sub(col(&after, 2)).length() < 1e-9,
+            "back vector moved"
+        );
+        assert!(
+            col(&before, 0).sub(col(&after, 0)).length() > 1e-3,
+            "right vector did not rotate"
+        );
+        assert!(
+            col(&before, 1).sub(col(&after, 1)).length() > 1e-3,
+            "up vector did not rotate"
+        );
+    }
+
+    #[test]
+    fn device_rz_spin_rotates_about_camera_up_only() {
+        // Rz is "Spin-CW" (yaw): rotation happens about camera up, so up itself must
+        // stay (nearly) fixed while right and back rotate.
+        let mut e = Examine::new();
+        e.set_scene(Scene::new(Vec3::zero(), 4.0));
+        e.set_camera(camera_at(10.0));
+        let before = e.camera();
+        e.step(rot_only(0.0, 0.0, 0.4), 0.016);
+        let after = e.camera();
+        assert!(
+            col(&before, 1).sub(col(&after, 1)).length() < 1e-9,
+            "up vector moved"
+        );
+        assert!(
+            col(&before, 0).sub(col(&after, 0)).length() > 1e-3,
+            "right vector did not rotate"
+        );
+        assert!(
+            col(&before, 2).sub(col(&after, 2)).length() > 1e-3,
+            "back vector did not rotate"
+        );
     }
 }
