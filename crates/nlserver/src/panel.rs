@@ -16,7 +16,7 @@ use lcd::{IconStore, InfoLine, Layout, PanelModel, Slot, Theme, SLOTS_KEYS12};
 use spacemouse::display::{Display, Framebuffer, UsbTransport};
 
 use crate::bindings::Bindings;
-use crate::catalogue::Catalogue;
+use crate::catalogue::{Catalogue, Command};
 use crate::error::{Error, Result};
 
 /// Builds the panel's content model from Onshape's live state.
@@ -50,7 +50,7 @@ pub fn build_model(cat: Option<&Catalogue>, b: &Bindings, action_set: &str, pres
                 Some(catalogue) => match b.get(action_set, v3dk) {
                     None => (String::new(), None),
                     Some(id) => match catalogue.commands.iter().find(|c| c.id == id) {
-                        Some(cmd) => (cmd.label.clone(), Some(id.to_string())),
+                        Some(cmd) => (labelled(cmd, action_set), Some(id.to_string())),
                         None => (id.to_string(), None),
                     },
                 },
@@ -62,6 +62,25 @@ pub fn build_model(cat: Option<&Catalogue>, b: &Bindings, action_set: &str, pres
     PanelModel {
         info: InfoLine { app: "Onshape".to_string(), mode: action_set.to_string() },
         slots,
+    }
+}
+
+/// The label for a bound-and-known command's tile: normally just `cmd.label`, but prefixed
+/// with `"{group}: "` whenever `cmd.group` is non-empty and differs from `action_set`.
+///
+/// That mismatch is the exact footgun that motivated tracking `group` at all: a command
+/// found in the catalogue under, say, the `"Sketch"` context group does nothing while an
+/// `"Assembly"` ActionSet is active, and a tile that just showed "Extrude" would look
+/// identical to a working binding. Surfacing the origin group inline — short, since the
+/// tile is ~100px wide and the renderer truncates with an ellipsis — makes a stale or
+/// wrong-context binding visible at a glance instead of silently doing nothing when
+/// pressed. A command with no group (including anything loaded from a pre-`group` on-disk
+/// catalogue) or whose group already matches the current ActionSet is never prefixed.
+fn labelled(cmd: &Command, action_set: &str) -> String {
+    if !cmd.group.is_empty() && cmd.group != action_set {
+        format!("{}: {}", cmd.group, cmd.label)
+    } else {
+        cmd.label.clone()
     }
 }
 
@@ -121,6 +140,26 @@ impl PanelDriver {
         self.last_hash = Some(next_hash);
         Ok(true)
     }
+
+    /// Adds (or replaces) an icon pushed mid-session, so it renders on the *next*
+    /// [`refresh`](Self::refresh) with no daemon restart. Forwards straight to the owned
+    /// [`IconStore::insert_svg`] — nothing about the physical display or the USB interface
+    /// is touched by adding an icon to an in-memory store, so this never reopens or
+    /// reclaims it. Returns `false` if `svg` could not be parsed, in which case whatever
+    /// was previously stored under `id`, if anything, is left in place.
+    ///
+    /// **Known gap:** [`IconStore`]'s rasterisation cache is private, with no per-id
+    /// invalidation exposed to callers outside `crates/lcd`. If `id` was already
+    /// rasterised by *this* `PanelDriver` earlier in the session (i.e. a slot bound to it
+    /// was already drawn once) and Onshape now re-pushes *different* artwork under the
+    /// same id, the stale pixels keep being served until the next restart — replacing the
+    /// parsed tree does not by itself invalidate an already-cached rasterisation. This
+    /// does not affect the case this method exists for: a previously-unseen id becoming
+    /// renderable, which is the common one, since nothing can have been cached for an id
+    /// that was never in the store to begin with.
+    pub fn add_icon(&mut self, id: &str, svg: &str) -> bool {
+        self.icons.insert_svg(id, svg)
+    }
 }
 
 /// Whether a rendered frame is worth writing to the device: always when `force`, otherwise
@@ -143,12 +182,30 @@ fn hash_frame(bytes: &[u8]) -> u64 {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::catalogue::Command;
 
     fn catalogue(commands: &[(&str, &str)]) -> Catalogue {
         Catalogue {
             action_set: "Assembly".to_string(),
-            commands: commands.iter().map(|&(id, label)| Command { id: id.to_string(), label: label.to_string() }).collect(),
+            commands: commands
+                .iter()
+                .map(|&(id, label)| Command { id: id.to_string(), label: label.to_string(), group: String::new() })
+                .collect(),
+        }
+    }
+
+    /// Like [`catalogue`], but each entry also carries the group it was found under, for
+    /// exercising [`labelled`]'s group-mismatch prefix.
+    fn catalogue_with_groups(commands: &[(&str, &str, &str)]) -> Catalogue {
+        Catalogue {
+            action_set: "Assembly".to_string(),
+            commands: commands
+                .iter()
+                .map(|&(id, label, group)| Command {
+                    id: id.to_string(),
+                    label: label.to_string(),
+                    group: group.to_string(),
+                })
+                .collect(),
         }
     }
 
@@ -189,6 +246,76 @@ mod tests {
         assert_eq!(slot.icon.as_deref(), Some("extrude"));
     }
 
+    /// The exact footgun that motivated tracking `group`: a command found under a
+    /// different context group than the current ActionSet does nothing when pressed, so
+    /// its origin must be visible on the tile rather than looking like any other binding.
+    #[test]
+    fn bound_id_whose_group_differs_from_the_action_set_is_prefixed_with_its_group() {
+        let cat = catalogue_with_groups(&[("Sketch-extrude", "Extrude", "Sketch")]);
+        let mut b = Bindings::empty();
+        b.set("Assembly", "V3DK_1", "Sketch-extrude");
+        let model = build_model(Some(&cat), &b, "Assembly", None);
+
+        let slot = model.slots.iter().find(|s| s.v3dk == "V3DK_1").expect("slot exists");
+        assert_eq!(slot.label, "Sketch: Extrude", "a Sketch command bound while in Assembly must say so");
+    }
+
+    /// The inverse of the mismatch case: a command whose group matches the current
+    /// ActionSet is the normal, working case and must show its plain label, with no noisy
+    /// prefix eating into the ~100px tile.
+    #[test]
+    fn bound_id_whose_group_matches_the_action_set_is_not_prefixed() {
+        let cat = catalogue_with_groups(&[("mate_FASTENED", "Fastened mate", "Assembly")]);
+        let mut b = Bindings::empty();
+        b.set("Assembly", "V3DK_1", "mate_FASTENED");
+        let model = build_model(Some(&cat), &b, "Assembly", None);
+
+        let slot = model.slots.iter().find(|s| s.v3dk == "V3DK_1").expect("slot exists");
+        assert_eq!(slot.label, "Fastened mate", "a matching group must not be prefixed");
+    }
+
+    /// A command with no group at all — e.g. loaded from a pre-`group` on-disk catalogue —
+    /// carries no information about where it applies, so it must never be prefixed either;
+    /// there is nothing to warn about.
+    #[test]
+    fn bound_id_with_no_group_is_not_prefixed() {
+        let cat = catalogue(&[("extrude", "Extrude")]);
+        let mut b = Bindings::empty();
+        b.set("Assembly", "V3DK_1", "extrude");
+        let model = build_model(Some(&cat), &b, "Assembly", None);
+
+        let slot = model.slots.iter().find(|s| s.v3dk == "V3DK_1").expect("slot exists");
+        assert_eq!(slot.label, "Extrude");
+    }
+
+    /// `PanelDriver::add_icon` is a one-line forward to `IconStore::insert_svg`, and
+    /// `PanelDriver::open` needs a real display, so this exercises the same mechanism
+    /// directly on an `IconStore` — device-free — rather than through a constructed
+    /// `PanelDriver`. Proves the case `add_icon` exists for: a slot's model already
+    /// references an icon id (per `build_model`'s rule that `icon` is `Some(id)` whenever
+    /// the bound id is in the catalogue, whether or not artwork has arrived yet), the
+    /// store doesn't have it yet, and adding it makes it renderable with no restart.
+    #[test]
+    fn add_icon_makes_a_previously_unknown_id_renderable() {
+        let cat = catalogue(&[("extrude", "Extrude")]);
+        let mut b = Bindings::empty();
+        b.set("Assembly", "V3DK_1", "extrude");
+        let model = build_model(Some(&cat), &b, "Assembly", None);
+        let slot = model.slots.iter().find(|s| s.v3dk == "V3DK_1").expect("slot exists");
+        assert_eq!(slot.icon.as_deref(), Some("extrude"), "the model already references the icon by id");
+
+        let mut icons = IconStore::new();
+        assert!(!icons.has("extrude"), "nothing has been pushed to the store yet");
+
+        let svg_path = concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../harvest/onshape-capture/icons/extrude.svg"
+        );
+        let svg = std::fs::read_to_string(svg_path).expect("read a real committed icon");
+        assert!(icons.insert_svg("extrude", &svg), "a real, committed SVG must parse");
+        assert!(icons.has("extrude"), "the id must be renderable immediately, no restart needed");
+    }
+
     #[test]
     fn bound_id_absent_from_catalogue_shows_raw_id_with_no_icon() {
         let cat = catalogue(&[("revolve", "Revolve")]); // "extrude" is not in this catalogue
@@ -224,11 +351,17 @@ mod tests {
     /// per ActionSet and `build_model` must never look one up against the other's catalogue.
     #[test]
     fn bindings_and_catalogue_ids_are_never_crossed_between_action_sets() {
-        let default_cat =
-            Catalogue { action_set: "Default".to_string(), commands: vec![Command { id: "extrude".to_string(), label: "Extrude".to_string() }] };
+        let default_cat = Catalogue {
+            action_set: "Default".to_string(),
+            commands: vec![Command { id: "extrude".to_string(), label: "Extrude".to_string(), group: String::new() }],
+        };
         let assembly_cat = Catalogue {
             action_set: "Assembly".to_string(),
-            commands: vec![Command { id: "Sketch-extrude".to_string(), label: "Sketch Extrude".to_string() }],
+            commands: vec![Command {
+                id: "Sketch-extrude".to_string(),
+                label: "Sketch Extrude".to_string(),
+                group: String::new(),
+            }],
         };
         let mut b = Bindings::empty();
         b.set("Default", "V3DK_1", "extrude");

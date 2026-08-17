@@ -34,6 +34,14 @@ pub struct ConfiguratorState {
     current_action_set: String,
     selected_slot: Option<String>,
     search: String,
+    /// Which of the current catalogue's context groups the command browser is narrowed
+    /// to; `None` means "All" (every command in the catalogue, including ones that do
+    /// nothing in the current ActionSet — the pre-fix behaviour, kept available because a
+    /// user may deliberately want e.g. a Part Studio command bound while in an assembly).
+    /// Defaulted by [`default_group_filter`] to the group matching the current ActionSet
+    /// when one exists, since that is the only choice that can never silently bind a
+    /// command Onshape will ignore.
+    group_filter: Option<String>,
 }
 
 impl ConfiguratorState {
@@ -50,6 +58,7 @@ impl ConfiguratorState {
             .first()
             .cloned()
             .unwrap_or_else(|| "Default".to_string());
+        let group_filter = default_group_filter(catalogues.get(&current_action_set), &current_action_set);
         Self {
             bindings_file,
             catalogues,
@@ -57,6 +66,7 @@ impl ConfiguratorState {
             current_action_set,
             selected_slot: None,
             search: String::new(),
+            group_filter,
         }
     }
 
@@ -99,7 +109,28 @@ impl ConfiguratorState {
         if self.action_sets.iter().any(|s| s == action_set) {
             self.current_action_set = action_set.to_string();
             self.selected_slot = None;
+            self.group_filter = default_group_filter(self.catalogues.get(&self.current_action_set), &self.current_action_set);
         }
+    }
+
+    /// The context group the command browser is currently narrowed to, or `None` for
+    /// "All".
+    pub fn group_filter(&self) -> Option<&str> {
+        self.group_filter.as_deref()
+    }
+
+    /// Narrows (or, with `None`, un-narrows) the command browser to one context group.
+    pub fn set_group_filter(&mut self, group: Option<String>) {
+        self.group_filter = group;
+    }
+
+    /// The distinct, real (non-empty) context groups in the current ActionSet's
+    /// catalogue, in first-seen order — the selectable options for the group filter
+    /// besides "All". Empty if no catalogue has loaded for the current ActionSet.
+    pub fn available_groups(&self) -> Vec<&str> {
+        self.current_catalogue()
+            .map(|cat| cat.groups().into_iter().filter(|g| !g.is_empty()).collect())
+            .unwrap_or_default()
     }
 
     pub fn select_slot(&mut self, v3dk: &str) {
@@ -148,8 +179,9 @@ impl ConfiguratorState {
     }
 
     /// Commands in the current ActionSet's catalogue whose id or label contains the search
-    /// text, case-insensitively; all of them if the search is empty. Empty if no catalogue
-    /// has loaded for the current ActionSet.
+    /// text, case-insensitively (all of them if the search is empty), and whose group
+    /// matches [`Self::group_filter`] (all of them if it is `None`, i.e. "All"). Empty if
+    /// no catalogue has loaded for the current ActionSet.
     pub fn filtered_commands(&self) -> Vec<&Command> {
         let Some(cat) = self.current_catalogue() else {
             return Vec::new();
@@ -157,6 +189,10 @@ impl ConfiguratorState {
         let query = self.search.trim().to_lowercase();
         cat.commands
             .iter()
+            .filter(|c| match &self.group_filter {
+                Some(group) => &c.group == group,
+                None => true,
+            })
             .filter(|c| {
                 query.is_empty()
                     || c.id.to_lowercase().contains(&query)
@@ -202,6 +238,21 @@ impl ConfiguratorState {
             slots,
         }
     }
+}
+
+/// The command browser's safe default group filter for `action_set`: the group in
+/// `catalogue` whose name matches `action_set`, if one exists, else `None` ("All"). This
+/// is what stops the bug that motivated the whole group filter — offering a Sketch or
+/// Part Studio command while an Assembly tab is open — from being re-introduced by a
+/// browser that starts unfiltered. When no group matches (e.g. no catalogue has loaded
+/// yet, or this ActionSet's tree has no context groups of its own), there is nothing safe
+/// to narrow to, so "All" is the only option and stays the default.
+fn default_group_filter(catalogue: Option<&Catalogue>, action_set: &str) -> Option<String> {
+    catalogue?
+        .groups()
+        .into_iter()
+        .find(|group| *group == action_set)
+        .map(str::to_string)
 }
 
 /// Discovers ActionSets and loads their catalogues from `catalogue_root`. Falls back to
@@ -332,6 +383,23 @@ impl ConfiguratorApp {
         if ui.text_edit_singleline(&mut search).changed() {
             self.state.set_search(search);
         }
+
+        ui.horizontal(|ui| {
+            ui.label("Context:");
+            let current = self.state.group_filter().unwrap_or("All").to_string();
+            egui::ComboBox::from_id_salt("smconf_group_filter")
+                .selected_text(current.clone())
+                .show_ui(ui, |ui| {
+                    if ui.selectable_label(current == "All", "All").clicked() {
+                        self.state.set_group_filter(None);
+                    }
+                    for group in self.state.available_groups().into_iter().map(str::to_string).collect::<Vec<_>>() {
+                        if ui.selectable_label(current == group, &group).clicked() {
+                            self.state.set_group_filter(Some(group));
+                        }
+                    }
+                });
+        });
         ui.separator();
 
         if self.state.current_catalogue().is_none() {
@@ -347,13 +415,13 @@ impl ConfiguratorApp {
             ui.weak("Select a function key on the left before binding a command.");
         }
 
-        // Own the id/label pair before mutating self.state below; filtered_commands()
+        // Own the id/label/group triple before mutating self.state below; filtered_commands()
         // borrows the current catalogue immutably for as long as its Vec is alive.
-        let commands: Vec<(String, String)> = self
+        let commands: Vec<(String, String, String)> = self
             .state
             .filtered_commands()
             .into_iter()
-            .map(|c| (c.id.clone(), c.label.clone()))
+            .map(|c| (c.id.clone(), c.label.clone(), c.group.clone()))
             .collect();
 
         if commands.is_empty() {
@@ -362,7 +430,7 @@ impl ConfiguratorApp {
 
         let ctx = ui.ctx().clone();
         egui::ScrollArea::vertical().show(ui, |ui| {
-            for (id, label) in commands {
+            for (id, label, group) in commands {
                 if self.icons.has(&id) && !self.icon_textures.contains_key(&id) {
                     if let Some(px) = self.icons.raster(&id, ICON_PX, ICON_PX) {
                         let image =
@@ -391,6 +459,14 @@ impl ConfiguratorApp {
                             ui.add_space(ICON_PX as f32);
                         }
                         ui.label(&label);
+                        // Shown on every row, not just mismatches (unlike the panel's tile
+                        // label): with "All" selected, a row's group is the only way to tell
+                        // a command that does something in the current ActionSet from one
+                        // that silently won't — the exact ambiguity a group-less command
+                        // browser had before this fix.
+                        if !group.is_empty() {
+                            ui.weak(format!("· {group}"));
+                        }
                     })
                     .response
                     .interact(egui::Sense::click());
@@ -499,6 +575,23 @@ mod tests {
                 .map(|(id, label)| Command {
                     id: id.to_string(),
                     label: label.to_string(),
+                    group: String::new(),
+                })
+                .collect(),
+        }
+    }
+
+    /// Like [`sample_catalogue`], but each entry also carries the group it was found
+    /// under, for exercising the group filter.
+    fn sample_catalogue_with_groups(action_set: &str, commands: &[(&str, &str, &str)]) -> Catalogue {
+        Catalogue {
+            action_set: action_set.to_string(),
+            commands: commands
+                .iter()
+                .map(|(id, label, group)| Command {
+                    id: id.to_string(),
+                    label: label.to_string(),
+                    group: group.to_string(),
                 })
                 .collect(),
         }
@@ -590,6 +683,87 @@ mod tests {
 
         state.set_search("no such command");
         assert!(state.filtered_commands().is_empty());
+    }
+
+    /// The regression test for the actual bug, at the command-browser layer: a group
+    /// filter narrows the list to one context, and "All" restores the full, unfiltered
+    /// list — so a user can deliberately reach a command outside the current ActionSet's
+    /// own group, but never lands there by default.
+    #[test]
+    fn group_filter_narrows_the_list_and_all_restores_it() {
+        let dir = TempDir::new("group-filter");
+        let mut catalogues = HashMap::new();
+        catalogues.insert(
+            "Assembly".to_string(),
+            sample_catalogue_with_groups(
+                "Assembly",
+                &[
+                    ("Sketch-extrude", "Extrude", "Sketch"),
+                    ("Part Studio-newSketch", "Sketch", "Part Studio"),
+                    ("mate_FASTENED", "Fastened mate", "Assembly"),
+                    ("Assembly-insertPartOrAssembly", "Insert", "Assembly"),
+                ],
+            ),
+        );
+        let mut state = state_with(&dir, catalogues, vec!["Assembly".to_string()]);
+
+        // The default, per default_group_filter, is the group matching the ActionSet.
+        assert_eq!(state.group_filter(), Some("Assembly"));
+        let ids: Vec<&str> = state.filtered_commands().iter().map(|c| c.id.as_str()).collect();
+        assert_eq!(
+            ids,
+            vec!["mate_FASTENED", "Assembly-insertPartOrAssembly"],
+            "the default filter must show only the ActionSet's own group"
+        );
+
+        state.set_group_filter(Some("Sketch".to_string()));
+        let ids: Vec<&str> = state.filtered_commands().iter().map(|c| c.id.as_str()).collect();
+        assert_eq!(ids, vec!["Sketch-extrude"], "narrowing to Sketch must show only Sketch commands");
+
+        state.set_group_filter(None);
+        assert_eq!(state.filtered_commands().len(), 4, "\"All\" must restore the full list");
+    }
+
+    /// [`default_group_filter`]'s safe-default rule directly, independent of the command
+    /// list it produces: it picks the group matching the ActionSet when one exists, and
+    /// falls back to "All" (`None`) when the catalogue has no such group, or hasn't loaded
+    /// at all — never an arbitrary or the first-seen group.
+    #[test]
+    fn default_group_filter_matches_the_action_set_or_falls_back_to_all() {
+        let matching = sample_catalogue_with_groups(
+            "Assembly",
+            &[("mate_FASTENED", "Fastened mate", "Assembly"), ("Sketch-extrude", "Extrude", "Sketch")],
+        );
+        assert_eq!(default_group_filter(Some(&matching), "Assembly"), Some("Assembly".to_string()));
+
+        let no_matching_group = sample_catalogue_with_groups("Default", &[("extrude", "Extrude", "")]);
+        assert_eq!(default_group_filter(Some(&no_matching_group), "Default"), None);
+
+        assert_eq!(default_group_filter(None, "Assembly"), None, "no catalogue at all must fall back to All");
+    }
+
+    /// Switching ActionSet must re-derive the default group filter for the newly current
+    /// catalogue, not carry over the previous ActionSet's filter — otherwise switching
+    /// from "Assembly" (filtered to "Assembly") to "Default" would leave the browser
+    /// narrowed to a group name "Default"'s own catalogue may not even have.
+    #[test]
+    fn switching_action_set_re_derives_the_default_group_filter() {
+        let dir = TempDir::new("group-filter-switch");
+        let mut catalogues = HashMap::new();
+        catalogues.insert(
+            "Assembly".to_string(),
+            sample_catalogue_with_groups("Assembly", &[("mate_FASTENED", "Fastened mate", "Assembly")]),
+        );
+        catalogues.insert("Default".to_string(), sample_catalogue("Default", &[("extrude", "Extrude")]));
+        let mut state = state_with(&dir, catalogues, vec!["Assembly".to_string(), "Default".to_string()]);
+        assert_eq!(state.group_filter(), Some("Assembly"));
+
+        state.switch_action_set("Default");
+        assert_eq!(
+            state.group_filter(),
+            None,
+            "Default's catalogue has no \"Default\" group, so the filter must fall back to All"
+        );
     }
 
     #[test]
