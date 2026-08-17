@@ -13,8 +13,8 @@ use nlserver::{Error, Result, DEFAULT_WS_PORT, DISCOVERY_PORT, NL_ADDR_STR};
 use std::collections::{BTreeMap, HashMap};
 use std::net::SocketAddr;
 use std::path::PathBuf;
-use std::sync::Arc;
-use std::time::Duration;
+use std::sync::{mpsc, Arc};
+use std::time::{Duration, Instant};
 use tokio::sync::{broadcast, Mutex};
 use tokio_tungstenite::tungstenite::Message as WsMessage;
 
@@ -431,10 +431,16 @@ async fn cmd_serve(dir: Option<PathBuf>, log: Option<PathBuf>, port: u16) -> Res
     // A missing or already-claimed LCD must never take navigation down with it — this is
     // the one thing serve does not treat as fatal the way it does a port conflict or a
     // missing certificate.
-    let panel_driver = match PanelDriver::open(lcd::Theme::dark(), lcd::IconStore::from_dir(&catalogue_store.icons_dir())) {
+    //
+    // The driver itself is handed straight to its dedicated owner thread (`spawn_panel_owner`)
+    // rather than kept in a `Mutex` here: USB writes block, sometimes for tens of seconds on
+    // a stalled endpoint, and nothing that can block like that may ever run on a tokio worker
+    // alongside `drive`'s motion pump and WebSocket. See the whole-branch review's "one
+    // panel-owner, outside the connections" fix.
+    let panel_handle = match PanelDriver::open(lcd::Theme::dark(), lcd::IconStore::from_dir(&catalogue_store.icons_dir())) {
         Ok(driver) => {
             println!("panel: connected");
-            Some(driver)
+            Some(spawn_panel_owner(driver))
         }
         Err(e) => {
             println!("panel: no display ({e}); running without one");
@@ -445,18 +451,25 @@ async fn cmd_serve(dir: Option<PathBuf>, log: Option<PathBuf>, port: u16) -> Res
         store: catalogue_store,
         catalogues: Mutex::new(loaded_catalogues),
         bindings: Mutex::new(bindings_file),
-        driver: Mutex::new(panel_driver),
+        handle: panel_handle,
         extended_keys: Mutex::new(extended_keys),
+        last_action_set: Mutex::new("Default".to_string()),
     });
-    if let Some(driver) = panel.driver.lock().await.as_mut() {
-        // Show something correct immediately, before any browser has connected, rather
-        // than whatever the screen happened to be showing before this process started.
+    // Show something correct immediately, before any browser has connected, rather than
+    // whatever the screen happened to be showing before this process started. Reading
+    // `catalogues`/`bindings` and dropping them before ever touching the panel handle also
+    // keeps lock ordering consistent with every runtime path below (`sync_panel` does the
+    // same) — the previous version of this block held the driver lock across both, inverted
+    // relative to everywhere else, which is no longer even possible now that the driver
+    // lives on its own thread instead of behind a `Mutex` here.
+    if let Some(handle) = &panel.handle {
         let cat = panel.catalogues.lock().await.get("Default").cloned();
         let model = build_model(cat.as_ref(), panel.bindings.lock().await.current(), "Default", None);
-        if let Err(e) = driver.refresh(&model, true) {
-            eprintln!("smnld: initial panel refresh failed: {e}");
-        }
+        handle.render(model);
     }
+    // Polls bindings.toml on its own schedule, independent of whether any browser is
+    // connected — see `spawn_bindings_ticker`.
+    spawn_bindings_ticker(panel.clone());
 
     let log_path = log.clone();
     let disc_addr: SocketAddr = format!("{NL_ADDR_STR}:{DISCOVERY_PORT}").parse().unwrap();
@@ -512,11 +525,191 @@ struct PanelState {
     store: CatalogueStore,
     catalogues: Mutex<HashMap<String, Catalogue>>,
     bindings: Mutex<BindingsFile>,
-    driver: Mutex<Option<PanelDriver>>,
+    /// The one owner of the physical display, if one is attached — see `spawn_panel_owner`.
+    /// `None` when no SpaceMouse Enterprise was present at startup; every panel operation
+    /// then becomes a no-op rather than fatal, exactly like a missing device at boot.
+    handle: Option<PanelHandle>,
     /// Scan-code overrides for report-`0x1C` extended keys (see `scancode_slot_name`),
     /// extracted from `bindings.toml`'s `[extended-keys]` table and refreshed whenever the
-    /// file changes — see the `bindings_ticker` arm in `drive`.
+    /// file changes — see `spawn_bindings_ticker`.
     extended_keys: Mutex<BTreeMap<u16, String>>,
+    /// The ActionSet most recently rendered on behalf of whichever connection held process
+    /// focus, defaulting to `"Default"` until any connection ever has. Lets
+    /// `spawn_bindings_ticker` rebuild a sensible panel frame after a `smconf` edit even
+    /// when no connection currently holds focus — see the whole-branch review's
+    /// focus-gating fix.
+    last_action_set: Mutex<String>,
+}
+
+/// Holds at most one pending [`lcd::PanelModel`]: setting a new one silently discards
+/// whatever was queued before it. This is the entire coalescing story for panel updates
+/// (see [`spawn_panel_owner`]) — the exactly-one-retry recovery path in
+/// [`PanelDriver::refresh`] can hold the owner thread inside `Display::send` for tens of
+/// seconds on a stalled endpoint, and replaying every stale frame queued during that stall
+/// once it finally returns would just re-run history nobody needs to see. Only the latest
+/// queued model is ever worth rendering.
+///
+/// Chosen over a bounded channel with manual drop-oldest logic: a channel of capacity 1
+/// still needs a "try_send, and on Full, drain then send" dance to get the same guarantee,
+/// which is no simpler than this and less obviously correct. A plain `Mutex<Option<T>>`
+/// gets "at most one, always the newest" for free from `Option::replace`/`take` — writing a
+/// new value already discards the old one.
+#[derive(Default)]
+struct LatestPanelModel(std::sync::Mutex<Option<lcd::PanelModel>>);
+
+impl LatestPanelModel {
+    fn set(&self, model: lcd::PanelModel) {
+        *self.0.lock().unwrap() = Some(model);
+    }
+
+    /// Takes whatever is queued, if anything, leaving the slot empty.
+    fn take(&self) -> Option<lcd::PanelModel> {
+        self.0.lock().unwrap().take()
+    }
+}
+
+/// Non-blocking handle to the panel-owner thread ([`spawn_panel_owner`]). Every method here
+/// is safe to call from `drive`'s `select!`: [`render`](Self::render) only ever swaps a
+/// coalescing slot (see [`LatestPanelModel`]) and pings a doorbell channel;
+/// [`add_icons`](Self::add_icons) only ever pushes onto an ordinary FIFO queue. Neither one
+/// ever touches USB, blocks, or holds a lock across the send — the owner thread is the only
+/// thing that ever does either.
+struct PanelHandle {
+    latest: Arc<LatestPanelModel>,
+    icons_tx: mpsc::Sender<Vec<(String, Vec<u8>)>>,
+    doorbell: mpsc::Sender<()>,
+}
+
+impl PanelHandle {
+    /// Queues `model` to be rendered next, discarding whatever was queued before it.
+    fn render(&self, model: lcd::PanelModel) {
+        self.latest.set(model);
+        // The owner may already be awake and about to check `latest` on its own; a doorbell
+        // ring that arrives just after it did is harmless; it just finds nothing new.
+        let _ = self.doorbell.send(());
+    }
+
+    /// Queues a batch of icons pushed by Onshape mid-session to be parsed and added to the
+    /// owner's `IconStore` in one wake-up — see the whole-branch review's icon-push-loop
+    /// finding: previously each icon in a catalogue push (up to ~300 on a big one) acquired
+    /// the driver lock and ran SVG parsing individually, inline, on the async task. Every
+    /// batch is delivered, in order; unlike `render`, this is never coalesced — dropping a
+    /// real push would silently lose artwork Onshape actually sent.
+    fn add_icons(&self, batch: Vec<(String, Vec<u8>)>) {
+        if batch.is_empty() {
+            return;
+        }
+        let _ = self.icons_tx.send(batch);
+        let _ = self.doorbell.send(());
+    }
+}
+
+/// Spawns the one thread ever allowed to touch the physical panel display — the
+/// whole-branch review's "one panel-owner, outside the connections" fix. A plain
+/// `std::thread`, not a tokio task, for exactly the reason `device::spawn` uses one:
+/// `Display::send` paces itself with `thread::sleep` to honour its ~48 KiB/s byte-rate cap,
+/// and can block far longer still on a stalled endpoint (the exactly-one-retry recovery in
+/// `PanelDriver::refresh` can then run for tens of seconds). Nothing that can block like
+/// that may ever share a tokio worker with `drive`'s motion pump and WebSocket — navigation
+/// must never depend on the panel.
+///
+/// Also owns the ~30s insurance resend that used to be `panel_ticker` in `drive`: a
+/// wall-clock deadline tracked against `recv_timeout` plays the role `tokio::time::interval`
+/// played before, but now on a cadence independent of how many connections exist or how
+/// chatty they are, so it keeps firing even with zero browsers connected.
+fn spawn_panel_owner(mut driver: PanelDriver) -> PanelHandle {
+    let latest = Arc::new(LatestPanelModel::default());
+    let owner_latest = latest.clone();
+    let (icons_tx, icons_rx) = mpsc::channel::<Vec<(String, Vec<u8>)>>();
+    let (doorbell_tx, doorbell_rx) = mpsc::channel::<()>();
+
+    std::thread::spawn(move || {
+        let mut last_model: Option<lcd::PanelModel> = None;
+        let mut next_insurance = Instant::now() + PANEL_INSURANCE_INTERVAL;
+        loop {
+            let wait = next_insurance.saturating_duration_since(Instant::now());
+            match doorbell_rx.recv_timeout(wait) {
+                Ok(()) => {}
+                Err(mpsc::RecvTimeoutError::Timeout) => {}
+                // Every sender lives inside a `PanelHandle` held by `PanelState`, which
+                // outlives this thread for the life of the daemon; a closed channel means
+                // the process is going down.
+                Err(mpsc::RecvTimeoutError::Disconnected) => return,
+            }
+
+            // Apply every queued icon batch, in order — never coalesced.
+            while let Ok(batch) = icons_rx.try_recv() {
+                for (id, bytes) in batch {
+                    let svg = String::from_utf8_lossy(&bytes);
+                    if !driver.add_icon(&id, &svg) {
+                        eprintln!(
+                            "smnld: icon {id:?} could not be parsed as SVG; showing it without artwork"
+                        );
+                    }
+                }
+            }
+
+            // Render only the newest queued model — see `LatestPanelModel`.
+            if let Some(model) = owner_latest.take() {
+                if let Err(e) = driver.refresh(&model, false) {
+                    eprintln!("smnld: panel refresh failed: {e}");
+                }
+                last_model = Some(model);
+            }
+
+            // Insurance against a lost frame, not a stream — see the module docs on
+            // `nlserver::panel`. Tracked against a wall-clock deadline rather than "no
+            // doorbell activity for 30s" so a steady trickle of real updates (which reset a
+            // simple idle timer) can never postpone it indefinitely.
+            if Instant::now() >= next_insurance {
+                if let Some(model) = &last_model {
+                    if let Err(e) = driver.refresh(model, true) {
+                        eprintln!("smnld: panel insurance resend failed: {e}");
+                    }
+                }
+                next_insurance = Instant::now() + PANEL_INSURANCE_INTERVAL;
+            }
+        }
+    });
+
+    PanelHandle { latest, icons_tx, doorbell: doorbell_tx }
+}
+
+/// Polls `bindings.toml` for edits exactly once per daemon, independent of how many
+/// connections are open. This used to live inside `drive`, duplicated per connection — the
+/// bug being that with the daemon running and no browser connected at all, `smconf` edits
+/// (including `[extended-keys]` overrides, which affect real key dispatch, not just the LCD)
+/// never took effect until some connection happened to exist. See the whole-branch review's
+/// "panel is per-connection and not focus-gated" finding.
+fn spawn_bindings_ticker(panel: Arc<PanelState>) {
+    tokio::spawn(async move {
+        let mut ticker = tokio::time::interval(BINDINGS_POLL_INTERVAL);
+        ticker.tick().await; // `interval` fires immediately; skip that first, redundant tick.
+        loop {
+            ticker.tick().await;
+            // A parse error is reported at most once per bad edit: `BindingsFile::poll`
+            // records the file's mtime whether or not it parsed, so an unchanged
+            // (still-broken) file returns `None` on every subsequent tick rather than
+            // repeating the same error forever.
+            let (changed, err) = panel.bindings.lock().await.poll();
+            if let Some(e) = err {
+                eprintln!("smnld: bindings.toml: {e}");
+            }
+            if !changed {
+                continue;
+            }
+            let bindings_snapshot = panel.bindings.lock().await.current().clone();
+            let (overrides, _clean) = extract_extended_keys(&bindings_snapshot.to_toml());
+            *panel.extended_keys.lock().await = overrides;
+
+            let action_set = panel.last_action_set.lock().await.clone();
+            let cat = panel.catalogues.lock().await.get(&action_set).cloned();
+            let model = build_model(cat.as_ref(), &bindings_snapshot, &action_set, None);
+            if let Some(handle) = &panel.handle {
+                handle.render(model);
+            }
+        }
+    });
 }
 
 /// Turns a `DeviceEvent::Button`'s raw HID-derived `v3dk` number into the
@@ -640,41 +833,41 @@ async fn persist_pushed_catalogue_and_icons(session: &Arc<Mutex<Session>>, panel
         panel.catalogues.lock().await.insert(action_set, cat);
     }
 
+    // Save every pushed icon to disk here (cheap, and unrelated to the panel), but hand the
+    // whole batch to the panel-owner thread in one call rather than one SVG parse and one
+    // driver-lock acquisition per icon — see `PanelHandle::add_icons`. A catalogue push can
+    // carry on the order of 300 icons; the owner thread parses all of them itself, off this
+    // async task, in a single wake-up.
+    let mut batch = Vec::with_capacity(pushed_icons.len());
     for (id, bytes) in pushed_icons {
         if let Err(e) = panel.store.save_icon(&id, &bytes) {
             eprintln!("smnld: saving icon {id:?}: {e}");
         }
-        // Hand it to the live panel too, not just to disk: `PanelDriver::add_icon` only
-        // touches its own in-memory `IconStore`, so a mid-session push is renderable right
-        // away — the caller's immediately-following `sync_panel` call is what actually
-        // puts it on screen, so no extra refresh is triggered here.
-        let svg = String::from_utf8_lossy(&bytes);
-        if let Some(driver) = panel.driver.lock().await.as_mut() {
-            if !driver.add_icon(&id, &svg) {
-                eprintln!("smnld: icon {id:?} could not be parsed as SVG; showing it without artwork");
-            }
-        }
+        batch.push((id, bytes));
+    }
+    if let Some(handle) = &panel.handle {
+        handle.add_icons(batch);
     }
 }
 
-/// Rebuilds the panel model for `session`'s current ActionSet and writes it through
-/// `panel`'s display, if one is attached. A panel failure is logged and never propagated —
-/// exactly like a missing display at startup, driving Onshape must not depend on the LCD.
-async fn sync_panel(
-    session: &Arc<Mutex<Session>>,
-    panel: &PanelState,
-    bindings: &Bindings,
-    pressed: Option<&str>,
-    force: bool,
-) {
+/// Rebuilds the panel model for `session`'s current ActionSet and hands it to the
+/// panel-owner thread ([`PanelHandle::render`]). Never touches USB itself, never blocks, and
+/// never holds a lock across the handoff — so this is always safe to call from `drive`'s
+/// `select!`, including from branches that must not stall waiting on a slow endpoint.
+///
+/// Callers gate this on process focus (see `drive`): a connection that does not currently
+/// hold focus must never call this, or a background Onshape tab would repaint the shared LCD
+/// with commands the physical keys will not run. Because of that gating, `active_set` here
+/// is always the focused connection's, which is exactly what `spawn_bindings_ticker` needs
+/// as the last-known-good ActionSet to rebuild from once nothing holds focus at all.
+async fn sync_panel(session: &Arc<Mutex<Session>>, panel: &PanelState, bindings: &Bindings, pressed: Option<&str>) {
     let active_set = session.lock().await.active_set().to_string();
     let cat = panel.catalogues.lock().await.get(&active_set).cloned();
     let model = build_model(cat.as_ref(), bindings, &active_set, pressed);
 
-    if let Some(driver) = panel.driver.lock().await.as_mut() {
-        if let Err(e) = driver.refresh(&model, force) {
-            eprintln!("smnld: panel refresh failed: {e}");
-        }
+    *panel.last_action_set.lock().await = active_set;
+    if let Some(handle) = &panel.handle {
+        handle.render(model);
     }
 }
 
@@ -714,8 +907,7 @@ async fn drive(
         .map_err(|e| Error::Protocol(e.to_string()))?;
 
     let mut ticker = tokio::time::interval(IDLE_TIMEOUT / 2);
-    let mut bindings_ticker = tokio::time::interval(BINDINGS_POLL_INTERVAL);
-    let mut panel_ticker = tokio::time::interval(PANEL_INSURANCE_INTERVAL);
+    ticker.tick().await; // `interval` fires immediately; skip that first, redundant tick.
     // The physical key currently held down, if any and if this connection holds focus —
     // mirrored on the panel as the pressed tile's highlight (see `build_model`'s `pressed`
     // rule) and cleared on release.
@@ -740,15 +932,22 @@ async fn drive(
                                         let has_focus = guard.focused_instance().is_some();
                                         drop(guard);
                                         update_process_focus(&focus, &conn_id, has_focus).await;
+                                        let holds_focus =
+                                            focus.lock().await.as_deref() == Some(conn_id.as_str());
 
                                         // Whatever this frame carried — a fresh catalogue
                                         // push, new icons, a bare ActionSet change — persist
-                                        // it and let the panel catch up. `sync_panel` is
-                                        // cheap to call unconditionally: `PanelDriver::refresh`
-                                        // skips the USB write when nothing actually changed.
+                                        // it regardless of focus (icons and catalogues are a
+                                        // shared resource, not tab-specific). Only the
+                                        // connection that currently holds process focus may
+                                        // decide what the shared panel shows, though: a
+                                        // background tab repainting the LCD from its own
+                                        // ActionSet is exactly the bug this gate prevents.
                                         persist_pushed_catalogue_and_icons(&session, &panel).await;
-                                        let bindings_snapshot = panel.bindings.lock().await.current().clone();
-                                        sync_panel(&session, &panel, &bindings_snapshot, pressed_slot.as_deref(), false).await;
+                                        if holds_focus {
+                                            let bindings_snapshot = panel.bindings.lock().await.current().clone();
+                                            sync_panel(&session, &panel, &bindings_snapshot, pressed_slot.as_deref()).await;
+                                        }
                                     }
                                     // Malformed but parseable: log and carry on
                                     // rather than dropping a session over one bad
@@ -799,7 +998,7 @@ async fn drive(
                                 if is_pressed {
                                     to_send = session.lock().await.press(slot, &bindings_snapshot);
                                 }
-                                sync_panel(&session, &panel, &bindings_snapshot, pressed_slot.as_deref(), false).await;
+                                sync_panel(&session, &panel, &bindings_snapshot, pressed_slot.as_deref()).await;
                             }
                         }
                     }
@@ -822,8 +1021,8 @@ async fn drive(
                             if holds_focus {
                                 let bindings_snapshot = panel.bindings.lock().await.current().clone();
                                 to_send = session.lock().await.press(&slot, &bindings_snapshot);
-                                sync_panel(&session, &panel, &bindings_snapshot, Some(slot.as_str()), false).await;
-                                sync_panel(&session, &panel, &bindings_snapshot, pressed_slot.as_deref(), false).await;
+                                sync_panel(&session, &panel, &bindings_snapshot, Some(slot.as_str())).await;
+                                sync_panel(&session, &panel, &bindings_snapshot, pressed_slot.as_deref()).await;
                             }
                         }
                     }
@@ -846,29 +1045,6 @@ async fn drive(
             }
             _ = ticker.tick() => {
                 to_send = session.lock().await.tick(tokio::time::Instant::now().into_std());
-            }
-            _ = bindings_ticker.tick() => {
-                // A parse error is reported at most once per bad edit: `BindingsFile::poll`
-                // records the file's mtime whether or not it parsed, so an unchanged
-                // (still-broken) file returns `None` on every subsequent tick rather than
-                // repeating the same error every second.
-                let (changed, err) = panel.bindings.lock().await.poll();
-                if let Some(e) = err {
-                    eprintln!("smnld: bindings.toml: {e}");
-                }
-                if changed {
-                    let bindings_snapshot = panel.bindings.lock().await.current().clone();
-                    let (overrides, _clean) = extract_extended_keys(&bindings_snapshot.to_toml());
-                    *panel.extended_keys.lock().await = overrides;
-                    sync_panel(&session, &panel, &bindings_snapshot, pressed_slot.as_deref(), false).await;
-                }
-            }
-            _ = panel_ticker.tick() => {
-                // Insurance against a lost frame, not a stream — see the module docs on
-                // `nlserver::panel`. `force: true` is what makes this send even though
-                // nothing may have changed.
-                let bindings_snapshot = panel.bindings.lock().await.current().clone();
-                sync_panel(&session, &panel, &bindings_snapshot, pressed_slot.as_deref(), true).await;
             }
         }
 
@@ -995,5 +1171,59 @@ V3DK_1 = \"extrude\"
         let (overrides, bindings) = extract_extended_keys(toml_str);
         assert!(overrides.is_empty());
         assert_eq!(bindings.get("Default", "V3DK_1"), Some("extrude"));
+    }
+}
+
+/// `LatestPanelModel` is the whole coalescing story for `spawn_panel_owner`: rather than
+/// bury "does the owner thread actually skip stale frames" inside a test that needs a real
+/// USB device and a background thread, these exercise the coalescing slot directly, with no
+/// device, no thread, and no channel at all.
+#[cfg(test)]
+mod panel_owner_tests {
+    use super::*;
+
+    #[test]
+    fn an_empty_slot_has_nothing_to_take() {
+        let slot = LatestPanelModel::default();
+        assert!(slot.take().is_none());
+    }
+
+    #[test]
+    fn queuing_three_models_renders_only_the_newest() {
+        let slot = LatestPanelModel::default();
+        let b = Bindings::empty();
+        slot.set(build_model(None, &b, "Default", None));
+        slot.set(build_model(None, &b, "Assembly", None));
+        slot.set(build_model(None, &b, "Sketch", None));
+
+        let rendered = slot.take().expect("a model was queued");
+        assert_eq!(
+            rendered.info.mode, "Sketch",
+            "only the newest of the three queued models should ever be rendered"
+        );
+    }
+
+    #[test]
+    fn taking_drains_the_slot() {
+        let slot = LatestPanelModel::default();
+        slot.set(build_model(None, &Bindings::empty(), "Default", None));
+
+        assert!(slot.take().is_some(), "the first take should find the queued model");
+        assert!(slot.take().is_none(), "a second take must find the slot already empty");
+    }
+
+    #[test]
+    fn a_fresh_model_after_a_take_is_queued_independently() {
+        let slot = LatestPanelModel::default();
+        let b = Bindings::empty();
+        slot.set(build_model(None, &b, "Default", None));
+        assert_eq!(slot.take().unwrap().info.mode, "Default");
+
+        slot.set(build_model(None, &b, "Assembly", None));
+        assert_eq!(
+            slot.take().unwrap().info.mode,
+            "Assembly",
+            "draining the slot must not prevent it from queuing again"
+        );
     }
 }
