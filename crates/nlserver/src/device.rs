@@ -8,7 +8,8 @@ use tokio::sync::mpsc;
 /// a device that comes back after an hour must still be picked up — but a capped
 /// backoff keeps an absent device from spinning the CPU.
 pub const MAX_BACKOFF: Duration = Duration::from_secs(5);
-/// How long to block in one device read before yielding.
+/// Idle delay between iterations of `spawn`'s poll loop once a frame comes back
+/// empty. Unrelated to `EventStream::next_events` or any actual device read.
 const POLL_TIMEOUT: Duration = Duration::from_millis(20);
 
 /// Double the backoff up to the cap, starting from 50 ms.
@@ -140,8 +141,16 @@ pub fn spawn(mut source: Box<dyn Source>) -> mpsc::Receiver<DeviceEvent> {
     let (tx, rx) = mpsc::channel(256);
     std::thread::spawn(move || loop {
         for ev in source.poll() {
-            if tx.blocking_send(ev).is_err() {
-                return; // consumer gone; stop the thread
+            match tx.try_send(ev) {
+                Ok(()) => {}
+                // The consumer is behind. Drop this sample and keep going rather than
+                // block: a stale motion sample is worse than a missing one, and
+                // blocking here would stop `source.poll()` from running at all, which
+                // would stall `HidSource`'s reconnect/backoff state machine at exactly
+                // the moment something downstream is already unhealthy.
+                Err(mpsc::error::TrySendError::Full(_)) => {}
+                // The consumer is gone for good; stop the thread.
+                Err(mpsc::error::TrySendError::Closed(_)) => return,
             }
         }
         if tx.is_closed() {
@@ -251,6 +260,40 @@ mod tests {
         assert_eq!(
             rx.recv().await,
             Some(DeviceEvent::Button { v3dk: 20, pressed: false })
+        );
+    }
+
+    #[tokio::test]
+    async fn a_full_channel_drops_events_instead_of_blocking_the_device_thread() {
+        // `spawn`'s channel capacity is 256; this single frame is nearly 4x that, so
+        // the device thread's `try_send` calls will hit `Full` well before the frame
+        // is exhausted. A distinct sentinel frame follows. If `spawn` ever went back
+        // to a blocking send (or, worse, treated `Full` as fatal and returned), the
+        // device thread would either wedge on the overflow or exit early, and the
+        // sentinel would never arrive — this fails via the timeout below, or via the
+        // final assertion if the channel closes early instead of hanging.
+        let burst: Vec<DeviceEvent> = (0..1000)
+            .map(|i| DeviceEvent::Motion { x: i as i16, y: 0, z: 0, rx: 0, ry: 0, rz: 0 })
+            .collect();
+        let sentinel = DeviceEvent::Reconnected;
+        let s = ScriptedSource::new(vec![burst, vec![sentinel]]);
+        let mut rx = spawn(Box::new(s));
+
+        let outcome = tokio::time::timeout(std::time::Duration::from_secs(2), async {
+            loop {
+                match rx.recv().await {
+                    Some(ev) if ev == sentinel => return true,
+                    Some(_) => continue,
+                    None => return false, // channel closed before the sentinel arrived
+                }
+            }
+        })
+        .await;
+
+        assert_eq!(
+            outcome,
+            Ok(true),
+            "the device thread must survive a channel overflow without blocking or exiting"
         );
     }
 }
