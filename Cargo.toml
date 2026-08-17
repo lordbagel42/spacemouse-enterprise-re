@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/spacemouse"]
+members = ["crates/spacemouse", "crates/nlserver"]
 
 [workspace.package]
 edition = "2021"

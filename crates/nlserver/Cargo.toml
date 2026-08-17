@@ -1,0 +1,32 @@
+[package]
+name = "nlserver"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+description = "Local 3DxNLServer reimplementation: drives Onshape from a SpaceMouse Enterprise"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+futures-util = "0.3"
+rcgen = "0.14"
+rustls = "0.23"
+rustls-pemfile = "2"
+serde_json = "1"
+spacemouse = { path = "../spacemouse" }
+thiserror = "2"
+tokio = { version = "1.53", features = [
+    "sync",
+    "time",
+    "rt",
+    "rt-multi-thread",
+    "macros",
+    "net",
+    "io-util",
+    "signal",
+] }
+tokio-rustls = "0.26"
+tokio-tungstenite = "0.30"
+
+[[bin]]
+name = "smnld"
+path = "src/bin/smnld.rs"
