@@ -8,8 +8,12 @@ The protocol itself is documented in
 [../SpaceMouse-Enterprise-Protocol.md](../SpaceMouse-Enterprise-Protocol.md); this is the
 implementation.
 
-> Written in C to get the stack working. A Zig or Rust port is the intended next step —
-> the transport, encoder and HID layers are kept separate to make that a clean swap.
+> **Superseded by [`crates/spacemouse`](../crates/spacemouse/README.md).** These C tools
+> were written to get the stack working and prove the protocol on real hardware — that
+> job is done, and they are kept here as the verified reference implementation the Rust
+> crate was built and checked against. For new work, use `crates/spacemouse` and its
+> `smctl` CLI instead. See "Parity with `crates/spacemouse`" below for what has and has
+> not been carried over.
 
 ## Build and install
 
@@ -132,6 +136,56 @@ framebuffer back to a PNG so the pixels can be eyeballed without hardware.
 This runs with no device and no permissions, which is the point — a partial write desyncs
 the panel until it is physically replugged (§3.7), so the encoder is proven before anything
 reaches the wire.
+
+## Parity with `crates/spacemouse`
+
+Checked capability-for-capability before treating these C tools as legacy. Everything
+below is confirmed to have a Rust equivalent unless listed under "Not yet ported":
+
+| C tool | Flag/subcommand | `smctl` equivalent |
+|---|---|---|
+| `sme-panel` | `--rgb24 FILE\|-` | `smctl stream` (pipe one frame, then close stdin) |
+| `sme-panel` | `--stream` | `smctl stream` |
+| `sme-panel` | `--reset` | `smctl reset` |
+| `sme-panel` | `--pattern black\|white` | `smctl fill 0,0,0` / `smctl fill 255,255,255` |
+| `sme-hid` | `info` | `smctl info` (narrower — see below) |
+| `sme-hid` | `init` | `smctl init` |
+| `sme-hid` | `brightness N` | `smctl brightness N` |
+| `sme-hid` | `led on\|off` | `smctl led 1\|0` (`smctl led` takes the raw 2-bit mask, `0..=3`) |
+| `sme-hid` | `monitor` | `smctl monitor` |
+
+### Not yet ported
+
+- **`sme-panel --pattern probe\|bars\|grid`** — the built-in synthetic test patterns.
+  `smctl` only has `fill` (one solid colour); reproducing these needs a raw RGB24 frame
+  generated externally (e.g. with `sme-render.py`) and piped into `smctl stream`.
+- **`sme-panel --fps N`** — an additional frame-rate cap layered on top of the byte-rate
+  cap. `smctl stream --kbps` only limits by bytes/sec.
+- **`sme-panel --no-slide` / `--slide`** — manual control over the slide-in transition.
+  The Rust `Display` always sets it on the first frame after opening (or after a
+  reconnect) and never after that, with no CLI override either way.
+- **`sme-panel --no-skip`**, and its default (dropping a frame identical to the last one
+  sent) — the Rust `Display::send` has no unchanged-frame diffing at all; every frame
+  handed to `smctl stream` goes out over the wire regardless of content.
+- **`sme-panel --dry-run FILE`** — encode a frame to a file without opening the device.
+  The Rust encoder (`spacemouse::display::encode_frame`) is exercised directly by unit
+  tests instead of through a CLI flag.
+- **`sme-hid splash`** — set the splash-screen feature flag (report `0x0F`). Not exposed
+  by `spacemouse::Config`.
+- **`sme-hid monitor --raw`** — undecoded hex dump of input reports, for protocol work.
+  `smctl monitor` only prints decoded events.
+- **`sme-hid sensors --watch`** — continuous polling of the live sensor reports.
+  `smctl info` reads reports `0x09`/`0x0A` once; there is no continuous-watch mode.
+- **`sme-hid descriptor`** — dump the raw HID report descriptor. No `smctl` equivalent.
+- **`sme-hid info`'s wider report dump** — the C tool prints all eight readable feature
+  reports (`0x06`, `0x08`, `0x09`, `0x0A`, `0x13`, `0x14`, `0x15`, `0x1A`); `smctl info`
+  prints only identity (`0x08`) and the two live sensor reports. The other four are
+  reachable from Rust via `spacemouse::raw` under the `raw-reports` feature, but that is
+  a library API today, not something `smctl info` surfaces.
+
+`sme-render.py`, `sme-keymap.py` and `verify-encoder.py` are unaffected by any of this —
+they are frame sources and offline test tooling, not device access, and stay useful no
+matter which client drives the device.
 
 ## Notes from bring-up
 

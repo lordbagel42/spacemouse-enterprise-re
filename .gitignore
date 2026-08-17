@@ -26,3 +26,6 @@ linux/extended-keys.json
 
 # git worktrees for plan execution
 .worktrees/
+
+# Rust build output
+/target

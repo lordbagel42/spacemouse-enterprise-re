@@ -143,17 +143,28 @@ client should diff against the previous report rather than assume edge events.
 
 ### 2.3 Report `0x1C` — button scan code ✅
 
-Emitted immediately after every `0x03` report (~5 ms later). Byte 1 is a **scalar button
-code**, or `0x00` on release. The descriptor declares 256 Button-page usages, but only
-byte 1 is ever populated and it behaves as a single integer, not a bitmap.
+Emitted immediately after every `0x03` report (~5 ms later). **Corrected** — this was
+previously described as "byte 1 behaves as a single integer, not a bitmap", which
+understated what the device actually sends. The HID report descriptor, captured on Linux
+(`/sys/class/hidraw/hidraw*/device/report_descriptor`, dumped by `linux/sme-hid
+descriptor`), declares report `0x1C` as `Input (Array)` with **Report Size 16, Report
+Count 6**. ✅ That is six little-endian 16-bit slots per report, the same rollover
+scheme keyboards use for simultaneous keys, not a single scalar integer. An empty slot
+reads `0x0000`.
+
+Reading only byte 1 (i.e. the first slot) is enough to see one button at a time, and is
+what the worked examples below show — but it silently drops any button pressed at the
+same instant as another, since a second, third, etc. simultaneous press lands in slots
+2–6 and never touches byte 1. A client that wants correct behavior under simultaneous
+presses must decode all six slots, not just the first.
 
 For buttons that exist in the 31-bit map, this code equals the **HID button index**:
 
 ```
 03 00 10 00 00 ...   -> button #13 down
-1c 0d 00 00 00 ...   -> 0x0d = 13
+1c 0d 00 00 00 ...   -> 0x0d = 13, in slot 0; slots 1-5 are 0x0000 (empty)
 03 00 00 00 00 ...   -> all released
-1c 00 00 00 00 ...   -> 0
+1c 00 00 00 00 ...   -> slot 0 is 0x0000 (nothing pressed)
 ```
 
 **This report is not redundant — it is the only way to see the Enterprise's extra keys.** ✅
@@ -583,19 +594,27 @@ A Linux client should replay exactly these three writes at startup.
 ### 4.5 LED — output report `0x04` ✅
 
 The blue status LED is driven by a **2-byte output report** (`OutputReportByteLength = 2`)
-on report ID `0x04`:
+on report ID `0x04`. **Corrected** — this was previously described as a boolean (`04 00`
+off / `04 01` on). The HID report descriptor declares **two** LED-page usages on this
+report, `0x4B` and `0x4C`, as two output bits, so the payload is a **2-bit mask**: ✅
 
 ```
-04 00   -> LED off
-04 01   -> LED on
+04 00   -> both bits off (usage 0x4B and 0x4C both off)
+04 01   -> bit 0 set   (usage 0x4B on)
+04 02   -> bit 1 set   (usage 0x4C on)
+04 03   -> both bits set
 ```
 
-Confirmed by blinking it on hardware. In the driver this is a table-driven write —
-report type and ID come from a per-product-ID table, and the payload byte is an LED
-bitmask cached per device — so on other 3Dconnexion models the ID may differ, and the
-value is a mask rather than a boolean. On Linux, write it to `/dev/hidraw*` (an output
-report, so a plain `write()` with the report ID first) or via `libusb` interrupt OUT
-EP `0x03`.
+All four values `0..=3` are valid; `04 00`/`04 01` are not the only two legal payloads.
+Only bit 0 (`0x4B`) was exercised on hardware — confirmed by blinking the visible blue
+LED at `04 01` — so what usage `0x4C` actually drives on this unit is unconfirmed; treat
+it as a real, distinct bit rather than assuming it does nothing.
+
+In the driver this is a table-driven write — report type and ID come from a
+per-product-ID table, and the payload byte is an LED bitmask cached per device — so on
+other 3Dconnexion models the report ID may differ too. On Linux, write it to
+`/dev/hidraw*` (an output report, so a plain `write()` with the report ID first) or via
+`libusb` interrupt OUT EP `0x03`.
 
 ---
 
@@ -748,7 +767,8 @@ Minimum viable Linux client:
 1. **Motion and buttons** — open `/dev/hidraw*`, read 13-byte reports. `0x01` → six
    signed LE16 axes (±350). `0x03` → 31-bit button bitmap. Map bits to `V3DK` via
    *index + 13*.
-2. **LED** — output report `04 01` / `04 00`.
+2. **LED** — output report `04 01` on / `04 00` off; that's bit 0 of a 2-bit mask, see
+   §4.5.
 3. **Configuration** — at startup send feature reports `11 64`, `14 fc ff 07 1c`,
    `15 64`. Set brightness any time with `11 <0..100>`.
 4. **Display** — claim interface 0 with libusb, then per frame: build a 640×150 BGR565

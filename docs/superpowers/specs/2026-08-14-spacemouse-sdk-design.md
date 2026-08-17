@@ -325,8 +325,14 @@ number is not stable across re-enumeration, and must finish the frame in flight 
 - `SIGTERM` mid-stream leaves the panel usable
 - with `--features raw-reports`, `smctl raw snapshot` and `diff` round-trip, writing
   subcommands refuse to act without `--i-understand-the-risk`, and every write is journalled
-  with before/after snapshots. The safe API exposes no path to the unidentified reports —
-  enforced by a compile-fail test.
+  with before/after snapshots. `Config` provides no *method* that reaches the unidentified
+  reports without a [`RiskAcknowledged`](crate::raw::RiskAcknowledged) token — enforced by a
+  compile-fail doctest on `RiskAcknowledged` itself. This is an intent barrier on the
+  high-level API, not a capability boundary: it is not, and cannot be without sealing
+  `HidTransport`, a guarantee that no code in the process can reach those reports. A caller
+  holding a raw `HidTransport` implementor (e.g. `HidRawDevice`) can call `set_feature`/
+  `write_output` directly with any report ID, default features, no token. The feature flag
+  and the token exist to make the dangerous path deliberate and greppable, not impossible.
 
 ## Projects 2–4 (sketch only)
 
