@@ -258,6 +258,26 @@ mod tests {
     }
 
     #[test]
+    fn the_leaf_carries_authority_key_id_and_server_auth_eku() {
+        let b = generate().expect("generate");
+        let leaf = pem_to_der(&b.leaf_pem);
+        // Authority Key Identifier OID 2.5.29.35 = 55 1d 23. Strict verifiers
+        // (e.g. Python 3.14's ssl module) reject a leaf without this — it is
+        // the link back to the CA's Subject Key Identifier.
+        assert!(
+            leaf.windows(3).any(|w| w == [0x55, 0x1d, 0x23]),
+            "leaf has no Authority Key Identifier — strict verifiers will reject it"
+        );
+        // Extended Key Usage OID 1.3.6.1.5.5.7.3.1 (serverAuth) =
+        // 2b 06 01 05 05 07 03 01. Chrome and NSS check this on TLS server certs.
+        assert!(
+            leaf.windows(8)
+                .any(|w| w == [0x2b, 0x06, 0x01, 0x05, 0x05, 0x07, 0x03, 0x01]),
+            "leaf has no serverAuth EKU — browsers will reject it as a TLS server cert"
+        );
+    }
+
+    #[test]
     fn round_trips_through_a_directory_with_tight_key_permissions() {
         use std::os::unix::fs::PermissionsExt;
         let dir = std::env::temp_dir().join(format!("smnld-cert-{}", std::process::id()));
