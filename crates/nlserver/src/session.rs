@@ -25,6 +25,27 @@ pub const IDLE_TIMEOUT: Duration = Duration::from_millis(250);
 /// `Session::set_min_emit_interval` (wired to `smnld serve --motion-hz`).
 pub const DEFAULT_MIN_EMIT_INTERVAL: Duration = Duration::from_millis(8);
 
+/// Ceiling on the elapsed time between two motion samples that `on_motion` will ever treat
+/// as real elapsed time when integrating `Examine::step`.
+///
+/// The device reports at roughly 62 Hz — about 16 ms between samples, per
+/// `SpaceMouse-Enterprise-Protocol.md` §2.1 — so a gap of much more than a couple of sample
+/// intervals is not the user moving the puck in slow motion; it is `smnld`'s own async task
+/// having been blocked by something else (a scheduler hiccup, or — before the catalogue/icon
+/// persistence fix in `bin/smnld.rs` — synchronous disk I/O sharing the same task that pumps
+/// motion). Measured against real Onshape sessions, that blocking produced `dt` gaps up to
+/// 221.7 ms, 20% of steps over 4x the median and one 25x outlier.
+///
+/// Feeding a raw 221 ms `dt` into `Examine::step` integrates as though the user moved the
+/// puck roughly 14x farther in that one sample than they actually did in 16 ms — a stall,
+/// then a violent lurch once the delayed sample finally lands. The user did not move the
+/// puck 10x further during a scheduler hiccup, so integrating as if they had is simply wrong.
+/// Clamping `dt` at three sample intervals (50 ms) instead caps the resulting step at what 50
+/// ms of real, continuous motion would have produced: a stall now yields a slightly
+/// undershot step rather than an overshoot, which is far less noticeable and — because it can
+/// only ever be too small, never too large — can never itself become a visible jump.
+const MAX_INTEGRATION_DT: f64 = 0.05;
+
 /// How many tunnelled `self:read` calls may sit unanswered at once. A client
 /// that goes quiet mid-session must not grow `Session::reads` or `Correlator`
 /// without bound; past this many, the oldest is evicted.
@@ -441,11 +462,17 @@ impl Session {
 
     /// What the real driver sends unprompted the moment a controller takes focus,
     /// followed by the reads that establish the starting camera.
+    ///
+    /// The Windows driver's own opening burst also sends `settings.changed` twice (values 1
+    /// and 2) right after `hit.selectionOnly`. We used to replicate that unprompted, but a
+    /// live-session protocol log caught Onshape's web client answering all 46 occurrences
+    /// across two sessions with `CALLERROR "settings.changed unknown property"` — it does not
+    /// implement that property at all. Sending it bought nothing but a rejected call on every
+    /// focus event, so it is no longer part of the burst. `hit.selectionOnly` is not rejected
+    /// and stays.
     fn opening_burst(&mut self, inst: InstanceId) -> Vec<Message> {
         let mut out = Vec::new();
         out.push(self.issue_update(inst, "hit.selectionOnly", json!(false)));
-        out.push(self.issue_update(inst, "settings.changed", json!(1)));
-        out.push(self.issue_update(inst, "settings.changed", json!(2)));
         for prop in [
             "view.affine",
             "view.extents",
@@ -597,10 +624,14 @@ impl Session {
             return Vec::new();
         }
 
+        // Clamped at `MAX_INTEGRATION_DT`: a gap beyond a few sample intervals is a
+        // scheduling artefact, not the user moving the puck that much farther in one
+        // sample — see that constant's doc comment for the measurement behind this.
         let dt = self
             .last_motion
             .map(|t| now.saturating_duration_since(t).as_secs_f64())
-            .filter(|d| *d > 0.0 && *d < 0.25)
+            .filter(|d| *d > 0.0)
+            .map(|d| d.min(MAX_INTEGRATION_DT))
             .unwrap_or(0.016);
 
         if self.examine.step(axes, dt).is_none() {
@@ -948,10 +979,10 @@ mod tests {
             })
             .collect();
         assert!(props.contains(&"hit.selectionOnly".to_string()), "{props:?}");
-        assert_eq!(
-            props.iter().filter(|p| *p == "settings.changed").count(),
-            2,
-            "settings.changed is sent twice: {props:?}"
+        assert!(
+            !props.contains(&"settings.changed".to_string()),
+            "settings.changed is unknown to Onshape's client (CALLERROR on every occurrence \
+             in live logs) and must not be sent: {props:?}"
         );
         assert!(props.contains(&"view.affine".to_string()), "camera never read: {props:?}");
         assert!(props.contains(&"model.extents".to_string()), "extents never read: {props:?}");
@@ -1146,6 +1177,44 @@ mod tests {
             throttled.examine().camera(),
             unthrottled.examine().camera(),
             "coalescing must not lose any motion"
+        );
+    }
+
+    /// `MAX_INTEGRATION_DT` regression, from a precise measurement of real Onshape
+    /// sessions: catalogue/icon persistence sharing the motion task's async runner
+    /// (`bin/smnld.rs`) produced `dt` gaps up to 221.7 ms between samples that are normally
+    /// ~16 ms apart. A sample arriving 500 ms after the previous one — comfortably past
+    /// anything measured, to exercise the clamp with margin — must integrate exactly as a
+    /// 50 ms gap would, never the real 500 ms: the user did not move the puck 10x farther
+    /// during a scheduler stall, so integrating as though they had is the bug this fixes.
+    #[test]
+    fn a_large_gap_integrates_as_max_integration_dt_not_the_real_elapsed_time() {
+        let sample = || DeviceEvent::Motion { x: 350, y: 0, z: 0, rx: 0, ry: 0, rz: 0 };
+
+        let mut stalled = sess();
+        open_to_focus(&mut stalled);
+        let t0 = Instant::now();
+        stalled.on_motion(sample(), t0);
+        let after_first_sample = stalled.examine().camera();
+        // The stall: the next sample arrives 500 ms later, not the device's usual ~16 ms.
+        stalled.on_motion(sample(), t0 + Duration::from_millis(500));
+        let after_stall = stalled.examine().camera();
+
+        let mut clamped_reference = sess();
+        open_to_focus(&mut clamped_reference);
+        let t1 = Instant::now();
+        clamped_reference.on_motion(sample(), t1);
+        clamped_reference.on_motion(sample(), t1 + Duration::from_millis(50));
+        let reference = clamped_reference.examine().camera();
+
+        assert_ne!(
+            after_stall, after_first_sample,
+            "the post-stall sample must still integrate something, not be dropped entirely"
+        );
+        assert_eq!(
+            after_stall, reference,
+            "a 500ms gap must integrate exactly as a 50ms gap would (MAX_INTEGRATION_DT), \
+             never the real 500ms elapsed — a 10x-larger step is exactly the measured stutter"
         );
     }
 

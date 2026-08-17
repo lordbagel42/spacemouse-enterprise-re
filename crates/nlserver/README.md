@@ -97,6 +97,26 @@ The fix has two parts:
 `view.affine` that never goes out is worse than a slow one — while anything above 500 is
 clamped rather than rejected, since an overly enthusiastic value is still meaningful intent.
 
+**A second, later measurement of live Onshape sessions found a different stutter** hiding
+behind the fix above: motion flowed at a steady ~20 ms/sample, then stalled for 160-220 ms,
+then resumed — 20% of steps over 4x the median, one 25x outlier. Correlating every stall with
+what else was logged during it pinned the cause down exactly: each one coincided with an
+inbound catalogue or icon push from Onshape, which used to run `Catalogue::from_tree`, write
+the catalogue to disk, and write up to ~300 base64-decoded SVG icons to disk — synchronously,
+on the very same async task that pumps motion (see "The catalogue" below for the fix moving
+that off the task entirely). Because `Session::on_motion`'s `dt` is the real elapsed time
+since the last sample, that stall turned into a single, 10x-oversized integration step the
+instant the delayed sample finally landed: a stall, then a lurch.
+
+`on_motion` now clamps `dt` at `MAX_INTEGRATION_DT` (50 ms — about three sample intervals at
+the device's real ~62 Hz rate, `SpaceMouse-Enterprise-Protocol.md` §2.1) before ever handing
+it to `Examine::step`. The user did not move the puck ten times farther during a scheduler
+hiccup, so integrating as though they had was simply wrong; capping the step at what 50 ms of
+real motion would produce means a stall now yields a slightly undershot step instead of an
+overshoot — imperceptible, and, because it can only ever be too small, never itself a visible
+jump. This clamp is a backstop as much as a fix: it holds even if something else someday
+blocks the motion task again.
+
 ## The panel
 
 `serve` drives the SpaceMouse Enterprise's 640×150 LCD with Onshape's own command labels
@@ -121,6 +141,20 @@ mid-session is persisted *and* handed straight to the running panel's own `IconS
 (`PanelDriver::add_icon`), so it appears on the LCD with no restart — the same as command
 **labels**, which the daemon keeps in an in-memory catalogue cache updated on every push, so
 `build_model` never reads through a stale on-disk snapshot either.
+
+**All of that disk I/O runs on a dedicated worker thread, off the async task that pumps
+motion** — the same "one owner, off the async task" pattern already used for the panel's own
+USB writes (`spawn_panel_owner`). A single catalogue push can carry up to ~300 base64 SVG
+icons; writing all of them synchronously used to block whichever task drained the push, which
+was the very same task processing that connection's motion samples — see "Motion rate" above
+for the stall-then-lurch this produced and measured. `drain_and_enqueue_pushed` is now the
+entire async-side footprint: it only drains `Session`'s cheap, in-memory
+`take_pushed_catalogue`/`take_pushed_icons` and hands the result to
+`spawn_catalogue_persistence_owner`'s worker thread, which owns the `CatalogueStore` and does
+`Catalogue::from_tree`, `save_catalogue`, every `save_icon`, and handing icons to the panel.
+The worker reports back once a catalogue lands on disk so a separate listener task can update
+the in-memory cache and re-run automatic default-binding population — never on the
+per-connection motion loop either.
 
 **`bindings.toml`** maps a physical key to a value, per ActionSet, at
 `$XDG_CONFIG_HOME/smnld/bindings.toml` (`~/.config/smnld/bindings.toml` if unset). A value is
@@ -306,6 +340,15 @@ unexplained dead session.
 is not: the real server does it, and Onshape's page will not accept the response otherwise.
 Any page you visit can therefore detect that you own a SpaceMouse. That is true of the
 Windows driver too.
+
+**Onshape's client does not implement `settings.changed`.** The Windows driver's opening
+burst sends it twice, unprompted, right after `hit.selectionOnly`, and `smnld` used to
+replicate that. A live-session protocol log caught Onshape's web client answering all 46
+occurrences across two real sessions with `CALLERROR "settings.changed unknown property"` —
+every single one was rejected. `hit.selectionOnly` is not rejected and is the only property
+the burst still sends unprompted. This is a real protocol finding, not just noise removal:
+whatever `settings.changed` configures on Windows, Onshape's browser client has no code path
+for it at all.
 
 ## Testing
 

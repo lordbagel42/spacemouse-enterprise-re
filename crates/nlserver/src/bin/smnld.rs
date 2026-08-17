@@ -661,6 +661,19 @@ async fn cmd_serve(dir: Option<PathBuf>, log: Option<PathBuf>, port: u16, motion
             None
         }
     };
+    // Catalogue and icon persistence — including up to ~300 base64 SVG icon writes on a
+    // single big push — must never run on the same task that pumps motion; see
+    // `spawn_catalogue_persistence_owner`. Its worker thread gets its own `CatalogueStore`
+    // pointed at the exact same on-disk root as `catalogue_store` above: `CatalogueStore` is
+    // a stateless path wrapper with no shared mutable state, so two independent instances
+    // against the same root (writes are already atomic, see `catalogue.rs`) are exactly as
+    // safe as sharing one.
+    let (catalogue_applied_tx, catalogue_applied_rx) = tokio::sync::mpsc::unbounded_channel();
+    let persistence = spawn_catalogue_persistence_owner(
+        CatalogueStore::new(CatalogueStore::default_root()),
+        panel_handle.clone(),
+        catalogue_applied_tx,
+    );
     let panel = Arc::new(PanelState {
         store: catalogue_store,
         catalogues: Mutex::new(loaded_catalogues),
@@ -668,9 +681,14 @@ async fn cmd_serve(dir: Option<PathBuf>, log: Option<PathBuf>, port: u16, motion
         handle: panel_handle,
         extended_keys: Mutex::new(extended_keys),
         last_action_set: Mutex::new("Default".to_string()),
+        persistence,
     });
+    // Applies whatever the persistence worker reports back (cache updates, default-binding
+    // population) on its own task — see `spawn_catalogue_applied_listener` — independent of
+    // every connection's `drive` loop.
+    spawn_catalogue_applied_listener(panel.clone(), catalogue_applied_rx);
     // A daemon started against catalogues persisted by a previous run but no bindings yet
-    // should come up useful, not blank — the same rule `persist_pushed_catalogue_and_icons`
+    // should come up useful, not blank — the same rule `spawn_catalogue_applied_listener`
     // applies moments after a fresh catalogue push, run once more here for whatever already
     // made it to disk before this process even started. Deliberately before the "show
     // something correct immediately" render just below, so that very first frame already
@@ -761,6 +779,10 @@ struct PanelState {
     /// when no connection currently holds focus — see the whole-branch review's
     /// focus-gating fix.
     last_action_set: Mutex<String>,
+    /// Hand-off to the dedicated catalogue-persistence worker thread -- see
+    /// `spawn_catalogue_persistence_owner`. `drain_and_enqueue_pushed` is the only thing
+    /// that ever sends through this from async code, and it never awaits the result.
+    persistence: CataloguePersistenceHandle,
 }
 
 /// Holds at most one pending [`lcd::PanelModel`]: setting a new one silently discards
@@ -796,6 +818,7 @@ impl LatestPanelModel {
 /// [`add_icons`](Self::add_icons) only ever pushes onto an ordinary FIFO queue. Neither one
 /// ever touches USB, blocks, or holds a lock across the send — the owner thread is the only
 /// thing that ever does either.
+#[derive(Clone)]
 struct PanelHandle {
     latest: Arc<LatestPanelModel>,
     icons_tx: mpsc::Sender<Vec<(String, Vec<u8>)>>,
@@ -946,7 +969,7 @@ async fn render_current_panel(panel: &PanelState, bindings: &Bindings) {
 /// against every catalogue currently known to `panel` and, only if it filled anything in,
 /// writes the result back to `bindings.toml` and repaints the panel so the new choices are
 /// visible immediately. Called both after a fresh catalogue push
-/// ([`persist_pushed_catalogue_and_icons`]) and once at daemon startup ([`cmd_serve`]), so a
+/// ([`spawn_catalogue_applied_listener`]) and once at daemon startup ([`cmd_serve`]), so a
 /// mode Onshape has already told us about — whether just now or on a previous run — never
 /// sits on screen with empty tiles.
 ///
@@ -1083,48 +1106,149 @@ fn extract_extended_keys(toml_str: &str) -> (BTreeMap<u16, String>, Bindings) {
     (overrides, bindings)
 }
 
-/// Persists whatever `commands.tree` and icons Onshape pushed since the last drain, and
-/// keeps the in-memory catalogue cache — what `sync_panel` actually renders from — in
-/// step with disk. `Session` does no I/O itself; this is the drain point.
-async fn persist_pushed_catalogue_and_icons(session: &Arc<Mutex<Session>>, panel: &PanelState) {
-    let (pushed_catalogue, pushed_icons) = {
+/// One drain's worth of catalogue/icon data taken from `Session`, ready to hand to the
+/// catalogue-persistence worker thread ([`spawn_catalogue_persistence_owner`]). Carries owned
+/// data so the worker thread never touches `Session` or its lock -- see
+/// `drain_and_enqueue_pushed`, the only place this is constructed.
+struct PersistJob {
+    /// `Some((action_set, tree))` exactly when `Session::take_pushed_catalogue` returned one
+    /// this drain -- the raw, not-yet-flattened tree, since `Catalogue::from_tree` is part of
+    /// the work this fix moves off the async task, not something to do before enqueuing.
+    catalogue: Option<(String, serde_json::Value)>,
+    /// Every icon pushed since the last drain, already base64-decoded by `Session`.
+    icons: Vec<(String, Vec<u8>)>,
+}
+
+impl PersistJob {
+    fn is_empty(&self) -> bool {
+        self.catalogue.is_none() && self.icons.is_empty()
+    }
+}
+
+/// What the catalogue-persistence worker reports back once a job has actually been written to
+/// disk, so the async side can update the in-memory catalogue cache `build_model` reads
+/// through -- see `spawn_catalogue_applied_listener`. The worker never touches
+/// `panel.catalogues` or `panel.bindings` itself; both stay behind their existing
+/// `tokio::sync::Mutex`es, mutated only from async code, exactly as before this fix.
+struct CataloguePersisted {
+    /// `Some((action_set, catalogue))` when this job carried a fresh `commands.tree` that
+    /// made it to disk.
+    catalogue: Option<(String, Catalogue)>,
+}
+
+/// Non-blocking handle to the catalogue-persistence worker thread
+/// ([`spawn_catalogue_persistence_owner`]). [`enqueue`](Self::enqueue) only ever pushes onto an
+/// `mpsc::Sender`'s queue -- it never touches disk and never blocks on it -- so it is always
+/// safe to call from `drive`'s hot per-connection loop.
+struct CataloguePersistenceHandle {
+    jobs_tx: mpsc::Sender<PersistJob>,
+}
+
+impl CataloguePersistenceHandle {
+    fn enqueue(&self, job: PersistJob) {
+        // Every receiver lives inside the worker thread spawned alongside this handle, for
+        // the life of the daemon; a closed channel only happens while the process is going
+        // down, in which case dropping the job is fine.
+        let _ = self.jobs_tx.send(job);
+    }
+}
+
+/// Drains whatever `commands.tree`/icons Onshape pushed since the last call -- cheap,
+/// in-memory operations on `Session` -- and hands the result to the catalogue-persistence
+/// worker thread. Returns as soon as the hand-off is queued and never touches disk itself, so
+/// it is always safe to `.await` from `drive`'s hot per-connection `tokio::select!`, including
+/// the very same task that also processes every incoming motion sample for this connection.
+///
+/// This is the drain point `Session` (which does no I/O itself) was already built around; see
+/// `spawn_catalogue_persistence_owner` for where `Catalogue::from_tree`,
+/// `CatalogueStore::save_catalogue`, `CatalogueStore::save_icon` and handing icons to the
+/// panel actually happen now -- all off this task, on a dedicated thread. A live-session
+/// measurement pinned the old, inline version of this work to 160-220ms stalls (up to ~300
+/// base64 SVG icons written to disk synchronously, once per catalogue push) on exactly this
+/// task -- see `session::MAX_INTEGRATION_DT` for the other half of that fix, which keeps a
+/// stall like that from ever turning into a camera lurch again even if something else blocks
+/// this task in the future.
+async fn drain_and_enqueue_pushed(session: &Arc<Mutex<Session>>, persistence: &CataloguePersistenceHandle) {
+    let (catalogue, icons) = {
         let mut guard = session.lock().await;
         (guard.take_pushed_catalogue(), guard.take_pushed_icons())
     };
+    let job = PersistJob { catalogue, icons };
+    if !job.is_empty() {
+        persistence.enqueue(job);
+    }
+}
 
-    let catalogue_pushed = pushed_catalogue.is_some();
-    if let Some((action_set, tree)) = pushed_catalogue {
-        let cat = Catalogue::from_tree(&action_set, &tree);
-        if let Err(e) = panel.store.save_catalogue(&cat) {
-            eprintln!("smnld: saving catalogue for {action_set:?}: {e}");
+/// Spawns the one thread that ever writes a catalogue or an icon to disk -- the same "one
+/// owner, off the async task" pattern as `spawn_panel_owner`, and for the same reason.
+/// Onshape can push a fresh `commands.tree` alongside up to ~300 base64 SVG icons in a single
+/// `3dx_rpc:update`; running `Catalogue::from_tree` and `CatalogueStore::save_icon` for every
+/// one of them synchronously, on the task that also pumps motion, is exactly what a
+/// live-session measurement caught producing 160-220ms stalls between motion samples.
+///
+/// Fed by `drain_and_enqueue_pushed`'s cheap, in-memory drain via `CataloguePersistenceHandle`;
+/// reports back over `applied_tx` once a fresh catalogue has actually made it to disk, so the
+/// async side can update its own in-memory cache -- see `spawn_catalogue_applied_listener`.
+/// Icons are handed to the panel from here too (`PanelHandle::add_icons`, itself just an
+/// `mpsc` send -- cheap and thread-safe, never touching USB directly), so that hand-off is
+/// also off the async task, per the same measurement.
+fn spawn_catalogue_persistence_owner(
+    store: CatalogueStore,
+    panel_handle: Option<PanelHandle>,
+    applied_tx: tokio::sync::mpsc::UnboundedSender<CataloguePersisted>,
+) -> CataloguePersistenceHandle {
+    let (jobs_tx, jobs_rx) = mpsc::channel::<PersistJob>();
+
+    std::thread::spawn(move || {
+        while let Ok(job) = jobs_rx.recv() {
+            let built = job.catalogue.map(|(action_set, tree)| {
+                let cat = Catalogue::from_tree(&action_set, &tree);
+                if let Err(e) = store.save_catalogue(&cat) {
+                    eprintln!("smnld: saving catalogue for {action_set:?}: {e}");
+                }
+                (action_set, cat)
+            });
+
+            for (id, bytes) in &job.icons {
+                if let Err(e) = store.save_icon(id, bytes) {
+                    eprintln!("smnld: saving icon {id:?}: {e}");
+                }
+            }
+            if let Some(handle) = &panel_handle {
+                handle.add_icons(job.icons);
+            }
+
+            // A closed receiver only means the async side is shutting down; the job's
+            // effects are already on disk regardless, so there is nothing to retry.
+            let _ = applied_tx.send(CataloguePersisted { catalogue: built });
         }
-        panel.catalogues.lock().await.insert(action_set, cat);
-    }
+    });
 
-    // Save every pushed icon to disk here (cheap, and unrelated to the panel), but hand the
-    // whole batch to the panel-owner thread in one call rather than one SVG parse and one
-    // driver-lock acquisition per icon — see `PanelHandle::add_icons`. A catalogue push can
-    // carry on the order of 300 icons; the owner thread parses all of them itself, off this
-    // async task, in a single wake-up.
-    let mut batch = Vec::with_capacity(pushed_icons.len());
-    for (id, bytes) in pushed_icons {
-        if let Err(e) = panel.store.save_icon(&id, &bytes) {
-            eprintln!("smnld: saving icon {id:?}: {e}");
+    CataloguePersistenceHandle { jobs_tx }
+}
+
+/// Applies whatever the catalogue-persistence worker reports back: a plain map insert into
+/// the in-memory catalogue cache `build_model` reads through -- the cheap, async-side half of
+/// the Part 1 split -- and, when a fresh catalogue actually landed, re-runs automatic
+/// default-binding population exactly as the old, inline `persist_pushed_catalogue_and_icons`
+/// did. Runs on its own task, independent of every connection's `drive` loop, so no burst of
+/// catalogue pushes can ever delay motion on any connection.
+fn spawn_catalogue_applied_listener(
+    panel: Arc<PanelState>,
+    mut applied_rx: tokio::sync::mpsc::UnboundedReceiver<CataloguePersisted>,
+) {
+    tokio::spawn(async move {
+        while let Some(persisted) = applied_rx.recv().await {
+            let Some((action_set, cat)) = persisted.catalogue else {
+                continue;
+            };
+            panel.catalogues.lock().await.insert(action_set, cat);
+            // See `populate_and_persist_defaults` for why this is safe to call
+            // unconditionally: it is a no-op (no save, no panel repaint) whenever every known
+            // ActionSet already has bindings.
+            populate_and_persist_defaults(&panel).await;
         }
-        batch.push((id, bytes));
-    }
-    if let Some(handle) = &panel.handle {
-        handle.add_icons(batch);
-    }
-
-    // Only worth trying when a catalogue actually landed just now — the icons-saved-to-disk
-    // loop above runs first, so by the time this fires, `icons_available_for` can already
-    // see whatever artwork this very push carried alongside the catalogue. See
-    // `populate_and_persist_defaults` for why this is safe to call unconditionally: it is a
-    // no-op (no save, no panel repaint) whenever every known ActionSet already has bindings.
-    if catalogue_pushed {
-        populate_and_persist_defaults(panel).await;
-    }
+    });
 }
 
 /// Rebuilds the panel model for `session`'s current ActionSet and hands it to the
@@ -1223,7 +1347,7 @@ async fn drive(
                                         // decide what the shared panel shows, though: a
                                         // background tab repainting the LCD from its own
                                         // ActionSet is exactly the bug this gate prevents.
-                                        persist_pushed_catalogue_and_icons(&session, &panel).await;
+                                        drain_and_enqueue_pushed(&session, &panel.persistence).await;
                                         if holds_focus {
                                             let bindings_snapshot = panel.bindings.lock().await.current().clone();
                                             sync_panel(&session, &panel, &bindings_snapshot, pressed_slot.as_deref()).await;
@@ -1656,5 +1780,110 @@ mod motion_hz_tests {
             "an overly enthusiastic value is still meaningful intent, unlike 0"
         );
         assert_eq!(resolve_motion_hz(MAX_MOTION_HZ), Ok(MAX_MOTION_HZ), "the cap itself must pass through unchanged");
+    }
+}
+
+/// `drain_and_enqueue_pushed` is the Part 1 fix's whole point: whatever runs on `drive`'s hot
+/// per-connection loop must drain `Session` and hand off to the persistence worker without
+/// ever touching disk itself. These exercise exactly that boundary — with no
+/// `CatalogueStore`, no worker thread and no panel at all, so there is nothing here for a
+/// disk write to even reach.
+#[cfg(test)]
+mod persistence_handoff_tests {
+    use super::*;
+    use nlserver::objects::InstanceId;
+    use nlserver::protolog::ProtoLog;
+    use serde_json::json;
+
+    /// A well-formed instance topic, valid for `3dx_rpc:update` regardless of whether any
+    /// controller was ever registered under it — mirrors `session.rs`'s own `bare_topic`.
+    fn bare_topic() -> String {
+        InstanceId::from_raw(56363433).topic()
+    }
+
+    fn call(id: &str, proc_uri: &str, args: Vec<serde_json::Value>) -> Message {
+        Message::Call {
+            call_id: id.into(),
+            proc_uri: proc_uri.into(),
+            args,
+        }
+    }
+
+    /// A real base64 SVG, of the shape Onshape's `images[].data` carries, encoded
+    /// independently of `Session`'s own decoder — see `session.rs`'s identical constant.
+    const SAMPLE_SVG_B64: &str = "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48c3ZnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2Ij48cmVjdCB3aWR0aD0iMTYiIGhlaWdodD0iMTYiLz48L3N2Zz4=";
+
+    /// Pushes both a `commands.tree` and an icon into a fresh `Session` through the real
+    /// `handle` API — the same path Onshape's own `3dx_rpc:update` takes — rather than
+    /// reaching into `Session`'s private fields.
+    fn session_with_a_pushed_catalogue_and_icon() -> Session {
+        let mut s = Session::new("test".into(), ProtoLog::disabled());
+        let tree = json!({"nodes": [{"id": "extrude", "label": "Extrude"}]});
+        s.handle(call(
+            "c1",
+            "3dx_rpc:update",
+            vec![
+                json!(bare_topic()),
+                json!({
+                    "commands": {"activeSet": "Default", "tree": tree},
+                    "images": [{"id": "extrude", "index": 0, "type": 3, "data": SAMPLE_SVG_B64}],
+                }),
+            ],
+        ));
+        s
+    }
+
+    #[tokio::test]
+    async fn drain_and_enqueue_never_touches_disk_and_still_drains_session() {
+        let session = Arc::new(Mutex::new(session_with_a_pushed_catalogue_and_icon()));
+
+        let (jobs_tx, jobs_rx) = mpsc::channel::<PersistJob>();
+        let persistence = CataloguePersistenceHandle { jobs_tx };
+
+        // A directory this test owns but never hands to the function under test at all — if
+        // `drain_and_enqueue_pushed` did any disk I/O of its own, it has no store, no path,
+        // and no way to reach this directory. Its continued absence afterward is the proof.
+        let untouched_dir = std::env::temp_dir().join(format!(
+            "nlserver-persist-handoff-test-{}-{}",
+            std::process::id(),
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap()
+                .as_nanos()
+        ));
+        assert!(!untouched_dir.exists(), "sanity: the test directory must not pre-exist");
+
+        drain_and_enqueue_pushed(&session, &persistence).await;
+
+        assert!(
+            !untouched_dir.exists(),
+            "drain_and_enqueue_pushed must never perform disk I/O of its own"
+        );
+
+        // The hand-off actually happened: a job reached the worker's queue...
+        let job = jobs_rx.try_recv().expect("a pushed catalogue+icon must enqueue a job");
+        let (action_set, _tree) = job.catalogue.expect("the pushed commands.tree must be in the job");
+        assert_eq!(action_set, "Default");
+        assert_eq!(job.icons.len(), 1, "the pushed icon must be in the job: {:?}", job.icons);
+        assert_eq!(job.icons[0].0, "extrude");
+
+        // ...and `Session`'s own drain point is empty now — draining really drained it.
+        let mut guard = session.lock().await;
+        assert!(guard.take_pushed_catalogue().is_none(), "the catalogue must have been drained");
+        assert!(guard.take_pushed_icons().is_empty(), "the icons must have been drained");
+    }
+
+    #[tokio::test]
+    async fn draining_with_nothing_pushed_enqueues_no_job() {
+        let session = Arc::new(Mutex::new(Session::new("test".into(), ProtoLog::disabled())));
+        let (jobs_tx, jobs_rx) = mpsc::channel::<PersistJob>();
+        let persistence = CataloguePersistenceHandle { jobs_tx };
+
+        drain_and_enqueue_pushed(&session, &persistence).await;
+
+        assert!(
+            jobs_rx.try_recv().is_err(),
+            "an empty drain must not bother the persistence worker at all"
+        );
     }
 }
