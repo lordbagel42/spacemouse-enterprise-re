@@ -48,6 +48,7 @@ missing.
 |---|---|
 | [SpaceMouse-Enterprise-Protocol.md](SpaceMouse-Enterprise-Protocol.md) | The protocol reference. Start here. |
 | [crates/spacemouse/README.md](crates/spacemouse/README.md) | **The Rust client** — LCD, motion, buttons, configuration; supersedes the C tools below |
+| [crates/nlserver/README.md](crates/nlserver/README.md) | **Onshape on Linux** — the local server that lets an unmodified Chrome drive the camera from the puck |
 | [linux/README.md](linux/README.md) | The original Linux client (C + Python) — reference implementation, udev rules |
 | [Onshape-3DxWare-Protocol.md](Onshape-3DxWare-Protocol.md) | How a browser CAD app reaches the device: the local TLS WebSocket link, and how to reimplement it on Linux |
 | [RUNBOOK.md](RUNBOOK.md) | Install, build, run and verify the shim on a real machine, step by step |
@@ -98,6 +99,24 @@ smctl monitor                                    # motion, buttons, extended key
 Needs the same udev rules as the C tools below (`linux/99-3dconnexion-spacemouse.rules`,
 `linux/99-spacemouse-no-pointer.rules`).
 
+### Onshape on Linux (`crates/nlserver`)
+
+`smnld` reimplements 3Dconnexion's local 3DxNLServer, so an **unmodified Chrome** on
+`cad.onshape.com` connects to it and the puck drives the camera. No extension, no
+userscript, no browser flags. See [crates/nlserver/README.md](crates/nlserver/README.md) —
+and read its trust-anchor section before running `setup`, which installs a locally
+generated, name-constrained CA.
+
+```sh
+smnld setup                       # generate the CA and trust it (prompts first)
+smnld serve --log frames.ndjson   # run the daemon; restart the browser, open a document
+smnld status                      # ports, trust state, device presence
+```
+
+Navigation works today. Driving the LCD with Onshape's own button labels and icons is the
+next stage, and depends on what the protocol log reveals about how Onshape pushes its
+command catalogue.
+
 ### Linux (C, reference implementation)
 
 The original working client for the LCD, the cap and the buttons, kept as the verified
@@ -147,6 +166,7 @@ reasoning behind them are in [tools/README.md](tools/README.md).
 SpaceMouse-Enterprise-Protocol.md   protocol reference
 PLAN-display-shim.md                dark-mode shim design
 crates/spacemouse/                  Rust client — LCD, motion, buttons, configuration
+crates/nlserver/                    smnld — Onshape navigation via a local 3DxNLServer
 linux/                              original Linux client (C + Python), udev rules
 tools/                              C# tools + PowerShell launchers
 harvest/                            captured config samples and assets (see note)
