@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="20px" height="20px" viewBox="0 0 20 20" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:sketch="http://www.bohemiancoding.com/sketch/ns">
+    <!-- Generator: Sketch 3.3.3 (12081) - http://www.bohemiancoding.com/sketch -->
+    <title>Replicate</title>
+    <desc>Created with Sketch.</desc>
+    <defs></defs>
+    <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" sketch:type="MSPage">
+        <g id="Replicate" sketch:type="MSArtboardGroup">
+            <path d="M1,10 L15.9685059,10 L19,13.1401367 L19,20 L4.02087402,20 L1,17.013916 L1,10 Z" id="Rectangle-295" stroke="#333333" fill="#FFFFFF" sketch:type="MSShapeGroup"></path>
+            <ellipse id="Oval-16" stroke="#333333" fill="#FFFFFF" sketch:type="MSShapeGroup" cx="6.5" cy="12" rx="2.5" ry="1"></ellipse>
+            <ellipse id="Oval-16-Copy-2" stroke="#333333" fill="#999999" sketch:type="MSShapeGroup" cx="14.5" cy="5" rx="2.5" ry="1"></ellipse>
+            <ellipse id="Oval-16-Copy-4" stroke="#333333" fill="#FFFFFF" sketch:type="MSShapeGroup" cx="14.5" cy="12" rx="2.5" ry="1"></ellipse>
+            <ellipse id="Oval-16-Copy" stroke="#333333" fill="#FFFFFF" sketch:type="MSShapeGroup" cx="6.5" cy="10" rx="2.5" ry="1"></ellipse>
+            <ellipse id="Oval-16-Copy-3" stroke="#333333" fill="#999999" sketch:type="MSShapeGroup" cx="14.5" cy="2" rx="2.5" ry="1"></ellipse>
+            <rect id="Rectangle-296" fill="#333333" sketch:type="MSShapeGroup" x="14" y="7" width="1" height="1"></rect>
+            <rect id="Rectangle-296-Copy" fill="#333333" sketch:type="MSShapeGroup" x="14" y="9" width="1" height="1"></rect>
+            <rect id="Rectangle-296-Copy-2" fill="#333333" sketch:type="MSShapeGroup" x="14" y="11" width="1" height="1"></rect>
+            <path d="M1.5,10.5 L4.5,14.5" id="Line" stroke="#333333" stroke-linecap="square" sketch:type="MSShapeGroup"></path>
+            <path d="M4.5,14.5 L18.5,14.5" id="Line" stroke="#333333" stroke-linecap="square" sketch:type="MSShapeGroup"></path>
+            <path d="M4.5,14.5 L4.5,19.5" id="Line" stroke="#333333" stroke-linecap="square" sketch:type="MSShapeGroup"></path>
+            <rect id="Rectangle-297" fill="#333333" sketch:type="MSShapeGroup" x="11" y="2" width="1" height="3"></rect>
+            <rect id="Rectangle-297-Copy" fill="#333333" sketch:type="MSShapeGroup" x="17" y="2" width="1" height="3"></rect>
+        </g>
+    </g>
+</svg>

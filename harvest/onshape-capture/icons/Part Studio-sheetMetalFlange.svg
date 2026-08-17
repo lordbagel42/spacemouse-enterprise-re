@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="20px" height="20px" viewBox="0 0 20 20" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 40.3 (33839) - http://www.bohemiancoding.com/sketch -->
+    <title>images/flange-button</title>
+    <desc>Created with Sketch.</desc>
+    <defs></defs>
+    <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="images/flange-button">
+            <g id="Group-2-Copy-2" transform="translate(1.000000, 1.000000)">
+                <path d="M-1.14906569e-16,10 L9.00460243,10 C9.55434533,10 10,9.5443356 10,9.00460243 L10,0 L11.5,0 L17,5.5 L17,14.008531 C17,15.6606737 15.6583772,17 14.002848,17 L5,17 L1.12972057e-13,12 L-1.14906569e-16,10 Z" id="Rectangle-20" fill="#333333"></path>
+                <polygon id="Rectangle-15-Copy-2" fill="#EBEBEB" points="9 11 14 16 6 16 1 11"></polygon>
+                <polygon id="Rectangle-15-Copy" fill="#999999" opacity="0.98999995" points="11 1 16 6 16 14 11 9"></polygon>
+                <path d="M11,9 L16,14 C16,15.5 15,16 14,16 L9,11 C10,11 11,10 11,9 Z" id="Rectangle-19" fill="#999999" opacity="0.98999995"></path>
+            </g>
+        </g>
+    </g>
+</svg>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 18.1.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+     viewBox="0 0 20 20" enable-background="new 0 0 20 20" xml:space="preserve">
+<g id="Layer_2" display="none">
+</g>
+<g id="Layer_1">
+    <g>
+        <circle display="none" fill="#333333" cx="13.089" cy="9.676" r="1.5"/>
+        <path fill="none" stroke="#333333" stroke-miterlimit="10" d="M19.5,10.5c0-2.25-3.254-3-6.5-3s-6.5,0.938-6.5,3"/>
+        <path fill="#FFFFFF" stroke="#333333" stroke-miterlimit="10" d="M10.5,12.5c-2.008-0.351-4-1.115-4-2v5c0,1.938,3.254,4,6.5,4
+            s6.5-2.094,6.5-4v-5c0,0.845-2.14,1.63-4,2v2.996c0,1.254-5,1.285-5,0.004V12.5z"/>
+        <path fill="#FFFFFF" stroke="#333333" stroke-miterlimit="10" d="M15.5,9.79c2.211,0,4-0.895,4-2V4c0-2.219-3.254-3.5-6.5-3.5
+            S6.5,1.906,6.5,4v3.79c0,1.105,1.789,2,4,2v3c0,1.236,5,1.219,5-0.004V9.79z"/>
+        <path fill="none" stroke="#333333" stroke-miterlimit="10" d="M6.5,4c0,2.25,3.254,3.5,6.5,3.5s6.5-1.438,6.5-3.5"/>
+    </g>
+    <g>
+        <polygon fill="#333333" points="8,14.895 3.344,17.468 4.233,12.019 0.481,8.174 5.667,7.381 8,2.412 10.333,7.381 15.519,8.174
+            11.767,12.019 12.656,17.468         "/>
+        <path fill="#FFFFFF" d="M8,3l2.163,4.609L15,8.348l-3.5,3.587L12.326,17L8,14.609L3.674,17L4.5,11.935L1,8.348l4.837-0.739L8,3
+             M8,1.823L7.547,2.788l-2.05,4.367L0.924,7.853L-0.037,8l0.68,0.696l3.324,3.407L3.18,16.92l-0.166,1.016l0.901-0.498L8,15.18
+            l4.084,2.258l0.901,0.498L12.82,16.92l-0.786-4.816l3.324-3.407L16.037,8l-0.962-0.147l-4.573-0.699l-2.05-4.367L8,1.823L8,1.823z
+            "/>
+    </g>
+</g>
+</svg>

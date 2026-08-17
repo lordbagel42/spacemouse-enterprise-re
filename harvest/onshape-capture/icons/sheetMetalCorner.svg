@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="20px" height="20px" viewBox="0 0 20 20" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 40.3 (33839) - http://www.bohemiancoding.com/sketch -->
+    <title>images/circularRelief-button</title>
+    <desc>Created with Sketch.</desc>
+    <defs></defs>
+    <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="images/circularRelief-button">
+            <path d="M7,10 L2,10 L2,18 L18,18 L18,2 L10,2 L10,7 C11.6568542,7 13,8.34314575 13,10 C13,11.6568542 11.6568542,13 10,13 C8.34314575,13 7,11.6568542 7,10 Z" id="Combined-Shape" fill="#EBEBEB"></path>
+            <rect id="Rectangle-34" fill="#999999" opacity="0.98999995" x="10" y="13" width="1" height="5"></rect>
+            <rect id="Rectangle-2" fill="#999999" opacity="0.98999995" x="13" y="10" width="5" height="1"></rect>
+            <path d="M10,4 L10,2 L18,2 L18,3 L11,3 L11,6.12601749 C12.7252272,6.57006028 14,8.13616057 14,10 C14,12.209139 12.209139,14 10,14 C8.13616057,14 6.57006028,12.7252272 6.12601749,11 L3,11 L3,18 L2,18 L2,10 L4,10 L7,10 C7,11.6568542 8.34314575,13 10,13 C11.6568542,13 13,11.6568542 13,10 C13,8.34314575 11.6568542,7 10,7 L10,4 Z" id="Combined-Shape" fill="#333333"></path>
+        </g>
+    </g>
+</svg>

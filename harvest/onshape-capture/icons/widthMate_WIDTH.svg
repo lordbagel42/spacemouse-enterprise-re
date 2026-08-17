@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+<g id="assembly/width">
+<path id="part outline" fill-rule="evenodd" clip-rule="evenodd" d="M4.95541 4H15.0446L16 7.69231V16.5H4V7.69231L4.95541 4Z" fill="#888888"/>
+<path id="part fill" fill-rule="evenodd" clip-rule="evenodd" d="M5.73124 5L5.31086 6.69231H14.6892L14.2688 5H5.73124ZM4.99365 15.5V7.69231H15.0064V15.5H4.99365Z" fill="white"/>
+<path id="width mate" fill-rule="evenodd" clip-rule="evenodd" d="M2 2V18H0L0 2H2ZM18 2H20V18H18V2ZM9.5 11L5.5 8V10H3V12H5.5V14L9.5 11ZM10.5 11L14.5 8V10H17V12H14.5V14L10.5 11Z" fill="#333333"/>
+</g>
+</svg>

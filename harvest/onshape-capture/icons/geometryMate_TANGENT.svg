@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="20px" height="20px" viewBox="0 0 20 20" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:sketch="http://www.bohemiancoding.com/sketch/ns">
+    <!-- Generator: Sketch 3.4.4 (17249) - http://www.bohemiancoding.com/sketch -->
+    <title>images/mate/tangentMate</title>
+    <desc>Created with Sketch.</desc>
+    <defs></defs>
+    <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" sketch:type="MSPage">
+        <g id="images/mate/tangentMate" sketch:type="MSArtboardGroup">
+            <rect id="Bounds" sketch:type="MSShapeGroup" x="0" y="0" width="20" height="20"></rect>
+            <g id="tangentMate" sketch:type="MSLayerGroup" transform="translate(10.000000, 10.500000) rotate(-270.000000) translate(-10.000000, -10.500000) translate(0.500000, 1.500000)">
+                <path d="M18,8 C12.4771525,8 8,12.4771525 8,18 L9,18 C9,13.0294373 13.0294373,9 18,9 L18,8 L18,8 Z" id="Shape" fill="#999999" sketch:type="MSShapeGroup"></path>
+                <circle id="Oval-82" stroke="#999999" fill="#FFFFFF" sketch:type="MSShapeGroup" cx="7" cy="7" r="5"></circle>
+                <path d="M2.11960374,13.9151951 L-2.8643754e-14,13.9151951 L3,18 L6,13.9151951 L4.14268155,13.9151951 C4.43438517,12.0842081 5.21005583,10.7199256 6.8,8.6 L5.2,7.4 C3.3356054,9.88585947 2.42326316,11.5609578 2.11960374,13.9151951 Z" id="Path" fill="#333333" sketch:type="MSShapeGroup"></path>
+                <path d="M14,4.08901057 L14,6 L18.0848049,3 L14,0 L14,2.07871309 C11.3666124,2.31458413 9.44831645,3.13746999 7.29289322,5.29289322 L8.70710678,6.70710678 C10.4207496,4.993464 11.9014113,4.30971422 14,4.08901057 Z" id="Path-Copy" fill="#333333" sketch:type="MSShapeGroup"></path>
+            </g>
+        </g>
+    </g>
+</svg>

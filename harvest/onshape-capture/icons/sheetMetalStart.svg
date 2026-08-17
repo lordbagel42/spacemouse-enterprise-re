@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="20px" height="20px" viewBox="0 0 20 20" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 40.3 (33839) - http://www.bohemiancoding.com/sketch -->
+    <title>images/startsheetmetal-button</title>
+    <desc>Created with Sketch.</desc>
+    <defs></defs>
+    <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="images/startsheetmetal-button">
+            <g id="Group-2-Copy-2" transform="translate(1.000000, 1.000000)">
+                <path d="M8,1 L9,2 L9,9.49956417 C9,9.77594725 9.23193359,10 9.5,10 L9.5,10 C9.77614237,10 10,9.77234721 10,9.49035048 L10,0 L11.5,0 L17,5.5 L17,14.008531 C17,15.6606737 15.6583772,17 14.002848,17 L5,17 L4,16 L3,16 L1.13686838e-13,13 L1.13686838e-13,3.50098635 C1.13686838e-13,2.11972973 1.11236572,1 2.50930035,1 L8,1 Z" id="Rectangle-20" fill="#333333"></path>
+                <polygon id="Rectangle-15-Copy-2" fill="#EBEBEB" points="9 11 14 16 5 16 4 15 4 13 4 11"></polygon>
+                <polygon id="Rectangle-15" fill="#EBEBEB" points="1 3 3 5 3 15 1 13"></polygon>
+                <polygon id="Rectangle-15-Copy" fill="#EBEBEB" points="11 1 16 6 16 14 11 9"></polygon>
+                <path d="M11,9 L16,14 C16,15.5 15,16 14,16 L9,11 C10,11 11,10 11,9 Z" id="Rectangle-19" fill="#999999" opacity="0.98999995"></path>
+                <path d="M4,9 L8,9 C8,10 8.5,10.5 9,11 L4,11 L4,9 Z" id="Rectangle-45" fill="#999999" opacity="0.98999995"></path>
+                <rect id="Rectangle-46" fill="#EBEBEB" x="4" y="2" width="4" height="7"></rect>
+                <path d="M4,2 L4,5 L2,3 C1.5,2.5 2,2 4,2 Z" id="Rectangle-2" fill="#999999" opacity="0.98999995"></path>
+            </g>
+        </g>
+    </g>
+</svg>

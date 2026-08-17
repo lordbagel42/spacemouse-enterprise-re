@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="20" height="20" viewBox="0, 0, 20, 20">
+  <g id="Layer_2">
+    <path d="M-322,-11.5 L393,-11.5 L393,29.5 L-322,29.5 z" fill="#00AEEF" opacity="0"/>
+  </g>
+  <g id="Layer_1">
+    <g>
+      <path d="M18,10 C18,14.418 14.418,18 10,18 C5.582,18 2,14.418 2,10 C2,5.582 5.582,2 10,2 C14.418,2 18,5.582 18,10 z" fill="#FFFFFF"/>
+      <path d="M18,10 C18,14.418 14.418,18 10,18 C5.582,18 2,14.418 2,10 C2,5.582 5.582,2 10,2 C14.418,2 18,5.582 18,10 z" fill-opacity="0" stroke="#999999" stroke-width="1" stroke-miterlimit="10"/>
+    </g>
+    <path d="M16,7 L20,9.938 L16,13 z" fill="#333333"/>
+    <path d="M3,13 L0,10 L3,7 z" fill="#333333"/>
+    <path d="M6,4 L10.059,0 L12,4 z" fill="#333333"/>
+    <path d="M12,16 L10.072,20 L6,16 z" fill="#333333"/>
+    <path d="M9.5,3 C7.5,6 7.5,14 9.5,17" fill-opacity="0" stroke="#333333" stroke-width="2" stroke-miterlimit="10"/>
+    <path d="M2,10 C2,10 13,11 18,10" fill-opacity="0" stroke="#333333" stroke-width="2" stroke-miterlimit="10"/>
+  </g>
+  <defs/>
+</svg>

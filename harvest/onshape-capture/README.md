@@ -10,15 +10,17 @@ actual wire frames.**
 |---|---|
 | `commands-tree.json` | The `commands.tree` payload, keyed by `activeSet`. Both `Default` and `Assembly` were pushed in this session, 200 nodes each. |
 | `images-index.json` | Every `images[]` entry with its `data` field stripped — so `id`, `index` and `type` for all 296 icons. |
-| `icons/` | **Three** representative SVGs only. |
+| `icons/` | All **296** SVGs Onshape pushed, named by their `id`. |
 
-## Why only three icons
+## On the icons
 
-Onshape pushed 296 SVGs. They are Onshape's artwork, and the same rule this repository
-applies to `3DconnexionJS-0.6.0.js` applies here: read it to interoperate, do not vendor
-it. Three are kept as format evidence — enough to write a renderer against. The full set is
-re-capturable at any time by running `smnld serve --log <path>` and opening a document, so
-nothing is lost by not storing it.
+These are Onshape's artwork, captured from a session rather than authored here. They are
+committed at the repository owner's direction so the LCD renderer has the full set to work
+against offline. The same caveat that governs the rest of `harvest/` applies: this
+repository is private for exactly this reason, and the icons should be stripped before any
+public release. They are re-capturable at any time from a live session — run
+`smnld serve --log <path>` and open a document — so deleting them costs nothing but a
+reconnect.
 
 ## The shape, for whoever implements the LCD
 

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="20px" height="20px" viewBox="0 0 20 20" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 50.2 (55047) - http://www.bohemiancoding.com/sketch -->
+    <title>images/replace-part</title>
+    <desc>Created with Sketch.</desc>
+    <defs></defs>
+    <g id="images/replace-part" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <rect id="Bounds" x="0" y="0" width="20" height="20"></rect>
+        <g id="Group-Copy-2">
+            <polygon id="Rectangle-2" fill="#999999" points="5 5 5 0 8.5 0 11 2.5 11 11 2.5 11 0 8.5 0 5"></polygon>
+            <path d="M3,8 L8,8 L8,3 L6,1 L8,1 L10,3 L10,10 L3,10 L1,8 L1,6 L3,8 Z M1.5,6 L6,6 L6,1.5 L7.5,3 L7.5,7.5 L3,7.5 L1.5,6 Z" id="Combined-Shape" fill="#FFFFFF"></path>
+        </g>
+        <g id="Group-Copy-3" transform="translate(9.000000, 9.000000)">
+            <polygon id="Rectangle-2" fill="#333333" points="5 5 5 0 8.5 0 11 2.5 11 11 2.5 11 0 8.5 0 5"></polygon>
+            <path d="M3,8 L8,8 L8,3 L6,1 L8,1 L10,3 L10,10 L3,10 L1,8 L1,6 L3,8 Z M1.5,6 L6,6 L6,1.5 L7.5,3 L7.5,7.5 L3,7.5 L1.5,6 Z" id="Combined-Shape" fill="#FFFFFF"></path>
+        </g>
+        <path d="M6,16 L4,16 C2,16 1,15.1441539 1,13 L1,11 L2,11 L2,13 C2,14.4559047 2.5,15 4,15 L6,15 L6,13 L9,15.5 L6,18 L6,16 Z" id="Triangle-56-Copy" fill="#333333"></path>
+    </g>
+</svg>
