@@ -10,6 +10,10 @@ pub mod model;
 pub mod render;
 pub mod theme;
 
+pub use icons::IconStore;
+pub use model::{InfoLine, Layout, PanelModel, Slot, SLOTS_KEYS12};
+pub use theme::{parse_argb, IconMode, Rgba, TextSize, Theme, ThemeError};
+
 /// Re-exported so nothing downstream hardcodes the panel geometry.
 pub use spacemouse::display::{PANEL_H, PANEL_W};
 
