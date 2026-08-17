@@ -20,7 +20,7 @@ param([switch]$KeepDriverStopped)
 
 $svc = 'C:\Program Files\3Dconnexion\3DxWare\3DxWinCore\3DxService.exe'
 
-$procs = Get-Process -Name SmePanel, SmePong, SmeMirror -ErrorAction SilentlyContinue
+$procs = Get-Process -Name SmePanel, SmePong, SmeMirror, SmeShim -ErrorAction SilentlyContinue
 if (-not $procs) {
     Write-Host 'nothing running.' -ForegroundColor Green
 } else {
@@ -28,7 +28,7 @@ if (-not $procs) {
         Write-Host "closing $($p.ProcessName) (pid $($p.Id)) gracefully..." -ForegroundColor Yellow
         try { $null = $p.CloseMainWindow() } catch { }
     }
-    # console tools (SmeMirror/SmePong) have no main window; they need Ctrl+C, so give
+    # console tools (SmeMirror/SmePong/SmeShim) have no main window; they need Ctrl+C, so give
     # them a moment and only then fall back - a forced kill risks desyncing the panel.
     for ($i = 0; $i -lt 30; $i++) {
         Start-Sleep -Milliseconds 200

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="20px" height="20px" viewBox="0 0 20 20" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 46.1 (44463) - http://www.bohemiancoding.com/sketch -->
+    <title>images/sheet-metal-tab-button</title>
+    <desc>Created with Sketch.</desc>
+    <defs></defs>
+    <g id="Icons" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="images/sheet-metal-tab-button">
+            <path d="M7,1 L18,1 L18,19 L2,19 L2,11 L9,11 L9,14 L11,14 L11,9 L7,9 L7,9 C4.790861,9 3,7.209139 3,5 L3,5 L3,5 C3,2.790861 4.790861,1 7,1 Z" id="Rectangle" fill="#333333"></path>
+            <polygon id="Rectangle-86" fill="#D8D8D8" points="8 15 12 15 12 2 17 2 17 18 8 18"></polygon>
+            <rect id="Rectangle-2" fill="#979797" x="3" y="12" width="5" height="6"></rect>
+            <path d="M7,2 L12,2 L12,8 L7,8 L7,8 C5.34314575,8 4,6.65685425 4,5 L4,5 L4,5 C4,3.34314575 5.34314575,2 7,2 Z" id="Rectangle-3" fill="#979797"></path>
+        </g>
+    </g>
+</svg>

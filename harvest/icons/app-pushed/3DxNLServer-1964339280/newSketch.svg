@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="20" height="20" viewBox="0, 0, 20, 20">
+  <g id="Layer 1">
+    <g>
+      <path d="M2,17.234 L18,17.234" fill-opacity="0" stroke="#333333" stroke-width="1.5" stroke-miterlimit="10"/>
+      <path d="M2,17.234 L5.111,15.469 L3.788,14.143 z" fill="#333333"/>
+      <path d="M8.026,13.814 L5.465,11.245 L2,17.234 L8.026,13.814" fill-opacity="0" stroke="#333333" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10"/>
+      <path d="M18,3.794 L15.447,1.234 L5.465,11.245 L8.026,13.814 L8.026,13.814 L18,3.811" fill-opacity="0" stroke="#333333" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10"/>
+    </g>
+  </g>
+  <defs/>
+</svg>

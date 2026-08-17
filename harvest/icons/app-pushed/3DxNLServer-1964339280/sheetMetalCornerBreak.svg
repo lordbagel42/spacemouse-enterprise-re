@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+<g id="partstudio/sheet-metal-corner-break-button">
+<path id="fill" fill-rule="evenodd" clip-rule="evenodd" d="M1 10L10 1H19V2V10V19H10H2H1V10Z" fill="#EEEEEE" style="fill: var(--os-fill-quinary--static, #EEEEEE);"/>
+<path id="break" d="M1 1H10L1 10V1Z" fill="#999999" style="fill: var(--os-fill-secondary--static, #999999);"/>
+<path id="outline" fill-rule="evenodd" clip-rule="evenodd" d="M10.4143 2H19V1H10L1.00009 10L1 19H2V10.4143L10.4143 2Z" fill="#333333" style="fill: var(--os-outline-primary--static, #333333);"/>
+</g>
+</svg>

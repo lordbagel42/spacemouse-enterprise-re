@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="20px" height="20px" viewBox="0 0 20 20" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 43.2 (39069) - http://www.bohemiancoding.com/sketch -->
+    <title>images/project-curve-button</title>
+    <desc>Created with Sketch.</desc>
+    <defs></defs>
+    <g id="Icons" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="images/project-curve-button">
+            <rect id="Bounds" x="0" y="0" width="20" height="20"></rect>
+            <g id="project-curve-button" transform="translate(1.000000, 1.000000)">
+                <ellipse id="Oval" stroke="#999999" cx="10" cy="16" rx="7.5" ry="1.5"></ellipse>
+                <path d="M0.5,8 C0.5,8 3.00059193,7.99940807 5,6 C6,5 5.94395483,3.4305832 7,2 C8.43002119,0.0628060789 10,-5.32907052e-15 10,-5.32907052e-15" id="Line" stroke="#979797"></path>
+                <path d="M14,9 C15.5,5 18.3777947,2.18889734 16,1 C15,0.5 11,-0.5 9,6.5 C8.00000407,9.99998575 0.5,9 2.5,11.5 C4.06683932,13.4585491 12.3277334,13.4593776 14,9 Z" id="Oval-Copy" stroke="#333333" stroke-width="1.5"></path>
+            </g>
+        </g>
+    </g>
+</svg>

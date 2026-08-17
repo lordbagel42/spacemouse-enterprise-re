@@ -6,13 +6,51 @@ Linux client with full functionality — including the two things that were undo
 
 Everything marked ✅ in the protocol reference was confirmed on real hardware.
 
+## Just want dark mode?
+
+Build once, then run `SpaceMouseDarkMode.exe` and forget about it:
+
+```powershell
+cd tools
+.\build.ps1
+.\SpaceMouseDarkMode.exe
+```
+
+It lives in the notification area. It stops 3DxService, claims the LCD, starts 3DxService
+again — in that order, which is the whole trick — and 3Dconnexion's driver carries on doing
+motion, buttons and per-application profiles exactly as before. Right-click the tray icon
+for themes, **Start with Windows**, and status.
+
+To have it come back after a reboot, tick **Start with Windows** — or from a console:
+
+```powershell
+.\SpaceMouseDarkMode.exe --enable-autostart
+.\SpaceMouseDarkMode.exe --autostart-status   # confirm it actually stuck
+```
+
+Two things worth knowing:
+
+- **Applications open across the handover may need restarting to reconnect to the driver.
+  For Onshape, reload the tab.** This is the single most common "my puck stopped working"
+  report and it is not a fault.
+- **Quit from the tray menu, and give it a moment.** The renderer is never force-stopped,
+  because interrupting it part-way through a frame leaves the panel showing noise until the
+  device is physically unplugged. Stopping normally takes ~150 ms but has taken 6.5 s under
+  USB load, and the app waits rather than hurrying it.
+
+Only the SpaceMouse Enterprise has an LCD, so only the Enterprise can use this. The app
+says so plainly rather than failing oddly if the device, the driver or the renderer is
+missing.
+
 ## Documents
 
 | File | What it is |
 |---|---|
 | [SpaceMouse-Enterprise-Protocol.md](SpaceMouse-Enterprise-Protocol.md) | The protocol reference. Start here. |
 | [linux/README.md](linux/README.md) | **The Linux client** — LCD, motion, buttons, configuration |
-| [PLAN-display-shim.md](PLAN-display-shim.md) | Design for restyling the native 3Dconnexion LCD content (dark mode) |
+| [Onshape-3DxWare-Protocol.md](Onshape-3DxWare-Protocol.md) | How a browser CAD app reaches the device: the local TLS WebSocket link, and how to reimplement it on Linux |
+| [RUNBOOK.md](RUNBOOK.md) | Install, build, run and verify the shim on a real machine, step by step |
+| [PLAN-display-shim.md](PLAN-display-shim.md) | Design for restyling the native 3Dconnexion LCD content (dark mode), and what was built |
 | [tools/README.md](tools/README.md) | The Windows tools: build, usage, measured performance |
 
 ## Headline findings
@@ -36,6 +74,11 @@ Everything marked ✅ in the protocol reference was confirmed on real hardware.
 - **It is a full-speed device**, and saturating it can starve other USB devices sharing the
   controller — on the test laptop, streaming at ~110 kB/s made the whole system stutter,
   keyboard included. That is almost certainly why 3Dconnexion caps its own driver at 2 fps.
+- **Browser CAD reaches the device through a local TLS WebSocket** on `127.51.68.120`
+  (the last three octets are ASCII `3`, `D`, `x`), speaking **WAMP v1**. The installer
+  generates a CA on the machine and puts it in the Windows Trusted Root store, which is
+  the whole reason the browser accepts a localhost certificate — and the crux of doing
+  this on Linux without modifying the browser.
 
 ## Tools
 
@@ -63,14 +106,23 @@ C#, built with the in-box .NET Framework compiler — nothing to install.
 ```powershell
 cd tools
 .\build.ps1
-.\panel.ps1        # use the LCD as a small secondary display
-.\stop.ps1         # stop safely and hand the LCD back to 3DxWare
+.\SpaceMouseDarkMode.exe   # the tray app - what you actually want
+.\shim.ps1                 # the same thing from a console, for development
+.\panel.ps1                # or: use the LCD as a small secondary display
+.\stop.ps1                 # stop safely and hand the LCD back to 3DxWare
 ```
 
-`SmePanel` (pinnable viewport + window docking), `SmeMirror` (desktop mirror, status
-widget), `SmePong` (Pong played with the puck), `SmeBench` (encoder benchmark),
-`HidInfo` / `HubDesc` (HID and USB inspection). Measured frame rates and the reasoning
-behind them are in [tools/README.md](tools/README.md).
+`SpaceMouseDarkMode` (the tray app: does the handover itself and guarantees the renderer is
+asked to stop rather than killed), `SmeShim` (the renderer — re-renders 3DxWare's own LCD
+content in your theme, keeping motion and per-app profiles intact, and the one to use
+directly when developing: `--dump-labels`, `--preview`),
+`SmePanel` (pinnable viewport + window docking), `SmeMirror`
+(desktop mirror, status widget), `SmePong` (Pong played with the puck), `SmeBench` (encoder
+benchmark), `HidInfo` / `HubDesc` (HID and USB inspection). Measured frame rates and the
+reasoning behind them are in [tools/README.md](tools/README.md).
+
+`SmeShim`'s offline paths (`--preview`, `--dump-labels`) need neither the hardware nor
+3DxWare — they run against the samples in `harvest/`, on Windows or on Linux under Mono.
 
 ## Repository layout
 
@@ -90,6 +142,12 @@ that development can continue without the hardware attached:
 - `3DxService.en-US.resources.dll` — 3Dconnexion's localized string table
 - `images/` — 129 LCD glyph PNGs from the installation
 - `LCDCfg.*.xml`, `*.profile.xml`, `3DxServiceState.sample.xml` — live config samples
+- `icons/` — the full icon dump: 4181 icons from all three sources, with `INDEX.csv` and
+  a browsable `INDEX.html`. Regenerate with `tools\dump-icons.ps1`.
+- `3DconnexionJS-0.6.0.js` — 3Dconnexion's browser client, extracted from Onshape's own
+  bundle. It is the authoritative reference for
+  [Onshape-3DxWare-Protocol.md](Onshape-3DxWare-Protocol.md) and is under 3Dconnexion's
+  SDK licence: read it to interoperate, do not vendor it.
 
 **These are 3Dconnexion's copyrighted files, not ours.** They are here only as reference
 material for interoperability. This repository is private for that reason — if you want to
