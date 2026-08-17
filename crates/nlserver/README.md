@@ -83,14 +83,11 @@ WebSocket — is captured by `Session` (`take_pushed_catalogue`/`take_pushed_ico
 persisted by `smnld serve` under `$XDG_DATA_HOME/smnld/catalogue` (`~/.local/share/smnld/catalogue`
 if unset): one `catalogues/<ActionSet>.json` per ActionSet Onshape has ever announced, plus
 every icon's raw SVG under `icons/<id>.svg`. Writes are atomic (`<file>.tmp` then rename),
-because `smconf` may be reading these files while the daemon writes them. Icons persisted
-this way are picked up by `smnld panel` and by `smconf` immediately; the *running daemon's*
-own panel only rasterises icons that existed in that directory when it opened the display,
-since there is no supported way to hand a new icon to an already-open panel without
-reclaiming the USB interface — a fresh push shows up on the LCD after the next `smnld serve`
-restart, not mid-session. Command **labels**, by contrast, do update live: the daemon keeps
-its own in-memory catalogue cache in step with every push, and `build_model` reads through
-that, not through a stale on-disk snapshot.
+because `smconf` may be reading these files while the daemon writes them. An icon pushed
+mid-session is persisted *and* handed straight to the running panel's own `IconStore`
+(`PanelDriver::add_icon`), so it appears on the LCD with no restart — the same as command
+**labels**, which the daemon keeps in an in-memory catalogue cache updated on every push, so
+`build_model` never reads through a stale on-disk snapshot either.
 
 **`bindings.toml`** maps a physical key to a command id, per ActionSet, at
 `$XDG_CONFIG_HOME/smnld/bindings.toml` (`~/.config/smnld/bindings.toml` if unset):
@@ -158,10 +155,7 @@ looking for.
 
 Named so nothing is assumed:
 
-- **Icons pushed mid-session don't reach the running panel.** They're persisted to disk
-  immediately (see [The panel](#the-panel)), but the daemon's own `PanelDriver` only
-  rasterises whatever was already on disk when it opened the display — showing up on the
-  LCD after the next restart, not live. Labels are unaffected; only icon artwork is.
+
 - **`smconf`, the native configurator**, lives in `crates/smconf` — a GUI for binding keys
   without hand-editing `bindings.toml`.
 - Hit-test auto-pivot, `pivot.visible`, lock-horizon, first-person motion.

@@ -63,11 +63,18 @@ impl IconStore {
     /// Parses `svg` and stores it under `id`, replacing any previous icon
     /// with that id. Returns `false` (inserting nothing) if the SVG cannot
     /// be parsed.
+    ///
+    /// Any rasterisations already cached under `id` (for any `w`/`h`) are
+    /// dropped, since they were rendered from the tree being replaced and
+    /// would otherwise keep serving stale pixels for the rest of the
+    /// session. Only `id`'s entries are dropped — every other icon's cache
+    /// is left untouched.
     pub fn insert_svg(&mut self, id: &str, svg: &str) -> bool {
         let opt = resvg::usvg::Options::default();
         match resvg::usvg::Tree::from_str(svg, &opt) {
             Ok(tree) => {
                 self.trees.insert(id.to_string(), tree);
+                self.cache.retain(|(cached_id, _, _), _| cached_id != id);
                 true
             }
             Err(_) => false,
@@ -214,6 +221,72 @@ mod tests {
     fn raster_of_unknown_id_is_none() {
         let mut store = IconStore::new();
         assert!(store.raster("never-inserted", 40, 40).is_none());
+    }
+
+    /// Re-pushing different artwork under an id already rasterised this
+    /// session must invalidate that id's cached pixels — otherwise `raster`
+    /// keeps serving the stale bitmap forever, since nothing else evicts it.
+    #[test]
+    fn insert_svg_invalidates_stale_raster_for_the_same_id() {
+        let svg_a = std::fs::read_to_string(icons_dir().join("extrude.svg"))
+            .expect("harvest/onshape-capture/icons/extrude.svg must exist");
+        let svg_b = std::fs::read_to_string(icons_dir().join("revolve.svg"))
+            .expect("harvest/onshape-capture/icons/revolve.svg must exist");
+
+        let mut store = IconStore::new();
+        assert!(store.insert_svg("x", &svg_a));
+        let first = store.raster("x", 40, 40).expect("should rasterise").to_vec();
+
+        assert!(store.insert_svg("x", &svg_b));
+        let second = store.raster("x", 40, 40).expect("should rasterise").to_vec();
+
+        assert_ne!(
+            first, second,
+            "re-pushed artwork under the same id must invalidate the stale raster"
+        );
+    }
+
+    /// Invalidation on replace must be scoped to the replaced id only —
+    /// other ids' cached rasterisations must survive untouched.
+    #[test]
+    fn insert_svg_invalidation_is_scoped_to_its_own_id() {
+        let svg_a = std::fs::read_to_string(icons_dir().join("extrude.svg")).unwrap();
+
+        let mut store = IconStore::new();
+        assert!(store.insert_svg("x", &svg_a));
+        assert!(store.insert_svg("y", &svg_a));
+        let y_before = store.raster("y", 40, 40).expect("should rasterise").to_vec();
+        store.raster("x", 40, 40).expect("should rasterise");
+        assert_eq!(store.cache_len(), 2);
+
+        let svg_b = std::fs::read_to_string(icons_dir().join("revolve.svg")).unwrap();
+        assert!(store.insert_svg("x", &svg_b));
+
+        // Only "x"'s single cache entry should have been dropped.
+        assert_eq!(
+            store.cache_len(),
+            1,
+            "replacing x must drop only x's cache entries, not y's"
+        );
+
+        let y_after = store.raster("y", 40, 40).expect("should rasterise").to_vec();
+        assert_eq!(y_after, y_before, "y's cached raster must survive x's replacement");
+    }
+
+    /// Re-inserting the identical SVG under an id already cached must not
+    /// panic and must still rasterise correctly afterwards.
+    #[test]
+    fn insert_svg_with_identical_svg_still_rasterises() {
+        let svg = std::fs::read_to_string(icons_dir().join("extrude.svg")).unwrap();
+
+        let mut store = IconStore::new();
+        assert!(store.insert_svg("x", &svg));
+        let first = store.raster("x", 40, 40).expect("should rasterise").to_vec();
+
+        assert!(store.insert_svg("x", &svg));
+        let second = store.raster("x", 40, 40).expect("should rasterise").to_vec();
+
+        assert_eq!(first, second, "identical re-insert must rasterise identically");
     }
 
     #[test]
