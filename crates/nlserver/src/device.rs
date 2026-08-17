@@ -1,7 +1,7 @@
 use crate::error::Result;
 use spacemouse::hid::{HidRawDevice, HidTransport};
 use spacemouse::input::{Event, EventStream};
-use std::time::Duration;
+use std::time::{Duration, Instant};
 use tokio::sync::mpsc;
 
 /// Longest we ever wait between reconnect attempts. The daemon retries forever —
@@ -21,6 +21,23 @@ pub const MAX_BACKOFF: Duration = Duration::from_secs(5);
 /// used — never after an iteration that produced events, and never on the
 /// disconnected/backoff path, which `HidSource::poll` already paces itself.
 const IDLE_GUARD: Duration = Duration::from_millis(1);
+
+/// How long `spawn`'s loop will keep retrying a non-`Motion` event against a
+/// full channel before giving up on it. `Motion` samples are dropped on the
+/// first `Full` (see `spawn`) because a stale one is worse than a missing
+/// one, but `Disconnected`/`Reconnected`/`Button`/`ScanCode` are state
+/// transitions or discrete user intent that must not vanish just because a
+/// motion burst is temporarily saturating the channel. These variants are
+/// rare and low-volume, so a short wait costs nothing in practice; it is
+/// bounded rather than unbounded so a genuinely wedged consumer cannot stall
+/// `source.poll()` forever, which would in turn stall `HidSource`'s own
+/// reconnect/backoff state machine. 100 ms is generous for events this rare.
+const NON_MOTION_SEND_BUDGET: Duration = Duration::from_millis(100);
+
+/// Spacing between retries within `NON_MOTION_SEND_BUDGET`. Short enough
+/// that the retry loop reacts promptly once the consumer drains the
+/// channel, long enough not to spin a core while waiting.
+const NON_MOTION_RETRY_INTERVAL: Duration = Duration::from_millis(1);
 
 /// Double the backoff up to the cap, starting from 50 ms.
 pub fn next_backoff(prev: Duration) -> Duration {
@@ -273,17 +290,53 @@ pub fn spawn(mut source: Box<dyn Source>) -> mpsc::Receiver<DeviceEvent> {
                 }
             }
             for ev in events {
-                match tx.try_send(ev) {
-                    Ok(()) => {}
-                    // The consumer is behind. Drop this sample and keep going rather
-                    // than block: a stale motion sample is worse than a missing one,
-                    // and blocking here would stop `source.poll()` from running at
-                    // all, which would stall `HidSource`'s reconnect/backoff state
-                    // machine at exactly the moment something downstream is already
-                    // unhealthy.
-                    Err(mpsc::error::TrySendError::Full(_)) => {}
-                    // The consumer is gone for good; stop the thread.
-                    Err(mpsc::error::TrySendError::Closed(_)) => return,
+                match ev {
+                    DeviceEvent::Motion { .. } => match tx.try_send(ev) {
+                        Ok(()) => {}
+                        // The consumer is behind. Drop this sample and keep going
+                        // rather than block: a stale motion sample is worse than a
+                        // missing one, and blocking here would stop `source.poll()`
+                        // from running at all, which would stall `HidSource`'s
+                        // reconnect/backoff state machine at exactly the moment
+                        // something downstream is already unhealthy.
+                        Err(mpsc::error::TrySendError::Full(_)) => {}
+                        // The consumer is gone for good; stop the thread.
+                        Err(mpsc::error::TrySendError::Closed(_)) => return,
+                    },
+                    // Every other variant is a state transition (`Disconnected` /
+                    // `Reconnected`) or discrete user intent (`Button` /
+                    // `ScanCode`), and dropping it silently is a real bug, not an
+                    // acceptable degradation the way it is for `Motion`: losing a
+                    // `Reconnected` leaves the consumer believing the device is
+                    // still dead after a successful replug, and losing a `Button`
+                    // makes a keypress vanish -- most likely exactly when a motion
+                    // burst is saturating the channel, i.e. while the user is
+                    // moving the puck with one hand and reaching for a key with
+                    // the other. So retry against `Full` for a short, bounded
+                    // window instead of dropping on the first attempt -- and
+                    // bounded rather than unbounded so a genuinely wedged consumer
+                    // still can't stall `source.poll()` (and with it `HidSource`'s
+                    // own reconnect/backoff machine) forever.
+                    _ => {
+                        let deadline = Instant::now() + NON_MOTION_SEND_BUDGET;
+                        loop {
+                            match tx.try_send(ev) {
+                                Ok(()) => break,
+                                Err(mpsc::error::TrySendError::Closed(_)) => return,
+                                Err(mpsc::error::TrySendError::Full(_)) => {
+                                    if Instant::now() >= deadline {
+                                        eprintln!(
+                                            "device: dropping {ev:?} after waiting \
+                                             {NON_MOTION_SEND_BUDGET:?} for a full channel; \
+                                             the consumer is far behind"
+                                        );
+                                        break;
+                                    }
+                                    std::thread::sleep(NON_MOTION_RETRY_INTERVAL);
+                                }
+                            }
+                        }
+                    }
                 }
             }
             if tx.is_closed() {
@@ -487,10 +540,15 @@ mod tests {
         // `spawn`'s channel capacity is 256; this single frame is nearly 4x that, so
         // the device thread's `try_send` calls will hit `Full` well before the frame
         // is exhausted. A distinct sentinel frame follows. If `spawn` ever went back
-        // to a blocking send (or, worse, treated `Full` as fatal and returned), the
-        // device thread would either wedge on the overflow or exit early, and the
-        // sentinel would never arrive — this fails via the timeout below, or via the
-        // final assertion if the channel closes early instead of hanging.
+        // to a blocking send for *every* event (or, worse, treated `Full` as fatal
+        // and returned), the device thread would either wedge on the overflow or
+        // exit early, and the sentinel would never arrive — this fails via the
+        // timeout below, or via the first assertion if the channel closes early
+        // instead of hanging.
+        //
+        // The second assertion is the other half of the policy: `Motion` must still
+        // be dropped on overflow rather than retried/blocked like the sentinel is,
+        // or the throughput fix `IDLE_GUARD` exists for would be silently undone.
         let burst: Vec<DeviceEvent> = (0..1000)
             .map(|i| DeviceEvent::Motion { x: i as i16, y: 0, z: 0, rx: 0, ry: 0, rz: 0 })
             .collect();
@@ -498,10 +556,12 @@ mod tests {
         let s = ScriptedSource::new(vec![burst, vec![sentinel]]);
         let mut rx = spawn(Box::new(s));
 
+        let mut motion_received = 0usize;
         let outcome = tokio::time::timeout(std::time::Duration::from_secs(2), async {
             loop {
                 match rx.recv().await {
                     Some(ev) if ev == sentinel => return true,
+                    Some(DeviceEvent::Motion { .. }) => motion_received += 1,
                     Some(_) => continue,
                     None => return false, // channel closed before the sentinel arrived
                 }
@@ -513,6 +573,43 @@ mod tests {
             outcome,
             Ok(true),
             "the device thread must survive a channel overflow without blocking or exiting"
+        );
+        assert!(
+            motion_received < 1000,
+            "expected some of the 1000 motion samples to be dropped by the overflow, but all \
+             {motion_received} arrived — did Motion stop being dropped on Full?"
+        );
+    }
+
+    /// The user-visible half of F/event-drop: a `Button` press is discrete user
+    /// intent, not a resampleable value like `Motion`, so it must survive the same
+    /// overflow that `Motion` is allowed to shed. Without the fix, a user pressing
+    /// a key while also moving the puck (i.e. exactly when the channel is likely to
+    /// be saturated) could have their keypress silently vanish.
+    #[tokio::test]
+    async fn a_button_event_survives_a_full_channel_overflow() {
+        let burst: Vec<DeviceEvent> = (0..1000)
+            .map(|i| DeviceEvent::Motion { x: i as i16, y: 0, z: 0, rx: 0, ry: 0, rz: 0 })
+            .collect();
+        let button = DeviceEvent::Button { v3dk: 14, pressed: true };
+        let s = ScriptedSource::new(vec![burst, vec![button]]);
+        let mut rx = spawn(Box::new(s));
+
+        let outcome = tokio::time::timeout(std::time::Duration::from_secs(2), async {
+            loop {
+                match rx.recv().await {
+                    Some(ev) if ev == button => return true,
+                    Some(_) => continue,
+                    None => return false, // channel closed before the button arrived
+                }
+            }
+        })
+        .await;
+
+        assert_eq!(
+            outcome,
+            Ok(true),
+            "a Button event must survive a channel overflow rather than being dropped like Motion"
         );
     }
 
