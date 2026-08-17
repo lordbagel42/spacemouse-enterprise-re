@@ -27,6 +27,27 @@ const BINDINGS_POLL_INTERVAL: Duration = Duration::from_secs(1);
 /// against a dropped frame, not a stream. See the module docs on `nlserver::panel`.
 const PANEL_INSURANCE_INTERVAL: Duration = Duration::from_secs(30);
 
+/// `--motion-hz` default: matches `session::DEFAULT_MIN_EMIT_INTERVAL` (8 ms) exactly,
+/// so a daemon started with no flag at all behaves identically to one started with
+/// `--motion-hz 125`.
+const DEFAULT_MOTION_HZ: u32 = 125;
+/// `--motion-hz` ceiling. Well above anything Onshape needs (125 Hz already clears
+/// the 50 Hz regression this flag exists to fix) and well below the device's own
+/// flood ceiling (~1 kHz, see `crates/nlserver/README.md`) — a guard against
+/// configuring the daemon into hammering Onshape, not a value anyone should target.
+const MAX_MOTION_HZ: u32 = 500;
+
+/// Validate and clamp `--motion-hz`. `0` has no sensible interpretation as a rate — a
+/// `view.affine` that never goes out is worse than a slow one — so it is rejected
+/// outright; anything above `MAX_MOTION_HZ` is still meaningful intent ("as fast as
+/// you can") and is clamped rather than rejected.
+fn resolve_motion_hz(requested: u32) -> std::result::Result<u32, String> {
+    if requested == 0 {
+        return Err("--motion-hz must be greater than 0".to_string());
+    }
+    Ok(requested.min(MAX_MOTION_HZ))
+}
+
 #[derive(Parser)]
 #[command(name = "smnld", about = "Drive Onshape from a SpaceMouse Enterprise")]
 struct Cli {
@@ -57,6 +78,13 @@ enum Cmd {
         log: Option<PathBuf>,
         #[arg(long, default_value_t = DEFAULT_WS_PORT)]
         port: u16,
+        /// Cap on `view.affine` updates per second reaching Onshape. Every motion
+        /// sample is still integrated into the camera regardless of this — see
+        /// `Session::set_min_emit_interval` — it only bounds how often the coalesced
+        /// result is put on the wire. Must be nonzero; values above
+        /// `MAX_MOTION_HZ` are clamped rather than rejected.
+        #[arg(long, default_value_t = DEFAULT_MOTION_HZ)]
+        motion_hz: u32,
     },
     /// Report ports, trust state and device presence.
     Status {
@@ -79,9 +107,12 @@ enum Cmd {
         #[arg(long, default_value = "dark")]
         theme: String,
     },
-    /// Read the device and print each extended-key (report 0x1C) scan code as it is
-    /// pressed, next to the slot name it currently maps to — for settling this unit's
-    /// real codes and writing `[extended-keys]` overrides into bindings.toml.
+    /// Read the device and print every button press — both the button-map report (0x03,
+    /// v3dk 14..=44: MENU, FIT, the view keys, ISO1/2, ROLL_CW/CCW, the ten numbered keys,
+    /// ESC/ALT/SHIFT/CTRL, and the rest) and the extended-key report (0x1C, scan codes) —
+    /// next to the slot name each currently maps to. For settling an extended key's real
+    /// scan code and writing a `[extended-keys]` override into bindings.toml, and for
+    /// discovering which physical key is which slot before binding it.
     LearnKeys,
     /// Manage `bindings.toml` without needing a browser session.
     ///
@@ -123,9 +154,9 @@ fn run() -> Result<()> {
             uninstall,
             yes,
         } => cmd_setup(dir, &which, uninstall, yes),
-        Cmd::Serve { dir, log, port } => {
+        Cmd::Serve { dir, log, port, motion_hz } => {
             let rt = tokio::runtime::Runtime::new()?;
-            rt.block_on(cmd_serve(dir, log, port))
+            rt.block_on(cmd_serve(dir, log, port, motion_hz))
         }
         Cmd::Status { dir } => cmd_status(dir),
         Cmd::Panel { preview, once, action_set, theme } => cmd_panel(preview, once, action_set, &theme),
@@ -302,18 +333,28 @@ fn cmd_panel(preview: Option<PathBuf>, once: bool, action_set: Option<String>, t
 }
 
 /// `smnld learn-keys`: reads the device directly — no daemon, no browser, no WebSocket —
-/// and prints each report-`0x1C` extended-key scan code as it arrives, next to whatever
-/// slot it currently resolves to (default or `[extended-keys]` override), or "unmapped".
+/// and prints every button-map (`0x03`) and extended-key (`0x1C`) event as it arrives, next
+/// to whatever slot it currently resolves to (`v3dk_slot_name`/`scancode_slot_name`, the
+/// latter honouring any `[extended-keys]` override), or "unmapped".
 ///
-/// This exists because the eight extended-key codes observed on this unit
+/// This exists for two reasons at once. The eight extended-key codes observed on this unit
 /// (`SpaceMouse-Enterprise-Protocol.md` §2.3) are simply not knowable ahead of time, and
 /// `scancode_slot_name`'s 36/37 defaults are only ever a guess inherited from the Windows
-/// shim (`tools/theme.ini`, commented out there for the same reason). This turns "guess and
-/// hope" into "press the key once and read the code off the screen."
+/// shim (`tools/theme.ini`, commented out there for the same reason) — this turns "guess and
+/// hope" into "press the key once and read the code off the screen." And every button-map
+/// key now resolves to a slot too (see `v3dk_slot_name`), so this is also the tool for
+/// finding out which physical key is which `V3DK_*` name before binding it — most of them
+/// (TOP, LEFT, ISO1, ROLL_CW, ...) show up on no LCD tile and have no other way to identify.
 async fn cmd_learn_keys() -> Result<()> {
-    println!("smnld learn-keys — press each extended function key (11 and up) one at a time.");
-    println!("Each press prints its report-0x1C scan code and the slot it currently maps to");
-    println!("(\"unmapped\" if none). Write what you learn as overrides in bindings.toml, e.g.:");
+    println!("smnld learn-keys — press any physical button on the SpaceMouse Enterprise.");
+    println!();
+    println!("  button v3dk NNN <down|up>  ->  SLOT   report 0x03 (v3dk 14..=44)");
+    println!("  scan code   NNN            ->  SLOT   report 0x1C (extended keys, 11 and up)");
+    println!();
+    println!("\"unmapped\" means this build has no name for that code yet. A slot works in");
+    println!("bindings.toml either way — as an Onshape command id, or as \"key:<n>\" to send a");
+    println!("raw events.keyPress/keyRelease (see crates/nlserver/README.md). For a scan code,");
+    println!("write what you learn as an override, e.g.:");
     println!();
     println!("    [extended-keys]");
     println!("    77 = \"V3DK_11\"");
@@ -334,16 +375,21 @@ async fn cmd_learn_keys() -> Result<()> {
         tokio::select! {
             ev = rx.recv() => {
                 match ev {
+                    Some(DeviceEvent::Button { v3dk, pressed }) => {
+                        let mapped = v3dk_slot_name(v3dk).unwrap_or_else(|| "unmapped".to_string());
+                        let state = if pressed { "down" } else { "up  " };
+                        println!("button v3dk {v3dk:>3} {state}  ->  {mapped}");
+                    }
                     Some(DeviceEvent::ScanCode { code }) => {
                         let mapped = scancode_slot_name(code, &overrides)
                             .unwrap_or_else(|| "unmapped".to_string());
-                        println!("scan code {code:>3}  ->  {mapped}");
+                        println!("scan code   {code:>3}       ->  {mapped}");
                     }
                     Some(DeviceEvent::Disconnected) => {
                         println!("(device disconnected; waiting for it to come back)");
                     }
                     Some(DeviceEvent::Reconnected) => println!("(device reconnected)"),
-                    // Motion and ordinary (1-10) buttons: not what this command is for.
+                    // Motion: not what this command is for.
                     Some(_) => {}
                     None => break,
                 }
@@ -440,7 +486,7 @@ fn cmd_bindings_defaults(action_set: Option<String>, force: bool) -> Result<()> 
 
     bindings_file.save(&bindings)?;
     for set in &touched {
-        let count = lcd::SLOTS_KEYS12.iter().filter(|slot| bindings.get(set, slot).is_some()).count();
+        let count = count_default_bindings(&bindings, set);
         if overwritten.contains(set) {
             println!("smnld: overwrote {count} default binding(s) for ActionSet {set:?} (--force)");
         } else {
@@ -448,6 +494,21 @@ fn cmd_bindings_defaults(action_set: Option<String>, force: bool) -> Result<()> 
         }
     }
     Ok(())
+}
+
+/// How many of `set`'s slots currently hold a default-eligible binding — the twelve
+/// numbered keys ([`lcd::SLOTS_KEYS12`]) plus the fixed keys
+/// ([`defaults::FIXED_KEY_DEFAULTS`]) — for the "populated/overwrote N default binding(s)"
+/// messages below. Not itself a claim that any particular slot's value came from a default
+/// rather than a user; it is only ever printed right after a populate call, when that is
+/// known to be true of whichever slots changed.
+fn count_default_bindings(bindings: &Bindings, set: &str) -> usize {
+    let numbered = lcd::SLOTS_KEYS12.iter().filter(|slot| bindings.get(set, slot).is_some()).count();
+    let fixed = defaults::FIXED_KEY_DEFAULTS
+        .iter()
+        .filter(|(slot, _)| bindings.get(set, slot).is_some())
+        .count();
+    numbered + fixed
 }
 
 /// A closure testing whether `id` already has icon artwork on disk under `store`'s icon
@@ -514,8 +575,11 @@ fn preflight_bind(addr: SocketAddr, what: &str) -> Result<()> {
     })
 }
 
-async fn cmd_serve(dir: Option<PathBuf>, log: Option<PathBuf>, port: u16) -> Result<()> {
+async fn cmd_serve(dir: Option<PathBuf>, log: Option<PathBuf>, port: u16, motion_hz: u32) -> Result<()> {
     let dir = resolve_dir(dir);
+    let motion_hz = resolve_motion_hz(motion_hz).map_err(Error::Device)?;
+    // 1 Hz apart at worst (500), so this is always finite and well clear of zero.
+    let min_emit_interval = Duration::from_secs_f64(1.0 / f64::from(motion_hz));
 
     if device::spacenavd_running() {
         return Err(Error::Device(
@@ -659,6 +723,7 @@ async fn cmd_serve(dir: Option<PathBuf>, log: Option<PathBuf>, port: u16) -> Res
     if let Some(p) = &log_path {
         println!("logging every frame to {}", p.display());
     }
+    println!("motion: emitting view.affine at up to {motion_hz} Hz");
 
     listen::serve_ws(ws_addr, port, tls, move |ws, conn_id| {
         let motion_rx = motion_tx.subscribe();
@@ -666,7 +731,7 @@ async fn cmd_serve(dir: Option<PathBuf>, log: Option<PathBuf>, port: u16) -> Res
         let focus = focus.clone();
         let panel = panel.clone();
         async move {
-            if let Err(e) = drive(ws, conn_id, motion_rx, log_path, focus, panel).await {
+            if let Err(e) = drive(ws, conn_id, motion_rx, log_path, focus, panel, min_emit_interval).await {
                 eprintln!("smnld: session ended: {e}");
             }
         }
@@ -913,36 +978,28 @@ async fn populate_and_persist_defaults(panel: &PanelState) {
     };
 
     for set in &populated {
-        let count = lcd::SLOTS_KEYS12
-            .iter()
-            .filter(|slot| bindings_snapshot.get(set, slot).is_some())
-            .count();
+        let count = count_default_bindings(&bindings_snapshot, set);
         println!("smnld: populated {count} default binding(s) for ActionSet {set:?}");
     }
     render_current_panel(panel, &bindings_snapshot).await;
 }
 
-/// Turns a `DeviceEvent::Button`'s raw HID-derived `v3dk` number into the
-/// [`lcd::SLOTS_KEYS12`] name it corresponds to, per
-/// `SpaceMouse-Enterprise-Protocol.md` §2.5 ("V3DK index = HID usage + 13"): the ten
-/// numbered function keys arrive this way, as `v3dk` 26..=35. `V3DK_11`/`V3DK_12` are only
-/// ever seen in report `0x1C` (`DeviceEvent::ScanCode`), handled separately below by
-/// `scancode_slot_name` — so they, and anything outside the mapped range, yield `None` here
-/// rather than a guess.
-fn v3dk_slot_name(v3dk: u8) -> Option<&'static str> {
-    match v3dk {
-        26 => Some("V3DK_1"),
-        27 => Some("V3DK_2"),
-        28 => Some("V3DK_3"),
-        29 => Some("V3DK_4"),
-        30 => Some("V3DK_5"),
-        31 => Some("V3DK_6"),
-        32 => Some("V3DK_7"),
-        33 => Some("V3DK_8"),
-        34 => Some("V3DK_9"),
-        35 => Some("V3DK_10"),
-        _ => None,
-    }
+/// Turns a `DeviceEvent::Button`'s raw HID-derived `v3dk` number into the slot name it
+/// corresponds to in `bindings.toml`, for the **complete** button-map range 14..=44 — not
+/// just the ten numbered function keys `v3dk_slot_name` used to stop at. Derived directly
+/// from `spacemouse::input::buttons::button_name` (HID usage = `v3dk - 13`, the relationship
+/// `SpaceMouse-Enterprise-Protocol.md` §2.5 confirms) rather than a second, hand-copied
+/// table, so the two can never drift apart. `V3DK_1`..`V3DK_10` come out spelled exactly as
+/// before (`button_name` already names those slots `"1"`.."10"`), so every binding made
+/// against the old, narrower mapping keeps working unchanged.
+///
+/// `V3DK_11`/`V3DK_12` are still handled separately below by `scancode_slot_name` — they
+/// never arrive as a `Button` event at all, only ever in report `0x1C`. Anything outside
+/// 14..=44 yields `None` here rather than a guess, same as before.
+fn v3dk_slot_name(v3dk: u8) -> Option<String> {
+    let usage = v3dk.checked_sub(13)?;
+    let name = spacemouse::input::buttons::button_name(usage)?;
+    Some(format!("V3DK_{name}"))
 }
 
 /// Reserved top-level table name in `bindings.toml` for extended-key scan-code overrides
@@ -1099,6 +1156,7 @@ async fn drive(
     log_path: Option<PathBuf>,
     focus: Arc<Mutex<Option<String>>>,
     panel: Arc<PanelState>,
+    min_emit_interval: Duration,
 ) -> Result<()> {
     let log = match &log_path {
         Some(p) => ProtoLog::to_file(p)?,
@@ -1113,7 +1171,9 @@ async fn drive(
         Some(p) => ProtoLog::to_file(p)?,
         None => ProtoLog::disabled(),
     };
-    let session = Arc::new(Mutex::new(Session::new(conn_id.clone(), log)));
+    let mut session = Session::new(conn_id.clone(), log);
+    session.set_min_emit_interval(min_emit_interval);
+    let session = Arc::new(Mutex::new(session));
     let (mut sink, mut stream) = ws.split();
 
     // Greet first: the server speaks before the client does. Sent directly
@@ -1213,11 +1273,17 @@ async fn drive(
                             let holds_focus =
                                 focus.lock().await.as_deref() == Some(conn_id.as_str());
                             if holds_focus {
-                                pressed_slot = if is_pressed { Some(slot.to_string()) } else { None };
+                                pressed_slot = if is_pressed { Some(slot.clone()) } else { None };
                                 let bindings_snapshot = panel.bindings.lock().await.current().clone();
-                                if is_pressed {
-                                    to_send = session.lock().await.press(slot, &bindings_snapshot);
-                                }
+                                // A command binding has nothing to do on release (`Session::release`
+                                // is a no-op for it); a `key:<n>` binding needs the matching
+                                // `events.keyRelease` sent, so both directions go through `Session`
+                                // rather than only ever calling `press`.
+                                to_send = if is_pressed {
+                                    session.lock().await.press(&slot, &bindings_snapshot)
+                                } else {
+                                    session.lock().await.release(&slot, &bindings_snapshot)
+                                };
                                 sync_panel(&session, &panel, &bindings_snapshot, pressed_slot.as_deref()).await;
                             }
                         }
@@ -1460,6 +1526,59 @@ V3DK_1 = \"extrude\"
     }
 }
 
+/// `v3dk_slot_name` used to hand-list only the ten numbered keys (`v3dk` 26..=35); these
+/// guard the fix that covers the whole button map (14..=44) by deriving every name straight
+/// from `spacemouse::input::buttons::button_name`, so the two tables can never drift apart.
+#[cfg(test)]
+mod v3dk_slot_name_tests {
+    use super::*;
+
+    #[test]
+    fn matches_button_name_for_every_hid_usage_in_range() {
+        for usage in 1..=31u8 {
+            let v3dk = usage + 13;
+            let expected = format!("V3DK_{}", spacemouse::input::buttons::button_name(usage).unwrap());
+            assert_eq!(v3dk_slot_name(v3dk), Some(expected), "mismatch at v3dk {v3dk}");
+        }
+    }
+
+    #[test]
+    fn keeps_the_existing_v3dk_1_through_10_spelling() {
+        for (v3dk, expected) in [
+            (26, "V3DK_1"),
+            (27, "V3DK_2"),
+            (28, "V3DK_3"),
+            (29, "V3DK_4"),
+            (30, "V3DK_5"),
+            (31, "V3DK_6"),
+            (32, "V3DK_7"),
+            (33, "V3DK_8"),
+            (34, "V3DK_9"),
+            (35, "V3DK_10"),
+        ] {
+            assert_eq!(
+                v3dk_slot_name(v3dk).as_deref(),
+                Some(expected),
+                "existing bindings against v3dk {v3dk} must keep resolving to {expected}"
+            );
+        }
+    }
+
+    #[test]
+    fn menu_and_fit_resolve_to_their_named_slots() {
+        assert_eq!(v3dk_slot_name(14).as_deref(), Some("V3DK_MENU"));
+        assert_eq!(v3dk_slot_name(15).as_deref(), Some("V3DK_FIT"));
+    }
+
+    #[test]
+    fn a_slot_outside_14_to_44_is_none() {
+        assert_eq!(v3dk_slot_name(0), None);
+        assert_eq!(v3dk_slot_name(13), None, "one below the first valid v3dk index");
+        assert_eq!(v3dk_slot_name(45), None, "one past the last valid v3dk index");
+        assert_eq!(v3dk_slot_name(255), None);
+    }
+}
+
 /// `LatestPanelModel` is the whole coalescing story for `spawn_panel_owner`: rather than
 /// bury "does the owner thread actually skip stale frames" inside a test that needs a real
 /// USB device and a background thread, these exercise the coalescing slot directly, with no
@@ -1511,5 +1630,31 @@ mod panel_owner_tests {
             "Assembly",
             "draining the slot must not prevent it from queuing again"
         );
+    }
+}
+
+#[cfg(test)]
+mod motion_hz_tests {
+    use super::*;
+
+    #[test]
+    fn zero_is_rejected() {
+        assert!(resolve_motion_hz(0).is_err(), "0 has no sensible interpretation as a rate");
+    }
+
+    #[test]
+    fn a_sane_value_is_accepted_unchanged() {
+        assert_eq!(resolve_motion_hz(DEFAULT_MOTION_HZ), Ok(DEFAULT_MOTION_HZ));
+        assert_eq!(resolve_motion_hz(200), Ok(200));
+    }
+
+    #[test]
+    fn an_absurd_value_is_clamped_not_rejected() {
+        assert_eq!(
+            resolve_motion_hz(50_000),
+            Ok(MAX_MOTION_HZ),
+            "an overly enthusiastic value is still meaningful intent, unlike 0"
+        );
+        assert_eq!(resolve_motion_hz(MAX_MOTION_HZ), Ok(MAX_MOTION_HZ), "the cap itself must pass through unchanged");
     }
 }

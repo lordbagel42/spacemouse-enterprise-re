@@ -17,6 +17,23 @@ use crate::bindings::Bindings;
 use crate::catalogue::{Catalogue, Command};
 use std::collections::HashSet;
 
+/// The only two navlib key codes Onshape's own client names by constant —
+/// `V3DK_FIT = 31` and `V3DK_MENU = 30` (`harvest/3DconnexionJS-0.6.0.js` lines 29-30; see
+/// also `Onshape-3DxWare-Protocol.md` §3.4 and this repo's `SpaceMouse-Enterprise-Protocol.md`
+/// §2.5, which notes the `Buttons.strings` index — 14/15 for these same two keys — is a
+/// *different* numbering space and must not be used here). Neither key has a matching entry
+/// anywhere in Onshape's pushed command catalogue (there is no "fit view" or "open menu"
+/// command to bind), so `commands.activeCommand` has nothing to point at; their only
+/// possible dispatch path is `events.keyPress`/`events.keyRelease`, via the `key:<n>`
+/// binding form `Session::press`/`Session::release` understand.
+///
+/// Every other physical key past the twelve numbered ones — `TOP`, `LEFT`, `RIGHT`,
+/// `FRONT`, `BOTTOM`, `BACK`, `ISO1`, `ISO2`, `ROLL_CW`, `ROLL_CCW`, and the rest — is
+/// deliberately left out of this table: its navlib code is not known, and guessing one
+/// would produce a silent no-op the user could not tell apart from a bug. See
+/// `crates/nlserver/README.md` for how to bind those anyway, once their code is known.
+pub const FIXED_KEY_DEFAULTS: [(&str, &str); 2] = [("V3DK_FIT", "key:31"), ("V3DK_MENU", "key:30")];
+
 /// True for an entry that is an actual, potentially bindable command rather than a
 /// heading. Headings — a top-level context group (`"Sketch"`) or the intermediate
 /// `"Commands"` wrapper Onshape nests under it (`"Action_Id_Sketch"`) — always carry
@@ -117,6 +134,14 @@ pub fn default_bindings_for(
 /// set of slot names this whole system binds, so an ActionSet section that exists in
 /// `bindings` but happens to hold zero slots (e.g. every slot was cleared by hand) is
 /// still treated as having no bindings, and thus still eligible.
+///
+/// An ActionSet that gets the twelve numbered keys filled in this way also gets
+/// [`FIXED_KEY_DEFAULTS`] filled alongside them — `V3DK_FIT`/`V3DK_MENU` are not part of
+/// [`lcd::SLOTS_KEYS12`] and so are not what the eligibility check above looks at, but each
+/// is still only ever set when that *specific* slot is empty, never when it already holds
+/// anything (a prior default or a hand-picked override survives untouched either way). An
+/// ActionSet whose numbered keys yield no defaults at all (`defaults.is_empty()`) gets
+/// neither — nothing is written for it, exactly as before this table existed.
 pub fn populate_missing(
     bindings: &mut Bindings,
     catalogues: &[&Catalogue],
@@ -138,6 +163,11 @@ pub fn populate_missing(
         }
         for (slot, command_id) in &defaults {
             bindings.set(action_set, slot, command_id);
+        }
+        for (slot, value) in FIXED_KEY_DEFAULTS {
+            if bindings.get(action_set, slot).is_none() {
+                bindings.set(action_set, slot, value);
+            }
         }
         populated.push(cat.action_set.clone());
     }
@@ -391,6 +421,41 @@ mod tests {
             bound_ids.contains(&"mate_FASTENED"),
             "a real Assembly-group command must have been bound"
         );
+    }
+
+    #[test]
+    fn populate_missing_also_seeds_fit_and_menu_for_a_freshly_populated_set() {
+        let cat = assembly_catalogue();
+        let mut bindings = Bindings::empty();
+
+        populate_missing(&mut bindings, &[&cat], &all_icons);
+
+        assert_eq!(bindings.get("Assembly", "V3DK_FIT"), Some("key:31"));
+        assert_eq!(bindings.get("Assembly", "V3DK_MENU"), Some("key:30"));
+    }
+
+    #[test]
+    fn populate_missing_preserves_a_hand_set_fit_binding_even_when_the_rest_gets_filled() {
+        let cat = assembly_catalogue();
+        let mut bindings = Bindings::empty();
+        // The 12 numbered keys are still empty, so the set stays eligible — but FIT was
+        // already given a value by hand (or a previous run) and must survive untouched.
+        bindings.set("Assembly", "V3DK_FIT", "key:999");
+
+        let populated = populate_missing(&mut bindings, &[&cat], &all_icons);
+
+        assert_eq!(populated, vec!["Assembly".to_string()]);
+        assert_eq!(
+            bindings.get("Assembly", "V3DK_FIT"),
+            Some("key:999"),
+            "an existing FIT binding must never be overwritten by the default"
+        );
+        assert_eq!(
+            bindings.get("Assembly", "V3DK_MENU"),
+            Some("key:30"),
+            "MENU still gets its default since it was never set"
+        );
+        assert!(bindings.get("Assembly", "V3DK_1").is_some(), "numbered keys still get populated");
     }
 
     #[test]

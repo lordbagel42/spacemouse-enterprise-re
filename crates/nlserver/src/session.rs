@@ -12,6 +12,19 @@ use std::time::{Duration, Instant};
 /// Axes must be at rest this long before a motion burst is closed.
 pub const IDLE_TIMEOUT: Duration = Duration::from_millis(250);
 
+/// Minimum time between emitted `view.affine` updates — the fix for the measured
+/// 20 ms/49.5 Hz clamp on the outgoing motion pipeline (`crates/nlserver/src/device.rs`
+/// used to sleep 20 ms after every poll iteration, event or not). Every sample is
+/// still integrated into the camera the moment it arrives, with nothing ever lost —
+/// `Examine::step` is cumulative — but only one `view.affine` frame is sent per
+/// interval, since emitting one per sample at the device's real rate (up to ~1 kHz,
+/// see `crates/nlserver/README.md`) would flood Onshape. Coalescing costs nothing:
+/// the matrix already contains every skipped increment by the time it is finally
+/// sent. Defaults to 8 ms (~125 Hz) — comfortably above the 50 Hz users were
+/// complaining about, far below the flood ceiling — and is overridable via
+/// `Session::set_min_emit_interval` (wired to `smnld serve --motion-hz`).
+pub const DEFAULT_MIN_EMIT_INTERVAL: Duration = Duration::from_millis(8);
+
 /// How many tunnelled `self:read` calls may sit unanswered at once. A client
 /// that goes quiet mid-session must not grow `Session::reads` or `Correlator`
 /// without bound; past this many, the oldest is evicted.
@@ -70,6 +83,33 @@ pub fn matrix_from_value(v: &Value, row_major: bool) -> Option<Mat4> {
     Some(Mat4::from_cols(&vals))
 }
 
+/// A `bindings.toml` slot's value, once `press`/`release` have told the two forms apart:
+/// an ordinary Onshape command id (dispatched as `commands.activeCommand`), or the
+/// `key:<n>` form (dispatched as `events.keyPress`/`events.keyRelease`, carrying the raw
+/// navlib key code `<n>` — see `Onshape-3DxWare-Protocol.md` §3.4). This is how the two keys
+/// with no Onshape command at all, `V3DK_FIT`/`V3DK_MENU`, get anywhere: see
+/// `crate::defaults::FIXED_KEY_DEFAULTS`.
+#[derive(Debug, Clone, PartialEq, Eq)]
+enum BindingValue {
+    Command(String),
+    Key(u32),
+}
+
+/// Parse one `bindings.toml` slot value. `key:<n>` parses to [`BindingValue::Key`] only when
+/// `<n>` is a valid `u32` — `"key:"` and `"key:abc"` both fall through to
+/// [`BindingValue::Command`], since Onshape command ids are opaque strings we do not
+/// control and one could legitimately be named that. Silently misreading a real command id
+/// as a malformed key binding would be worse than the reverse: a `key:` typo simply behaves
+/// as an (almost certainly unbound) command id instead of erroring.
+fn parse_binding_value(raw: &str) -> BindingValue {
+    if let Some(rest) = raw.strip_prefix("key:") {
+        if let Ok(code) = rest.parse::<u32>() {
+            return BindingValue::Key(code);
+        }
+    }
+    BindingValue::Command(raw.to_string())
+}
+
 /// What a pending tunnelled read was asking about, so its reply can be routed.
 #[derive(Debug, Clone)]
 struct PendingRead {
@@ -97,6 +137,19 @@ pub struct Session {
     session_id: String,
     moving: bool,
     last_motion: Option<Instant>,
+    /// When the last `view.affine` was actually put on the wire. `None` means the
+    /// current burst (if any) has not emitted yet — so the very first sample of a
+    /// gesture always emits immediately, matching `motion=true` going out on the
+    /// same sample. See `DEFAULT_MIN_EMIT_INTERVAL` / `on_motion`.
+    last_emit: Option<Instant>,
+    /// True whenever `examine`'s camera has integrated motion since the last emitted
+    /// `view.affine` — i.e. there is something on the camera that the client has not
+    /// been told about yet. Checked by `end_burst` so a gesture that ends between two
+    /// throttled emits still sends its final position instead of silently dropping it.
+    unsent_motion: bool,
+    /// How often `on_motion` may put a `view.affine` on the wire. Every sample is
+    /// still integrated regardless — see the module note on `DEFAULT_MIN_EMIT_INTERVAL`.
+    min_emit_interval: Duration,
     last_read_by_prop: HashMap<String, String>,
     /// Id source for `self:update`, independent of `Correlator`: updates are
     /// fire-and-forget and nothing ever awaits or evicts them. See `issue_update`.
@@ -138,6 +191,9 @@ impl Session {
             session_id: format!("{seed:016x}"),
             moving: false,
             last_motion: None,
+            last_emit: None,
+            unsent_motion: false,
+            min_emit_interval: DEFAULT_MIN_EMIT_INTERVAL,
             last_read_by_prop: HashMap::new(),
             update_counter: 0,
             active_set: "Default".to_string(),
@@ -148,6 +204,13 @@ impl Session {
 
     pub fn examine(&self) -> &Examine {
         &self.examine
+    }
+
+    /// Override how often `on_motion` may emit a `view.affine` (see
+    /// `DEFAULT_MIN_EMIT_INTERVAL`). Wired to `smnld serve --motion-hz`; every sample
+    /// keeps integrating regardless of what this is set to.
+    pub fn set_min_emit_interval(&mut self, interval: Duration) {
+        self.min_emit_interval = interval;
     }
 
     /// The ActionSet currently in effect (`"Default"` until Onshape says
@@ -434,20 +497,45 @@ impl Session {
         }
     }
 
-    /// A function key was pressed. If `v3dk` is bound under the current
-    /// `active_set`, dispatches exactly one tunnelled `commands.activeCommand`
-    /// update carrying that command id. An unbound slot produces nothing —
-    /// guessing at an unassigned key would be worse than doing nothing — and
-    /// so does a press with no focused controller to address it to.
+    /// A function key was pressed. If `v3dk` is bound under the current `active_set`,
+    /// dispatches exactly one tunnelled update — `commands.activeCommand` for an ordinary
+    /// command binding, or `events.keyPress` for a `key:<n>` binding (see
+    /// [`parse_binding_value`]). An unbound slot produces nothing — guessing at an
+    /// unassigned key would be worse than doing nothing — and so does a press with no
+    /// focused controller to address it to.
     pub fn press(&mut self, v3dk: &str, bindings: &Bindings) -> Vec<Message> {
-        let Some(command_id) = bindings.get(self.active_set(), v3dk) else {
+        let Some(raw) = bindings.get(self.active_set(), v3dk) else {
             return Vec::new();
         };
-        let command_id = command_id.to_string();
+        let value = parse_binding_value(raw);
         let Some(inst) = self.objects.focused() else {
             return Vec::new();
         };
-        let msg = self.issue_update(inst, "commands.activeCommand", json!(command_id));
+        let msg = match value {
+            BindingValue::Command(id) => self.issue_update(inst, "commands.activeCommand", json!(id)),
+            BindingValue::Key(code) => self.issue_update(inst, "events.keyPress", json!(code)),
+        };
+        self.log
+            .record(crate::protolog::Direction::Tx, &self.conn_id, &msg.encode());
+        vec![msg]
+    }
+
+    /// A function key was released. Only a `key:<n>` binding has anything to do here:
+    /// dispatches `events.keyRelease` carrying the same code `press` sent for
+    /// `events.keyPress`. A command binding (`commands.activeCommand`) has no release
+    /// counterpart in the property vocabulary (`Onshape-3DxWare-Protocol.md` §3.4) and
+    /// produces nothing here, same as an unbound slot or no focused controller.
+    pub fn release(&mut self, v3dk: &str, bindings: &Bindings) -> Vec<Message> {
+        let Some(raw) = bindings.get(self.active_set(), v3dk) else {
+            return Vec::new();
+        };
+        let BindingValue::Key(code) = parse_binding_value(raw) else {
+            return Vec::new();
+        };
+        let Some(inst) = self.objects.focused() else {
+            return Vec::new();
+        };
+        let msg = self.issue_update(inst, "events.keyRelease", json!(code));
         self.log
             .record(crate::protolog::Direction::Tx, &self.conn_id, &msg.encode());
         vec![msg]
@@ -500,7 +588,7 @@ impl Session {
             DeviceEvent::Motion { x, y, z, rx, ry, rz } => Axes::from_raw(x, y, z, rx, ry, rz),
             DeviceEvent::Disconnected => {
                 // Never leave the client believing motion is still in progress.
-                return self.end_burst(inst);
+                return self.end_burst(inst, now);
             }
             _ => return Vec::new(),
         };
@@ -515,7 +603,7 @@ impl Session {
             .filter(|d| *d > 0.0 && *d < 0.25)
             .unwrap_or(0.016);
 
-        let Some(m) = self.examine.step(axes, dt) else {
+        if self.examine.step(axes, dt).is_none() {
             return Vec::new();
         };
 
@@ -525,23 +613,54 @@ impl Session {
             out.push(self.issue_update(inst, "motion", json!(true)));
         }
         self.last_motion = Some(now);
+        // The camera has now integrated this sample regardless of whether a
+        // `view.affine` goes out for it below — see the struct-level note on
+        // `unsent_motion`. This is what lets `end_burst` catch a gesture that
+        // ends between two throttled emits and flush its true final position
+        // instead of silently dropping the coalesced tail.
+        self.unsent_motion = true;
 
-        // `transaction` brackets a single frame's updates (here, just this one
-        // `view.affine`), not the whole gesture — see the module note on
-        // `end_burst`. Every sample that reaches this point gets its own
-        // open/property/close triplet, in that order, so Onshape's
-        // `setTransaction` buffers and applies exactly one frame at a time
-        // instead of the whole gesture snapping in at release.
-        let rm = self.row_major(inst);
-        out.push(self.issue_update(inst, "transaction", json!(1)));
-        out.push(self.issue_update(inst, "view.affine", matrix_to_value(&m, rm)));
-        out.push(self.issue_update(inst, "transaction", json!(0)));
+        // Coalesce: at up to ~1 kHz of real device samples (see
+        // `DEFAULT_MIN_EMIT_INTERVAL`), a `view.affine` per sample would flood
+        // Onshape. Emitting at most one per `min_emit_interval` loses nothing —
+        // `examine.step` already folded every skipped sample's motion into the
+        // camera above — but the very first sample of a fresh burst always
+        // emits immediately (`last_emit` is `None` then), so a gesture never
+        // waits `min_emit_interval` just to get started.
+        let should_emit = self
+            .last_emit
+            .map(|t| now.saturating_duration_since(t) >= self.min_emit_interval)
+            .unwrap_or(true);
+        if should_emit {
+            out.extend(self.emit_view_affine(inst, now));
+        }
 
         for msg in &out {
             self.log
                 .record(crate::protolog::Direction::Tx, &self.conn_id, &msg.encode());
         }
         out
+    }
+
+    /// Put the camera's current matrix on the wire, bracketed by `transaction`, and
+    /// record that it has been sent. Shared by `on_motion`'s throttled path and
+    /// `end_burst`'s final flush so both send frames of the identical shape.
+    ///
+    /// `transaction` brackets a single frame's updates (here, just this one
+    /// `view.affine`), not the whole gesture — see the module note on `end_burst`.
+    /// Every emitted frame gets its own open/property/close triplet, in that order,
+    /// so Onshape's `setTransaction` buffers and applies exactly one frame at a time
+    /// instead of the whole gesture snapping in at release.
+    fn emit_view_affine(&mut self, inst: InstanceId, now: Instant) -> Vec<Message> {
+        let rm = self.row_major(inst);
+        let m = self.examine.camera();
+        self.last_emit = Some(now);
+        self.unsent_motion = false;
+        vec![
+            self.issue_update(inst, "transaction", json!(1)),
+            self.issue_update(inst, "view.affine", matrix_to_value(&m, rm)),
+            self.issue_update(inst, "transaction", json!(0)),
+        ]
     }
 
     /// Close a motion burst once the axes have been at rest long enough, and
@@ -559,7 +678,7 @@ impl Session {
             return Vec::new();
         }
         match self.objects.focused() {
-            Some(inst) => self.end_burst(inst),
+            Some(inst) => self.end_burst(inst, now),
             None => {
                 self.moving = false;
                 Vec::new()
@@ -567,17 +686,28 @@ impl Session {
         }
     }
 
-    fn end_burst(&mut self, inst: InstanceId) -> Vec<Message> {
+    fn end_burst(&mut self, inst: InstanceId, now: Instant) -> Vec<Message> {
         if !self.moving {
             return Vec::new();
         }
         self.moving = false;
         self.last_motion = None;
-        // No closing `transaction` here: transaction now brackets one frame at
-        // a time (see `on_motion`) and every frame already closed its own
-        // before this ever runs, so emitting another would be an unmatched
-        // close. `motion` alone remains gesture-level.
-        let out = vec![self.issue_update(inst, "motion", json!(false))];
+        let mut out = Vec::new();
+        // CRITICAL: the throttle in `on_motion` coalesces `view.affine` emits, so a
+        // gesture can end with motion already integrated into the camera but never
+        // put on the wire (the last sample landed inside `min_emit_interval` of the
+        // previous emit). Flush it now, before `motion=false` — otherwise the tail
+        // of every gesture that happens to end mid-coalesce is silently dropped, and
+        // the camera lands short of where the user actually released it.
+        if self.unsent_motion {
+            out.extend(self.emit_view_affine(inst, now));
+        }
+        self.last_emit = None;
+        // No closing `transaction` here beyond whatever `emit_view_affine` just
+        // closed: transaction brackets one frame at a time (see `on_motion`) and
+        // every frame already closed its own before this ever runs, so emitting
+        // another would be an unmatched close. `motion` alone remains gesture-level.
+        out.push(self.issue_update(inst, "motion", json!(false)));
         for msg in &out {
             self.log
                 .record(crate::protolog::Direction::Tx, &self.conn_id, &msg.encode());
@@ -675,6 +805,32 @@ fn point_from_value(v: &Value) -> Option<Vec3> {
         return None;
     }
     Some(Vec3::new(n[0], n[1], n[2]))
+}
+
+#[cfg(test)]
+mod binding_value_tests {
+    use super::*;
+
+    #[test]
+    fn a_plain_command_id_parses_as_command() {
+        assert_eq!(parse_binding_value("extrude"), BindingValue::Command("extrude".to_string()));
+    }
+
+    #[test]
+    fn a_key_prefixed_integer_parses_as_key() {
+        assert_eq!(parse_binding_value("key:31"), BindingValue::Key(31));
+    }
+
+    #[test]
+    fn a_bare_key_prefix_with_no_number_is_a_literal_command_id() {
+        // A command could legitimately be named "key:" — treat it as one rather than erroring.
+        assert_eq!(parse_binding_value("key:"), BindingValue::Command("key:".to_string()));
+    }
+
+    #[test]
+    fn a_key_prefix_with_a_non_numeric_suffix_is_a_literal_command_id() {
+        assert_eq!(parse_binding_value("key:abc"), BindingValue::Command("key:abc".to_string()));
+    }
 }
 
 #[cfg(test)]
@@ -931,6 +1087,118 @@ mod tests {
         assert!(
             s.tick(t0 + IDLE_TIMEOUT + Duration::from_secs(5)).is_empty(),
             "burst closed twice"
+        );
+    }
+
+    /// The 20x-throughput fix's core promise: every sample moves the camera —
+    /// `Examine::step` is cumulative and `on_motion` calls it unconditionally — but
+    /// `view.affine` only goes out at most once per `min_emit_interval`, so ten
+    /// samples 1 ms apart (far faster than the default 8 ms interval) must still
+    /// move the camera by the full ten-sample amount while emitting only a couple
+    /// of frames, not ten.
+    #[test]
+    fn coalesced_samples_still_move_the_camera_by_the_full_amount() {
+        let mut throttled = sess();
+        open_to_focus(&mut throttled);
+        let t0 = Instant::now();
+        let n = 10u64;
+        let mut throttled_emits = 0;
+        for i in 0..n {
+            let out = throttled.on_motion(
+                DeviceEvent::Motion { x: 350, y: 0, z: 0, rx: 0, ry: 0, rz: 0 },
+                t0 + Duration::from_millis(i),
+            );
+            throttled_emits += props_and_values(&out)
+                .iter()
+                .filter(|(name, _)| name == "view.affine")
+                .count();
+        }
+
+        // Ground truth: the identical sequence of samples and timestamps, but with
+        // emission never throttled. `on_motion` calls `examine.step` unconditionally
+        // before ever consulting `min_emit_interval`, so the camera's state does not
+        // depend on how often it was actually put on the wire — this is exactly what
+        // "coalescing loses nothing" means in concrete terms.
+        let mut unthrottled = sess();
+        open_to_focus(&mut unthrottled);
+        unthrottled.set_min_emit_interval(Duration::from_nanos(1));
+        let mut unthrottled_emits = 0;
+        for i in 0..n {
+            let out = unthrottled.on_motion(
+                DeviceEvent::Motion { x: 350, y: 0, z: 0, rx: 0, ry: 0, rz: 0 },
+                t0 + Duration::from_millis(i),
+            );
+            unthrottled_emits += props_and_values(&out)
+                .iter()
+                .filter(|(name, _)| name == "view.affine")
+                .count();
+        }
+
+        assert_eq!(
+            unthrottled_emits, n as usize,
+            "sanity: the un-throttled ground truth must emit every sample"
+        );
+        assert!(
+            (1..=2).contains(&throttled_emits),
+            "expected coalescing down to one or two emitted frames, got {throttled_emits}"
+        );
+        assert_eq!(
+            throttled.examine().camera(),
+            unthrottled.examine().camera(),
+            "coalescing must not lose any motion"
+        );
+    }
+
+    /// CRITICAL regression: a gesture that goes idle between two throttled emits must
+    /// not drop its own tail. The last sample below lands inside `min_emit_interval`
+    /// of the previous emit, so `on_motion` withholds its `view.affine` — but the
+    /// camera has still moved, so the idle close must flush that final position
+    /// before `motion=false`, not just send `motion=false` on its own.
+    #[test]
+    fn a_gesture_ending_mid_coalesce_flushes_its_final_position_before_motion_false() {
+        let mut s = sess();
+        open_to_focus(&mut s);
+        let t0 = Instant::now();
+
+        // First sample: always emits (fresh burst). Position after this alone.
+        s.on_motion(DeviceEvent::Motion { x: 350, y: 0, z: 0, rx: 0, ry: 0, rz: 0 }, t0);
+        let after_first_emit = s.examine().camera().position();
+
+        // Second sample lands well inside `min_emit_interval` of the first emit, so
+        // it must integrate but not emit — the camera moves again, but nothing new
+        // is on the wire yet.
+        let second = s.on_motion(
+            DeviceEvent::Motion { x: 350, y: 0, z: 0, rx: 0, ry: 0, rz: 0 },
+            t0 + Duration::from_millis(1),
+        );
+        assert!(
+            props_and_values(&second)
+                .iter()
+                .all(|(name, _)| name != "view.affine"),
+            "the throttled sample must not have emitted a view.affine: {second:?}"
+        );
+        let after_second_unsent = s.examine().camera().position();
+        assert_ne!(
+            after_second_unsent, after_first_emit,
+            "sanity: the throttled sample must still have moved the camera"
+        );
+
+        // Idle out. The close must carry a view.affine reflecting the *second*
+        // sample's motion, ahead of motion=false — otherwise that motion is lost.
+        let closing = s.tick(t0 + IDLE_TIMEOUT + Duration::from_millis(2));
+        let seq = props_and_values(&closing);
+        let names: Vec<&str> = seq.iter().map(|(n, _)| n.as_str()).collect();
+        assert_eq!(
+            names,
+            vec!["transaction", "view.affine", "transaction", "motion"],
+            "an unsent gesture tail must be flushed as one full frame before motion=false: {seq:?}"
+        );
+        assert_eq!(seq[3].1, json!(false), "motion must close false: {seq:?}");
+        let rm = false; // `open_to_focus` registers the controller with rowMajorOrder=false.
+        assert_eq!(
+            matrix_from_value(&seq[1].1, rm).unwrap().position(),
+            after_second_unsent,
+            "the flushed frame must carry the camera's true final position, not the last-emitted one"
         );
     }
 
@@ -1478,6 +1746,64 @@ mod tests {
             }
             other => panic!("expected a tunnelled self:update event, got {other:?}"),
         }
+    }
+
+    #[test]
+    fn press_on_a_key_binding_dispatches_events_key_press_with_the_bound_code() {
+        let mut s = sess();
+        open_to_focus(&mut s);
+        let mut b = Bindings::empty();
+        b.set("Default", "V3DK_FIT", "key:31");
+
+        let out = s.press("V3DK_FIT", &b);
+        assert_eq!(out.len(), 1, "expected exactly one dispatched frame: {out:?}");
+        match &out[0] {
+            Message::Event { payload, .. } => {
+                assert_eq!(payload[2], json!("self:update"));
+                assert_eq!(payload[4], json!("events.keyPress"));
+                assert_eq!(payload[5], json!(31));
+            }
+            other => panic!("expected a tunnelled self:update event, got {other:?}"),
+        }
+    }
+
+    #[test]
+    fn release_on_a_key_binding_dispatches_events_key_release_with_the_bound_code() {
+        let mut s = sess();
+        open_to_focus(&mut s);
+        let mut b = Bindings::empty();
+        b.set("Default", "V3DK_MENU", "key:30");
+
+        let out = s.release("V3DK_MENU", &b);
+        assert_eq!(out.len(), 1, "expected exactly one dispatched frame: {out:?}");
+        match &out[0] {
+            Message::Event { payload, .. } => {
+                assert_eq!(payload[4], json!("events.keyRelease"));
+                assert_eq!(payload[5], json!(30));
+            }
+            other => panic!("expected a tunnelled self:update event, got {other:?}"),
+        }
+    }
+
+    #[test]
+    fn release_on_a_command_binding_dispatches_nothing() {
+        let mut s = sess();
+        open_to_focus(&mut s);
+        let mut b = Bindings::empty();
+        b.set("Default", "V3DK_1", "extrude");
+
+        let out = s.release("V3DK_1", &b);
+        assert!(out.is_empty(), "a command binding has no release counterpart: {out:?}");
+    }
+
+    #[test]
+    fn release_on_an_unbound_slot_dispatches_nothing() {
+        let mut s = sess();
+        open_to_focus(&mut s);
+        let b = Bindings::empty();
+
+        let out = s.release("V3DK_FIT", &b);
+        assert!(out.is_empty());
     }
 
     #[test]

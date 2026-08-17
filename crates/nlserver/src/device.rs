@@ -8,9 +8,19 @@ use tokio::sync::mpsc;
 /// a device that comes back after an hour must still be picked up — but a capped
 /// backoff keeps an absent device from spinning the CPU.
 pub const MAX_BACKOFF: Duration = Duration::from_secs(5);
-/// Idle delay between iterations of `spawn`'s poll loop once a frame comes back
-/// empty. Unrelated to `EventStream::next_events` or any actual device read.
-const POLL_TIMEOUT: Duration = Duration::from_millis(20);
+
+/// Guard against a pathological empty-poll spin in `spawn`'s loop — nothing more.
+/// This used to be `POLL_TIMEOUT`, an unconditional 20 ms sleep after *every*
+/// iteration, which was the whole bug: it capped the entire pipeline at 50 Hz
+/// even on iterations that had just produced real motion. It is not a poll
+/// interval and never was one — `HidSource::poll`'s read blocks until the device
+/// has something to say, so a *connected* source only ever comes back empty for
+/// a `Source` implementation that cannot itself block. 1 ms is short enough that
+/// nobody could mistake it for a rate cap, and long enough that such a source
+/// cannot spin a core waiting on it. See `idle_delay` for exactly when this is
+/// used — never after an iteration that produced events, and never on the
+/// disconnected/backoff path, which `HidSource::poll` already paces itself.
+const IDLE_GUARD: Duration = Duration::from_millis(1);
 
 /// Double the backoff up to the cap, starting from 50 ms.
 pub fn next_backoff(prev: Duration) -> Duration {
@@ -138,6 +148,24 @@ impl HidSource<HidRawDevice> {
 }
 
 impl<T: HidTransport + Send> Source for HidSource<T> {
+    /// One report's worth of events per call — deliberately not a batch drain.
+    ///
+    /// `EventStream::next_events` performs exactly one blocking read; a second call
+    /// within the same `poll()` would either return instantly (a real backlog was
+    /// queued) or block until the *next* physical report. The device only reports on
+    /// change (`SpaceMouse-Enterprise-Protocol.md`: "a client should treat 'no
+    /// reports' as 'hold last value'"), so it goes silent the instant a gesture ends
+    /// — meaning that second call almost always lands on exactly that silence, and
+    /// would sit on the already-read (but not yet forwarded) events from this call
+    /// until the user's next touch. That is the same "last fraction of a gesture
+    /// dropped" failure `Session`'s final-emit-on-idle logic exists to prevent, just
+    /// moved here. A non-blocking peek would dodge it, but that needs either
+    /// `O_NONBLOCK` or reaching into `crates/spacemouse`, and both are off the table.
+    /// So this stays one report per call — safe and lossless — and `spawn`'s loop
+    /// (see `idle_delay`) is what actually stops a backlog from accumulating: with no
+    /// sleep between iterations that produce events, it re-polls immediately, so a
+    /// real backlog drains one report per essentially-zero-cost iteration instead of
+    /// one per the old 20 ms tick.
     fn poll(&mut self) -> Vec<DeviceEvent> {
         if !self.connected {
             std::thread::sleep(self.backoff);
@@ -191,30 +219,80 @@ impl Source for ScriptedSource {
     }
 }
 
+/// Whether — and how long — to sleep between iterations of `spawn`'s loop.
+///
+/// Pure and free of any `Source`, so the rule that used to cap the whole pipeline
+/// at 50 Hz (an unconditional sleep every iteration, event or not) can be tested
+/// directly: `None` whenever `produced_events` is true, full stop.
+///
+/// - An iteration that produced events never sleeps, connected or not: an event
+///   already accounts for whatever pacing matters (a real report, or `HidSource`'s
+///   own `Reconnected`), and delaying delivery of something already read is worse
+///   than sending it on immediately.
+/// - A disconnected, empty iteration never sleeps here either — `HidSource::poll`
+///   already slept its own (growing) backoff before returning empty, and sleeping
+///   again on top would just double it for no benefit.
+/// - A connected, empty iteration gets `IDLE_GUARD`: a source whose read can block
+///   (the only kind driving real hardware) essentially never takes this path, but
+///   nothing stops a future `Source` from being non-blocking, and this is the
+///   guard against that one spinning a core.
+fn idle_delay(produced_events: bool, connected: bool) -> Option<Duration> {
+    if produced_events {
+        None
+    } else if connected {
+        Some(IDLE_GUARD)
+    } else {
+        None
+    }
+}
+
 /// Run a source on a blocking thread and forward its events onto a channel.
 ///
 /// `EventStream::next_events` blocks, so it must not run on a tokio worker.
+///
+/// Connectivity is tracked here purely by watching for `Disconnected`/`Reconnected`
+/// among a source's own events — `Source` has no separate way to ask, by design
+/// (see its trait docs) — and starts optimistically `true`: the only source this
+/// runs against in production either starts connected or reports `Disconnected`
+/// itself the moment it isn't (see `HidSource::poll`), and a source that starts
+/// disconnected and never says so just costs one needless `IDLE_GUARD` sleep per
+/// iteration instead of zero, which is not worth tracking more precisely for.
 pub fn spawn(mut source: Box<dyn Source>) -> mpsc::Receiver<DeviceEvent> {
     // Bounded: if the consumer stalls, drop old motion rather than grow without limit.
     let (tx, rx) = mpsc::channel(256);
-    std::thread::spawn(move || loop {
-        for ev in source.poll() {
-            match tx.try_send(ev) {
-                Ok(()) => {}
-                // The consumer is behind. Drop this sample and keep going rather than
-                // block: a stale motion sample is worse than a missing one, and
-                // blocking here would stop `source.poll()` from running at all, which
-                // would stall `HidSource`'s reconnect/backoff state machine at exactly
-                // the moment something downstream is already unhealthy.
-                Err(mpsc::error::TrySendError::Full(_)) => {}
-                // The consumer is gone for good; stop the thread.
-                Err(mpsc::error::TrySendError::Closed(_)) => return,
+    std::thread::spawn(move || {
+        let mut connected = true;
+        loop {
+            let events = source.poll();
+            let produced_events = !events.is_empty();
+            for ev in &events {
+                match ev {
+                    DeviceEvent::Disconnected => connected = false,
+                    DeviceEvent::Reconnected => connected = true,
+                    _ => {}
+                }
+            }
+            for ev in events {
+                match tx.try_send(ev) {
+                    Ok(()) => {}
+                    // The consumer is behind. Drop this sample and keep going rather
+                    // than block: a stale motion sample is worse than a missing one,
+                    // and blocking here would stop `source.poll()` from running at
+                    // all, which would stall `HidSource`'s reconnect/backoff state
+                    // machine at exactly the moment something downstream is already
+                    // unhealthy.
+                    Err(mpsc::error::TrySendError::Full(_)) => {}
+                    // The consumer is gone for good; stop the thread.
+                    Err(mpsc::error::TrySendError::Closed(_)) => return,
+                }
+            }
+            if tx.is_closed() {
+                return;
+            }
+            if let Some(delay) = idle_delay(produced_events, connected) {
+                std::thread::sleep(delay);
             }
         }
-        if tx.is_closed() {
-            return;
-        }
-        std::thread::sleep(POLL_TIMEOUT);
     });
     rx
 }
@@ -304,6 +382,33 @@ mod tests {
         assert_eq!(s.poll(), vec![DeviceEvent::Button { v3dk: 14, pressed: true }]);
         assert!(s.poll().is_empty());
         assert!(s.poll().is_empty(), "an exhausted source must keep answering");
+    }
+
+    /// F6/Part 1 regression: the bug that pinned the whole pipeline to 50 Hz was an
+    /// unconditional sleep after *every* iteration of `spawn`'s loop, including ones
+    /// that had just produced real motion. `idle_delay` is the pure heart of the fix,
+    /// so this pins its truth table directly rather than only through `spawn` end to
+    /// end: producing events must never sleep, regardless of connectivity.
+    #[test]
+    fn producing_events_never_sleeps_connected_or_not() {
+        assert_eq!(idle_delay(true, true), None, "connected + events must not sleep");
+        assert_eq!(idle_delay(true, false), None, "disconnected + events must not sleep");
+    }
+
+    #[test]
+    fn a_disconnected_empty_iteration_does_not_sleep_here_either() {
+        // `HidSource::poll` already slept its own growing backoff before returning
+        // empty; sleeping again in `spawn`'s loop on top of that would just double it.
+        assert_eq!(idle_delay(false, false), None);
+    }
+
+    #[test]
+    fn a_connected_empty_iteration_gets_the_short_idle_guard_not_the_old_cap() {
+        assert_eq!(idle_delay(false, true), Some(IDLE_GUARD));
+        assert!(
+            IDLE_GUARD < Duration::from_millis(20),
+            "the guard must be far shorter than the old 20 ms POLL_TIMEOUT: {IDLE_GUARD:?}"
+        );
     }
 
     #[test]

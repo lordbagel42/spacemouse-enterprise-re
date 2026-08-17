@@ -9,8 +9,11 @@ Protocol reference: [`Onshape-3DxWare-Protocol.md`](../../Onshape-3DxWare-Protoc
 Device layer: [`crates/spacemouse`](../spacemouse/README.md).
 
 **Status: stage 2.** Navigation works, and so does the 640×150 LCD: `smnld serve` shows
-Onshape's own command labels and icons on the panel and runs the twelve function keys. See
-[what is not here](#what-is-not-here-yet) for what's still missing.
+Onshape's own command labels and icons on the panel and runs the twelve function keys. Every
+other physical button — MENU, FIT, the view keys, ISO1/2, ROLL_CW/CCW, ESC/ALT/SHIFT/CTRL,
+and the rest — is now reachable too; see [Every other button](#every-other-button) for what
+that does and does not mean in practice. See [what is not here](#what-is-not-here-yet) for
+what's still missing.
 
 ## The trust anchor — read this before running `setup`
 
@@ -50,9 +53,10 @@ what Chrome or Firefox read anyway, since both keep their own NSS databases. Use
 ```sh
 smnld setup                          # generate the CA and trust it (prompts first)
 smnld serve --log frames.ndjson      # run the daemon
+smnld serve --motion-hz 200          # ...at up to 200 view.affine updates/second
 smnld status                         # ports, trust state, device presence
 smnld panel --preview /tmp/x.png     # see the panel with no daemon and no device
-smnld learn-keys                     # find your unit's real extended-key scan codes
+smnld learn-keys                     # identify any button/scan code by pressing it
 ```
 
 Then restart your browser so it re-reads the NSS database, and open an Onshape document.
@@ -64,6 +68,34 @@ rather than half-serving and reporting success.
 The daemon is built not to need a manual restart: if the device is unplugged it keeps the
 browser session alive and reconnects on a capped backoff; if it is absent at boot it waits
 for one to appear rather than exiting.
+
+## Motion rate
+
+Four independent protocol-log captures of real Onshape sessions once measured the outgoing
+`view.affine` interval at a hard-clamped 20.2 ms median (49.5 Hz, p10–p90 20.0–20.4 ms) — not
+a distribution, a cap. The cause was `device.rs`'s read loop sleeping 20 ms after *every*
+poll iteration, including ones that had just produced real motion, even though the device's
+interrupt endpoint (`bInterval = 1` on a full-speed link) supports up to roughly 1 kHz. Worse,
+each iteration drained only one queued report before sleeping, so a sustained burst let the
+kernel buffer fill and every sample the daemon did process was progressively staler.
+
+The fix has two parts:
+
+- The reader no longer sleeps after an iteration that produced events — a connected device's
+  read blocks on its own until the next report, so no artificial pacing is needed at all, and
+  the old 20 ms sleep is now a 1 ms idle guard used only when a poll comes back genuinely
+  empty (a pathological case for real hardware, whose read always blocks instead).
+- `Session::on_motion` still integrates *every* sample into the camera the instant it arrives
+  — `Examine::step` is cumulative, so nothing is ever lost — but only emits a `view.affine`
+  once per `--motion-hz` (default **125 Hz**, i.e. every ~8 ms), coalescing the rest. This is
+  comfortably above the 50 Hz users were feeling and far below the flood ceiling. A gesture
+  that goes idle with motion integrated but not yet emitted (the idle timeout in `tick`, and a
+  device disconnect) always flushes one final `view.affine` before `motion=false`, so the last
+  fraction of a gesture is never silently dropped.
+
+`--motion-hz <N>` tunes the emit cap without a rebuild. `0` is rejected outright — a
+`view.affine` that never goes out is worse than a slow one — while anything above 500 is
+clamped rather than rejected, since an overly enthusiastic value is still meaningful intent.
 
 ## The panel
 
@@ -90,17 +122,27 @@ mid-session is persisted *and* handed straight to the running panel's own `IconS
 **labels**, which the daemon keeps in an in-memory catalogue cache updated on every push, so
 `build_model` never reads through a stale on-disk snapshot either.
 
-**`bindings.toml`** maps a physical key to a command id, per ActionSet, at
-`$XDG_CONFIG_HOME/smnld/bindings.toml` (`~/.config/smnld/bindings.toml` if unset):
+**`bindings.toml`** maps a physical key to a value, per ActionSet, at
+`$XDG_CONFIG_HOME/smnld/bindings.toml` (`~/.config/smnld/bindings.toml` if unset). A value is
+one of two forms:
 
 ```toml
 [Assembly]
-V3DK_1 = "extrude"
+V3DK_1 = "extrude"     # an Onshape command id
 V3DK_2 = "revolve"
 
 [Default]
 V3DK_1 = "extrude"
+V3DK_FIT = "key:31"    # a raw navlib key code, sent as events.keyPress/keyRelease
+V3DK_MENU = "key:30"
 ```
+
+The plain form is an **Onshape command id** — the same string as in the pushed catalogue —
+dispatched as `commands.activeCommand`, exactly as before. The `key:<n>` form is a **raw
+navlib key code**: `smnld` sends it as `events.keyPress` on press and `events.keyRelease` on
+release, per `Onshape-3DxWare-Protocol.md` §3.4, instead of a command. A value that starts
+with `key:` but isn't followed by a plain integer (`"key:"`, `"key:abc"`) is treated as a
+literal command id rather than rejected — a command could legitimately be named that.
 
 `smnld serve` polls this file's mtime about once a second and reloads on change — no
 restart needed after editing it by hand or through `smconf`. A malformed file **never**
@@ -109,12 +151,54 @@ once, not on every poll. `Default` and `Assembly` use different id namespaces (p
 like `extrude` vs. prefixed ones like `Sketch-extrude`), so a binding is always looked up
 under the ActionSet Onshape most recently announced — never blind, never crossed.
 
-Pressing a bound key sends Onshape a tunnelled `commands.activeCommand` update carrying that
-command's id, the same way the panel highlights the pressed tile; pressing an unbound key
-does nothing, on purpose — guessing at an unassigned key would be worse than silence. Both
-only happen for whichever connection currently holds process focus (the same rule that
-already governs motion), since there is exactly one puck and it should drive exactly one
-tab at a time.
+Pressing a bound key dispatches a tunnelled update carrying that value — `commands.activeCommand`
+for a command binding, `events.keyPress` for a `key:<n>` binding — the same way the panel
+highlights the pressed tile; releasing it sends the matching `events.keyRelease` for a
+`key:<n>` binding (a command binding has no release counterpart and does nothing on
+release, same as before). Pressing an unbound key does nothing, on purpose —
+guessing at an unassigned key would be worse than silence. All of this only happens for
+whichever connection currently holds process focus (the same rule that already governs
+motion), since there is exactly one puck and it should drive exactly one tab at a time.
+
+## Every other button
+
+Beyond the twelve numbered function keys, the SpaceMouse Enterprise has MENU, FIT, six view
+keys (TOP/LEFT/RIGHT/FRONT/BOTTOM/BACK), ISO1/ISO2, ROLL_CW/ROLL_CCW, ESC/ALT/SHIFT/CTRL, and
+three mode toggles (ROTATE, PAN_ZOOM, DOM_AXIS) plus PLUS/MINUS — all delivered in the same
+button-map report (`0x03`) as the numbered keys, HID usage 1..=31
+(`SpaceMouse-Enterprise-Protocol.md` §2.5). Every one of them now resolves to a slot name —
+`V3DK_MENU`, `V3DK_FIT`, `V3DK_TOP`, ... `V3DK_MINUS` — and can be bound in `bindings.toml`
+exactly like the numbered keys, using either value form above. None of them appear on the
+LCD (only the twelve numbered keys have a tile), so a physical press is the only feedback.
+
+**MENU and FIT ship with defaults**, `key:30` and `key:31` — the two navlib key codes
+Onshape's own client (`harvest/3DconnexionJS-0.6.0.js` lines 29–30) defines by name, so they
+are the only two we know Onshape's application code special-cases at all. Every other key in
+this family is deliberately left **unbound** by default: its navlib code has never been
+observed on the wire, and shipping a guess would produce a silent no-op indistinguishable
+from a bug. `smnld`'s automatic defaults never overwrite an existing binding — clearing
+`V3DK_FIT`/`V3DK_MENU` by hand and leaving them empty is honoured on the next populate too.
+
+**The view keys (TOP/LEFT/RIGHT/FRONT/BOTTOM/BACK/ISO1/ISO2/ROLL_CW/ROLL_CCW) cannot be bound
+to a command at all** — Onshape's pushed command catalogue contains no view-navigation
+commands (the only near-miss is "3D fit spline", a sketch tool, not a camera view), so there
+is nothing for `commands.activeCommand` to point at. `events.keyPress`/`keyRelease` is their
+only possible path, but their navlib codes are unknown, so `smnld` cannot ship defaults for
+them — see the paragraph above and `SpaceMouse-Enterprise-Protocol.md` §2.5's note on why the
+`Buttons.strings` index (this repo's own `V3DK_TOP = 16`, etc.) is *not* what belongs after
+`key:`. If you determine one of these codes independently, `key:<n>` will dispatch it exactly
+like `V3DK_FIT` does; nothing about `Session::press`/`release` is specific to those two keys.
+
+**Whether any of this actually does anything in Onshape is not fully known, and this project
+does not claim otherwise.** The shipped `3DconnexionJS` library's `onKeyPress`/`onKeyRelease`
+handlers are no-ops that only log — Onshape's own application bundle must override them, and
+the fact that it hardcodes exactly `V3DK_FIT`/`V3DK_MENU` by name (not a general lookup table)
+suggests those two are the ones it actually special-cases, and that other codes may simply be
+ignored. `smnld` implements the mechanism correctly and sends the right frames; whether
+Onshape's client acts on a given code is between it and 3Dconnexion, and out of scope here.
+
+Run `smnld learn-keys` to find out which physical key produces which slot (see below) before
+binding anything — most of these keys have no LCD tile and no other way to identify.
 
 **Keys 11 and 12 (and beyond) don't live in the 31-bit button map at all.** Per
 `SpaceMouse-Enterprise-Protocol.md` §2.3/§2.5, everything past the ten numbered function
@@ -136,8 +220,10 @@ Override or extend them with a reserved `[extended-keys]` table in `bindings.tom
 This table is never treated as an ActionSet, however it's named — `smnld` strips it out
 before the rest of the file is parsed as bindings. Run `smnld learn-keys` to find your own
 unit's real codes: it reads the device directly, with no daemon required, and prints each
-scan code as you press it next to whatever it currently maps to (or "unmapped"), so you can
-settle the mapping in about ten seconds instead of guessing.
+scan code *and* every button-map press — including MENU, FIT, the view keys, and everything
+else from the section above — next to whatever slot it currently maps to (or "unmapped"), so
+you can settle a mapping, or just find out which physical key a given `V3DK_*` name is, in
+about ten seconds instead of guessing.
 
 One more thing worth knowing: report `0x1C` carries no press/release flag at all, and the
 decoder never sees a "key up" for it either — an emptied slot decodes to scan code `0`,
@@ -228,7 +314,7 @@ cargo test -p nlserver
 cargo clippy -p nlserver --all-targets -- -D warnings
 ```
 
-164 tests, none requiring the hardware or a browser (one `#[ignore]`d test drives a real
+218 tests, none requiring the hardware or a browser (one `#[ignore]`d test drives a real
 panel and is skipped by default). The trust-store tests run against a recording double and
 never touch real stores. One test shells out to `openssl verify -x509_strict` to check the
 certificate chain actually validates — the byte-inspecting tests around it cannot catch a
