@@ -6,6 +6,7 @@
 pub mod bindings;
 pub mod catalogue;
 pub mod cert;
+pub mod defaults;
 pub mod device;
 pub mod discovery;
 pub mod error;
