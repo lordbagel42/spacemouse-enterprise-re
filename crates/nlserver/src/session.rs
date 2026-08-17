@@ -523,12 +523,19 @@ impl Session {
         if !self.moving {
             self.moving = true;
             out.push(self.issue_update(inst, "motion", json!(true)));
-            out.push(self.issue_update(inst, "transaction", json!(1)));
         }
         self.last_motion = Some(now);
 
+        // `transaction` brackets a single frame's updates (here, just this one
+        // `view.affine`), not the whole gesture — see the module note on
+        // `end_burst`. Every sample that reaches this point gets its own
+        // open/property/close triplet, in that order, so Onshape's
+        // `setTransaction` buffers and applies exactly one frame at a time
+        // instead of the whole gesture snapping in at release.
         let rm = self.row_major(inst);
+        out.push(self.issue_update(inst, "transaction", json!(1)));
         out.push(self.issue_update(inst, "view.affine", matrix_to_value(&m, rm)));
+        out.push(self.issue_update(inst, "transaction", json!(0)));
 
         for msg in &out {
             self.log
@@ -566,10 +573,11 @@ impl Session {
         }
         self.moving = false;
         self.last_motion = None;
-        let out = vec![
-            self.issue_update(inst, "transaction", json!(0)),
-            self.issue_update(inst, "motion", json!(false)),
-        ];
+        // No closing `transaction` here: transaction now brackets one frame at
+        // a time (see `on_motion`) and every frame already closed its own
+        // before this ever runs, so emitting another would be an unmatched
+        // close. `motion` alone remains gesture-level.
+        let out = vec![self.issue_update(inst, "motion", json!(false))];
         for msg in &out {
             self.log
                 .record(crate::protolog::Direction::Tx, &self.conn_id, &msg.encode());
@@ -811,8 +819,29 @@ mod tests {
         assert!(checked > 0, "no tunnelled calls were produced");
     }
 
+    /// Extract the tunnelled property name (`payload[4]`) and, for a
+    /// `self:update`, its value (`payload[5]`) from every `Message::Event` in
+    /// `msgs`, in order. Used to assert exact frame sequences, not just set
+    /// membership — the whole point of the transaction fix is ordering.
+    fn props_and_values(msgs: &[Message]) -> Vec<(String, Value)> {
+        msgs.iter()
+            .filter_map(|m| match m {
+                Message::Event { payload, .. } => {
+                    Some((payload[4].as_str().unwrap().to_string(), payload[5].clone()))
+                }
+                _ => None,
+            })
+            .collect()
+    }
+
+    /// Regression for the "builds up motion and snaps on release" bug:
+    /// `transaction` must bracket each frame's own `view.affine`, not the
+    /// whole gesture. A single sample must yield exactly `motion`=true (first
+    /// sample only), `transaction`=1, `view.affine`, `transaction`=0 in that
+    /// order; a second sample mid-gesture must yield `transaction`=1,
+    /// `view.affine`, `transaction`=0 and must not re-announce `motion`.
     #[test]
-    fn motion_is_bracketed_by_start_and_a_transaction() {
+    fn transaction_brackets_each_frame_not_the_whole_gesture() {
         let mut s = sess();
         open_to_focus(&mut s);
         let t0 = Instant::now();
@@ -820,30 +849,62 @@ mod tests {
             DeviceEvent::Motion { x: 350, y: 0, z: 0, rx: 0, ry: 0, rz: 0 },
             t0,
         );
-        let props: Vec<String> = first
-            .iter()
-            .filter_map(|m| match m {
-                Message::Event { payload, .. } => Some(payload[4].as_str().unwrap().to_string()),
-                _ => None,
-            })
-            .collect();
-        assert_eq!(props.first().map(|s| s.as_str()), Some("motion"), "{props:?}");
-        assert!(props.contains(&"transaction".to_string()), "{props:?}");
-        assert!(props.contains(&"view.affine".to_string()), "{props:?}");
+        let seq = props_and_values(&first);
+        let names: Vec<&str> = seq.iter().map(|(n, _)| n.as_str()).collect();
+        assert_eq!(
+            names,
+            vec!["motion", "transaction", "view.affine", "transaction"],
+            "first sample must be motion=true then one open/property/close frame: {seq:?}"
+        );
+        assert_eq!(seq[0].1, json!(true), "motion must open true: {seq:?}");
+        assert_eq!(seq[1].1, json!(1), "transaction must open with 1: {seq:?}");
+        assert_eq!(seq[3].1, json!(0), "transaction must close with 0: {seq:?}");
 
-        // A second sample mid-burst must not re-announce motion.
+        // A second sample mid-burst must not re-announce motion, but must
+        // still get its own complete transaction.
         let second = s.on_motion(
             DeviceEvent::Motion { x: 350, y: 0, z: 0, rx: 0, ry: 0, rz: 0 },
             t0 + Duration::from_millis(16),
         );
-        let props2: Vec<String> = second
-            .iter()
-            .filter_map(|m| match m {
-                Message::Event { payload, .. } => Some(payload[4].as_str().unwrap().to_string()),
-                _ => None,
-            })
-            .collect();
-        assert!(!props2.contains(&"motion".to_string()), "re-announced: {props2:?}");
+        let seq2 = props_and_values(&second);
+        let names2: Vec<&str> = seq2.iter().map(|(n, _)| n.as_str()).collect();
+        assert_eq!(
+            names2,
+            vec!["transaction", "view.affine", "transaction"],
+            "mid-gesture sample must not re-send motion: {seq2:?}"
+        );
+        assert_eq!(seq2[0].1, json!(1));
+        assert_eq!(seq2[2].1, json!(0));
+    }
+
+    /// Every frame that produces a camera update must open and close its own
+    /// transaction: across a burst of N samples there must be exactly N opens
+    /// and N closes, never a gesture-spanning single pair.
+    #[test]
+    fn a_burst_of_n_samples_has_exactly_n_transaction_opens_and_closes() {
+        let mut s = sess();
+        open_to_focus(&mut s);
+        let t0 = Instant::now();
+        let n = 10u64;
+        let mut opens = 0;
+        let mut closes = 0;
+        for i in 0..n {
+            let out = s.on_motion(
+                DeviceEvent::Motion { x: 350, y: 0, z: 0, rx: 0, ry: 0, rz: 0 },
+                t0 + Duration::from_millis(i * 16),
+            );
+            for (name, value) in props_and_values(&out) {
+                if name == "transaction" {
+                    if value == json!(1) {
+                        opens += 1;
+                    } else if value == json!(0) {
+                        closes += 1;
+                    }
+                }
+            }
+        }
+        assert_eq!(opens, n, "expected one transaction open per sample");
+        assert_eq!(closes, n, "expected one transaction close per sample");
     }
 
     #[test]
@@ -855,16 +916,17 @@ mod tests {
 
         assert!(s.tick(t0 + Duration::from_millis(50)).is_empty(), "closed too early");
 
+        // The idle close is motion-only now: transaction already closed with
+        // every sample (see `transaction_brackets_each_frame_not_the_whole_gesture`),
+        // so an unmatched transaction=0 here would be a regression to the old
+        // gesture-spanning bracket.
         let closing = s.tick(t0 + IDLE_TIMEOUT + Duration::from_millis(1));
-        let props: Vec<String> = closing
-            .iter()
-            .filter_map(|m| match m {
-                Message::Event { payload, .. } => Some(payload[4].as_str().unwrap().to_string()),
-                _ => None,
-            })
-            .collect();
-        assert!(props.contains(&"motion".to_string()), "{props:?}");
-        assert!(props.contains(&"transaction".to_string()), "{props:?}");
+        let seq = props_and_values(&closing);
+        assert_eq!(
+            seq,
+            vec![("motion".to_string(), json!(false))],
+            "idle close must be exactly motion=false, no transaction: {seq:?}"
+        );
 
         assert!(
             s.tick(t0 + IDLE_TIMEOUT + Duration::from_secs(5)).is_empty(),
@@ -973,14 +1035,15 @@ mod tests {
             Instant::now(),
         );
         let out = s.on_motion(DeviceEvent::Disconnected, Instant::now());
-        let props: Vec<String> = out
-            .iter()
-            .filter_map(|m| match m {
-                Message::Event { payload, .. } => Some(payload[4].as_str().unwrap().to_string()),
-                _ => None,
-            })
-            .collect();
-        assert!(props.contains(&"motion".to_string()), "motion left running: {props:?}");
+        let seq = props_and_values(&out);
+        // A mid-gesture disconnect must close with exactly motion=false and
+        // must not leave (or emit) an unmatched transaction — each sample
+        // already closed its own before the disconnect ever arrives.
+        assert_eq!(
+            seq,
+            vec![("motion".to_string(), json!(false))],
+            "disconnect close must be exactly motion=false, no dangling transaction: {seq:?}"
+        );
     }
 
     /// A client that never answers a single tunnelled call must not let `reads`
