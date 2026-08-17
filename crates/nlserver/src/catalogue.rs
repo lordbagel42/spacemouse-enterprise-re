@@ -220,7 +220,13 @@ impl CatalogueStore {
         self.catalogues_dir().join(format!("{name}.json"))
     }
 
-    fn icon_path(&self, id: &str) -> PathBuf {
+    /// Where an icon for `id` lives (or would live) on disk, sanitised exactly the way
+    /// [`Self::save_icon`] sanitises it — the two routes must never be allowed to disagree
+    /// about what a given id maps to. Public so a caller that only needs to test for the
+    /// file's existence (e.g. `smnld`'s automatic-default-bindings wiring, deciding whether
+    /// a command already has artwork before preferring it) can do so without duplicating
+    /// the sanitiser itself.
+    pub fn icon_path(&self, id: &str) -> PathBuf {
         let name = sanitize_filename(id);
         self.icons_dir().join(format!("{name}.svg"))
     }

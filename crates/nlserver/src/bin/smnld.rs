@@ -3,6 +3,7 @@ use futures_util::{SinkExt, StreamExt};
 use nlserver::bindings::{Bindings, BindingsFile};
 use nlserver::catalogue::{Catalogue, CatalogueStore};
 use nlserver::cert::{self, stores, CaBundle, Store};
+use nlserver::defaults;
 use nlserver::device::{self, DeviceEvent};
 use nlserver::listen::{self, WsStream};
 use nlserver::panel::{build_model, PanelDriver};
@@ -10,7 +11,7 @@ use nlserver::protolog::{Direction, ProtoLog};
 use nlserver::session::{Session, IDLE_TIMEOUT};
 use nlserver::wamp::Message;
 use nlserver::{Error, Result, DEFAULT_WS_PORT, DISCOVERY_PORT, NL_ADDR_STR};
-use std::collections::{BTreeMap, HashMap};
+use std::collections::{BTreeMap, HashMap, HashSet};
 use std::net::SocketAddr;
 use std::path::PathBuf;
 use std::sync::{mpsc, Arc};
@@ -82,6 +83,28 @@ enum Cmd {
     /// pressed, next to the slot name it currently maps to — for settling this unit's
     /// real codes and writing `[extended-keys]` overrides into bindings.toml.
     LearnKeys,
+    /// Manage `bindings.toml` without needing a browser session.
+    ///
+    /// `smnld serve` already fills in automatic defaults on its own — see
+    /// `populate_and_persist_defaults` — whenever a fresh catalogue push leaves an ActionSet
+    /// with zero bindings. This is the same machinery, runnable any time there is at least
+    /// one persisted catalogue on disk, with no daemon and no browser required.
+    Bindings {
+        /// Populate default key bindings for every ActionSet with a persisted catalogue and
+        /// no bindings yet (or exactly `--action-set NAME`, if given). The only mode this
+        /// subcommand supports today.
+        #[arg(long)]
+        defaults: bool,
+        /// Only touch this ActionSet — it must have a catalogue already persisted by a
+        /// previous `smnld serve` session. Defaults to every persisted ActionSet.
+        #[arg(long, value_name = "NAME")]
+        action_set: Option<String>,
+        /// Overwrite an ActionSet that already has bindings. This is the ONLY way an
+        /// existing binding is ever replaced, and only when asked for explicitly —
+        /// `populate_missing` on its own refuses to touch any ActionSet with even one.
+        #[arg(long)]
+        force: bool,
+    },
 }
 
 fn main() {
@@ -109,6 +132,9 @@ fn run() -> Result<()> {
         Cmd::LearnKeys => {
             let rt = tokio::runtime::Runtime::new()?;
             rt.block_on(cmd_learn_keys())
+        }
+        Cmd::Bindings { defaults: use_defaults, action_set, force } => {
+            cmd_bindings(use_defaults, action_set, force)
         }
     }
 }
@@ -331,6 +357,130 @@ async fn cmd_learn_keys() -> Result<()> {
     Ok(())
 }
 
+/// `smnld bindings`'s dispatcher. `--defaults` is the only mode implemented so far; anything
+/// else is a clear refusal rather than a silent no-op, leaving room for future subcommands
+/// under the same `bindings` umbrella without this one guessing what an absent flag meant.
+fn cmd_bindings(use_defaults: bool, action_set: Option<String>, force: bool) -> Result<()> {
+    if !use_defaults {
+        return Err(Error::Protocol(
+            "smnld bindings: pass --defaults (the only mode this subcommand supports so far)".into(),
+        ));
+    }
+    cmd_bindings_defaults(action_set, force)
+}
+
+/// The CLI escape hatch for automatic default bindings: populates and writes
+/// `bindings.toml` from whatever catalogues are already persisted on disk, with no daemon,
+/// no browser session, and no USB device required.
+///
+/// Mirrors `populate_and_persist_defaults` (the same populate-then-save-only-if-something-
+/// changed shape, via the shared, pure [`compute_populated_bindings`]), except here `--force`
+/// gives a human an explicit way to overwrite an ActionSet's existing bindings — the only
+/// place in the whole system that is ever allowed to happen, and only because it was asked
+/// for by name on the command line, never automatically.
+fn cmd_bindings_defaults(action_set: Option<String>, force: bool) -> Result<()> {
+    let store = CatalogueStore::new(CatalogueStore::default_root());
+    let icons_available = icons_available_for(&store);
+
+    let action_sets = match &action_set {
+        Some(name) => vec![name.clone()],
+        None => store.list_action_sets(),
+    };
+    if action_sets.is_empty() {
+        println!("smnld: no persisted catalogues found; nothing to do");
+        return Ok(());
+    }
+
+    let mut catalogues = Vec::new();
+    for set in &action_sets {
+        match store.load_catalogue(set) {
+            Ok(cat) => catalogues.push(cat),
+            Err(e) => eprintln!("smnld: loading catalogue for {set:?}: {e}"),
+        }
+    }
+    if catalogues.is_empty() {
+        println!("smnld: no loadable catalogue for the requested ActionSet(s); nothing to do");
+        return Ok(());
+    }
+    let cats: Vec<&Catalogue> = catalogues.iter().collect();
+
+    let mut bindings_file = BindingsFile::new(BindingsFile::default_path());
+    let (_changed, err) = bindings_file.poll();
+    if let Some(e) = err {
+        eprintln!("smnld: bindings.toml: {e}");
+    }
+    let mut current = bindings_file.current().clone();
+
+    // `--force` is the only way any of this ever overwrites an existing binding: clear
+    // exactly the requested ActionSet(s) first, so `populate_missing` — which refuses to
+    // touch anything with even one existing binding — sees a clean slate for only those,
+    // not every empty-looking ActionSet on the system.
+    let mut overwritten = HashSet::new();
+    if force {
+        for cat in &cats {
+            let had_any = lcd::SLOTS_KEYS12
+                .iter()
+                .any(|slot| current.get(&cat.action_set, slot).is_some());
+            if had_any {
+                overwritten.insert(cat.action_set.clone());
+                for slot in lcd::SLOTS_KEYS12 {
+                    current.clear(&cat.action_set, slot);
+                }
+            }
+        }
+    }
+
+    let Some((bindings, touched)) = compute_populated_bindings(&current, &cats, &icons_available) else {
+        println!(
+            "smnld: nothing to populate (every requested ActionSet already has bindings; \
+             pass --force to overwrite)"
+        );
+        return Ok(());
+    };
+
+    bindings_file.save(&bindings)?;
+    for set in &touched {
+        let count = lcd::SLOTS_KEYS12.iter().filter(|slot| bindings.get(set, slot).is_some()).count();
+        if overwritten.contains(set) {
+            println!("smnld: overwrote {count} default binding(s) for ActionSet {set:?} (--force)");
+        } else {
+            println!("smnld: populated {count} default binding(s) for ActionSet {set:?}");
+        }
+    }
+    Ok(())
+}
+
+/// A closure testing whether `id` already has icon artwork on disk under `store`'s icon
+/// directory — the signal `defaults::default_bindings_for` uses to prefer commands with real
+/// artwork over icon-less ones. Delegates to [`CatalogueStore::icon_path`], the exact same
+/// sanitiser `save_icon` writes through, so the two routes can never disagree about what a
+/// given id maps to on disk.
+fn icons_available_for(store: &CatalogueStore) -> impl Fn(&str) -> bool + '_ {
+    move |id: &str| store.icon_path(id).exists()
+}
+
+/// The pure decision behind both `populate_and_persist_defaults` (the automatic path, run
+/// from `serve`) and `cmd_bindings_defaults` (the manual CLI path): try to fill in defaults
+/// for every ActionSet in `catalogues` that has no bindings at all in `current`, starting
+/// from `current` itself so anything already bound survives untouched.
+///
+/// Returns `None` when nothing was populated — meaning the caller must not write anything at
+/// all, since a pointless write would just churn `bindings.toml`'s mtime and trigger a
+/// spurious reload — or `Some((new_bindings, action_sets_populated))` when it was.
+fn compute_populated_bindings(
+    current: &Bindings,
+    catalogues: &[&Catalogue],
+    icons_available: &dyn Fn(&str) -> bool,
+) -> Option<(Bindings, Vec<String>)> {
+    let mut bindings = current.clone();
+    let populated = defaults::populate_missing(&mut bindings, catalogues, icons_available);
+    if populated.is_empty() {
+        None
+    } else {
+        Some((bindings, populated))
+    }
+}
+
 fn parse_panel_theme(s: &str) -> Result<lcd::Theme> {
     match s {
         "dark" => Ok(lcd::Theme::dark()),
@@ -455,6 +605,13 @@ async fn cmd_serve(dir: Option<PathBuf>, log: Option<PathBuf>, port: u16) -> Res
         extended_keys: Mutex::new(extended_keys),
         last_action_set: Mutex::new("Default".to_string()),
     });
+    // A daemon started against catalogues persisted by a previous run but no bindings yet
+    // should come up useful, not blank — the same rule `persist_pushed_catalogue_and_icons`
+    // applies moments after a fresh catalogue push, run once more here for whatever already
+    // made it to disk before this process even started. Deliberately before the "show
+    // something correct immediately" render just below, so that very first frame already
+    // reflects any defaults this call just wrote.
+    populate_and_persist_defaults(&panel).await;
     // Show something correct immediately, before any browser has connected, rather than
     // whatever the screen happened to be showing before this process started. Reading
     // `catalogues`/`bindings` and dropping them before ever touching the panel handle also
@@ -702,14 +859,67 @@ fn spawn_bindings_ticker(panel: Arc<PanelState>) {
             let (overrides, _clean) = extract_extended_keys(&bindings_snapshot.to_toml());
             *panel.extended_keys.lock().await = overrides;
 
-            let action_set = panel.last_action_set.lock().await.clone();
-            let cat = panel.catalogues.lock().await.get(&action_set).cloned();
-            let model = build_model(cat.as_ref(), &bindings_snapshot, &action_set, None);
-            if let Some(handle) = &panel.handle {
-                handle.render(model);
-            }
+            render_current_panel(&panel, &bindings_snapshot).await;
         }
     });
+}
+
+/// Rebuilds the panel model for whichever ActionSet was last known-good —
+/// `panel.last_action_set`, the same value used when nothing currently holds process focus —
+/// and hands it to the panel-owner thread via [`PanelHandle::render`]. Never touches USB
+/// itself, never blocks: safe to call from anywhere, including `drive`'s `select!`.
+async fn render_current_panel(panel: &PanelState, bindings: &Bindings) {
+    let action_set = panel.last_action_set.lock().await.clone();
+    let cat = panel.catalogues.lock().await.get(&action_set).cloned();
+    let model = build_model(cat.as_ref(), bindings, &action_set, None);
+    if let Some(handle) = &panel.handle {
+        handle.render(model);
+    }
+}
+
+/// Runs `defaults::populate_missing` (via the shared, pure [`compute_populated_bindings`])
+/// against every catalogue currently known to `panel` and, only if it filled anything in,
+/// writes the result back to `bindings.toml` and repaints the panel so the new choices are
+/// visible immediately. Called both after a fresh catalogue push
+/// ([`persist_pushed_catalogue_and_icons`]) and once at daemon startup ([`cmd_serve`]), so a
+/// mode Onshape has already told us about — whether just now or on a previous run — never
+/// sits on screen with empty tiles.
+///
+/// CRITICAL SAFETY: this reads `panel.bindings`'s current in-memory state, populates, and
+/// only then saves back through that very same `BindingsFile` — never a fresh read of the
+/// file — so a binding the user already made can never be raced or clobbered. Skipping the
+/// save entirely when nothing was populated (see `compute_populated_bindings`) is what keeps
+/// a no-op run from churning the file's mtime and triggering a spurious reload of
+/// `spawn_bindings_ticker`.
+async fn populate_and_persist_defaults(panel: &PanelState) {
+    let catalogues = panel.catalogues.lock().await.clone();
+    if catalogues.is_empty() {
+        return;
+    }
+    let cats: Vec<&Catalogue> = catalogues.values().collect();
+    let icons_available = icons_available_for(&panel.store);
+
+    let (bindings_snapshot, populated) = {
+        let mut bindings_file = panel.bindings.lock().await;
+        let current = bindings_file.current().clone();
+        let Some((bindings, populated)) = compute_populated_bindings(&current, &cats, &icons_available) else {
+            return;
+        };
+        if let Err(e) = bindings_file.save(&bindings) {
+            eprintln!("smnld: writing default bindings to bindings.toml: {e}");
+            return;
+        }
+        (bindings_file.current().clone(), populated)
+    };
+
+    for set in &populated {
+        let count = lcd::SLOTS_KEYS12
+            .iter()
+            .filter(|slot| bindings_snapshot.get(set, slot).is_some())
+            .count();
+        println!("smnld: populated {count} default binding(s) for ActionSet {set:?}");
+    }
+    render_current_panel(panel, &bindings_snapshot).await;
 }
 
 /// Turns a `DeviceEvent::Button`'s raw HID-derived `v3dk` number into the
@@ -825,6 +1035,7 @@ async fn persist_pushed_catalogue_and_icons(session: &Arc<Mutex<Session>>, panel
         (guard.take_pushed_catalogue(), guard.take_pushed_icons())
     };
 
+    let catalogue_pushed = pushed_catalogue.is_some();
     if let Some((action_set, tree)) = pushed_catalogue {
         let cat = Catalogue::from_tree(&action_set, &tree);
         if let Err(e) = panel.store.save_catalogue(&cat) {
@@ -847,6 +1058,15 @@ async fn persist_pushed_catalogue_and_icons(session: &Arc<Mutex<Session>>, panel
     }
     if let Some(handle) = &panel.handle {
         handle.add_icons(batch);
+    }
+
+    // Only worth trying when a catalogue actually landed just now — the icons-saved-to-disk
+    // loop above runs first, so by the time this fires, `icons_available_for` can already
+    // see whatever artwork this very push carried alongside the catalogue. See
+    // `populate_and_persist_defaults` for why this is safe to call unconditionally: it is a
+    // no-op (no save, no panel repaint) whenever every known ActionSet already has bindings.
+    if catalogue_pushed {
+        populate_and_persist_defaults(panel).await;
     }
 }
 
@@ -1086,6 +1306,72 @@ fn call_error_for_undecodable(v: &serde_json::Value) -> Option<Message> {
         error_uri: "3dx_rpc:call#undecodable".into(),
         desc: "malformed call frame".into(),
     })
+}
+
+/// `compute_populated_bindings` is the pure core behind both `populate_and_persist_defaults`
+/// (the automatic path `serve` runs) and `cmd_bindings_defaults` (the manual CLI escape
+/// hatch): everything worth testing about "never overwrite a user's bindings, and never
+/// bother saving when nothing changed" lives here, with no `BindingsFile`, no disk, and no
+/// panel at all.
+#[cfg(test)]
+mod defaults_wiring_tests {
+    use super::*;
+    use nlserver::catalogue::Command;
+
+    /// A catalogue whose commands sit in a group matching its own `action_set` name, so
+    /// `defaults::default_bindings_for`'s `source_commands` picks them directly (see that
+    /// module's docs) rather than needing the real, larger committed capture.
+    fn tiny_catalogue(action_set: &str) -> Catalogue {
+        Catalogue {
+            action_set: action_set.to_string(),
+            commands: vec![
+                Command { id: "a".to_string(), label: "A".to_string(), group: action_set.to_string() },
+                Command { id: "b".to_string(), label: "B".to_string(), group: action_set.to_string() },
+            ],
+        }
+    }
+
+    fn no_icons(_id: &str) -> bool {
+        false
+    }
+
+    #[test]
+    fn nothing_populated_yields_none_so_the_caller_must_skip_the_save() {
+        let empty_cat = Catalogue { action_set: "Empty".to_string(), commands: vec![] };
+        let current = Bindings::empty();
+
+        let result = compute_populated_bindings(&current, &[&empty_cat], &no_icons);
+
+        assert!(
+            result.is_none(),
+            "a catalogue with no usable commands must never trigger a save of bindings.toml"
+        );
+    }
+
+    #[test]
+    fn an_action_sets_existing_bindings_survive_a_populate_and_save_round_trip() {
+        let bound_cat = tiny_catalogue("Bound");
+        let fresh_cat = tiny_catalogue("Fresh");
+
+        let mut current = Bindings::empty();
+        current.set("Bound", "V3DK_1", "hand-picked");
+
+        let (bindings, touched) = compute_populated_bindings(&current, &[&bound_cat, &fresh_cat], &no_icons)
+            .expect("Fresh has bindable commands and no bindings yet; something must be populated");
+
+        assert_eq!(touched, vec!["Fresh".to_string()], "only the untouched ActionSet may be reported");
+        assert_eq!(
+            bindings.get("Bound", "V3DK_1"),
+            Some("hand-picked"),
+            "an ActionSet with any existing binding must survive completely untouched"
+        );
+        assert_eq!(
+            bindings.get("Bound", "V3DK_2"),
+            None,
+            "no other slot in the already-bound set may have been filled in either"
+        );
+        assert!(bindings.get("Fresh", "V3DK_1").is_some(), "the empty ActionSet must have been filled");
+    }
 }
 
 #[cfg(test)]
