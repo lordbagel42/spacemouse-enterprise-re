@@ -46,6 +46,13 @@ pub const DEFAULT_MIN_EMIT_INTERVAL: Duration = Duration::from_millis(8);
 /// only ever be too small, never too large — can never itself become a visible jump.
 const MAX_INTEGRATION_DT: f64 = 0.05;
 
+/// Ray thickness for the auto-pivot hit test (`hit.aperture`), as a fraction of the
+/// scene's diagonal (`Scene::diagonal`) — "a small value, a few percent of view
+/// extent" per `Onshape-3DxWare-Protocol.md` §3.4. Scaling off the diagonal keeps the
+/// ray sensible whether the model is a bracket or a full assembly, the same reasoning
+/// `Examine::K_T` uses for translation speed.
+const HIT_APERTURE_FRACTION: f64 = 0.02;
+
 /// How many tunnelled `self:read` calls may sit unanswered at once. A client
 /// that goes quiet mid-session must not grow `Session::reads` or `Correlator`
 /// without bound; past this many, the oldest is evicted.
@@ -138,6 +145,41 @@ struct PendingRead {
     instance: InstanceId,
 }
 
+/// Where a motion gesture sits in the camera-then-pivot handshake done once at its
+/// start (`on_motion`, `on_read_reply`; hit-test vocabulary from
+/// `Onshape-3DxWare-Protocol.md` §3.4).
+///
+/// The camera `Session` caches (`Examine::camera`) is only ever refreshed by a
+/// `view.affine` reply. Between gestures the user keeps panning, zooming and orbiting
+/// with the mouse, so that cache goes stale the instant focus is taken and stays stale
+/// until something re-reads it. Integrating a fresh gesture's first sample onto a
+/// stale cache is the teleport bug: the camera snaps to wherever it was when focus was
+/// taken, plus a small delta. The fix is to re-read `view.affine` at the START of
+/// every gesture — not just at focus — and hold off putting anything derived from the
+/// old matrix on the wire until the fresh one lands.
+///
+/// The pivot handshake rides the same machine: once the camera is fresh, a hit test
+/// (`hit.lookfrom`/`hit.direction`/`hit.aperture`/`hit.selectionOnly`, then a
+/// `hit.lookat` read) picks what the user is actually looking at as the orbit centre
+/// for the whole gesture, instead of a session-wide fixed pivot.
+///
+/// Invariant: this is `Idle` exactly when `Session::moving` is `false` —
+/// `Session::end_burst` resets it to `Idle` regardless of how far the handshake got.
+#[derive(Debug, Clone, PartialEq)]
+enum GestureState {
+    /// No gesture in progress.
+    Idle,
+    /// `motion=true` has gone out and a fresh `view.affine` read is pending. Motion
+    /// samples are discarded — not integrated, not emitted — until it resolves (reply
+    /// or timeout); see `on_motion`.
+    AwaitingCamera { affine_call: String },
+    /// The camera is fresh and integration/emission has resumed; a `hit.lookat` read
+    /// is pending to choose this gesture's pivot.
+    AwaitingHit { lookat_call: String },
+    /// Camera fresh, pivot chosen: normal per-sample integration and emission.
+    Active,
+}
+
 /// One WebSocket connection's whole protocol state.
 ///
 /// Synchronous by design: `handle` maps a message to the messages to send, with no
@@ -191,6 +233,9 @@ pub struct Session {
     /// bytes and waiting for `take_pushed_icons` to hand them to the caller
     /// for persistence, for the same reason `pushed_catalogue` exists.
     pushed_icons: Vec<(String, Vec<u8>)>,
+    /// The current gesture's progress through the camera-then-pivot handshake — see
+    /// `GestureState`.
+    gesture: GestureState,
 }
 
 impl Session {
@@ -220,6 +265,7 @@ impl Session {
             active_set: "Default".to_string(),
             pushed_catalogue: None,
             pushed_icons: Vec::new(),
+            gesture: GestureState::Idle,
         }
     }
 
@@ -291,29 +337,76 @@ impl Session {
     /// `pending_order`, since `issue_read` only ever pushes to the back and
     /// `Instant::now()` never runs backwards, so age-based eviction can stop at
     /// the first entry still within the timeout.
-    fn prune_reads(&mut self, now: Instant) {
+    /// Returns any frames the gesture state machine produces as a side effect of a
+    /// read expiring — see `on_gesture_read_failed`.
+    fn prune_reads(&mut self, now: Instant) -> Vec<Message> {
+        let mut out = Vec::new();
         while let Some((_, issued)) = self.pending_order.front() {
             if now.saturating_duration_since(*issued) < READ_TIMEOUT {
                 break;
             }
-            self.evict_oldest_read();
+            out.extend(self.evict_oldest_read());
         }
         while self.pending_order.len() > MAX_PENDING_CALLS {
-            self.evict_oldest_read();
+            out.extend(self.evict_oldest_read());
+        }
+        out
+    }
+
+    fn evict_oldest_read(&mut self) -> Vec<Message> {
+        let Some((oldest, _)) = self.pending_order.pop_front() else {
+            return Vec::new();
+        };
+        let inst = self.reads.remove(&oldest).map(|p| p.instance);
+        self.correlator.fail(&oldest);
+        match inst {
+            Some(inst) => self.on_gesture_read_failed(&oldest, inst),
+            None => Vec::new(),
         }
     }
 
-    fn evict_oldest_read(&mut self) {
-        if let Some((oldest, _)) = self.pending_order.pop_front() {
-            self.reads.remove(&oldest);
-            self.correlator.fail(&oldest);
+    /// A read the gesture state machine was waiting on (`GestureState::AwaitingCamera`
+    /// / `AwaitingHit`) will never resolve — either it was evicted unanswered
+    /// (`READ_TIMEOUT`, or `MAX_PENDING_CALLS` pressure) or the client answered it with
+    /// a `CallError` instead of a value. Either way, fall forward rather than stall
+    /// navigation forever: a camera read that will never come back means resuming from
+    /// the cached (last-known) camera; a hit-test read that will never come back means
+    /// falling back to whatever pivot is already known (see `finalize_pivot`). Logged
+    /// once per occurrence rather than silently, since a persistently silent or
+    /// erroring client is otherwise invisible. A `call_id` that is not what the
+    /// gesture is currently waiting on (an unrelated read, or a stray reply after the
+    /// gesture already moved on) is a no-op.
+    fn on_gesture_read_failed(&mut self, call_id: &str, inst: InstanceId) -> Vec<Message> {
+        match &self.gesture {
+            GestureState::AwaitingCamera { affine_call } if affine_call == call_id => {
+                self.log.note(
+                    &self.conn_id,
+                    "view.affine read for gesture start never resolved; resuming from the cached camera",
+                );
+                self.gesture = GestureState::Active;
+                Vec::new()
+            }
+            GestureState::AwaitingHit { lookat_call } if lookat_call == call_id => {
+                self.log.note(
+                    &self.conn_id,
+                    "hit.lookat read never resolved; falling back to the last known pivot",
+                );
+                self.finalize_pivot(inst, None)
+            }
+            _ => Vec::new(),
         }
     }
 
     /// Issue a tunnelled `self:read` and remember what it was for.
     fn issue_read(&mut self, inst: InstanceId, prop: &str) -> Message {
         let now = Instant::now();
-        self.prune_reads(now);
+        // Pruning here can, in principle, evict the gesture's own still-pending read
+        // under `MAX_PENDING_CALLS` pressure. This method returns a single `Message`
+        // (it is called one read at a time from `opening_burst`/`begin_hit_test`), so
+        // any fallback frames that eviction produces are swallowed rather than
+        // threaded through here — a bound this rarely hit costs at most one gesture's
+        // pivot indicator, never camera correctness.
+        let _ = self.prune_reads(now);
         let (id, _rx) = self.correlator.issue();
         // The receiver is dropped: replies are routed through `handle` by call id,
         // not awaited, because the driver must never block on the browser.
@@ -372,14 +465,14 @@ impl Session {
                 let _ = self.objects.subscribe(&topic);
                 Vec::new()
             }
-            Message::CallResult { call_id, result } => {
-                self.on_read_reply(&call_id, result);
-                Vec::new()
-            }
+            Message::CallResult { call_id, result } => self.on_read_reply(&call_id, result),
             Message::CallError { call_id, .. } => {
                 self.correlator.fail(&call_id);
-                self.reads.remove(&call_id);
-                Vec::new()
+                let inst = self.reads.remove(&call_id).map(|p| p.instance);
+                match inst {
+                    Some(inst) => self.on_gesture_read_failed(&call_id, inst),
+                    None => Vec::new(),
+                }
             }
             Message::Call {
                 call_id,
@@ -485,14 +578,15 @@ impl Session {
         out
     }
 
-    fn on_read_reply(&mut self, call_id: &str, value: Value) {
+    fn on_read_reply(&mut self, call_id: &str, value: Value) -> Vec<Message> {
         self.correlator.resolve(call_id, value.clone());
         let Some(pending) = self.reads.remove(call_id) else {
-            return;
+            return Vec::new();
         };
+        let inst = pending.instance;
         match pending.prop.as_str() {
             "view.affine" => {
-                let rm = self.row_major(pending.instance);
+                let rm = self.row_major(inst);
                 match matrix_from_value(&value, rm) {
                     Some(m) => self.examine.set_camera(m),
                     // Reject the update, keep the last good matrix, log once —
@@ -502,6 +596,17 @@ impl Session {
                         "rejected non-finite view.affine matrix; keeping last camera",
                     ),
                 }
+                // If this is the fresh camera a gesture's start is waiting on (see
+                // `GestureState`), the camera is now current: kick off the auto-pivot
+                // hit test. A `view.affine` reply that is not this — the opening
+                // burst's, or a stray after the gesture already moved on — is handled
+                // above but otherwise produces nothing here.
+                if let GestureState::AwaitingCamera { affine_call } = &self.gesture {
+                    if affine_call == call_id {
+                        return self.begin_hit_test(inst);
+                    }
+                }
+                Vec::new()
             }
             "model.extents" | "view.extents" => {
                 if let Some(d) = extents_diagonal(&value) {
@@ -512,6 +617,7 @@ impl Session {
                     }
                     self.examine.set_scene(scene);
                 }
+                Vec::new()
             }
             "view.target" => {
                 if let Some(p) = point_from_value(&value) {
@@ -519,9 +625,70 @@ impl Session {
                     scene.pivot = p;
                     self.examine.set_scene(scene);
                 }
+                Vec::new()
             }
-            _ => {}
+            "hit.lookat" => {
+                // A miss answers `null` (`point_from_value` returns `None` for it),
+                // which `finalize_pivot` falls back on — see its doc comment.
+                if let GestureState::AwaitingHit { lookat_call } = &self.gesture {
+                    if lookat_call == call_id {
+                        return self.finalize_pivot(inst, point_from_value(&value));
+                    }
+                }
+                Vec::new()
+            }
+            _ => Vec::new(),
         }
+    }
+
+    /// Cast the auto-pivot hit test ray from the gesture's just-refreshed camera,
+    /// through screen centre — "the middle of my screen" is exactly what the ray
+    /// direction encodes — per `Onshape-3DxWare-Protocol.md` §3.4, and move the
+    /// gesture into `AwaitingHit`.
+    fn begin_hit_test(&mut self, inst: InstanceId) -> Vec<Message> {
+        let cam = self.examine.camera();
+        let lookfrom = cam.position();
+        // Column 2 of the camera-to-world matrix is the camera's "back" axis (see the
+        // doc comment on `Mat4`); the view direction is the opposite of it.
+        let direction = cam.rot_mul(Vec3::new(0.0, 0.0, -1.0)).normalised();
+        let aperture = self.examine.scene().diagonal * HIT_APERTURE_FRACTION;
+
+        let mut out = vec![
+            self.issue_update(inst, "hit.lookfrom", vec3_to_value(lookfrom)),
+            self.issue_update(inst, "hit.direction", vec3_to_value(direction)),
+            self.issue_update(inst, "hit.aperture", json!(aperture)),
+            self.issue_update(inst, "hit.selectionOnly", json!(false)),
+        ];
+        out.push(self.issue_read(inst, "hit.lookat"));
+        let lookat_call = self
+            .last_read_by_prop
+            .get("hit.lookat")
+            .cloned()
+            .unwrap_or_default();
+        self.gesture = GestureState::AwaitingHit { lookat_call };
+        out
+    }
+
+    /// Choose the gesture's pivot exactly once and tell Onshape about it. `hit` is the
+    /// hit test's result: `Some` is used directly; `None` (a miss, a timed-out read,
+    /// or a `CallError`) falls back to whatever `Examine::scene`'s pivot already
+    /// holds — which, by construction of the existing `model.extents`/`view.target`
+    /// reply handlers above, is already the freshest of this gesture's own
+    /// `view.target` re-read or `model.extents`'s centre, in that priority (whichever
+    /// replied later wins, and `view.target` is read after `model.extents` in both the
+    /// opening burst and here), or the origin if neither has ever landed
+    /// (`Scene::default`). Always emits the pivot indicator, per
+    /// `Onshape-3DxWare-Protocol.md` §3.4, so Onshape can draw it.
+    fn finalize_pivot(&mut self, inst: InstanceId, hit: Option<Vec3>) -> Vec<Message> {
+        let pivot = hit.unwrap_or_else(|| self.examine.scene().pivot);
+        let mut scene = self.examine.scene();
+        scene.pivot = pivot;
+        self.examine.set_scene(scene);
+        self.gesture = GestureState::Active;
+        vec![
+            self.issue_update(inst, "pivot.position", vec3_to_value(pivot)),
+            self.issue_update(inst, "pivot.visible", json!(true)),
+        ]
     }
 
     /// A function key was pressed. If `v3dk` is bound under the current `active_set`,
@@ -624,6 +791,47 @@ impl Session {
             return Vec::new();
         }
 
+        if !self.moving {
+            // Gesture start. `motion=true` goes out immediately, but the camera we
+            // would otherwise integrate onto is whatever `view.affine` last told us —
+            // possibly the one cached at focus, long since made stale by the user
+            // panning/zooming/orbiting with the mouse in between (see
+            // `GestureState`). Re-read it now, and discard this sample rather than
+            // integrate it onto the stale matrix: folding this sliver of motion into
+            // it and emitting would be the visible teleport back to wherever focus
+            // was taken. The reply typically lands within a frame or two, so losing
+            // one sample's motion while it is in flight is imperceptible by
+            // comparison. `view.target` is read too, purely as the pivot fallback
+            // `finalize_pivot` uses if the hit test that follows the camera reply
+            // misses — see `begin_hit_test`.
+            self.moving = true;
+            self.last_motion = Some(now);
+            let mut out = vec![self.issue_update(inst, "motion", json!(true))];
+            out.push(self.issue_read(inst, "view.affine"));
+            let affine_call = self
+                .last_read_by_prop
+                .get("view.affine")
+                .cloned()
+                .unwrap_or_default();
+            out.push(self.issue_read(inst, "view.target"));
+            self.gesture = GestureState::AwaitingCamera { affine_call };
+            for msg in &out {
+                self.log
+                    .record(crate::protolog::Direction::Tx, &self.conn_id, &msg.encode());
+            }
+            return out;
+        }
+
+        if !matches!(self.gesture, GestureState::Active) {
+            // Still mid-handshake: the fresh camera and/or the pivot the hit test
+            // picks have not resolved yet. Keep the idle clock alive so a silent
+            // client does not look like the burst is still producing motion forever,
+            // but discard this sample rather than integrate it onto a camera or pivot
+            // that is about to be replaced.
+            self.last_motion = Some(now);
+            return Vec::new();
+        }
+
         // Clamped at `MAX_INTEGRATION_DT`: a gap beyond a few sample intervals is a
         // scheduling artefact, not the user moving the puck that much farther in one
         // sample — see that constant's doc comment for the measurement behind this.
@@ -639,10 +847,6 @@ impl Session {
         };
 
         let mut out = Vec::new();
-        if !self.moving {
-            self.moving = true;
-            out.push(self.issue_update(inst, "motion", json!(true)));
-        }
         self.last_motion = Some(now);
         // The camera has now integrated this sample regardless of whether a
         // `view.affine` goes out for it below — see the struct-level note on
@@ -697,22 +901,25 @@ impl Session {
     /// Close a motion burst once the axes have been at rest long enough, and
     /// evict any `self:read` that has gone unanswered past `READ_TIMEOUT`.
     pub fn tick(&mut self, now: Instant) -> Vec<Message> {
-        self.prune_reads(now);
+        let mut out = self.prune_reads(now);
         if !self.moving {
-            return Vec::new();
+            return out;
         }
         let idle = self
             .last_motion
             .map(|t| now.saturating_duration_since(t))
             .unwrap_or(Duration::ZERO);
         if idle < IDLE_TIMEOUT {
-            return Vec::new();
+            return out;
         }
         match self.objects.focused() {
-            Some(inst) => self.end_burst(inst, now),
+            Some(inst) => {
+                out.extend(self.end_burst(inst, now));
+                out
+            }
             None => {
                 self.moving = false;
-                Vec::new()
+                out
             }
         }
     }
@@ -734,6 +941,13 @@ impl Session {
             out.extend(self.emit_view_affine(inst, now));
         }
         self.last_emit = None;
+        // Hide the pivot indicator now that the gesture — and whatever pivot it
+        // chose, if it got that far — is over. Sent unconditionally, even if the
+        // handshake never resolved and `pivot.visible=true` was never actually sent
+        // (see `GestureState`): idempotent on the client, and far simpler than
+        // tracking whether the pivot was ever shown.
+        out.push(self.issue_update(inst, "pivot.visible", json!(false)));
+        self.gesture = GestureState::Idle;
         // No closing `transaction` here beyond whatever `emit_view_affine` just
         // closed: transaction brackets one frame at a time (see `on_motion`) and
         // every frame already closed its own before this ever runs, so emitting
@@ -836,6 +1050,14 @@ fn point_from_value(v: &Value) -> Option<Vec3> {
         return None;
     }
     Some(Vec3::new(n[0], n[1], n[2]))
+}
+
+/// Serialise a point or direction as the plain 3-element array the `hit.*` and
+/// `pivot.position` properties carry (`Onshape-3DxWare-Protocol.md` §3.4). Unlike
+/// `matrix_to_value`, `rowMajorOrder` has no bearing on a 3-vector, so there is no
+/// convention flag here.
+fn vec3_to_value(v: Vec3) -> Value {
+    json!([v.x, v.y, v.z])
 }
 
 #[cfg(test)]
@@ -1021,37 +1243,83 @@ mod tests {
             .collect()
     }
 
+    /// Drive a gesture already at `AwaitingCamera` (i.e. the first `on_motion` of a
+    /// burst has just been called) through to `Active`: answer the fresh `view.affine`
+    /// read with `cam`, which — per the teleport fix — is what triggers the
+    /// auto-pivot hit test, then answer that `hit.lookat` read with `hit` (`Some` for
+    /// a hit, `None` for a miss/null). The gesture-start `view.target` read is left
+    /// unanswered on purpose: it gates nothing in the state machine (see
+    /// `GestureState`), so tests that do not care about it can ignore it.
+    fn complete_gesture_start(s: &mut Session, cam: Mat4, hit: Option<Vec3>) {
+        let affine_call = s
+            .last_read_call_id("view.affine")
+            .expect("no gesture-start view.affine read issued");
+        s.handle(Message::CallResult {
+            call_id: affine_call,
+            result: matrix_to_value(&cam, false),
+        });
+        let hit_call = s
+            .last_read_call_id("hit.lookat")
+            .expect("view.affine reply must have kicked off the hit test");
+        let hit_value = match hit {
+            Some(p) => json!([p.x, p.y, p.z]),
+            None => Value::Null,
+        };
+        s.handle(Message::CallResult { call_id: hit_call, result: hit_value });
+    }
+
     /// Regression for the "builds up motion and snaps on release" bug:
     /// `transaction` must bracket each frame's own `view.affine`, not the
-    /// whole gesture. A single sample must yield exactly `motion`=true (first
-    /// sample only), `transaction`=1, `view.affine`, `transaction`=0 in that
-    /// order; a second sample mid-gesture must yield `transaction`=1,
-    /// `view.affine`, `transaction`=0 and must not re-announce `motion`.
+    /// whole gesture. Gesture start itself now re-reads the camera before
+    /// integrating anything (the teleport fix, see `GestureState`), so the
+    /// very first sample only announces `motion` and issues that read/the
+    /// hit-test's `view.target` prerequisite — no `view.affine` update goes
+    /// out yet. Once the handshake completes, the next sample must yield
+    /// exactly `transaction`=1, `view.affine`, `transaction`=0; a second
+    /// sample after that must yield the same shape and must not re-announce
+    /// `motion`.
     #[test]
     fn transaction_brackets_each_frame_not_the_whole_gesture() {
         let mut s = sess();
         open_to_focus(&mut s);
         let t0 = Instant::now();
-        let first = s.on_motion(
+        let opening = s.on_motion(
             DeviceEvent::Motion { x: 350, y: 0, z: 0, rx: 0, ry: 0, rz: 0 },
             t0,
+        );
+        let opening_seq = props_and_values(&opening);
+        let opening_names: Vec<&str> = opening_seq.iter().map(|(n, _)| n.as_str()).collect();
+        assert_eq!(
+            opening_names,
+            vec!["motion", "view.affine", "view.target"],
+            "gesture start must announce motion and re-read the camera before \
+             emitting anything derived from it — the teleport fix: {opening_seq:?}"
+        );
+        assert_eq!(opening_seq[0].1, json!(true), "motion must open true: {opening_seq:?}");
+
+        complete_gesture_start(&mut s, Mat4::identity(), None);
+
+        let first = s.on_motion(
+            DeviceEvent::Motion { x: 350, y: 0, z: 0, rx: 0, ry: 0, rz: 0 },
+            t0 + Duration::from_millis(1),
         );
         let seq = props_and_values(&first);
         let names: Vec<&str> = seq.iter().map(|(n, _)| n.as_str()).collect();
         assert_eq!(
             names,
-            vec!["motion", "transaction", "view.affine", "transaction"],
-            "first sample must be motion=true then one open/property/close frame: {seq:?}"
+            vec!["transaction", "view.affine", "transaction"],
+            "first sample after the gesture-start handshake must be one \
+             open/property/close frame, with motion already announced at gesture \
+             start: {seq:?}"
         );
-        assert_eq!(seq[0].1, json!(true), "motion must open true: {seq:?}");
-        assert_eq!(seq[1].1, json!(1), "transaction must open with 1: {seq:?}");
-        assert_eq!(seq[3].1, json!(0), "transaction must close with 0: {seq:?}");
+        assert_eq!(seq[0].1, json!(1), "transaction must open with 1: {seq:?}");
+        assert_eq!(seq[2].1, json!(0), "transaction must close with 0: {seq:?}");
 
         // A second sample mid-burst must not re-announce motion, but must
         // still get its own complete transaction.
         let second = s.on_motion(
             DeviceEvent::Motion { x: 350, y: 0, z: 0, rx: 0, ry: 0, rz: 0 },
-            t0 + Duration::from_millis(16),
+            t0 + Duration::from_millis(17),
         );
         let seq2 = props_and_values(&second);
         let names2: Vec<&str> = seq2.iter().map(|(n, _)| n.as_str()).collect();
@@ -1066,16 +1334,21 @@ mod tests {
 
     /// Every frame that produces a camera update must open and close its own
     /// transaction: across a burst of N samples there must be exactly N opens
-    /// and N closes, never a gesture-spanning single pair.
+    /// and N closes, never a gesture-spanning single pair. Counted after the
+    /// gesture-start handshake (see `complete_gesture_start`) so the N samples
+    /// here are all genuinely integrated/emitted ones.
     #[test]
     fn a_burst_of_n_samples_has_exactly_n_transaction_opens_and_closes() {
         let mut s = sess();
         open_to_focus(&mut s);
         let t0 = Instant::now();
+        s.on_motion(DeviceEvent::Motion { x: 350, y: 0, z: 0, rx: 0, ry: 0, rz: 0 }, t0);
+        complete_gesture_start(&mut s, Mat4::identity(), None);
+
         let n = 10u64;
         let mut opens = 0;
         let mut closes = 0;
-        for i in 0..n {
+        for i in 1..=n {
             let out = s.on_motion(
                 DeviceEvent::Motion { x: 350, y: 0, z: 0, rx: 0, ry: 0, rz: 0 },
                 t0 + Duration::from_millis(i * 16),
@@ -1103,16 +1376,22 @@ mod tests {
 
         assert!(s.tick(t0 + Duration::from_millis(50)).is_empty(), "closed too early");
 
-        // The idle close is motion-only now: transaction already closed with
+        // The idle close is pivot+motion only now: transaction already closed with
         // every sample (see `transaction_brackets_each_frame_not_the_whole_gesture`),
         // so an unmatched transaction=0 here would be a regression to the old
-        // gesture-spanning bracket.
+        // gesture-spanning bracket. `pivot.visible=false` closes out the auto-pivot
+        // indicator regardless of how far the handshake got (see `end_burst`) — this
+        // gesture never left `AwaitingCamera`.
         let closing = s.tick(t0 + IDLE_TIMEOUT + Duration::from_millis(1));
         let seq = props_and_values(&closing);
         assert_eq!(
             seq,
-            vec![("motion".to_string(), json!(false))],
-            "idle close must be exactly motion=false, no transaction: {seq:?}"
+            vec![
+                ("pivot.visible".to_string(), json!(false)),
+                ("motion".to_string(), json!(false)),
+            ],
+            "idle close must be exactly pivot.visible=false then motion=false, no \
+             transaction: {seq:?}"
         );
 
         assert!(
@@ -1132,9 +1411,11 @@ mod tests {
         let mut throttled = sess();
         open_to_focus(&mut throttled);
         let t0 = Instant::now();
+        throttled.on_motion(DeviceEvent::Motion { x: 350, y: 0, z: 0, rx: 0, ry: 0, rz: 0 }, t0);
+        complete_gesture_start(&mut throttled, Mat4::identity(), None);
         let n = 10u64;
         let mut throttled_emits = 0;
-        for i in 0..n {
+        for i in 1..=n {
             let out = throttled.on_motion(
                 DeviceEvent::Motion { x: 350, y: 0, z: 0, rx: 0, ry: 0, rz: 0 },
                 t0 + Duration::from_millis(i),
@@ -1153,8 +1434,10 @@ mod tests {
         let mut unthrottled = sess();
         open_to_focus(&mut unthrottled);
         unthrottled.set_min_emit_interval(Duration::from_nanos(1));
+        unthrottled.on_motion(DeviceEvent::Motion { x: 350, y: 0, z: 0, rx: 0, ry: 0, rz: 0 }, t0);
+        complete_gesture_start(&mut unthrottled, Mat4::identity(), None);
         let mut unthrottled_emits = 0;
-        for i in 0..n {
+        for i in 1..=n {
             let out = unthrottled.on_motion(
                 DeviceEvent::Motion { x: 350, y: 0, z: 0, rx: 0, ry: 0, rz: 0 },
                 t0 + Duration::from_millis(i),
@@ -1194,9 +1477,11 @@ mod tests {
         let mut stalled = sess();
         open_to_focus(&mut stalled);
         let t0 = Instant::now();
-        stalled.on_motion(sample(), t0);
+        stalled.on_motion(sample(), t0); // gesture start: discarded, not integrated
+        complete_gesture_start(&mut stalled, Mat4::identity(), None);
         let after_first_sample = stalled.examine().camera();
-        // The stall: the next sample arrives 500 ms later, not the device's usual ~16 ms.
+        // The stall: the next sample arrives 500 ms after gesture start, not the
+        // device's usual ~16 ms.
         stalled.on_motion(sample(), t0 + Duration::from_millis(500));
         let after_stall = stalled.examine().camera();
 
@@ -1204,6 +1489,7 @@ mod tests {
         open_to_focus(&mut clamped_reference);
         let t1 = Instant::now();
         clamped_reference.on_motion(sample(), t1);
+        complete_gesture_start(&mut clamped_reference, Mat4::identity(), None);
         clamped_reference.on_motion(sample(), t1 + Duration::from_millis(50));
         let reference = clamped_reference.examine().camera();
 
@@ -1229,8 +1515,15 @@ mod tests {
         open_to_focus(&mut s);
         let t0 = Instant::now();
 
-        // First sample: always emits (fresh burst). Position after this alone.
         s.on_motion(DeviceEvent::Motion { x: 350, y: 0, z: 0, rx: 0, ry: 0, rz: 0 }, t0);
+        complete_gesture_start(&mut s, Mat4::identity(), None);
+
+        // First sample after the handshake: always emits (fresh state). Position
+        // after this alone.
+        s.on_motion(
+            DeviceEvent::Motion { x: 350, y: 0, z: 0, rx: 0, ry: 0, rz: 0 },
+            t0 + Duration::from_millis(1),
+        );
         let after_first_emit = s.examine().camera().position();
 
         // Second sample lands well inside `min_emit_interval` of the first emit, so
@@ -1238,7 +1531,7 @@ mod tests {
         // is on the wire yet.
         let second = s.on_motion(
             DeviceEvent::Motion { x: 350, y: 0, z: 0, rx: 0, ry: 0, rz: 0 },
-            t0 + Duration::from_millis(1),
+            t0 + Duration::from_millis(2),
         );
         assert!(
             props_and_values(&second)
@@ -1253,21 +1546,257 @@ mod tests {
         );
 
         // Idle out. The close must carry a view.affine reflecting the *second*
-        // sample's motion, ahead of motion=false — otherwise that motion is lost.
-        let closing = s.tick(t0 + IDLE_TIMEOUT + Duration::from_millis(2));
+        // sample's motion, ahead of pivot.visible=false/motion=false — otherwise
+        // that motion is lost.
+        let closing = s.tick(t0 + Duration::from_millis(2) + IDLE_TIMEOUT + Duration::from_millis(1));
         let seq = props_and_values(&closing);
         let names: Vec<&str> = seq.iter().map(|(n, _)| n.as_str()).collect();
         assert_eq!(
             names,
-            vec!["transaction", "view.affine", "transaction", "motion"],
-            "an unsent gesture tail must be flushed as one full frame before motion=false: {seq:?}"
+            vec!["transaction", "view.affine", "transaction", "pivot.visible", "motion"],
+            "an unsent gesture tail must be flushed as one full frame before \
+             pivot.visible=false/motion=false: {seq:?}"
         );
-        assert_eq!(seq[3].1, json!(false), "motion must close false: {seq:?}");
+        assert_eq!(seq[3].1, json!(false), "pivot must close hidden: {seq:?}");
+        assert_eq!(seq[4].1, json!(false), "motion must close false: {seq:?}");
         let rm = false; // `open_to_focus` registers the controller with rowMajorOrder=false.
         assert_eq!(
             matrix_from_value(&seq[1].1, rm).unwrap().position(),
             after_second_unsent,
             "the flushed frame must carry the camera's true final position, not the last-emitted one"
+        );
+    }
+
+    /// Bug1's other required behaviour: a gesture-start `view.affine` read that never
+    /// resolves must not stall navigation forever. `READ_TIMEOUT`-driven eviction
+    /// (see `on_gesture_read_failed`) must resume motion from the cached camera —
+    /// degraded, but not dead.
+    #[test]
+    fn a_timed_out_gesture_camera_read_resumes_from_the_cached_camera() {
+        let mut s = sess();
+        open_to_focus(&mut s);
+        // A known, non-default cached camera via the opening burst's own reply.
+        let mut cached = Mat4::identity();
+        cached.set_position(Vec3::new(0.0, 0.0, 3.0));
+        let opening_call = s.last_read_call_id("view.affine").unwrap();
+        s.handle(Message::CallResult {
+            call_id: opening_call,
+            result: matrix_to_value(&cached, false),
+        });
+
+        let t_start = Instant::now();
+        let opening = s.on_motion(
+            DeviceEvent::Motion { x: 350, y: 0, z: 0, rx: 0, ry: 0, rz: 0 },
+            t_start,
+        );
+        // The opening frames include a `self:read` for `view.affine` (the fresh
+        // camera request itself), so check specifically for the absence of a
+        // `self:update` carrying it — that would be the stale-camera emission this
+        // fix prevents.
+        assert!(
+            opening.iter().all(|m| match m {
+                Message::Event { payload, .. } => {
+                    !(payload[2] == json!("self:update") && payload[4] == json!("view.affine"))
+                }
+                _ => true,
+            }),
+            "no view.affine update may go out before the gesture's fresh read resolves: {opening:?}"
+        );
+
+        // The fresh read never answers. A far-future discarded sample keeps the idle
+        // clock from tripping first, then a tick just past it evicts the stale read
+        // via READ_TIMEOUT (see `an_unanswered_read_times_out_and_a_late_reply_is_then_dropped`
+        // for why comparing against a synthetic future `now` needs no real waiting).
+        s.on_motion(
+            DeviceEvent::Motion { x: 350, y: 0, z: 0, rx: 0, ry: 0, rz: 0 },
+            t_start + READ_TIMEOUT + Duration::from_millis(1),
+        );
+        s.tick(t_start + READ_TIMEOUT + Duration::from_millis(2));
+
+        // Motion must resume rather than stall forever.
+        let resumed = s.on_motion(
+            DeviceEvent::Motion { x: 350, y: 0, z: 0, rx: 0, ry: 0, rz: 0 },
+            t_start + READ_TIMEOUT + Duration::from_millis(20),
+        );
+        let seq = props_and_values(&resumed);
+        assert!(
+            seq.iter().any(|(n, _)| n == "view.affine"),
+            "motion must resume once the timed-out camera read is abandoned: {seq:?}"
+        );
+        assert_eq!(
+            s.examine().camera().position().z,
+            3.0,
+            "resumed motion (pure local-x translation) must have started from the \
+             cached camera (z=3.0), not been reset to identity"
+        );
+    }
+
+    /// The auto-pivot hit test (Onshape-3DxWare-Protocol.md §3.4): once the
+    /// gesture's fresh camera lands, the driver must cast a ray from it through
+    /// screen centre — `hit.lookfrom`/`hit.direction`/`hit.aperture`/
+    /// `hit.selectionOnly`, then a `hit.lookat` read — before anything else.
+    #[test]
+    fn the_camera_reply_kicks_off_the_auto_pivot_hit_test() {
+        let mut s = sess();
+        open_to_focus(&mut s);
+        let t0 = Instant::now();
+        s.on_motion(DeviceEvent::Motion { x: 350, y: 0, z: 0, rx: 0, ry: 0, rz: 0 }, t0);
+
+        let affine_call = s.last_read_call_id("view.affine").unwrap();
+        let mut cam = Mat4::identity();
+        cam.set_position(Vec3::new(1.0, 2.0, 3.0));
+        let hit_test_frames = s.handle(Message::CallResult {
+            call_id: affine_call,
+            result: matrix_to_value(&cam, false),
+        });
+
+        let seq = props_and_values(&hit_test_frames);
+        let names: Vec<&str> = seq.iter().map(|(n, _)| n.as_str()).collect();
+        assert_eq!(
+            names,
+            vec!["hit.lookfrom", "hit.direction", "hit.aperture", "hit.selectionOnly", "hit.lookat"],
+            "the view.affine reply must immediately issue the hit-test update \
+             sequence, then read hit.lookat: {seq:?}"
+        );
+        assert_eq!(
+            seq[0].1,
+            json!([1.0, 2.0, 3.0]),
+            "hit.lookfrom must be the fresh camera's position: {seq:?}"
+        );
+        assert_eq!(
+            seq[1].1,
+            json!([0.0, 0.0, -1.0]),
+            "hit.direction must be the fresh camera's forward vector: {seq:?}"
+        );
+        assert_eq!(
+            seq[3].1,
+            json!(false),
+            "hit.selectionOnly must ask for any geometry, not just the selection: {seq:?}"
+        );
+    }
+
+    /// The pivot must be chosen once per gesture, not re-hit-tested every sample —
+    /// re-hit-testing every frame would make the pivot jitter.
+    #[test]
+    fn the_pivot_is_chosen_once_per_gesture_not_re_hit_tested_every_sample() {
+        let mut s = sess();
+        open_to_focus(&mut s);
+        let t0 = Instant::now();
+        s.on_motion(DeviceEvent::Motion { x: 350, y: 0, z: 0, rx: 0, ry: 0, rz: 0 }, t0);
+        complete_gesture_start(&mut s, Mat4::identity(), Some(Vec3::new(4.0, 5.0, 6.0)));
+        assert_eq!(s.examine().scene().pivot, Vec3::new(4.0, 5.0, 6.0));
+
+        let out = s.on_motion(
+            DeviceEvent::Motion { x: 350, y: 0, z: 0, rx: 0, ry: 0, rz: 0 },
+            t0 + Duration::from_millis(1),
+        );
+        let names: Vec<String> = props_and_values(&out).iter().map(|(n, _)| n.clone()).collect();
+        assert!(
+            !names.iter().any(|n| n.starts_with("hit.")),
+            "a second motion sample must not re-issue the hit test: {names:?}"
+        );
+        assert_eq!(
+            s.examine().scene().pivot,
+            Vec3::new(4.0, 5.0, 6.0),
+            "the pivot must not change mid-gesture"
+        );
+    }
+
+    /// `finalize_pivot`'s fallback chain: a hit-test miss (null reply) must fall back
+    /// to this gesture's own freshly re-read `view.target`, ahead of the (older,
+    /// session-wide) `model.extents` centre — even though the opening burst's
+    /// `model.extents` reply landed first and would otherwise have the pivot.
+    #[test]
+    fn a_hit_test_miss_falls_back_to_the_freshly_read_view_target() {
+        let mut s = sess();
+        open_to_focus(&mut s);
+
+        let extents_call = s.last_read_call_id("model.extents").unwrap();
+        s.handle(Message::CallResult {
+            call_id: extents_call,
+            result: json!([0.0, 0.0, 0.0, 10.0, 0.0, 0.0]),
+        });
+        assert_eq!(s.examine().scene().pivot, Vec3::new(5.0, 0.0, 0.0));
+
+        let t0 = Instant::now();
+        s.on_motion(DeviceEvent::Motion { x: 350, y: 0, z: 0, rx: 0, ry: 0, rz: 0 }, t0);
+
+        let target_call = s.last_read_call_id("view.target").unwrap();
+        s.handle(Message::CallResult {
+            call_id: target_call,
+            result: json!([1.0, 2.0, 3.0]),
+        });
+
+        complete_gesture_start(&mut s, Mat4::identity(), None);
+        assert_eq!(
+            s.examine().scene().pivot,
+            Vec3::new(1.0, 2.0, 3.0),
+            "a hit-test miss must fall back to view.target ahead of model.extents"
+        );
+    }
+
+    /// The last link in `finalize_pivot`'s fallback chain: with no `view.target`
+    /// reply ever landing, a hit-test miss must fall back to `model.extents`'s
+    /// centre.
+    #[test]
+    fn a_hit_test_miss_falls_back_to_model_extents_centre_without_a_view_target_reply() {
+        let mut s = sess();
+        open_to_focus(&mut s);
+        let extents_call = s.last_read_call_id("model.extents").unwrap();
+        s.handle(Message::CallResult {
+            call_id: extents_call,
+            result: json!([0.0, 0.0, 0.0, 10.0, 0.0, 0.0]),
+        });
+        assert_eq!(s.examine().scene().pivot, Vec3::new(5.0, 0.0, 0.0));
+
+        let t0 = Instant::now();
+        s.on_motion(DeviceEvent::Motion { x: 350, y: 0, z: 0, rx: 0, ry: 0, rz: 0 }, t0);
+        // This gesture's own view.target read is left unanswered on purpose.
+        complete_gesture_start(&mut s, Mat4::identity(), None);
+
+        assert_eq!(
+            s.examine().scene().pivot,
+            Vec3::new(5.0, 0.0, 0.0),
+            "with no view.target reply at all, a hit-test miss must fall back to \
+             model.extents' centre"
+        );
+    }
+
+    /// `pivot.visible` must go true the moment the pivot is chosen (whether by a hit
+    /// or a fallback) and false again once the gesture ends — the visible
+    /// confirmation the user asked for.
+    #[test]
+    fn pivot_visible_toggles_true_when_chosen_and_false_at_gesture_end() {
+        let mut s = sess();
+        open_to_focus(&mut s);
+        let t0 = Instant::now();
+        s.on_motion(DeviceEvent::Motion { x: 350, y: 0, z: 0, rx: 0, ry: 0, rz: 0 }, t0);
+
+        let affine_call = s.last_read_call_id("view.affine").unwrap();
+        s.handle(Message::CallResult {
+            call_id: affine_call,
+            result: matrix_to_value(&Mat4::identity(), false),
+        });
+        let hit_call = s.last_read_call_id("hit.lookat").unwrap();
+        let pivot_frames = s.handle(Message::CallResult {
+            call_id: hit_call,
+            result: json!([7.0, 8.0, 9.0]),
+        });
+        let seq = props_and_values(&pivot_frames);
+        assert_eq!(
+            seq,
+            vec![
+                ("pivot.position".to_string(), json!([7.0, 8.0, 9.0])),
+                ("pivot.visible".to_string(), json!(true)),
+            ],
+            "a hit.lookat reply must publish the chosen pivot and show the indicator: {seq:?}"
+        );
+
+        let closing = s.tick(t0 + IDLE_TIMEOUT + Duration::from_millis(1));
+        let closing_seq = props_and_values(&closing);
+        assert!(
+            closing_seq.contains(&("pivot.visible".to_string(), json!(false))),
+            "gesture end must hide the pivot indicator: {closing_seq:?}"
         );
     }
 
@@ -1373,13 +1902,17 @@ mod tests {
         );
         let out = s.on_motion(DeviceEvent::Disconnected, Instant::now());
         let seq = props_and_values(&out);
-        // A mid-gesture disconnect must close with exactly motion=false and
-        // must not leave (or emit) an unmatched transaction — each sample
-        // already closed its own before the disconnect ever arrives.
+        // A mid-gesture disconnect must close with exactly pivot.visible=false then
+        // motion=false and must not leave (or emit) an unmatched transaction — each
+        // sample already closed its own before the disconnect ever arrives.
         assert_eq!(
             seq,
-            vec![("motion".to_string(), json!(false))],
-            "disconnect close must be exactly motion=false, no dangling transaction: {seq:?}"
+            vec![
+                ("pivot.visible".to_string(), json!(false)),
+                ("motion".to_string(), json!(false)),
+            ],
+            "disconnect close must be exactly pivot.visible=false then motion=false, \
+             no dangling transaction: {seq:?}"
         );
     }
 
@@ -1435,8 +1968,24 @@ mod tests {
         assert_eq!(s.correlator.pending(), 5, "sanity: five opening-burst reads pending");
 
         let t0 = Instant::now();
+        // The first sample starts a gesture, which re-reads the camera (and,
+        // eventually, the pivot) per the teleport/auto-pivot fix — see
+        // `GestureState`. That's two more reads joining the pending set once; since
+        // nothing ever answers them, the gesture stays `AwaitingCamera` and the
+        // remaining samples in this flood are pure fire-and-forget: nothing further
+        // is ever added to `reads`/`correlator`.
+        s.on_motion(
+            DeviceEvent::Motion { x: 350, y: 0, z: 0, rx: 0, ry: 0, rz: 0 },
+            t0,
+        );
+        let steady_state_pending = s.correlator.pending();
+        assert_eq!(
+            steady_state_pending, 7,
+            "sanity: opening burst (5) plus the gesture-start camera/target reads (2)"
+        );
+
         // Far more than MAX_PENDING_CALLS worth of motion samples/updates.
-        for i in 0..(MAX_PENDING_CALLS as u64 * 2) {
+        for i in 1..(MAX_PENDING_CALLS as u64 * 2) {
             s.on_motion(
                 DeviceEvent::Motion { x: 350, y: 0, z: 0, rx: 0, ry: 0, rz: 0 },
                 t0 + Duration::from_millis(i * 5),
@@ -1449,7 +1998,7 @@ mod tests {
         );
         assert_eq!(
             s.correlator.pending(),
-            5,
+            steady_state_pending,
             "updates must never be tracked by the correlator"
         );
 
