@@ -1,6 +1,6 @@
 //! Golden-image regression tests for `crates/lcd`'s renderer.
 //!
-//! Five fixed `PanelModel`/`Theme` pairs are rendered and compared byte-for-byte against
+//! Six fixed `PanelModel`/`Theme` pairs are rendered and compared byte-for-byte against
 //! committed PNGs in `tests/golden/`. Discipline, per the plan:
 //!
 //! - A golden is generated exactly once with `Rgb24Frame::to_png`, visually inspected by a
@@ -82,6 +82,20 @@ fn model_label_no_icon() -> PanelModel {
     model
 }
 
+/// The daemon's exact failure mode, per the whole-branch review: `nlserver::panel::build_model`
+/// sets `icon: Some(id)` whenever `id` exists in Onshape's *catalogue*, without checking
+/// whether the `IconStore` actually holds *artwork* for it — unlike `smconf`'s model
+/// builder, which gates on `icons.has(id)` and so never exercised this path. The id below is
+/// deliberately absent from the 296-icon harvest, standing in for one of the ~18% of real
+/// commands (custom FeatureScript features) Onshape ships no icon for. The renderer must lay
+/// this tile out exactly like `label_no_icon`'s `icon: None` slots: label centred in the
+/// whole tile, no empty icon-shaped void above it.
+fn model_daemon_missing_icon() -> PanelModel {
+    let mut model = model_bound_icons();
+    model.slots[2] = slot("V3DK_3", "My Custom Feature", Some("definitely-not-in-the-store"));
+    model
+}
+
 fn theme_text_only() -> Theme {
     let mut theme = Theme::dark();
     theme.icon_mode = IconMode::TextOnly;
@@ -135,6 +149,7 @@ fn goldens_match_committed_pngs() {
     assert_golden("bound_icons", &render(&model_bound_icons(), &dark, layout, &mut icons));
     assert_golden("pressed", &render(&model_pressed(), &dark, layout, &mut icons));
     assert_golden("label_no_icon", &render(&model_label_no_icon(), &dark, layout, &mut icons));
+    assert_golden("daemon_missing_icon", &render(&model_daemon_missing_icon(), &dark, layout, &mut icons));
     assert_golden("text_only", &render(&model_bound_icons(), &theme_text_only(), layout, &mut icons));
 }
 
@@ -159,11 +174,12 @@ fn generate_goldens() {
     let layout = Layout::keys12();
     let dark = Theme::dark();
 
-    let cases: [(&str, PanelModel, Theme); 5] = [
+    let cases: [(&str, PanelModel, Theme); 6] = [
         ("empty", model_empty(), dark),
         ("bound_icons", model_bound_icons(), dark),
         ("pressed", model_pressed(), dark),
         ("label_no_icon", model_label_no_icon(), dark),
+        ("daemon_missing_icon", model_daemon_missing_icon(), dark),
         ("text_only", model_bound_icons(), theme_text_only()),
     ];
 

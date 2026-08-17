@@ -3,13 +3,15 @@
 //! Layout: an info line across the top, `info.app` left-aligned and `info.mode`
 //! right-aligned, above a `layout.cols x layout.rows` grid of button tiles filling the
 //! remaining height. Each tile is filled and outlined, with the icon (if any) centred in
-//! the upper portion and the label centred beneath it — or, when a slot has no icon (the
-//! `~18%` of real Onshape commands that are custom FeatureScript features Onshape ships no
-//! artwork for) or the theme is [`IconMode::TextOnly`], the label is centred in the whole
-//! tile instead of leaving an empty icon-shaped hole above cramped text. This is a single
-//! layout decision made from the data (`slot.icon.is_some()` and `theme.icon_mode`), not a
-//! fallback bolted on afterwards, so the no-icon case is exercised by the exact same code
-//! path as `TextOnly`.
+//! the upper portion and the label centred beneath it — or, when a slot has no icon, its
+//! icon id has no artwork in the [`IconStore`] (the `~18%` of real Onshape commands that
+//! are custom FeatureScript features Onshape ships no artwork for — callers set
+//! `slot.icon` from the *catalogue*, which says nothing about whether art exists), or the
+//! theme is [`IconMode::TextOnly`], the label is centred in the whole tile instead of
+//! leaving an empty icon-shaped hole above cramped text. This is a single layout decision
+//! made from whether [`IconStore::raster`] actually returns pixels and from
+//! `theme.icon_mode` — never from `slot.icon.is_some()` alone — not a fallback bolted on
+//! afterwards, so the no-icon case is exercised by the exact same code path as `TextOnly`.
 //!
 //! Pure and panic-free: nothing here touches USB, and external data (an unknown icon id, a
 //! label too long for its tile, a missing font) degrades gracefully rather than aborting —
@@ -92,14 +94,28 @@ pub fn render(model: &PanelModel, theme: &Theme, layout: Layout, icons: &mut Ico
         let requested_icon = if theme.icon_mode == IconMode::TextOnly { None } else { slot.icon.as_deref() };
         let label_wanted = theme.icon_mode != IconMode::IconOnly && !slot.label.is_empty();
 
-        let (icon_box, label_rect) = tile_regions(inner, requested_icon.is_some(), label_wanted);
-
-        if let (Some(id), Some(ib)) = (requested_icon, icon_box) {
-            if ib.w() > 0 && ib.h() > 0 {
-                if let Some(px) = icons.raster(id, ib.w() as u32, ib.h() as u32) {
-                    blit_rgba_clipped(&mut buf, ib.x0, ib.y0, ib.w() as u32, ib.h() as u32, px, tile);
-                }
+        // Resolve the rasterisation FIRST, before deciding the tile's internal layout.
+        // `slot.icon` is Onshape's catalogue key, not a promise that artwork exists for it
+        // (`nlserver`'s daemon path sets it whenever the id is merely in the catalogue), so
+        // whether the icon box gets reserved must turn on whether `icons.raster` actually
+        // hands back pixels, not on `slot.icon.is_some()`. `candidate_icon_box` is the box
+        // the tile *would* use if it does have artwork — that geometry only depends on
+        // `inner`/`label_wanted`, not on the raster outcome, so it's safe to compute before
+        // knowing whether the raster call succeeds. `IconStore::raster` takes `&mut self`
+        // and returns a borrow into its internal cache, so the bytes are copied out into
+        // `icon_raster` right away, ending that borrow before the layout decision below.
+        let candidate_icon_box = tile_regions(inner, true, label_wanted).0;
+        let icon_raster: Option<Vec<u8>> = requested_icon.zip(candidate_icon_box).and_then(|(id, ib)| {
+            if ib.w() <= 0 || ib.h() <= 0 {
+                return None;
             }
+            icons.raster(id, ib.w() as u32, ib.h() as u32).map(|px| px.to_vec())
+        });
+
+        let (icon_box, label_rect) = tile_regions(inner, icon_raster.is_some(), label_wanted);
+
+        if let (Some(px), Some(ib)) = (&icon_raster, icon_box) {
+            blit_rgba_clipped(&mut buf, ib.x0, ib.y0, ib.w() as u32, ib.h() as u32, px, tile);
         }
 
         if let Some(lr) = label_rect {
@@ -517,6 +533,41 @@ mod tests {
                 }
             }
         }
+    }
+
+    #[test]
+    fn missing_icon_id_renders_byte_identically_to_no_icon() {
+        // The defect this guards: `render` used to reserve the icon box based on
+        // `slot.icon.is_some()` before ever asking `IconStore` whether artwork existed for
+        // that id. `nlserver`'s daemon sets `icon: Some(id)` whenever `id` is merely present
+        // in Onshape's catalogue, with no check that the store actually holds art for it —
+        // roughly 18% of real commands (custom FeatureScript features) hit exactly this
+        // path. A slot whose icon id the store has never heard of must render
+        // byte-for-byte identically to a slot with `icon: None`; the store here is empty,
+        // so no id it's given can possibly resolve.
+        let theme = Theme::dark();
+        let layout = Layout::keys12();
+        let mut icons = IconStore::new();
+
+        let mut slots_missing = blank_slots();
+        slots_missing[0].label = "Custom Feature".to_string();
+        slots_missing[0].icon = Some("definitely-not-in-the-store".to_string());
+        let with_missing_icon = PanelModel { info: InfoLine::default(), slots: slots_missing };
+
+        let mut slots_none = blank_slots();
+        slots_none[0].label = "Custom Feature".to_string();
+        slots_none[0].icon = None;
+        let with_no_icon = PanelModel { info: InfoLine::default(), slots: slots_none };
+
+        let frame_missing = render(&with_missing_icon, &theme, layout, &mut icons);
+        let frame_none = render(&with_no_icon, &theme, layout, &mut icons);
+
+        assert_eq!(
+            frame_missing.as_bytes(),
+            frame_none.as_bytes(),
+            "a slot whose icon id has no artwork in the store must render byte-identically \
+             to icon: None"
+        );
     }
 
     #[test]
