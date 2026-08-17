@@ -6,15 +6,21 @@
 //! own mtime poll.
 
 mod app;
+mod state;
 
 use eframe::egui;
 use nlserver::bindings::BindingsFile;
 use nlserver::catalogue::CatalogueStore;
 
 fn main() -> eframe::Result {
+    // Sized to comfortably fit the 640x150 preview at 2x (1280x300) plus the ActionSet/
+    // theme header, the slot grid and the command browser without scrolling on a 1080p
+    // screen; `with_min_inner_size` stops a user shrinking it below the point the preview
+    // and slot grid still fit side by side.
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
-            .with_inner_size([1360.0, 860.0])
+            .with_inner_size([1400.0, 900.0])
+            .with_min_inner_size([1100.0, 760.0])
             .with_title("SpaceMouse Configurator"),
         ..Default::default()
     };

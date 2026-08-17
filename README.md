@@ -50,6 +50,7 @@ missing.
 | [crates/spacemouse/README.md](crates/spacemouse/README.md) | **The Rust client** — LCD, motion, buttons, configuration; supersedes the C tools below |
 | [crates/nlserver/README.md](crates/nlserver/README.md) | **Onshape on Linux** — the local server that lets an unmodified Chrome drive the camera and the LCD from the puck |
 | [crates/lcd/README.md](crates/lcd/README.md) | The panel renderer shared by `smnld` and the `smconf` configurator |
+| [crates/smconf/README.md](crates/smconf/README.md) | **`smconf`** — the native GUI for binding Onshape commands to the function keys, installable as a desktop app via `scripts/install-smconf.sh` |
 | [linux/README.md](linux/README.md) | The original Linux client (C + Python) — reference implementation, udev rules |
 | [Onshape-3DxWare-Protocol.md](Onshape-3DxWare-Protocol.md) | How a browser CAD app reaches the device: the local TLS WebSocket link, and how to reimplement it on Linux |
 | [RUNBOOK.md](RUNBOOK.md) | Install, build, run and verify the shim on a real machine, step by step |

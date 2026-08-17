@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=SpaceMouse Configurator
+Comment=Bind Onshape commands to your SpaceMouse Enterprise's function keys
+Exec=smconf
+Icon=smconf
+Terminal=false
+Categories=Settings;HardwareSettings;

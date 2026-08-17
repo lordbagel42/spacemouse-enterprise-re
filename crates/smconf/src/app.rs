@@ -1,288 +1,31 @@
-//! State and UI for the SpaceMouse Enterprise button configurator.
+//! Widget code for the SpaceMouse Enterprise button configurator.
 //!
-//! [`ConfiguratorState`] is the pure, egui-free half: which ActionSet and slot are
-//! selected, the loaded catalogues, the search text, and the `bindings.toml` file every
-//! edit writes through immediately. It is exercised directly by the tests at the bottom of
-//! this file. [`ConfiguratorApp`] is the `eframe::App` half: it draws widgets and turns
-//! clicks into calls on [`ConfiguratorState`]'s methods, plus owns the icon rasteriser and
-//! the GPU textures the preview and command list need.
+//! [`ConfiguratorApp`] is the `eframe::App` half: it draws widgets and turns clicks into
+//! calls on [`crate::state::ConfiguratorState`]'s methods, plus owns the icon rasteriser
+//! and the GPU textures the preview and command list need. All the pure state and
+//! decision logic — which ActionSet and slot are selected, the theme choice, what an
+//! empty command browser should say, filling defaults — lives in [`crate::state`] and is
+//! exercised directly by the tests there, with no egui context required.
 //!
-//! The live preview is not a mockup: [`ConfiguratorState::build_model`] builds the same
-//! [`lcd::PanelModel`] the daemon builds, and [`ConfiguratorApp::show_preview`] renders it
-//! with the same [`lcd::render::render`] the daemon sends to the physical panel.
+//! The live preview is not a mockup: [`crate::state::ConfiguratorState::build_model`]
+//! builds the same [`lcd::PanelModel`] the daemon builds, and [`ConfiguratorApp::show_preview`]
+//! renders it with the same [`lcd::render::render`] the daemon sends to the physical panel.
 
 use std::collections::HashMap;
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 
 use eframe::egui;
-use lcd::{IconStore, InfoLine, Layout, PanelModel, Slot, SLOTS_KEYS12};
-use nlserver::bindings::{Bindings, BindingsFile};
-use nlserver::catalogue::{Catalogue, CatalogueStore, Command};
-use nlserver::Result;
+use lcd::{IconStore, Layout, SLOTS_KEYS12};
+use nlserver::bindings::BindingsFile;
+use nlserver::catalogue::CatalogueStore;
+
+use crate::state::{
+    is_unverified_extended_slot, load_theme_choice, save_theme_choice, theme_choice_path,
+    CommandBrowserState, ConfiguratorState, FillDefaultsOutcome, ThemeChoice,
+};
 
 /// Side length, in pixels, of a rasterised command icon in the command list.
 const ICON_PX: u32 = 22;
-
-/// The configurator's state, independent of egui: which ActionSet and slot are selected,
-/// the loaded catalogues, the search text, and the bindings file every edit is saved
-/// through. Kept separate from [`ConfiguratorApp`] so slot selection, binding, clearing,
-/// switching ActionSets and filtering commands are all testable without an egui context.
-pub struct ConfiguratorState {
-    bindings_file: BindingsFile,
-    catalogues: HashMap<String, Catalogue>,
-    action_sets: Vec<String>,
-    current_action_set: String,
-    selected_slot: Option<String>,
-    search: String,
-    /// Which of the current catalogue's context groups the command browser is narrowed
-    /// to; `None` means "All" (every command in the catalogue, including ones that do
-    /// nothing in the current ActionSet — the pre-fix behaviour, kept available because a
-    /// user may deliberately want e.g. a Part Studio command bound while in an assembly).
-    /// Defaulted by [`default_group_filter`] to the group matching the current ActionSet
-    /// when one exists, since that is the only choice that can never silently bind a
-    /// command Onshape will ignore.
-    group_filter: Option<String>,
-}
-
-impl ConfiguratorState {
-    /// Builds state from an already-polled bindings file and a catalogue map. `action_sets`
-    /// controls the ActionSet selector's contents and order, and is expected to always have
-    /// at least one entry (see [`load_catalogues`]) so there is always something to select
-    /// and bind against, even on a machine where `smnld` has never run.
-    pub fn new(
-        bindings_file: BindingsFile,
-        catalogues: HashMap<String, Catalogue>,
-        action_sets: Vec<String>,
-    ) -> Self {
-        let current_action_set = action_sets
-            .first()
-            .cloned()
-            .unwrap_or_else(|| "Default".to_string());
-        let group_filter = default_group_filter(catalogues.get(&current_action_set), &current_action_set);
-        Self {
-            bindings_file,
-            catalogues,
-            action_sets,
-            current_action_set,
-            selected_slot: None,
-            search: String::new(),
-            group_filter,
-        }
-    }
-
-    pub fn action_sets(&self) -> &[String] {
-        &self.action_sets
-    }
-
-    pub fn current_action_set(&self) -> &str {
-        &self.current_action_set
-    }
-
-    pub fn selected_slot(&self) -> Option<&str> {
-        self.selected_slot.as_deref()
-    }
-
-    pub fn search(&self) -> &str {
-        &self.search
-    }
-
-    pub fn bindings(&self) -> &Bindings {
-        self.bindings_file.current()
-    }
-
-    pub fn current_catalogue(&self) -> Option<&Catalogue> {
-        self.catalogues.get(&self.current_action_set)
-    }
-
-    /// Re-reads `bindings.toml` if another process touched it since the last poll. A
-    /// malformed file returns `Some(message)` while leaving the previous good bindings
-    /// completely untouched; that is `BindingsFile::poll`'s contract, not this method's.
-    pub fn poll_bindings(&mut self) -> Option<String> {
-        self.bindings_file.poll().1
-    }
-
-    /// Switches the ActionSet being edited. A no-op if `action_set` isn't one of the known
-    /// sets. Deselects the current slot: `Default` and `Assembly` use different command id
-    /// namespaces (`extrude` vs. `Sketch-extrude`), so a slot selection from one ActionSet
-    /// should never silently carry over and bind against the other's catalogue.
-    pub fn switch_action_set(&mut self, action_set: &str) {
-        if self.action_sets.iter().any(|s| s == action_set) {
-            self.current_action_set = action_set.to_string();
-            self.selected_slot = None;
-            self.group_filter = default_group_filter(self.catalogues.get(&self.current_action_set), &self.current_action_set);
-        }
-    }
-
-    /// The context group the command browser is currently narrowed to, or `None` for
-    /// "All".
-    pub fn group_filter(&self) -> Option<&str> {
-        self.group_filter.as_deref()
-    }
-
-    /// Narrows (or, with `None`, un-narrows) the command browser to one context group.
-    pub fn set_group_filter(&mut self, group: Option<String>) {
-        self.group_filter = group;
-    }
-
-    /// The distinct, real (non-empty) context groups in the current ActionSet's
-    /// catalogue, in first-seen order — the selectable options for the group filter
-    /// besides "All". Empty if no catalogue has loaded for the current ActionSet.
-    pub fn available_groups(&self) -> Vec<&str> {
-        self.current_catalogue()
-            .map(|cat| cat.groups().into_iter().filter(|g| !g.is_empty()).collect())
-            .unwrap_or_default()
-    }
-
-    pub fn select_slot(&mut self, v3dk: &str) {
-        self.selected_slot = Some(v3dk.to_string());
-    }
-
-    pub fn set_search(&mut self, text: impl Into<String>) {
-        self.search = text.into();
-    }
-
-    /// Binds the selected slot, under the current ActionSet, to `command_id`, saving
-    /// `bindings.toml` immediately so a running daemon picks it up within a second. A no-op
-    /// if no slot is selected.
-    pub fn bind_selected(&mut self, command_id: &str) -> Result<()> {
-        let Some(slot) = self.selected_slot.clone() else {
-            return Ok(());
-        };
-        let mut edited = self.bindings_file.current().clone();
-        edited.set(&self.current_action_set, &slot, command_id);
-        self.bindings_file.save(&edited)
-    }
-
-    /// Clears the selected slot's binding under the current ActionSet, saving immediately.
-    /// A no-op if no slot is selected.
-    pub fn clear_selected(&mut self) -> Result<()> {
-        let Some(slot) = self.selected_slot.clone() else {
-            return Ok(());
-        };
-        let mut edited = self.bindings_file.current().clone();
-        edited.clear(&self.current_action_set, &slot);
-        self.bindings_file.save(&edited)
-    }
-
-    /// The text to show on a slot button: the bound command's label from the current
-    /// catalogue, the raw command id if it's bound but the catalogue doesn't know it (a
-    /// stale binding), or `"unbound"`.
-    pub fn slot_label(&self, v3dk: &str) -> String {
-        match self.bindings().get(&self.current_action_set, v3dk) {
-            None => "unbound".to_string(),
-            Some(id) => self
-                .current_catalogue()
-                .and_then(|cat| cat.commands.iter().find(|c| c.id == id))
-                .map(|c| c.label.clone())
-                .unwrap_or_else(|| id.to_string()),
-        }
-    }
-
-    /// Commands in the current ActionSet's catalogue whose id or label contains the search
-    /// text, case-insensitively (all of them if the search is empty), and whose group
-    /// matches [`Self::group_filter`] (all of them if it is `None`, i.e. "All"). Empty if
-    /// no catalogue has loaded for the current ActionSet.
-    pub fn filtered_commands(&self) -> Vec<&Command> {
-        let Some(cat) = self.current_catalogue() else {
-            return Vec::new();
-        };
-        let query = self.search.trim().to_lowercase();
-        cat.commands
-            .iter()
-            .filter(|c| match &self.group_filter {
-                Some(group) => &c.group == group,
-                None => true,
-            })
-            .filter(|c| {
-                query.is_empty()
-                    || c.id.to_lowercase().contains(&query)
-                    || c.label.to_lowercase().contains(&query)
-            })
-            .collect()
-    }
-
-    /// Builds the live-preview panel model for the current ActionSet: one slot per
-    /// [`SLOTS_KEYS12`] entry, in order. A slot's icon is included only when `icons` actually
-    /// has it rasterisable — 34 of 194 real Onshape commands per ActionSet are custom
-    /// FeatureScript features with no shipped artwork, and reserving an icon box for an id
-    /// that will never rasterise would leave a hole in the tile rather than the deliberate
-    /// label-only layout `lcd::render` draws when `Slot.icon` is `None`.
-    pub fn build_model(&self, icons: &IconStore) -> PanelModel {
-        let bindings = self.bindings();
-        let cat = self.current_catalogue();
-        let slots = SLOTS_KEYS12
-            .iter()
-            .map(|&v3dk| {
-                let bound = bindings.get(&self.current_action_set, v3dk);
-                let label = match bound {
-                    None => String::new(),
-                    Some(id) => cat
-                        .and_then(|c| c.commands.iter().find(|cmd| cmd.id == id))
-                        .map(|cmd| cmd.label.clone())
-                        .unwrap_or_else(|| id.to_string()),
-                };
-                let icon = bound.filter(|id| icons.has(id)).map(str::to_string);
-                Slot {
-                    v3dk: v3dk.to_string(),
-                    label,
-                    icon,
-                    pressed: false,
-                }
-            })
-            .collect();
-        PanelModel {
-            info: InfoLine {
-                app: "Onshape".to_string(),
-                mode: self.current_action_set.clone(),
-            },
-            slots,
-        }
-    }
-}
-
-/// The command browser's safe default group filter for `action_set`: the group in
-/// `catalogue` whose name matches `action_set`, if one exists, else `None` ("All"). This
-/// is what stops the bug that motivated the whole group filter — offering a Sketch or
-/// Part Studio command while an Assembly tab is open — from being re-introduced by a
-/// browser that starts unfiltered. When no group matches (e.g. no catalogue has loaded
-/// yet, or this ActionSet's tree has no context groups of its own), there is nothing safe
-/// to narrow to, so "All" is the only option and stays the default.
-fn default_group_filter(catalogue: Option<&Catalogue>, action_set: &str) -> Option<String> {
-    catalogue?
-        .groups()
-        .into_iter()
-        .find(|group| *group == action_set)
-        .map(str::to_string)
-}
-
-/// Discovers ActionSets and loads their catalogues from `catalogue_root`. Falls back to
-/// whatever ActionSets `bindings` already mentions, and failing that to `"Default"`, so a
-/// machine where `smnld` has never run still gets one selectable, bindable ActionSet
-/// instead of an empty selector. A catalogue that fails to load (e.g. a race with the
-/// daemon writing it) is skipped rather than treated as fatal.
-pub fn load_catalogues(
-    catalogue_root: &Path,
-    bindings: &Bindings,
-) -> (HashMap<String, Catalogue>, Vec<String>) {
-    let store = CatalogueStore::new(catalogue_root.to_path_buf());
-    let mut action_sets = store.list_action_sets();
-    if action_sets.is_empty() {
-        action_sets = bindings.action_sets().into_iter().map(str::to_string).collect();
-    }
-    if action_sets.is_empty() {
-        action_sets.push("Default".to_string());
-    }
-    action_sets.sort();
-    action_sets.dedup();
-
-    let mut catalogues = HashMap::new();
-    for set in &action_sets {
-        if let Ok(cat) = store.load_catalogue(set) {
-            catalogues.insert(set.clone(), cat);
-        }
-    }
-    (catalogues, action_sets)
-}
 
 /// Expands the renderer's RGB24 output to RGBA8 for `egui::ColorImage`, alpha 255
 /// throughout. The preview must show exactly the daemon's pixels, so no colour channel is
@@ -300,27 +43,34 @@ fn expand_rgb_to_rgba(rgb: &[u8]) -> Vec<u8> {
 pub struct ConfiguratorApp {
     state: ConfiguratorState,
     icons: IconStore,
-    theme: lcd::Theme,
+    /// Where the theme choice is written on every change; see `crate::state::theme_choice_path`.
+    theme_path: PathBuf,
     preview_texture: Option<egui::TextureHandle>,
     icon_textures: HashMap<String, egui::TextureHandle>,
     status: Option<String>,
 }
 
 impl ConfiguratorApp {
-    /// Loads bindings and whatever catalogue exists at `catalogue_root` (which may be
-    /// nothing at all — see the module docs on [`load_catalogues`]) and builds a ready app.
-    /// Never fails: a missing bindings file or catalogue produces empty, editable state
-    /// rather than an error, since this app must be usable on a machine where nothing has
-    /// ever run.
+    /// Loads bindings, the persisted theme choice, and whatever catalogue exists at
+    /// `catalogue_root` (which may be nothing at all — see [`crate::state::load_catalogues`])
+    /// and builds a ready app. Never fails: a missing bindings file, theme file, or
+    /// catalogue produces empty, editable state rather than an error, since this app must
+    /// be usable on a machine where nothing has ever run.
     pub fn new(bindings_path: PathBuf, catalogue_root: PathBuf) -> Self {
         let mut bindings_file = BindingsFile::new(bindings_path);
         let (_changed, poll_error) = bindings_file.poll();
-        let (catalogues, action_sets) = load_catalogues(&catalogue_root, bindings_file.current());
+        let (catalogues, action_sets) =
+            crate::state::load_catalogues(&catalogue_root, bindings_file.current());
         let icons = IconStore::from_dir(&CatalogueStore::new(catalogue_root).icons_dir());
+
+        let theme_path = theme_choice_path();
+        let mut state = ConfiguratorState::new(bindings_file, catalogues, action_sets);
+        state.set_theme(load_theme_choice(&theme_path));
+
         Self {
-            state: ConfiguratorState::new(bindings_file, catalogues, action_sets),
+            state,
             icons,
-            theme: lcd::Theme::dark(),
+            theme_path,
             preview_texture: None,
             icon_textures: HashMap::new(),
             status: poll_error,
@@ -340,11 +90,36 @@ impl ConfiguratorApp {
                         }
                     }
                 });
+
+            ui.separator();
+            ui.label("Theme:");
+            let current_theme = self.state.theme();
+            egui::ComboBox::from_id_salt("smconf_theme")
+                .selected_text(current_theme.name())
+                .show_ui(ui, |ui| {
+                    for choice in ThemeChoice::ALL {
+                        if ui.selectable_label(current_theme == choice, choice.name()).clicked() {
+                            self.set_theme(choice);
+                        }
+                    }
+                });
+
             if let Some(status) = self.status.clone() {
                 ui.separator();
                 ui.colored_label(egui::Color32::from_rgb(214, 90, 90), status);
             }
         });
+    }
+
+    /// Applies a new theme choice and persists it immediately, so a running (or
+    /// not-yet-started) daemon has the choice available the moment it looks for it. A
+    /// write failure is surfaced as the status line, the same way a bindings save failure
+    /// is, rather than silently reverting the picker.
+    fn set_theme(&mut self, choice: ThemeChoice) {
+        self.state.set_theme(choice);
+        if let Err(e) = save_theme_choice(&self.theme_path, choice) {
+            self.status = Some(format!("failed to save theme choice: {e}"));
+        }
     }
 
     fn show_slot_grid(&mut self, ui: &mut egui::Ui) {
@@ -356,9 +131,22 @@ impl ConfiguratorApp {
                 for (i, v3dk) in SLOTS_KEYS12.iter().enumerate() {
                     let label = self.state.slot_label(v3dk);
                     let selected = self.state.selected_slot() == Some(*v3dk);
-                    let text = format!("{v3dk}\n{label}");
+                    let unverified = is_unverified_extended_slot(v3dk);
+                    let text = if unverified {
+                        format!("{v3dk} *\n{label}")
+                    } else {
+                        format!("{v3dk}\n{label}")
+                    };
                     let button = egui::Button::selectable(selected, text);
-                    if ui.add_sized([96.0, 44.0], button).clicked() {
+                    let mut response = ui.add_sized([96.0, 44.0], button);
+                    if unverified {
+                        response = response.on_hover_text(
+                            "Reaches the daemon only via report 0x1C scan codes; the \
+                             code-to-key mapping is an unverified default on this unit. \
+                             Still bindable - run `smnld learn-keys` if it doesn't fire.",
+                        );
+                    }
+                    if response.clicked() {
                         self.state.select_slot(v3dk);
                     }
                     if (i + 1) % 6 == 0 {
@@ -368,13 +156,47 @@ impl ConfiguratorApp {
             });
 
         ui.add_space(10.0);
-        let can_clear = self.state.selected_slot().is_some();
-        if ui
-            .add_enabled(can_clear, egui::Button::new("Clear binding"))
-            .clicked()
-        {
-            self.record_result(|state| state.clear_selected());
-        }
+        ui.horizontal(|ui| {
+            let can_clear = self.state.selected_slot().is_some();
+            if ui
+                .add_enabled(can_clear, egui::Button::new("Clear binding"))
+                .clicked()
+            {
+                self.record_result(|state| state.clear_selected());
+            }
+
+            let can_fill = self.state.current_catalogue().is_some();
+            let fill_clicked = ui
+                .add_enabled(can_fill, egui::Button::new("Fill defaults"))
+                .on_hover_text(
+                    "Populate every empty slot in this ActionSet from Onshape's own \
+                     commands. Never touches an ActionSet that already has any binding.",
+                )
+                .clicked();
+            if fill_clicked {
+                match self.state.fill_defaults(&self.icons) {
+                    Ok(FillDefaultsOutcome::Filled) => self.status = None,
+                    Ok(FillDefaultsOutcome::AlreadyBound) => {
+                        self.status = Some(
+                            "This ActionSet already has bindings; Fill defaults only \
+                             applies when it's empty."
+                                .to_string(),
+                        );
+                    }
+                    Ok(FillDefaultsOutcome::NoCatalogue) => {
+                        self.status = Some(
+                            "No catalogue yet for this ActionSet - start smnld and open \
+                             an Onshape document."
+                                .to_string(),
+                        );
+                    }
+                    Err(e) => self.status = Some(format!("failed to save bindings.toml: {e}")),
+                }
+            }
+        });
+
+        ui.add_space(6.0);
+        ui.weak("* keys 11-12 use an unverified scan-code mapping - see crates/nlserver's README.");
     }
 
     fn show_command_browser(&mut self, ui: &mut egui::Ui) {
@@ -402,13 +224,27 @@ impl ConfiguratorApp {
         });
         ui.separator();
 
-        if self.state.current_catalogue().is_none() {
-            ui.add_space(24.0);
-            ui.vertical_centered(|ui| {
-                ui.label(egui::RichText::new("No command catalogue yet for this ActionSet.").strong());
-                ui.label("Start `smnld` and open an Onshape document to populate it.");
-            });
-            return;
+        match self.state.command_browser_state() {
+            CommandBrowserState::NoCatalogue => {
+                ui.add_space(24.0);
+                ui.vertical_centered(|ui| {
+                    ui.label(egui::RichText::new("No command catalogue yet for this ActionSet.").strong());
+                    ui.label("Start `smnld` and open an Onshape document to populate it.");
+                });
+                return;
+            }
+            CommandBrowserState::EmptyCatalogue => {
+                ui.add_space(24.0);
+                ui.vertical_centered(|ui| {
+                    ui.label(egui::RichText::new("This ActionSet has no commands yet.").strong());
+                    ui.label("Onshape hasn't sent any for it yet - try opening the matching document view.");
+                });
+                return;
+            }
+            CommandBrowserState::NoMatches => {
+                ui.weak("No commands match your search or context filter.");
+            }
+            CommandBrowserState::HasCommands => {}
         }
 
         if self.state.selected_slot().is_none() {
@@ -423,10 +259,6 @@ impl ConfiguratorApp {
             .into_iter()
             .map(|c| (c.id.clone(), c.label.clone(), c.group.clone()))
             .collect();
-
-        if commands.is_empty() {
-            ui.weak("No commands match your search.");
-        }
 
         let ctx = ui.ctx().clone();
         egui::ScrollArea::vertical().show(ui, |ui| {
@@ -481,7 +313,8 @@ impl ConfiguratorApp {
     fn show_preview(&mut self, ui: &mut egui::Ui) {
         ui.heading("Live Preview");
         let model = self.state.build_model(&self.icons);
-        let frame = lcd::render::render(&model, &self.theme, Layout::keys12(), &mut self.icons);
+        let theme = self.state.theme().to_lcd_theme();
+        let frame = lcd::render::render(&model, &theme, Layout::keys12(), &mut self.icons);
         let rgba = expand_rgb_to_rgba(frame.as_bytes());
         let image = egui::ColorImage::from_rgba_unmultiplied([lcd::PANEL_W, lcd::PANEL_H], &rgba);
 
@@ -501,7 +334,7 @@ impl ConfiguratorApp {
 
     /// Runs a mutating state operation and records its error (if any) as the status line,
     /// clearing a previous error on success so a fixed problem doesn't linger on screen.
-    fn record_result(&mut self, op: impl FnOnce(&mut ConfiguratorState) -> Result<()>) {
+    fn record_result(&mut self, op: impl FnOnce(&mut ConfiguratorState) -> nlserver::Result<()>) {
         match op(&mut self.state) {
             Ok(()) => self.status = None,
             Err(e) => self.status = Some(format!("failed to save bindings.toml: {e}")),
@@ -525,276 +358,5 @@ impl eframe::App for ConfiguratorApp {
             .default_width(620.0)
             .show(ctx, |ui| self.show_slot_grid(ui));
         egui::CentralPanel::default().show(ctx, |ui| self.show_command_browser(ui));
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use std::fs;
-    use std::sync::atomic::{AtomicU64, Ordering};
-
-    static COUNTER: AtomicU64 = AtomicU64::new(0);
-
-    /// A scratch directory unique to this test process and call site, cleaned up on drop.
-    /// Never the real `BindingsFile::default_path()`.
-    struct TempDir(PathBuf);
-
-    impl TempDir {
-        fn new(tag: &str) -> TempDir {
-            let n = COUNTER.fetch_add(1, Ordering::Relaxed);
-            let path = std::env::temp_dir().join(format!(
-                "smconf-app-test-{}-{tag}-{n}",
-                std::process::id()
-            ));
-            fs::create_dir_all(&path).expect("create scratch dir");
-            TempDir(path)
-        }
-
-        fn bindings_path(&self) -> PathBuf {
-            self.0.join("bindings.toml")
-        }
-    }
-
-    impl Drop for TempDir {
-        fn drop(&mut self) {
-            let _ = fs::remove_dir_all(&self.0);
-        }
-    }
-
-    fn state_with(dir: &TempDir, catalogues: HashMap<String, Catalogue>, action_sets: Vec<String>) -> ConfiguratorState {
-        let bindings_file = BindingsFile::new(dir.bindings_path());
-        ConfiguratorState::new(bindings_file, catalogues, action_sets)
-    }
-
-    fn sample_catalogue(action_set: &str, commands: &[(&str, &str)]) -> Catalogue {
-        Catalogue {
-            action_set: action_set.to_string(),
-            commands: commands
-                .iter()
-                .map(|(id, label)| Command {
-                    id: id.to_string(),
-                    label: label.to_string(),
-                    group: String::new(),
-                })
-                .collect(),
-        }
-    }
-
-    /// Like [`sample_catalogue`], but each entry also carries the group it was found
-    /// under, for exercising the group filter.
-    fn sample_catalogue_with_groups(action_set: &str, commands: &[(&str, &str, &str)]) -> Catalogue {
-        Catalogue {
-            action_set: action_set.to_string(),
-            commands: commands
-                .iter()
-                .map(|(id, label, group)| Command {
-                    id: id.to_string(),
-                    label: label.to_string(),
-                    group: group.to_string(),
-                })
-                .collect(),
-        }
-    }
-
-    #[test]
-    fn bind_then_clear_round_trips_through_bindings() {
-        let dir = TempDir::new("round-trip");
-        let mut state = state_with(&dir, HashMap::new(), vec!["Default".to_string()]);
-
-        state.select_slot("V3DK_1");
-        state.bind_selected("extrude").expect("bind should save");
-        assert_eq!(state.bindings().get("Default", "V3DK_1"), Some("extrude"));
-
-        // The write must actually have hit disk, not just in-memory state.
-        let mut reloaded = BindingsFile::new(dir.bindings_path());
-        reloaded.poll();
-        assert_eq!(reloaded.current().get("Default", "V3DK_1"), Some("extrude"));
-
-        state.clear_selected().expect("clear should save");
-        assert_eq!(state.bindings().get("Default", "V3DK_1"), None);
-
-        let mut reloaded_again = BindingsFile::new(dir.bindings_path());
-        reloaded_again.poll();
-        assert_eq!(reloaded_again.current().get("Default", "V3DK_1"), None);
-    }
-
-    #[test]
-    fn binding_in_one_action_set_does_not_affect_another() {
-        let dir = TempDir::new("cross-action-set");
-        let mut state = state_with(
-            &dir,
-            HashMap::new(),
-            vec!["Default".to_string(), "Assembly".to_string()],
-        );
-
-        state.switch_action_set("Assembly");
-        state.select_slot("V3DK_1");
-        state
-            .bind_selected("Sketch-extrude")
-            .expect("bind under Assembly");
-        assert_eq!(state.bindings().get("Assembly", "V3DK_1"), Some("Sketch-extrude"));
-        assert_eq!(state.bindings().get("Default", "V3DK_1"), None);
-
-        state.switch_action_set("Default");
-        assert_eq!(
-            state.selected_slot(),
-            None,
-            "switching ActionSet must deselect the slot"
-        );
-        state.select_slot("V3DK_1");
-        state.bind_selected("extrude").expect("bind under Default");
-
-        assert_eq!(state.bindings().get("Default", "V3DK_1"), Some("extrude"));
-        assert_eq!(
-            state.bindings().get("Assembly", "V3DK_1"),
-            Some("Sketch-extrude"),
-            "binding Default must not disturb Assembly"
-        );
-    }
-
-    #[test]
-    fn search_filter_matches_id_or_label_case_insensitively() {
-        let dir = TempDir::new("search-filter");
-        let mut catalogues = HashMap::new();
-        catalogues.insert(
-            "Default".to_string(),
-            sample_catalogue(
-                "Default",
-                &[
-                    ("extrude", "Extrude"),
-                    ("revolve", "Revolve"),
-                    ("Sketch-extrude", "Boolean"),
-                ],
-            ),
-        );
-        let mut state = state_with(&dir, catalogues, vec!["Default".to_string()]);
-
-        state.set_search("EXTRUDE");
-        let ids: Vec<&str> = state.filtered_commands().iter().map(|c| c.id.as_str()).collect();
-        assert_eq!(ids, vec!["extrude", "Sketch-extrude"], "id match must be case-insensitive");
-
-        state.set_search("boolean");
-        let ids: Vec<&str> = state.filtered_commands().iter().map(|c| c.id.as_str()).collect();
-        assert_eq!(ids, vec!["Sketch-extrude"], "label match must be case-insensitive");
-
-        state.set_search("");
-        assert_eq!(state.filtered_commands().len(), 3, "an empty search matches everything");
-
-        state.set_search("no such command");
-        assert!(state.filtered_commands().is_empty());
-    }
-
-    /// The regression test for the actual bug, at the command-browser layer: a group
-    /// filter narrows the list to one context, and "All" restores the full, unfiltered
-    /// list — so a user can deliberately reach a command outside the current ActionSet's
-    /// own group, but never lands there by default.
-    #[test]
-    fn group_filter_narrows_the_list_and_all_restores_it() {
-        let dir = TempDir::new("group-filter");
-        let mut catalogues = HashMap::new();
-        catalogues.insert(
-            "Assembly".to_string(),
-            sample_catalogue_with_groups(
-                "Assembly",
-                &[
-                    ("Sketch-extrude", "Extrude", "Sketch"),
-                    ("Part Studio-newSketch", "Sketch", "Part Studio"),
-                    ("mate_FASTENED", "Fastened mate", "Assembly"),
-                    ("Assembly-insertPartOrAssembly", "Insert", "Assembly"),
-                ],
-            ),
-        );
-        let mut state = state_with(&dir, catalogues, vec!["Assembly".to_string()]);
-
-        // The default, per default_group_filter, is the group matching the ActionSet.
-        assert_eq!(state.group_filter(), Some("Assembly"));
-        let ids: Vec<&str> = state.filtered_commands().iter().map(|c| c.id.as_str()).collect();
-        assert_eq!(
-            ids,
-            vec!["mate_FASTENED", "Assembly-insertPartOrAssembly"],
-            "the default filter must show only the ActionSet's own group"
-        );
-
-        state.set_group_filter(Some("Sketch".to_string()));
-        let ids: Vec<&str> = state.filtered_commands().iter().map(|c| c.id.as_str()).collect();
-        assert_eq!(ids, vec!["Sketch-extrude"], "narrowing to Sketch must show only Sketch commands");
-
-        state.set_group_filter(None);
-        assert_eq!(state.filtered_commands().len(), 4, "\"All\" must restore the full list");
-    }
-
-    /// [`default_group_filter`]'s safe-default rule directly, independent of the command
-    /// list it produces: it picks the group matching the ActionSet when one exists, and
-    /// falls back to "All" (`None`) when the catalogue has no such group, or hasn't loaded
-    /// at all — never an arbitrary or the first-seen group.
-    #[test]
-    fn default_group_filter_matches_the_action_set_or_falls_back_to_all() {
-        let matching = sample_catalogue_with_groups(
-            "Assembly",
-            &[("mate_FASTENED", "Fastened mate", "Assembly"), ("Sketch-extrude", "Extrude", "Sketch")],
-        );
-        assert_eq!(default_group_filter(Some(&matching), "Assembly"), Some("Assembly".to_string()));
-
-        let no_matching_group = sample_catalogue_with_groups("Default", &[("extrude", "Extrude", "")]);
-        assert_eq!(default_group_filter(Some(&no_matching_group), "Default"), None);
-
-        assert_eq!(default_group_filter(None, "Assembly"), None, "no catalogue at all must fall back to All");
-    }
-
-    /// Switching ActionSet must re-derive the default group filter for the newly current
-    /// catalogue, not carry over the previous ActionSet's filter — otherwise switching
-    /// from "Assembly" (filtered to "Assembly") to "Default" would leave the browser
-    /// narrowed to a group name "Default"'s own catalogue may not even have.
-    #[test]
-    fn switching_action_set_re_derives_the_default_group_filter() {
-        let dir = TempDir::new("group-filter-switch");
-        let mut catalogues = HashMap::new();
-        catalogues.insert(
-            "Assembly".to_string(),
-            sample_catalogue_with_groups("Assembly", &[("mate_FASTENED", "Fastened mate", "Assembly")]),
-        );
-        catalogues.insert("Default".to_string(), sample_catalogue("Default", &[("extrude", "Extrude")]));
-        let mut state = state_with(&dir, catalogues, vec!["Assembly".to_string(), "Default".to_string()]);
-        assert_eq!(state.group_filter(), Some("Assembly"));
-
-        state.switch_action_set("Default");
-        assert_eq!(
-            state.group_filter(),
-            None,
-            "Default's catalogue has no \"Default\" group, so the filter must fall back to All"
-        );
-    }
-
-    #[test]
-    fn build_model_omits_icon_when_the_icon_store_does_not_have_it() {
-        let dir = TempDir::new("build-model-icon-gate");
-        let mut catalogues = HashMap::new();
-        catalogues.insert("Default".to_string(), sample_catalogue("Default", &[("extrude", "Extrude")]));
-        let mut state = state_with(&dir, catalogues, vec!["Default".to_string()]);
-        state.select_slot("V3DK_1");
-        state.bind_selected("extrude").expect("bind");
-
-        let empty_icons = IconStore::new();
-        let model = state.build_model(&empty_icons);
-        let slot = model.slots.iter().find(|s| s.v3dk == "V3DK_1").expect("slot present");
-        assert_eq!(slot.label, "Extrude");
-        assert_eq!(slot.icon, None, "no icon in the store must yield a label-only slot");
-    }
-
-    #[test]
-    fn load_catalogues_falls_back_to_bindings_then_to_default() {
-        let dir = TempDir::new("load-catalogues-fallback");
-        // No catalogues directory has ever been written under this root.
-        let mut bindings = Bindings::empty();
-        bindings.set("Sketch", "V3DK_1", "line");
-
-        let (catalogues, action_sets) = load_catalogues(&dir.0, &bindings);
-        assert!(catalogues.is_empty());
-        assert_eq!(action_sets, vec!["Sketch".to_string()]);
-
-        let (catalogues, action_sets) = load_catalogues(&dir.0, &Bindings::empty());
-        assert!(catalogues.is_empty());
-        assert_eq!(action_sets, vec!["Default".to_string()], "no data at all must still yield one ActionSet");
     }
 }

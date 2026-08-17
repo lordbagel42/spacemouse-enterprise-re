@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <!-- smconf icon: a stylised SpaceMouse puck above its LCD function-key strip.
+       Colours match lcd::Theme::dark() (back/fore/accent) so the icon and the panel
+       it configures read as the same product. -->
+  <rect x="2" y="2" width="44" height="44" rx="10" fill="#0d1017"/>
+  <circle cx="24" cy="17" r="9.5" fill="#5abeff"/>
+  <circle cx="24" cy="17" r="3.5" fill="#0d1017"/>
+  <rect x="7" y="30" width="34" height="10" rx="2.2" fill="#e6eaf2"/>
+  <rect x="10.5" y="33.5" width="4" height="3" rx="0.8" fill="#0d1017"/>
+  <rect x="17" y="33.5" width="4" height="3" rx="0.8" fill="#0d1017"/>
+  <rect x="23.5" y="33.5" width="4" height="3" rx="0.8" fill="#0d1017"/>
+  <rect x="30" y="33.5" width="4" height="3" rx="0.8" fill="#0d1017"/>
+  <rect x="36.5" y="33.5" width="1.5" height="3" rx="0.7" fill="#0d1017"/>
+</svg>
