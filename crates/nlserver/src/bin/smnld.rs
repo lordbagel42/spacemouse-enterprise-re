@@ -10,7 +10,7 @@ use nlserver::protolog::{Direction, ProtoLog};
 use nlserver::session::{Session, IDLE_TIMEOUT};
 use nlserver::wamp::Message;
 use nlserver::{Error, Result, DEFAULT_WS_PORT, DISCOVERY_PORT, NL_ADDR_STR};
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
 use std::net::SocketAddr;
 use std::path::PathBuf;
 use std::sync::Arc;
@@ -78,6 +78,10 @@ enum Cmd {
         #[arg(long, default_value = "dark")]
         theme: String,
     },
+    /// Read the device and print each extended-key (report 0x1C) scan code as it is
+    /// pressed, next to the slot name it currently maps to — for settling this unit's
+    /// real codes and writing `[extended-keys]` overrides into bindings.toml.
+    LearnKeys,
 }
 
 fn main() {
@@ -102,6 +106,10 @@ fn run() -> Result<()> {
         }
         Cmd::Status { dir } => cmd_status(dir),
         Cmd::Panel { preview, once, action_set, theme } => cmd_panel(preview, once, action_set, &theme),
+        Cmd::LearnKeys => {
+            let rt = tokio::runtime::Runtime::new()?;
+            rt.block_on(cmd_learn_keys())
+        }
     }
 }
 
@@ -267,6 +275,62 @@ fn cmd_panel(preview: Option<PathBuf>, once: bool, action_set: Option<String>, t
     Ok(())
 }
 
+/// `smnld learn-keys`: reads the device directly — no daemon, no browser, no WebSocket —
+/// and prints each report-`0x1C` extended-key scan code as it arrives, next to whatever
+/// slot it currently resolves to (default or `[extended-keys]` override), or "unmapped".
+///
+/// This exists because the eight extended-key codes observed on this unit
+/// (`SpaceMouse-Enterprise-Protocol.md` §2.3) are simply not knowable ahead of time, and
+/// `scancode_slot_name`'s 36/37 defaults are only ever a guess inherited from the Windows
+/// shim (`tools/theme.ini`, commented out there for the same reason). This turns "guess and
+/// hope" into "press the key once and read the code off the screen."
+async fn cmd_learn_keys() -> Result<()> {
+    println!("smnld learn-keys — press each extended function key (11 and up) one at a time.");
+    println!("Each press prints its report-0x1C scan code and the slot it currently maps to");
+    println!("(\"unmapped\" if none). Write what you learn as overrides in bindings.toml, e.g.:");
+    println!();
+    println!("    [extended-keys]");
+    println!("    77 = \"V3DK_11\"");
+    println!();
+    println!("Ctrl-C to quit.\n");
+
+    let mut bindings_file = BindingsFile::new(BindingsFile::default_path());
+    let (_changed, err) = bindings_file.poll();
+    if let Some(e) = err {
+        eprintln!("smnld: bindings.toml: {e}");
+    }
+    let (overrides, _clean) = extract_extended_keys(&bindings_file.current().to_toml());
+
+    let hid = device::HidSource::open()?;
+    let mut rx = device::spawn(Box::new(hid));
+
+    loop {
+        tokio::select! {
+            ev = rx.recv() => {
+                match ev {
+                    Some(DeviceEvent::ScanCode { code }) => {
+                        let mapped = scancode_slot_name(code, &overrides)
+                            .unwrap_or_else(|| "unmapped".to_string());
+                        println!("scan code {code:>3}  ->  {mapped}");
+                    }
+                    Some(DeviceEvent::Disconnected) => {
+                        println!("(device disconnected; waiting for it to come back)");
+                    }
+                    Some(DeviceEvent::Reconnected) => println!("(device reconnected)"),
+                    // Motion and ordinary (1-10) buttons: not what this command is for.
+                    Some(_) => {}
+                    None => break,
+                }
+            }
+            _ = tokio::signal::ctrl_c() => {
+                println!("\nstopped.");
+                break;
+            }
+        }
+    }
+    Ok(())
+}
+
 fn parse_panel_theme(s: &str) -> Result<lcd::Theme> {
     match s {
         "dark" => Ok(lcd::Theme::dark()),
@@ -348,12 +412,13 @@ async fn cmd_serve(dir: Option<PathBuf>, log: Option<PathBuf>, port: u16) -> Res
     // browser tab, which would fight over the same USB interface. See `PanelState`.
     let catalogue_store = CatalogueStore::new(CatalogueStore::default_root());
     let mut bindings_file = BindingsFile::new(BindingsFile::default_path());
-    {
+    let extended_keys = {
         let (_changed, err) = bindings_file.poll();
         if let Some(e) = err {
             eprintln!("smnld: bindings.toml: {e}");
         }
-    }
+        extract_extended_keys(&bindings_file.current().to_toml()).0
+    };
     // Load whatever catalogues already made it to disk on a previous run, so the panel
     // can show real labels immediately rather than raw V3DK names until Onshape pushes a
     // fresh `commands.tree`.
@@ -381,6 +446,7 @@ async fn cmd_serve(dir: Option<PathBuf>, log: Option<PathBuf>, port: u16) -> Res
         catalogues: Mutex::new(loaded_catalogues),
         bindings: Mutex::new(bindings_file),
         driver: Mutex::new(panel_driver),
+        extended_keys: Mutex::new(extended_keys),
     });
     if let Some(driver) = panel.driver.lock().await.as_mut() {
         // Show something correct immediately, before any browser has connected, rather
@@ -447,14 +513,19 @@ struct PanelState {
     catalogues: Mutex<HashMap<String, Catalogue>>,
     bindings: Mutex<BindingsFile>,
     driver: Mutex<Option<PanelDriver>>,
+    /// Scan-code overrides for report-`0x1C` extended keys (see `scancode_slot_name`),
+    /// extracted from `bindings.toml`'s `[extended-keys]` table and refreshed whenever the
+    /// file changes — see the `bindings_ticker` arm in `drive`.
+    extended_keys: Mutex<BTreeMap<u16, String>>,
 }
 
 /// Turns a `DeviceEvent::Button`'s raw HID-derived `v3dk` number into the
 /// [`lcd::SLOTS_KEYS12`] name it corresponds to, per
 /// `SpaceMouse-Enterprise-Protocol.md` §2.5 ("V3DK index = HID usage + 13"): the ten
 /// numbered function keys arrive this way, as `v3dk` 26..=35. `V3DK_11`/`V3DK_12` are only
-/// ever seen in report `0x1C` (`DeviceEvent::ScanCode`), which nothing here decodes, so
-/// they and anything outside the mapped range yield `None` rather than a guess.
+/// ever seen in report `0x1C` (`DeviceEvent::ScanCode`), handled separately below by
+/// `scancode_slot_name` — so they, and anything outside the mapped range, yield `None` here
+/// rather than a guess.
 fn v3dk_slot_name(v3dk: u8) -> Option<&'static str> {
     match v3dk {
         26 => Some("V3DK_1"),
@@ -469,6 +540,87 @@ fn v3dk_slot_name(v3dk: u8) -> Option<&'static str> {
         35 => Some("V3DK_10"),
         _ => None,
     }
+}
+
+/// Reserved top-level table name in `bindings.toml` for extended-key scan-code overrides
+/// (see `scancode_slot_name`, `extract_extended_keys`). Never a real ActionSet name.
+const EXTENDED_KEYS_TABLE: &str = "extended-keys";
+
+/// Extended keys (report `0x1C`) carry scan codes, not button-map indices.
+/// Defaults are the Windows shim's UNVERIFIED guess; override in bindings.toml.
+///
+/// Per `SpaceMouse-Enterprise-Protocol.md` §2.3/§2.5, this unit was observed emitting eight
+/// distinct extended-key codes (36, 37, 77, 78, 103, 104, 175, 176), each a real physical
+/// key — but which code is which `V3DK_*` slot was never established. `tools/theme.ini`
+/// (the Windows shim's own config) carries a commented-out guess, `36 -> V3DK_11` and
+/// `37 -> V3DK_12`, commented out precisely because it was never verified against hardware.
+/// It is shipped here as a plausible default anyway, but `overrides` — read from bindings.toml's
+/// `[extended-keys]` table by `extract_extended_keys` — always wins, and can name a code the
+/// defaults don't know about at all. Run `smnld learn-keys` to find the real codes on your
+/// own unit.
+fn scancode_slot_name(code: u16, overrides: &BTreeMap<u16, String>) -> Option<String> {
+    if let Some(name) = overrides.get(&code) {
+        return Some(name.clone());
+    }
+    match code {
+        36 => Some("V3DK_11".to_string()),
+        37 => Some("V3DK_12".to_string()),
+        _ => None,
+    }
+}
+
+/// Pulls the `[extended-keys]` table — scan-code overrides for `scancode_slot_name` — out of
+/// `bindings.toml`'s raw text, and hands back the rest of the document as a `Bindings` that
+/// has never seen that table.
+///
+/// This matters because `Bindings::parse`'s schema has no concept of a reserved table name:
+/// an `[extended-keys]` entry (`36 = "V3DK_11"`) is syntactically indistinguishable from a
+/// real ActionSet's `V3DK_n = "command"` binding, so left in place it would be silently
+/// accepted as a legitimate — but bogus — ActionSet called "extended-keys". Stripping the
+/// table here, before the text ever reaches `Bindings::parse`, is what prevents that, with
+/// no need to teach `bindings.rs` about this table at all.
+///
+/// Extraction is lenient, entry by entry, because this file is hand-edited: a key that
+/// isn't a valid scan code (a plain `u16`), or a value that isn't a plain string, is skipped
+/// with a warning on stderr rather than discarding the whole table — or worse, the whole
+/// rest of the file.
+fn extract_extended_keys(toml_str: &str) -> (BTreeMap<u16, String>, Bindings) {
+    let mut doc: toml::Table = toml_str.parse().unwrap_or_default();
+
+    let mut overrides = BTreeMap::new();
+    match doc.remove(EXTENDED_KEYS_TABLE) {
+        Some(toml::Value::Table(entries)) => {
+            for (key, value) in entries {
+                let code: u16 = match key.parse() {
+                    Ok(c) => c,
+                    Err(_) => {
+                        eprintln!(
+                            "smnld: bindings.toml [extended-keys]: {key:?} is not a scan code \
+                             (expected a plain number like 36); skipping"
+                        );
+                        continue;
+                    }
+                };
+                match value {
+                    toml::Value::String(name) => {
+                        overrides.insert(code, name);
+                    }
+                    other => eprintln!(
+                        "smnld: bindings.toml [extended-keys]: {key} = {other} is not a slot \
+                         name string; skipping"
+                    ),
+                }
+            }
+        }
+        Some(other) => eprintln!(
+            "smnld: bindings.toml [extended-keys] must be a table, got {other}; ignoring it"
+        ),
+        None => {}
+    }
+
+    let cleaned = toml::to_string(&doc).unwrap_or_default();
+    let bindings = Bindings::parse(&cleaned).unwrap_or_default();
+    (overrides, bindings)
 }
 
 /// Persists whatever `commands.tree` and icons Onshape pushed since the last drain, and
@@ -491,6 +643,16 @@ async fn persist_pushed_catalogue_and_icons(session: &Arc<Mutex<Session>>, panel
     for (id, bytes) in pushed_icons {
         if let Err(e) = panel.store.save_icon(&id, &bytes) {
             eprintln!("smnld: saving icon {id:?}: {e}");
+        }
+        // Hand it to the live panel too, not just to disk: `PanelDriver::add_icon` only
+        // touches its own in-memory `IconStore`, so a mid-session push is renderable right
+        // away — the caller's immediately-following `sync_panel` call is what actually
+        // puts it on screen, so no extra refresh is triggered here.
+        let svg = String::from_utf8_lossy(&bytes);
+        if let Some(driver) = panel.driver.lock().await.as_mut() {
+            if !driver.add_icon(&id, &svg) {
+                eprintln!("smnld: icon {id:?} could not be parsed as SVG; showing it without artwork");
+            }
         }
     }
 }
@@ -641,6 +803,30 @@ async fn drive(
                             }
                         }
                     }
+                    // Extended keys (report 0x1C — see `SpaceMouse-Enterprise-Protocol.md`
+                    // §2.3 and `spacemouse::input::report::Decoder`) carry only a scan code,
+                    // with NO press/released flag at all, unlike `Button`. This is not an
+                    // oversight here: the decoder does not diff successive 0x1C reports
+                    // against previous state either, and an emptied rollover slot decodes to
+                    // code 0, which is dropped before it ever becomes an event — so a genuine
+                    // key-up is not observable at this layer, full stop. Every `ScanCode` we
+                    // do see is therefore treated as a momentary press: dispatch once, flash
+                    // the highlight, then immediately restore whatever `pressed_slot` a real,
+                    // still-held `Button` was already tracking — rather than invent a hold
+                    // state this driver can never actually end.
+                    Ok(DeviceEvent::ScanCode { code }) => {
+                        let overrides = panel.extended_keys.lock().await.clone();
+                        if let Some(slot) = scancode_slot_name(code, &overrides) {
+                            let holds_focus =
+                                focus.lock().await.as_deref() == Some(conn_id.as_str());
+                            if holds_focus {
+                                let bindings_snapshot = panel.bindings.lock().await.current().clone();
+                                to_send = session.lock().await.press(&slot, &bindings_snapshot);
+                                sync_panel(&session, &panel, &bindings_snapshot, Some(slot.as_str()), false).await;
+                                sync_panel(&session, &panel, &bindings_snapshot, pressed_slot.as_deref(), false).await;
+                            }
+                        }
+                    }
                     Ok(ev) => {
                         // Only the connection currently holding process-wide focus
                         // may integrate motion; every other connection drops the
@@ -672,6 +858,8 @@ async fn drive(
                 }
                 if changed {
                     let bindings_snapshot = panel.bindings.lock().await.current().clone();
+                    let (overrides, _clean) = extract_extended_keys(&bindings_snapshot.to_toml());
+                    *panel.extended_keys.lock().await = overrides;
                     sync_panel(&session, &panel, &bindings_snapshot, pressed_slot.as_deref(), false).await;
                 }
             }
@@ -722,4 +910,90 @@ fn call_error_for_undecodable(v: &serde_json::Value) -> Option<Message> {
         error_uri: "3dx_rpc:call#undecodable".into(),
         desc: "malformed call frame".into(),
     })
+}
+
+#[cfg(test)]
+mod extended_key_tests {
+    use super::*;
+
+    #[test]
+    fn defaults_map_36_and_37_to_v3dk_11_and_12() {
+        let overrides = BTreeMap::new();
+        assert_eq!(scancode_slot_name(36, &overrides).as_deref(), Some("V3DK_11"));
+        assert_eq!(scancode_slot_name(37, &overrides).as_deref(), Some("V3DK_12"));
+    }
+
+    #[test]
+    fn an_override_wins_over_the_default_and_can_name_an_unlisted_code() {
+        let mut overrides = BTreeMap::new();
+        overrides.insert(36, "V3DK_CUSTOM".to_string());
+        overrides.insert(77, "V3DK_ENTER".to_string());
+
+        // The override beats the built-in default for a code the defaults already know...
+        assert_eq!(scancode_slot_name(36, &overrides).as_deref(), Some("V3DK_CUSTOM"));
+        // ...and can supply a name for a code the defaults have never heard of at all.
+        assert_eq!(scancode_slot_name(77, &overrides).as_deref(), Some("V3DK_ENTER"));
+    }
+
+    #[test]
+    fn an_unknown_code_with_no_override_is_none() {
+        let overrides = BTreeMap::new();
+        assert_eq!(scancode_slot_name(9999, &overrides), None);
+    }
+
+    #[test]
+    fn extended_keys_table_is_extracted_and_never_appears_as_an_action_set() {
+        let toml_str = "\
+[extended-keys]
+36 = \"V3DK_11\"
+37 = \"V3DK_12\"
+
+[Default]
+V3DK_1 = \"extrude\"
+";
+        let (overrides, bindings) = extract_extended_keys(toml_str);
+
+        assert_eq!(overrides.get(&36).map(String::as_str), Some("V3DK_11"));
+        assert_eq!(overrides.get(&37).map(String::as_str), Some("V3DK_12"));
+
+        assert!(
+            !bindings.action_sets().contains(&"extended-keys"),
+            "extended-keys leaked into the ActionSet list: {:?}",
+            bindings.action_sets()
+        );
+        assert_eq!(bindings.get("Default", "V3DK_1"), Some("extrude"));
+    }
+
+    #[test]
+    fn a_malformed_extended_keys_entry_is_skipped_not_fatal() {
+        let toml_str = "\
+[extended-keys]
+36 = \"V3DK_11\"
+not-a-scan-code = \"V3DK_12\"
+77 = 42
+
+[Default]
+V3DK_1 = \"extrude\"
+";
+        let (overrides, bindings) = extract_extended_keys(toml_str);
+
+        // The one well-formed entry survives...
+        assert_eq!(overrides.get(&36).map(String::as_str), Some("V3DK_11"));
+        // ...the bad key and the bad value are dropped, not fatal...
+        assert_eq!(overrides.len(), 1, "only the well-formed entry should survive: {overrides:?}");
+        // ...and the rest of the file — real ActionSet bindings — is unaffected.
+        assert_eq!(
+            bindings.get("Default", "V3DK_1"),
+            Some("extrude"),
+            "a bad [extended-keys] entry must not take the rest of the file down with it"
+        );
+    }
+
+    #[test]
+    fn a_bindings_toml_with_no_extended_keys_table_is_unaffected() {
+        let toml_str = "[Default]\nV3DK_1 = \"extrude\"\n";
+        let (overrides, bindings) = extract_extended_keys(toml_str);
+        assert!(overrides.is_empty());
+        assert_eq!(bindings.get("Default", "V3DK_1"), Some("extrude"));
+    }
 }

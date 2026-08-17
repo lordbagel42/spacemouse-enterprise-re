@@ -52,6 +52,7 @@ smnld setup                          # generate the CA and trust it (prompts fir
 smnld serve --log frames.ndjson      # run the daemon
 smnld status                         # ports, trust state, device presence
 smnld panel --preview /tmp/x.png     # see the panel with no daemon and no device
+smnld learn-keys                     # find your unit's real extended-key scan codes
 ```
 
 Then restart your browser so it re-reads the NSS database, and open an Onshape document.
@@ -114,6 +115,36 @@ does nothing, on purpose — guessing at an unassigned key would be worse than s
 only happen for whichever connection currently holds process focus (the same rule that
 already governs motion), since there is exactly one puck and it should drive exactly one
 tab at a time.
+
+**Keys 11 and 12 (and beyond) don't live in the 31-bit button map at all.** Per
+`SpaceMouse-Enterprise-Protocol.md` §2.3/§2.5, everything past the ten numbered function
+keys arrives only as a scan code in report `0x1C`, in a code space the protocol reference
+never pins to `V3DK_*` names. `smnld` ships two defaults anyway — scan code `36` as
+`V3DK_11`, `37` as `V3DK_12` — but these are inherited **verbatim and unverified** from the
+Windows shim's own commented-out guess (`tools/theme.ini`, disabled there for the same
+reason: nobody ever confirmed it against real hardware). Treat them as a starting point, not
+a fact.
+
+Override or extend them with a reserved `[extended-keys]` table in `bindings.toml`:
+
+```toml
+[extended-keys]
+36 = "V3DK_11"
+37 = "V3DK_12"
+```
+
+This table is never treated as an ActionSet, however it's named — `smnld` strips it out
+before the rest of the file is parsed as bindings. Run `smnld learn-keys` to find your own
+unit's real codes: it reads the device directly, with no daemon required, and prints each
+scan code as you press it next to whatever it currently maps to (or "unmapped"), so you can
+settle the mapping in about ten seconds instead of guessing.
+
+One more thing worth knowing: report `0x1C` carries no press/release flag at all, and the
+decoder never sees a "key up" for it either — an emptied slot decodes to scan code `0`,
+which is dropped before it becomes an event. So a genuine release is not observable for
+these keys. `smnld` treats every extended-key event as a momentary press: it dispatches the
+bound command once and flashes the panel highlight rather than leaving a tile lit with no
+release ever coming to clear it.
 
 **Frames are event-driven, never streamed**, by design: the panel is refreshed after every
 handled inbound frame, on a `bindings.toml` change, and on each key press/release, but
