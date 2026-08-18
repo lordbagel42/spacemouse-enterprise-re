@@ -2293,6 +2293,7 @@ dependencies = [
  "clap",
  "futures-util",
  "lcd",
+ "libc",
  "rcgen",
  "rustls",
  "rustls-pemfile",

@@ -234,6 +234,19 @@ This does not block a Linux client: the codes are stable and distinct, so extend
 be bound by code. Producing the name mapping just requires pressing each extended key
 individually in a known order and recording the `0x1C` byte.
 
+**A further warning, found while wiring this table up to Onshape's own wire protocol: the
+`Buttons.strings` index above is not the numbering navlib puts on the wire.** This table's
+indices come from `3DconnexionHelper.app`'s own string resources — a local, cosmetic
+numbering for *this* driver's UI — not from the `events.keyPress`/`events.keyRelease`
+integers a navlib application actually receives (`Onshape-3DxWare-Protocol.md` §3.4). The
+proof is Onshape's own client: `harvest/3DconnexionJS-0.6.0.js` lines 29–30 hardcode
+`this.V3DK_FIT = 31;` and `this.V3DK_MENU = 30;`, where *this* table's `Buttons.strings`
+index gives `V3DK_FIT` = 15 and `V3DK_MENU` = 14 — both off by 16, and in the wrong table
+entirely (this table's 30/31 name the numbered keys `V3DK_5`/`V3DK_6`). A Linux client must
+therefore not assume the `+13` HID-usage offset documented above is what `events.keyPress`
+expects on the wire; it is only ever valid for identifying which physical button fired the
+button-map report (`0x03`), never for constructing a navlib key-event payload.
+
 ---
 
 ## 3. The LCD display (interface 0, EP `0x01` bulk OUT)

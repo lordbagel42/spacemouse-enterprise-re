@@ -1,0 +1,22 @@
+[Unit]
+Description=SpaceMouse Enterprise driver (Onshape, spnav, uinput, LCD)
+# The device may not be enumerated yet at login; smnld waits for one to appear
+# rather than failing, so no device dependency is declared here.
+After=graphical-session.target
+PartOf=graphical-session.target
+# Recovery: never stop retrying. systemd's default is to give up permanently after
+# 5 restarts in 10s, which would leave the user with no driver until they noticed
+# and intervened. StartLimitIntervalSec must live in [Unit] -- in [Service] it is
+# silently ignored, which is exactly the trap this comment exists to prevent.
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/smnld serve
+Restart=always
+RestartSec=3
+TimeoutStopSec=10
+Environment=RUST_BACKTRACE=1
+
+[Install]
+WantedBy=graphical-session.target
