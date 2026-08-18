@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<AppCfg xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Default="true" CfgFormatVersion="1.3" ThisFileVersion="1.1" xml:space="preserve">
+  <CfgProperties>
+    <ID>ID_TopSolid_Pdm_Explorer</ID>
+    <Name>TopSolid Pdm Explorer</Name>
+    <InheritsFromID>ID_Default_S80_Navlib_Cfg</InheritsFromID>
+  </CfgProperties>
+  <AppInfo>
+    <Signature>
+      <Name>TopSolid Pdm Explorer</Name>
+      <ExecutableName>TopSolid.Pdm.Explorer.exe</ExecutableName>
+    </Signature>
+  </AppInfo>
+  <AuthorInfo>
+    <DriverVersion>17.8.11.19837</DriverVersion>
+    <Created>
+      <Tool>3DxService.exe</Tool>
+      <Version>17.8.11.19837</Version>
+      <Date>2023:2:4:2:16:29:0:367</Date>
+      <User>romain-b</User>
+    </Created>
+    <LastChange>
+      <Tool>3DxSmartUI.exe</Tool>
+      <Version>1.2.22333.19801</Version>
+      <Date>2/7/2023 8:08:33 AM UTC</Date>
+      <User>OSeyding</User>
+    </LastChange>
+  </AuthorInfo>
+</AppCfg>

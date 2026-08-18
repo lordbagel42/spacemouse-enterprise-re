@@ -1,0 +1,131 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<AppCfg xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Default="true" CfgFormatVersion="1.3" ThisFileVersion="1.1" xml:space="preserve">
+  <CfgProperties>
+    <ID>ID_7-zip</ID>
+    <Name>7-Zip</Name>
+    <InheritsFromID>ID_Default_KMJ_Cfg</InheritsFromID>
+  </CfgProperties>
+  <AppInfo>
+    <Signature>
+      <Name>7-Zip</Name>
+      <ExecutableName>7zFM.exe</ExecutableName>
+	  <Transport>MWM</Transport>
+    </Signature>
+    <Options>
+	    <SyncSupport>
+          <Buttons>false</Buttons>
+        </SyncSupport>
+	    <EventFilter Type="DLL">
+          <ID>7-Zip_EventFilter</ID>
+          <Name>STR_7ZIP_EVENTFILTER</Name>
+          <Executable>WinApps.dll</Executable>
+          <Function Params="PIDSiSpwEvent">EventFilter_SiSpwEvent</Function>
+          <Arg />
+        </EventFilter>
+    </Options>
+  </AppInfo>
+  <AuthorInfo>
+    <DriverVersion>17.8.0.17992</DriverVersion>
+    <Created>
+      <Tool>3DxSmartUI.exe</Tool>
+      <Version>1.2.20353.17979</Version>
+      <Date>12/22/2020 11:07:09 PM UTC</Date>
+      <User>adedonno</User>
+    </Created>
+    <LastChange>
+      <Tool>3DxSmartUI.exe</Tool>
+      <Version>1.2.20353.17979</Version>
+      <Date>12/22/2020 11:07:09 PM UTC</Date>
+      <User>adedonno</User>
+    </LastChange>
+  </AuthorInfo>
+  <ButtonActions>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_900</ID>
+      <Name>Options...</Name>
+      <AppCmdID xml:space="preserve">900</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_700</ID>
+      <Name>Large Icons</Name>
+      <AppCmdID xml:space="preserve">700</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_702</ID>
+      <Name>List</Name>
+      <AppCmdID xml:space="preserve">702</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_541</ID>
+      <Name>Open Inside</Name>
+      <AppCmdID xml:space="preserve">541</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_600</ID>
+      <Name>Select All</Name>
+      <AppCmdID xml:space="preserve">600</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_601</ID>
+      <Name>Deselect All</Name>
+      <AppCmdID xml:space="preserve">601</AppCmdID>
+    </ButtonAction>
+  </ButtonActions>
+  <Devices>
+    <Device>
+      <ID>ID_Standard_Keyboard</ID>
+      <ButtonBank Default="true">
+        <ID>Default</ID>
+        <Name>STR_DEFAULT_BUTTONBANK</Name>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F1</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_700</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F2</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_702</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F3</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_900</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F5</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_541</ActionID>
+          </Output>
+        </Button>
+		<Button>
+          <Input>
+            <ActionID>V3DX_F6</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_600</ActionID>
+          </Output>
+        </Button>
+		<Button>
+          <Input>
+            <ActionID>V3DX_F7</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_601</ActionID>
+          </Output>
+        </Button>
+      </ButtonBank>
+    </Device>
+  </Devices>
+</AppCfg>

@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+(c) Copyright 3Dconnexion. All rights reserved. 
+-->
+<AppCfg xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Default="true" CfgFormatVersion="1.3" ThisFileVersion="3.0">
+	<CfgProperties>
+		<ID>ID_Straumann_Nova</ID>
+		<Name>Straumann Nova</Name>
+		<InheritsFromID>ID_Default_Cfg</InheritsFromID>
+		<ApplicationIcon xmlns:driver_images="./images/3DxService/">
+			<Image>
+				<Source>[driver_images:Straumann_Nova.ico]</Source>
+			</Image>
+		</ApplicationIcon>
+	</CfgProperties>
+	<AppInfo>
+		<Signature>
+			<Name>Straumann Nova</Name>
+			<ExecutableName>javaw\.exe</ExecutableName>
+			<Transport>S80</Transport>
+			<SiOpenAppName>Cares Visual Easy</SiOpenAppName>
+		</Signature>
+		<Options>
+			<IgnoreMouseWheelInertia>true</IgnoreMouseWheelInertia>
+			<SendDeviceChangeEvent>false</SendDeviceChangeEvent>
+			<UseSiOpenAppName>true</UseSiOpenAppName>
+		</Options>
+	</AppInfo>
+	<AuthorInfo>
+		<DriverVersion>17.8.20.20889</DriverVersion>
+		<Created>
+			<Tool>3DxSmartUi</Tool>
+			<Version>1.2.24269.21082</Version>
+			<Date>2024:10:5:4:10:30:35:312</Date>
+			<User>7949CD89-8551-4F8D-83AA-592B592C4677</User>
+		</Created>
+		<LastChange>
+			<Tool>3DxSmartUI.exe</Tool>
+			<Version>1.2.24106.20869</Version>
+			<Date>2024:6:4:13:11:11:31:312</Date>
+			<User>C9D1756B-10F7-4636-AA56-A67B62981C91</User>
+		</LastChange>
+	</AuthorInfo>
+	<Settings>
+		<ScaleX>2.20</ScaleX>
+		<ScaleY>1.00</ScaleY>
+		<ScaleZ>2.20</ScaleZ>
+		<ScaleRx>1.00</ScaleRx>
+		<ScaleRy>1.00</ScaleRy>
+		<ScaleRz>1.00</ScaleRz>
+	</Settings>
+</AppCfg>

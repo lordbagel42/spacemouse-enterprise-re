@@ -1,0 +1,206 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+(c) Copyright 3Dconnexion. All rights reserved. 
+-->
+<AppCfg xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Default="true" CfgFormatVersion="1.3" ThisFileVersion="1.11">
+  <CfgProperties>
+    <ID>ID_ZW3D</ID>
+    <Name>ZW3D</Name>
+    <InheritsFromID>ID_Default_Cfg</InheritsFromID>
+  </CfgProperties>
+  <AppInfo>
+    <Signature>
+      <Name>ZW3D</Name>
+      <ExecutableName>zw3d\.exe</ExecutableName>
+      <VersionRange>
+        <Max>29.0.4</Max>
+      </VersionRange>
+      <Transport>S80</Transport>
+    </Signature>
+    <Options>
+      <IgnoreMouseWheelInertia>true</IgnoreMouseWheelInertia>
+    </Options>
+  </AppInfo>
+  <AuthorInfo>
+    <DriverVersion>17.8.17.20592</DriverVersion>
+    <Created>
+      <Tool>3DxService.exe</Tool>
+      <Version>17.5.5</Version>
+      <Date>2017:11:2:28:10:58:11:745</Date>
+      <User>3DxCfgAdmin</User>
+    </Created>
+    <LastChange>
+      <Tool>3DxSmartUI.exe</Tool>
+      <Version>1.2.23332.20588</Version>
+      <Date>12/4/2023 7:18:49 AM UTC</Date>
+      <User>FB8E5B3E-398A-4C44-8C2A-DAF1087A4014</User>
+    </LastChange>
+  </AuthorInfo>
+  <Settings>
+    <ResponseCurve>1.7</ResponseCurve>
+    <ScaleX>0.4</ScaleX>
+    <ScaleY>0.4</ScaleY>
+    <ScaleZ>0.4</ScaleZ>
+    <ScaleRx>0.1</ScaleRx>
+    <ScaleRy>0.1</ScaleRy>
+    <ScaleRz>0.1</ScaleRz>
+  </Settings>
+  <ButtonActions xmlns:driver_images="./images/3DxService/">
+    <ButtonAction Type="App" xsi:type="ButtonAction_App">
+      <ID>App_PassToApplication</ID>
+      <Name>STR_APP_PASSTOAPPLICATION</Name>
+    </ButtonAction>
+    <ButtonAction Type="App" xsi:type="ButtonAction_App">
+      <ID>App_ResetYourView</ID>
+      <Name>STR_APP_RESETYOURVIEW</Name>
+    </ButtonAction>
+    <ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+      <ID>RadialMenu_MenuRM4</ID>
+      <Name>CadMouse ZW3D</Name>
+      <Image>
+        <Source>[driver_images:HIDMouse_RadialMenu.png]</Source>
+      </Image>
+      <MenuID>MenuRM4</MenuID>
+    </ButtonAction>
+  </ButtonActions>
+  <Menus>
+    <Executable>3DxPieMenus.exe</Executable>
+    <Menu Type="Radial">
+      <ID>MenuRM4</ID>
+      <Name>CadMouse ZW3D</Name>
+      <GesturesEnabled>true</GesturesEnabled>
+      <Style>FourButton</Style>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_1</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Driver_Toggle_3DxNumPad</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_2</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_Redo</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_3</ActionID>
+        </Input>
+        <Output>
+          <ActionID>App_ResetYourView</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_4</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_Undo</ActionID>
+        </Output>
+      </Button>
+    </Menu>
+  </Menus>
+  <Devices>
+    <Device>
+      <ID>ID_Standard_2D_Mouse</ID>
+      <Name>Standard 2D Mouse</Name>
+      <AlternateButtonBank>ID_SharedButtonBank</AlternateButtonBank>
+      <UseAlternateButtonBank>false</UseAlternateButtonBank>
+      <ButtonBank Default="true">
+        <ID>Default</ID>
+        <Name>STR_DEFAULT_BUTTONBANK</Name>
+        <InheritsFromID />
+        <Button>
+          <Input>
+            <ActionID>V2DK_FORWARD</ActionID>
+          </Input>
+          <Output>
+            <ActionID>MotionMacro_Wheel_In</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V2DK_BACKWARD</ActionID>
+          </Input>
+          <Output>
+            <ActionID>MotionMacro_Wheel_Out</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V2DK_RADIALMENU</ActionID>
+          </Input>
+          <Output>
+            <ActionID>RadialMenu_MenuRM4</ActionID>
+          </Output>
+        </Button>
+      </ButtonBank>
+    </Device>
+    <Device>
+      <ID>ID_Standard_3D_Mouse</ID>
+      <Name>Standard 3D Mouse</Name>
+      <ButtonBank Default="true">
+        <ID>Default</ID>
+        <Name>STR_DEFAULT_BUTTONBANK</Name>
+        <InheritsFromID />
+        <Button ReadOnly="true">
+          <Input>
+            <ActionID>V3DK_MENU</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Driver_ShowDriverGUI</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_FIT</ActionID>
+          </Input>
+          <Output>
+            <ActionID>App_ResetYourView</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_MENU_1</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Base_RadialMenu_CommonTools</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_MENU_2</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Base_RadialMenu_Views_V3DK</ActionID>
+          </Output>
+        </Button>
+      </ButtonBank>
+    </Device>
+  </Devices>
+  <UI>
+    <ButtonFlyouts>
+      <Category Sort="false">
+        <ID>UI_3Dx</ID>
+        <Name>STR_UI_3DX</Name>
+		<Category Sort="false">
+			<ID>UI_3Dx_QuickZoom</ID>
+			<Name>STR_UI_3DX_QUICKZOOM</Name>
+			<ButtonAction><ID>MotionMacro_Wheel_In</ID></ButtonAction>
+			<ButtonAction><ID>MotionMacro_Wheel_Out</ID></ButtonAction>
+		</Category>
+	  </Category>
+	  <Category>
+        <ID>UI_RadialMenus</ID>
+        <Name>STR_UI_RADIALMENUS</Name>
+        <ButtonAction>
+          <ID>Base_RadialMenu_Views_V3DK</ID>
+        </ButtonAction>
+      </Category>
+    </ButtonFlyouts>
+  </UI>
+</AppCfg>

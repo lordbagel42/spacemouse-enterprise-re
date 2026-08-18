@@ -1,0 +1,80 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+(c) Copyright 3Dconnexion. All rights reserved. 
+-->
+<AppCfg xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Default="true" CfgFormatVersion="1.3" ThisFileVersion="3.0">
+	<CfgProperties>
+		<ID>ID_ideaMaker</ID>
+		<Name>ideaMaker</Name>
+		<InheritsFromID>ID_Default_S80_Cfg</InheritsFromID>
+	</CfgProperties>
+	<AppInfo>
+		<Signature>
+			<Name>ideaMaker</Name>
+			<ExecutableName>ideaMaker\.exe</ExecutableName>
+		</Signature>
+	</AppInfo>
+	<AuthorInfo>
+		<DriverVersion>17.9.4.21566</DriverVersion>
+		<Created>
+			<Tool>3DxSmartUi</Tool>
+			<Version>1.2.25092.21464</Version>
+			<Date>2025:4:4:17:11:53:58:270</Date>
+			<User>71866660-B3AD-476D-A28D-215DD1FFD223</User>
+		</Created>
+		<LastChange>
+			<Tool>3DxSmartUi</Tool>
+			<Version>1.2.25092.21464</Version>
+			<Date>2025:4:4:17:12:0:26:742</Date>
+			<User>71866660-B3AD-476D-A28D-215DD1FFD223</User>
+		</LastChange>
+	</AuthorInfo>
+	<Settings>
+		<ResponseCurve>1.70</ResponseCurve>
+		<ScaleX>1.50</ScaleX>
+		<ScaleY>15.00</ScaleY>
+		<ScaleZ>1.50</ScaleZ>
+		<ScaleRx>8.00</ScaleRx>
+		<ScaleRy>8.00</ScaleRy>
+		<ScaleRz>8.00</ScaleRz>
+	</Settings>
+	<MacroTable>
+		<MacroEntry>
+			<ID>Macro_36e5e5cf-aedf-43ce-8b18-5cfd38c32279</ID>
+			<Sequence>
+				<KeyPress>E0</KeyPress>
+				<KeyPress>1E</KeyPress>
+				<KeyRelease>E0</KeyRelease>
+				<KeyRelease>1E</KeyRelease>
+			</Sequence>
+		</MacroEntry>
+	</MacroTable>
+	<ButtonActions xmlns:driver_images="./images/3DxService/">
+		<ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+			<ID>Macro_36e5e5cf-aedf-43ce-8b18-5cfd38c32279</ID>
+			<Name>Home View/FIT</Name>
+			<Image>
+				<Source>[driver_images:V3DK_FIT.png]</Source>
+			</Image>
+		</ButtonAction>
+	</ButtonActions>
+	<Devices>
+		<Device>
+			<ID>ID_Standard_3D_Mouse</ID>
+			<Name>Standard 3D Mouse</Name>
+			<ButtonBank Default="true">
+				<ID>Default</ID>
+				<Name>STR_DEFAULT_BUTTONBANK</Name>
+				<InheritsFromID />
+				<Button>
+					<Input>
+						<ActionID>V3DK_FIT</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Macro_36e5e5cf-aedf-43ce-8b18-5cfd38c32279</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+		</Device>
+	</Devices>
+</AppCfg>

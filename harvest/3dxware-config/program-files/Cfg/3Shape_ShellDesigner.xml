@@ -1,0 +1,224 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+(c) Copyright 3Dconnexion. All rights reserved. 
+-->
+<AppCfg xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Default="true" CfgFormatVersion="1.3" ThisFileVersion="3.0">
+	<CfgProperties>
+		<ID>ID_ShellDesigner</ID>
+		<Name>ShellDesigner</Name>
+		<InheritsFromID>ID_Default_Cfg</InheritsFromID>
+	</CfgProperties>
+	<AppInfo>
+		<Signature>
+			<Name>ShellDesigner</Name>
+			<ExecutableName>ShellDesigner\.exe</ExecutableName>
+			<Transport>S80</Transport>
+			<SiOpenAppName>ShellDesigner</SiOpenAppName>
+		</Signature>
+		<Options>
+			<IgnoreMouseWheelInertia>true</IgnoreMouseWheelInertia>
+			<SendDeviceChangeEvent>false</SendDeviceChangeEvent>
+			<UseSiOpenAppName>true</UseSiOpenAppName>
+		</Options>
+	</AppInfo>
+	<AuthorInfo>
+		<DriverVersion>17.8.20.20889</DriverVersion>
+		<Created>
+			<Tool>3DxSmartUi</Tool>
+			<Version>1.2.24269.21082</Version>
+			<Date>2024:10:5:4:10:30:35:312</Date>
+			<User>7949CD89-8551-4F8D-83AA-592B592C4677</User>
+		</Created>
+		<LastChange>
+			<Tool>3DxSmartUI.exe</Tool>
+			<Version>1.2.24106.20869</Version>
+			<Date>2024:5:2:28:8:9:58:175</Date>
+			<User>C9D1756B-10F7-4636-AA56-A67B62981C91</User>
+		</LastChange>
+	</AuthorInfo>
+	<Settings>
+		<ScaleX>0.40</ScaleX>
+		<ScaleY>0.60</ScaleY>
+		<ScaleZ>0.40</ScaleZ>
+		<ScaleRx>0.10</ScaleRx>
+		<ScaleRy>0.10</ScaleRy>
+		<ScaleRz>0.10</ScaleRz>
+	</Settings>
+	<ButtonActions xmlns:driver_images="./images/3DxService/">
+		<ButtonAction Type="App" xsi:type="ButtonAction_App">
+			<ID>App_PassToApplication</ID>
+			<Name>STR_APP_PASSTOAPPLICATION</Name>
+		</ButtonAction>
+		<ButtonAction Type="App" xsi:type="ButtonAction_App">
+			<ID>App_ResetYourView</ID>
+			<Name>STR_APP_RESETYOURVIEW</Name>
+		</ButtonAction>
+		<ButtonAction Type="App" xsi:type="ButtonAction_App">
+			<ID>App_ShowYourGUI</ID>
+			<Name>STR_APP_SHOWYOURGUI</Name>
+		</ButtonAction>
+		<ButtonAction Type="App" xsi:type="ButtonAction_App">
+			<ID>App_Function3</ID>
+			<Name>STR_APP_FUNCTION3</Name>
+		</ButtonAction>
+		<ButtonAction Type="App" xsi:type="ButtonAction_App">
+			<ID>App_Function4</ID>
+			<Name>STR_APP_FUNCTION4</Name>
+		</ButtonAction>
+		<ButtonAction Type="App" xsi:type="ButtonAction_App">
+			<ID>App_Function5</ID>
+			<Name>STR_APP_FUNCTION5</Name>
+		</ButtonAction>
+		<ButtonAction Type="App" xsi:type="ButtonAction_App">
+			<ID>App_Function6</ID>
+			<Name>STR_APP_FUNCTION6</Name>
+		</ButtonAction>
+		<ButtonAction Type="App" xsi:type="ButtonAction_App">
+			<ID>App_Function7</ID>
+			<Name>STR_APP_FUNCTION7</Name>
+		</ButtonAction>
+		<ButtonAction Type="App" xsi:type="ButtonAction_App">
+			<ID>App_Function8</ID>
+			<Name>STR_APP_FUNCTION8</Name>
+		</ButtonAction>
+		<ButtonAction Type="App" xsi:type="ButtonAction_App">
+			<ID>App_Function9</ID>
+			<Name>STR_APP_FUNCTION9</Name>
+		</ButtonAction>
+		<ButtonAction Type="App" xsi:type="ButtonAction_App">
+			<ID>App_Function10</ID>
+			<Name>STR_APP_FUNCTION10</Name>
+		</ButtonAction>
+		<ButtonAction Type="App" xsi:type="ButtonAction_App">
+			<ID>App_Function11</ID>
+			<Name>STR_APP_FUNCTION11</Name>
+		</ButtonAction>
+		<ButtonAction Type="App" xsi:type="ButtonAction_App">
+			<ID>App_Function12</ID>
+			<Name>STR_APP_FUNCTION12</Name>
+		</ButtonAction>
+		<ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+			<ID>AppCfg_RadialMenu_Views_V3DK</ID>
+			<Name>Views</Name>
+			<Image>
+				<Source>[driver_images:HIDMouse_RadialMenu.png]</Source>
+			</Image>
+			<MenuID>Base_Views_V3DK</MenuID>
+		</ButtonAction>
+	</ButtonActions>
+	<Devices>
+		<Device>
+			<ID>ID_Standard_2D_Mouse</ID>
+			<Name>Standard 2D Mouse</Name>
+			<AlternateButtonBank>ID_SharedButtonBank</AlternateButtonBank>
+			<UseAlternateButtonBank>false</UseAlternateButtonBank>
+			<ButtonBank Default="true">
+				<ID>Default</ID>
+				<Name>STR_DEFAULT_BUTTONBANK</Name>
+				<InheritsFromID/>
+				<Button>
+					<Input>
+						<ActionID>V2DK_FORWARD</ActionID>
+					</Input>
+					<Output>
+						<ActionID>MotionMacro_Wheel_In</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V2DK_BACKWARD</ActionID>
+					</Input>
+					<Output>
+						<ActionID>MotionMacro_Wheel_Out</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+		</Device>
+	</Devices>
+	<UI>
+		<ButtonFlyouts>
+			<Category Sort="false">
+				<ID>UI_3Dx</ID>
+				<Name>STR_UI_3DX</Name>
+				<Category Sort="false">
+					<ID>UI_3Dx_QuickZoom</ID>
+					<Name>STR_UI_3DX_QUICKZOOM</Name>
+					<ButtonAction>
+						<ID>MotionMacro_Wheel_5_In</ID>
+					</ButtonAction>
+					<ButtonAction>
+						<ID>MotionMacro_Wheel_5_Out</ID>
+					</ButtonAction>
+					<ButtonAction>
+						<ID>MotionMacro_Wheel_In</ID>
+					</ButtonAction>
+					<ButtonAction>
+						<ID>MotionMacro_Wheel_Out</ID>
+					</ButtonAction>
+					<ButtonAction>
+						<ID>MotionMacro_Wheel_25_In</ID>
+					</ButtonAction>
+					<ButtonAction>
+						<ID>MotionMacro_Wheel_25_Out</ID>
+					</ButtonAction>
+				</Category>
+				<ButtonAction>
+					<ID>App_PassToApplication</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>App_ResetYourView</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>App_ShowYourGUI</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>Driver_Start_FileManager</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>Driver_Start_Browser</ID>
+				</ButtonAction>
+			</Category>
+			<Category Sort="false">
+				<ID>UI_Views</ID>
+				<Name>STR_UI_VIEWS</Name>
+				<ButtonAction>
+					<ID>V3DK_TOP</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DK_LEFT</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DK_RIGHT</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DK_FRONT</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DK_BOTTOM</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DK_BACK</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DK_ROLL_CW</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DK_ROLL_CCW</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DK_ISO1</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DK_ISO2</ID>
+				</ButtonAction>
+			</Category>
+			<Category>
+				<ID>UI_RadialMenus</ID>
+				<Name>STR_UI_RADIALMENUS</Name>
+				<ButtonAction>
+					<ID>AppCfg_RadialMenu_Views_V3DK</ID>
+				</ButtonAction>
+			</Category>
+		</ButtonFlyouts>
+	</UI>
+</AppCfg>

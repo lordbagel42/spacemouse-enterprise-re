@@ -1,0 +1,369 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<AppCfg xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Default="true" CfgFormatVersion="1.3" ThisFileVersion="1.3" xml:space="preserve">
+  <CfgProperties>
+    <ID>ID_mspaint</ID>
+    <Name>Microsoft Paint</Name>
+    <InheritsFromID>ID_Default_KMJ_Cfg</InheritsFromID>
+  </CfgProperties>
+  <AppInfo>
+    <Signature>
+      <Name>Microsoft Paint</Name>
+      <ExecutableName>mspaint.exe</ExecutableName>
+	  <Transport>MWM</Transport>
+    </Signature>
+    <Options>
+	<EventFilter Type="DLL">
+          <ID>MSPaint_EventFilter</ID>
+          <Name>STR_PAINT_EVENTFILTER</Name>
+          <Executable>WinApps.dll</Executable>
+          <Function Params="PIDSiSpwEvent">MacroApp_EventFilter</Function>
+          <Arg />
+        </EventFilter>
+	</Options>
+  </AppInfo>
+  <AuthorInfo>
+    <DriverVersion>17.8.0.18087</DriverVersion>
+    <Created>
+      <Tool>3DxSmartUI.exe</Tool>
+      <Version>1.2.21034.18076</Version>
+      <Date>2/5/2021 11:00:09 AM UTC</Date>
+      <User>adedonno</User>
+    </Created>
+    <LastChange>
+      <Tool>3DxSmartUI.exe</Tool>
+      <Version>1.2.21034.18076</Version>
+      <Date>2/5/2021 11:00:09 AM UTC</Date>
+      <User>adedonno</User>
+    </LastChange>
+  </AuthorInfo>
+  <ButtonActions>
+	<ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+  	  <ID>Macro_New</ID>
+	  <Name>STR_MSPAINT_NEW</Name>
+	  <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs>&#xe8a5;</Glyphs>
+      </Image>
+    </ButtonAction>
+	<ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+  	  <ID>Macro_MSPaint_Select</ID>
+	  <Name>STR_MSPAINT_SELECT</Name>
+	  <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs>&#xef20;</Glyphs>
+      </Image>
+    </ButtonAction>
+	<ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+  	  <ID>Macro_MSPaint_Pencil</ID>
+	  <Name>STR_MSPAINT_PENCIL</Name>
+	  <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs>&#xe70f;</Glyphs>
+      </Image>
+    </ButtonAction>
+	<ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+  	  <ID>Macro_MSPaint_Eraser</ID>
+	  <Name>STR_MSPAINT_ERASER</Name>
+	  <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs>&#xe75c;</Glyphs>
+      </Image>
+    </ButtonAction>
+	<ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+  	  <ID>Macro_MSPaint_Text</ID>
+	  <Name>STR_MSPAINT_TEXT</Name>
+	  <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs>&#xe97f;</Glyphs>
+      </Image>
+    </ButtonAction>
+	<ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+  	  <ID>Macro_MSPaint_ToggleGrid</ID>
+	  <Name>STR_MSPAINT_TOGGLEGRID</Name>
+    </ButtonAction>
+	<ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+  	  <ID>Macro_MSPaint_ToggleRulers</ID>
+	  <Name>STR_MSPAINT_TOGGLERULERS</Name>
+	  <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs>&#xed5e;</Glyphs>
+      </Image>
+    </ButtonAction>
+	<ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+  	  <ID>Macro_MSPaint_ImageProperties</ID>
+	  <Name>STR_MSPAINT_IMAGEPROPERTIES</Name>
+	  <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs>&#xee71;</Glyphs>
+      </Image>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>KB_F11</ID>
+      <Name>STR_MSPAINT_FULLSCREEN</Name>
+	  <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs>&#xe740;</Glyphs>
+      </Image>
+	</ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_MSPaint_ColourPicker</ID>
+      <Name>STR_MSPAINT_COLOURPICKER</Name>
+	  <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs>&#xef3c;</Glyphs>
+      </Image>
+	</ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_MSPaint_Magnifier</ID>
+      <Name>STR_MSPAINT_MAGNIFIER</Name>
+	  <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs>&#xe71e;</Glyphs>
+      </Image>
+	</ButtonAction>
+	<ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+  	  <ID>Macro_MSPaint_Fill</ID>
+	  <Name>STR_MSPAINT_FILL</Name>
+    </ButtonAction>
+  </ButtonActions>
+  <Devices>
+    <Device>
+      <ID>ID_Standard_3D_Mouse</ID>
+      <ButtonBank Default="true">
+        <ID>Default</ID>
+        <Name>STR_DEFAULT_BUTTONBANK</Name>
+        <Button>
+          <Input>
+            <ActionID>V3DK_1</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_New</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_2</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_Open</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_3</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_Save</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_4</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_Print</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_5</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_MSPaint_Select</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_6</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_MSPaint_Pencil</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_7</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_MSPaint_Eraser</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_8</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_MSPaint_Text</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_9</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_MSPaint_ToggleGrid</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_10</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_MSPaint_ToggleRulers</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_11</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_MSPaint_ImageProperties</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_12</ActionID>
+          </Input>
+          <Output>
+            <ActionID>KB_F11</ActionID>
+          </Output>
+        </Button>
+      </ButtonBank>
+    </Device>
+    <Device>
+      <ID>ID_Standard_Keyboard</ID>
+      <ButtonBank Default="true">
+        <ID>Default</ID>
+        <Name>STR_DEFAULT_BUTTONBANK</Name>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F1</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_New</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F2</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_Open</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F3</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_Save</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F4</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_Print</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F5</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_MSPaint_Select</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F6</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_MSPaint_Pencil</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F7</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_MSPaint_Eraser</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F8</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_MSPaint_Text</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F9</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_MSPaint_ToggleGrid</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F10</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_MSPaint_ToggleRulers</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F11</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_MSPaint_ImageProperties</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F12</ActionID>
+          </Input>
+          <Output>
+            <ActionID>KB_F11</ActionID>
+          </Output>
+        </Button>
+		<Button>
+          <Input>
+            <ActionID>V3DX_NP_F1</ActionID>
+          </Input>
+          <Output>
+            <ActionID>KB_Tab</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_NP_F2</ActionID>
+          </Input>
+          <Output>
+            <ActionID>KB_LeftArrow</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_NP_F3</ActionID>
+          </Input>
+          <Output>
+            <ActionID>KB_RightArrow</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_NP_F4</ActionID>
+          </Input>
+          <Output>
+            <ActionID>KB_Esc</ActionID>
+          </Output>
+        </Button>
+      </ButtonBank>
+    </Device>
+  </Devices>
+</AppCfg>

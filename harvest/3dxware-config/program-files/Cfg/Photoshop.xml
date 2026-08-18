@@ -1,0 +1,2085 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+(c) Copyright 3Dconnexion. All rights reserved. 
+-->
+<AppCfg xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Default="true" CfgFormatVersion="1.3" ThisFileVersion="1.9">
+  <CfgProperties>
+    <ID>ID_STR_PHOTOSHOP</ID>
+    <Name>STR_PHOTOSHOP</Name>
+    <InheritsFromID>ID_Default_Cfg</InheritsFromID>
+  </CfgProperties>
+  <AppInfo>
+    <Signature>
+      <Name>STR_PHOTOSHOP</Name>
+      <ExecutableName>PHOTOSHOP.EXE</ExecutableName>
+      <Transport>S80</Transport>
+    </Signature>
+    <Options>
+      <IgnoreMouseWheelInertia>true</IgnoreMouseWheelInertia>
+      <SendDeviceChangeEvent>false</SendDeviceChangeEvent>
+      <MultipleDeviceAware>false</MultipleDeviceAware>
+    </Options>
+  </AppInfo>
+  <AuthorInfo>
+    <DriverVersion>17.8.18.20741</DriverVersion>
+    <Created>
+      <Tool>3DxService.exe</Tool>
+      <Version>17.5.5</Version>
+      <Date>2017:11:2:28:10:58:11:745</Date>
+      <User>3DxCfgAdmin</User>
+    </Created>
+    <LastChange>
+      <Tool>3DxSmartUI.exe</Tool>
+      <Version>1.2.24031.20738</Version>
+      <Date>2/1/2024 12:57:15 PM UTC</Date>
+      <User>FB8E5B3E-398A-4C44-8C2A-DAF1087A4014</User>
+    </LastChange>
+  </AuthorInfo>
+  <Settings>
+    <ScaleX>0.3</ScaleX>
+    <ScaleY>1.2</ScaleY>
+    <ScaleZ>0.3</ScaleZ>
+    <ScaleRx>0.15</ScaleRx>
+    <ScaleRy>0.15</ScaleRy>
+    <ScaleRz>0.15</ScaleRz>
+  </Settings>
+  <MacroTable>
+    <MacroEntry>
+      <ID>Pan</ID>
+      <KeyStroke>
+        <Key>2C</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>CreateANewLayer</ID>
+      <KeyStroke>
+        <Modifiers>
+          <Modifier>Control</Modifier>
+          <Modifier>Shift</Modifier>
+        </Modifiers>
+        <Key>11</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>InvertSelection</ID>
+      <KeyStroke>
+        <Modifiers>
+          <Modifier>Control</Modifier>
+          <Modifier>Shift</Modifier>
+        </Modifiers>
+        <Key>0C</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Invert</ID>
+      <KeyStroke>
+        <Modifiers>
+          <Modifier>Control</Modifier>
+        </Modifiers>
+        <Key>0C</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Brush Adjustment</ID>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <KeyStroke>
+        <Modifiers>
+          <Modifier>Alt</Modifier>
+        </Modifiers>
+        <MouseButton>Right</MouseButton>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>V</ID>
+      <KeyStroke>
+        <Key>19</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>J</ID>
+      <KeyStroke>
+        <Key>0D</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>O</ID>
+      <KeyStroke>
+        <Key>12</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>E</ID>
+      <KeyStroke>
+        <Key>08</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>I</ID>
+      <KeyStroke>
+        <Key>0C</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>B</ID>
+      <KeyStroke>
+        <Key>05</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>S</ID>
+      <KeyStroke>
+        <Key>16</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Ctrl+T</ID>
+      <KeyStroke>
+        <Modifiers>
+          <Modifier>Control</Modifier>
+        </Modifiers>
+        <Key>17</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Ctrl+Shift+Z</ID>
+      <KeyStroke>
+        <Modifiers>
+          <Modifier>Control</Modifier>
+          <Modifier>Shift</Modifier>
+        </Modifiers>
+        <Key>1D</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Ctrl+0</ID>
+      <KeyStroke>
+        <Modifiers>
+          <Modifier>Control</Modifier>
+        </Modifiers>
+        <Key>27</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Ctrl+1</ID>
+      <KeyStroke>
+        <Modifiers>
+          <Modifier>Control</Modifier>
+        </Modifiers>
+        <Key>1E</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Ctrl+Alt+Q</ID>
+      <KeyStroke>
+        <Modifiers>
+          <Modifier>Control</Modifier>
+          <Modifier>Alt</Modifier>
+        </Modifiers>
+        <Key>14</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Ctrl+R</ID>
+      <KeyStroke>
+        <Modifiers>
+          <Modifier>Control</Modifier>
+        </Modifiers>
+        <Key>15</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Ctrl+D</ID>
+      <KeyStroke>
+        <Modifiers>
+          <Modifier>Control</Modifier>
+        </Modifiers>
+        <Key>07</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Ctrl+Shift+I</ID>
+      <KeyStroke>
+        <Modifiers>
+          <Modifier>Control</Modifier>
+          <Modifier>Shift</Modifier>
+        </Modifiers>
+        <Key>0C</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Ctrl+Alt+R</ID>
+      <KeyStroke>
+        <Modifiers>
+          <Modifier>Control</Modifier>
+          <Modifier>Alt</Modifier>
+        </Modifiers>
+        <Key>15</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Ctrl+Shift+R</ID>
+      <KeyStroke>
+        <Modifiers>
+          <Modifier>Control</Modifier>
+          <Modifier>Shift</Modifier>
+        </Modifiers>
+        <Key>15</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Ctrl+Shift+L</ID>
+      <KeyStroke>
+        <Modifiers>
+          <Modifier>Control</Modifier>
+          <Modifier>Shift</Modifier>
+        </Modifiers>
+        <Key>0F</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Ctrl+Shift+C</ID>
+      <KeyStroke>
+        <Modifiers>
+          <Modifier>Control</Modifier>
+          <Modifier>Shift</Modifier>
+        </Modifiers>
+        <Key>06</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Ctrl+Shift+J</ID>
+      <KeyStroke>
+        <Modifiers>
+          <Modifier>Control</Modifier>
+          <Modifier>Shift</Modifier>
+        </Modifiers>
+        <Key>0D</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Ctrl+L</ID>
+      <KeyStroke>
+        <Modifiers>
+          <Modifier>Control</Modifier>
+        </Modifiers>
+        <Key>0F</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Ctrl+M</ID>
+      <KeyStroke>
+        <Modifiers>
+          <Modifier>Control</Modifier>
+        </Modifiers>
+        <Key>10</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Ctrl+B</ID>
+      <KeyStroke>
+        <Modifiers>
+          <Modifier>Control</Modifier>
+        </Modifiers>
+        <Key>05</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Ctrl+U</ID>
+      <KeyStroke>
+        <Modifiers>
+          <Modifier>Control</Modifier>
+        </Modifiers>
+        <Key>18</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Ctrl+Alt+Shift+A</ID>
+      <KeyStroke>
+        <Modifiers>
+          <Modifier>Control</Modifier>
+          <Modifier>Alt</Modifier>
+          <Modifier>Shift</Modifier>
+        </Modifiers>
+        <Key>04</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Ctrl+Shift+A</ID>
+      <KeyStroke>
+        <Modifiers>
+          <Modifier>Control</Modifier>
+          <Modifier>Shift</Modifier>
+        </Modifiers>
+        <Key>04</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Ctrl+Shift+X</ID>
+      <KeyStroke>
+        <Modifiers>
+          <Modifier>Control</Modifier>
+          <Modifier>Shift</Modifier>
+        </Modifiers>
+        <Key>1B</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Ctrl+Shift+N</ID>
+      <KeyStroke>
+        <Modifiers>
+          <Modifier>Control</Modifier>
+          <Modifier>Shift</Modifier>
+        </Modifiers>
+        <Key>11</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Ctrl+J</ID>
+      <KeyStroke>
+        <Modifiers>
+          <Modifier>Control</Modifier>
+        </Modifiers>
+        <Key>0D</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Ctrl+Alt+G</ID>
+      <KeyStroke>
+        <Modifiers>
+          <Modifier>Control</Modifier>
+          <Modifier>Alt</Modifier>
+        </Modifiers>
+        <Key>0A</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Ctrl+G</ID>
+      <KeyStroke>
+        <Modifiers>
+          <Modifier>Control</Modifier>
+        </Modifiers>
+        <Key>0A</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Shift+V</ID>
+      <KeyStroke>
+        <Modifiers>
+          <Modifier>Shift</Modifier>
+        </Modifiers>
+        <Key>19</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Shift+L</ID>
+      <KeyStroke>
+        <Modifiers>
+          <Modifier>Shift</Modifier>
+        </Modifiers>
+        <Key>0F</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Shift+I</ID>
+      <KeyStroke>
+        <Modifiers>
+          <Modifier>Shift</Modifier>
+        </Modifiers>
+        <Key>0C</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Shift+B</ID>
+      <KeyStroke>
+        <Modifiers>
+          <Modifier>Shift</Modifier>
+        </Modifiers>
+        <Key>05</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Shift+E</ID>
+      <KeyStroke>
+        <Modifiers>
+          <Modifier>Shift</Modifier>
+        </Modifiers>
+        <Key>08</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Shift+J</ID>
+      <KeyStroke>
+        <Modifiers>
+          <Modifier>Shift</Modifier>
+        </Modifiers>
+        <Key>0D</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Shift+S</ID>
+      <KeyStroke>
+        <Modifiers>
+          <Modifier>Shift</Modifier>
+        </Modifiers>
+        <Key>16</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Shift+W</ID>
+      <KeyStroke>
+        <Modifiers>
+          <Modifier>Shift</Modifier>
+        </Modifiers>
+        <Key>1A</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Shift+O</ID>
+      <KeyStroke>
+        <Modifiers>
+          <Modifier>Shift</Modifier>
+        </Modifiers>
+        <Key>12</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Shift+U</ID>
+      <KeyStroke>
+        <Modifiers>
+          <Modifier>Shift</Modifier>
+        </Modifiers>
+        <Key>18</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>M</ID>
+      <KeyStroke>
+        <Key>10</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>L</ID>
+      <KeyStroke>
+        <Key>0F</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>W</ID>
+      <KeyStroke>
+        <Key>1A</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>P</ID>
+      <KeyStroke>
+        <Key>13</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Shift+F5</ID>
+      <KeyStroke>
+        <Modifiers>
+          <Modifier>Shift</Modifier>
+        </Modifiers>
+        <Key>3E</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Ctrl+Alt+I</ID>
+      <KeyStroke>
+        <Modifiers>
+          <Modifier>Control</Modifier>
+          <Modifier>Alt</Modifier>
+        </Modifiers>
+        <Key>0C</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Ctrl+Alt+C</ID>
+      <KeyStroke>
+        <Modifiers>
+          <Modifier>Control</Modifier>
+          <Modifier>Alt</Modifier>
+        </Modifiers>
+        <Key>06</Key>
+      </KeyStroke>
+    </MacroEntry>
+  </MacroTable>
+  <ButtonActions>
+    <ButtonAction Type="App" xsi:type="ButtonAction_App">
+      <ID>App_Function1</ID>
+      <Name>STR_KB_PAGEUP</Name>
+    </ButtonAction>
+    <ButtonAction Type="App" xsi:type="ButtonAction_App">
+      <ID>App_Function3</ID>
+      <Name>STR_KB_PAGEDOWN</Name>
+    </ButtonAction>
+    <ButtonAction Type="App" xsi:type="ButtonAction_App">
+      <ID>App_Function5</ID>
+      <Name>STR_APP_DECREASEAPPSPEED</Name>
+    </ButtonAction>
+    <ButtonAction Type="App" xsi:type="ButtonAction_App">
+      <ID>App_Function6</ID>
+      <Name>STR_APP_INCREASEAPPSPEED</Name>
+    </ButtonAction>
+    <ButtonAction Type="App" xsi:type="ButtonAction_App">
+      <ID>App_Function7</ID>
+      <Name>STR_APP_RESETAPPSPEED</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_Photoshop_Cancel</ID>
+      <Name>STR_PHOTOSHOP_CANCEL</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_Photoshop_FitOnScreen</ID>
+      <Name>STR_PHOTOSHOP_FITONSCREEN</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_Photoshop_StepBackward</ID>
+      <Name>STR_PHOTOSHOP_STEPBACKWARD</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_Photoshop_StepForward</ID>
+      <Name>STR_PHOTOSHOP_STEPFORWARD</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Pan</ID>
+      <Name>STR_PHOTOSHOP_PAN</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>CreateANewLayer</ID>
+      <Name>STR_PHOTOSHOP_NEWLAYER</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>InvertSelection</ID>
+      <Name>STR_PHOTOSHOP_INVERTSELECTION</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Invert</ID>
+      <Name>STR_PHOTOSHOP_INVERT</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_Photoshop_Print</ID>
+      <Name>STR_PRINT</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_Photoshop_Close</ID>
+      <Name>STR_CLOSE</Name>
+    </ButtonAction>
+    <ButtonAction Type="MotionMacro" xsi:type="ButtonAction_MotionMacro">
+      <ID>MotionMacro_MMBPR_MultiAxisY_In</ID>
+      <Name>STR_NONSPECIFIC_QUICKZOOM_IN</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <Event>Stream(HIDMultiAxis_Y);</Event>
+      <Increment>170</Increment>
+      <Count>5</Count>
+      <Sleep>70</Sleep>
+    </ButtonAction>
+    <ButtonAction Type="MotionMacro" xsi:type="ButtonAction_MotionMacro">
+      <ID>MotionMacro_MMBPR_MultiAxisY_Out</ID>
+      <Name>STR_NONSPECIFIC_QUICKZOOM_OUT</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <Event>Stream(HIDMultiAxis_Y);</Event>
+      <Increment>-170</Increment>
+      <Count>5</Count>
+      <Sleep>70</Sleep>
+    </ButtonAction>
+    <ButtonAction Type="Driver" xsi:type="ButtonAction_Driver">
+      <ID>Driver_SpaceKeyLeftButton</ID>
+      <Name>Pan</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+    </ButtonAction>
+    <ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+      <ID>Macro_dc2b4046-ffa1-4731-a89a-dd060bac8a22</ID>
+      <Name>Move</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <Sequence Pause="120">
+        <ActionID Pause="40">V</ActionID>
+      </Sequence>
+    </ButtonAction>
+    <ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+      <ID>Macro_7b35a3cc-caa9-4543-861e-f4284d385e55</ID>
+      <Name>Dodge tool</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <Sequence Pause="120">
+        <ActionID Pause="40">O</ActionID>
+      </Sequence>
+    </ButtonAction>
+    <ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+      <ID>Macro_d79b1481-065b-4856-bef6-d923705a1b10</ID>
+      <Name>Patch tool</Name>
+      <Image Type="Data">
+        <Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADMSURBVEhL7ZYxDsIwDEUzcWDmTohDcAdmJGZWbsApuAH8n9aVkziSFTkDEk/6UmPZ/qiuW5LBGXqvlzs8My54crpcoM96ucMz44Inp8tUgwP0hJg8ItayR8EC3Te9ICY+VMwr1rCWPSR2gvJw9K+4QqOwVveqH4QcdA2qgzWbgt80qGcQYSDKMzhCMvUoA+nHJ7QgyqDLFAO9aFEG0s9ctAgD0X/RGkyDegY3aBTW6l7NokW/rptFm/LBqbHuI896Np6cLtMNAv+2pPQFi5+zkVYWEsIAAAAASUVORK5CYII=</Data>
+      </Image>
+      <Sequence Pause="120">
+        <ActionID Pause="40">J</ActionID>
+      </Sequence>
+    </ButtonAction>
+    <ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+      <ID>Macro_52e6b299-f1fc-45bb-8041-ade1e1b73e1a</ID>
+      <Name>Eraser</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <Sequence Pause="120">
+        <ActionID Pause="40">E</ActionID>
+      </Sequence>
+    </ButtonAction>
+    <ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+      <ID>Macro_b1cfd735-b0f7-4861-9400-2573bfeba60e</ID>
+      <Name>Eyedropper</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <Sequence Pause="120">
+        <ActionID Pause="40">I</ActionID>
+      </Sequence>
+    </ButtonAction>
+    <ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+      <ID>Macro_ab5daaf8-95e0-4c9f-aea3-4e84c87a7cf5</ID>
+      <Name>Brush</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <Sequence Pause="120">
+        <ActionID Pause="40">B</ActionID>
+      </Sequence>
+    </ButtonAction>
+    <ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+      <ID>Macro_ead52091-070f-45b6-abfe-4bafe0643ce1</ID>
+      <Name>Clone Stamp</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <Sequence Pause="120">
+        <ActionID Pause="40">S</ActionID>
+      </Sequence>
+    </ButtonAction>
+    <ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+      <ID>Macro_cbef8382-51f7-4540-8cb0-54473454a48f</ID>
+      <Name>Transform</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <Sequence Pause="120">
+        <ActionID Pause="40">Ctrl+T</ActionID>
+      </Sequence>
+    </ButtonAction>
+    <ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+      <ID>RadialMenu_MenuRM_3e9a7036-ce39-4be6-9910-c5bbd71eca45</ID>
+      <Name>CadMouse RM</Name>
+      <MenuID>MenuRM_3e9a7036-ce39-4be6-9910-c5bbd71eca45</MenuID>
+    </ButtonAction>
+    <ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+      <ID>Macro_6998a0f4-e2b4-4d3c-b680-59d3f18cfaf7</ID>
+      <Name>Redo</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <Sequence Pause="120">
+        <ActionID Pause="40">Ctrl+Shift+Z</ActionID>
+      </Sequence>
+    </ButtonAction>
+    <ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+      <ID>RadialMenu_MenuRM_f52a3525-9e9c-43f4-bd4a-488eeda7e430</ID>
+      <Name>CadMouse RM 4-section</Name>
+      <MenuID>MenuRM_f52a3525-9e9c-43f4-bd4a-488eeda7e430</MenuID>
+    </ButtonAction>
+    <ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+      <ID>Macro_b753ae65-355c-44e6-a115-2021c01dd516</ID>
+      <Name>Fit on Screen</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <Sequence Pause="120">
+        <ActionID Pause="40">Ctrl+0</ActionID>
+      </Sequence>
+    </ButtonAction>
+    <ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+      <ID>Macro_593a9128-e678-4ab6-97d3-2384f234c4d9</ID>
+      <Name>Zoom in 100%</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <Sequence Pause="120">
+        <ActionID Pause="40">Ctrl+1</ActionID>
+      </Sequence>
+    </ButtonAction>
+    <ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+      <ID>Macro_19c83e49-5664-4984-b165-d5b2c9172278</ID>
+      <Name>Actual Size</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <Sequence Pause="120">
+        <ActionID Pause="40">Ctrl+Alt+Q</ActionID>
+      </Sequence>
+    </ButtonAction>
+    <ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+      <ID>Macro_ced25c99-ce84-49b0-8662-4825f23a1a00</ID>
+      <Name>Show Rulers</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <Sequence Pause="120">
+        <ActionID Pause="40">Ctrl+R</ActionID>
+      </Sequence>
+    </ButtonAction>
+    <ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+      <ID>Macro_0255660a-2738-4c0a-b0e9-d4c2049edfd7</ID>
+      <Name>Deselect</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <Sequence Pause="120">
+        <ActionID Pause="40">Ctrl+D</ActionID>
+      </Sequence>
+    </ButtonAction>
+    <ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+      <ID>Macro_1f67b670-9525-4600-9349-d81104f7895e</ID>
+      <Name>Invert</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <Sequence Pause="120">
+        <ActionID Pause="40">Ctrl+Shift+I</ActionID>
+      </Sequence>
+    </ButtonAction>
+    <ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+      <ID>Macro_8619bea7-decf-4cb7-93d1-a58a9afce253</ID>
+      <Name>Select and mask</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <Sequence Pause="120">
+        <ActionID Pause="40">Ctrl+Alt+R</ActionID>
+      </Sequence>
+    </ButtonAction>
+    <ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+      <ID>RadialMenu_MenuRM_2ab057e9-e908-4a77-a12f-5f0e938d1bb9</ID>
+      <Name>Selection tools</Name>
+      <MenuID>MenuRM_2ab057e9-e908-4a77-a12f-5f0e938d1bb9</MenuID>
+    </ButtonAction>
+    <ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+      <ID>Macro_992cc0c6-5362-4153-8e7e-1da742dbd688</ID>
+      <Name>Align Right</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <Sequence Pause="120">
+        <ActionID Pause="40">Ctrl+Shift+R</ActionID>
+      </Sequence>
+    </ButtonAction>
+    <ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+      <ID>Macro_b70fed64-96b9-4287-9713-d98e5ecb4352</ID>
+      <Name>Align Left</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <Sequence Pause="120">
+        <ActionID Pause="40">Ctrl+Shift+L</ActionID>
+      </Sequence>
+    </ButtonAction>
+    <ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+      <ID>Macro_1e1b90e0-1dbc-4487-a520-b15eea84aff1</ID>
+      <Name>Align Center</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <Sequence Pause="120">
+        <ActionID Pause="40">Ctrl+Shift+C</ActionID>
+      </Sequence>
+    </ButtonAction>
+    <ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+      <ID>Macro_241bb554-8545-45af-b41a-22f8be0083c4</ID>
+      <Name>Justify</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <Sequence Pause="120">
+        <ActionID Pause="40">Ctrl+Shift+J</ActionID>
+      </Sequence>
+    </ButtonAction>
+    <ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+      <ID>RadialMenu_MenuRM_cddfa23a-4a46-41bd-90d9-6b7e5a5bd939</ID>
+      <Name>Align Text</Name>
+      <MenuID>MenuRM_cddfa23a-4a46-41bd-90d9-6b7e5a5bd939</MenuID>
+    </ButtonAction>
+    <ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+      <ID>Macro_72bab905-8443-4b23-88c4-a170406ee874</ID>
+      <Name>Curves</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <Sequence Pause="120">
+        <ActionID Pause="40">Ctrl+M</ActionID>
+      </Sequence>
+    </ButtonAction>
+    <ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+      <ID>Macro_2f979532-4f7b-4448-9ac3-ba26578e9e47</ID>
+      <Name>Levels</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <Sequence Pause="120">
+        <ActionID Pause="40">Ctrl+L</ActionID>
+      </Sequence>
+    </ButtonAction>
+    <ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+      <ID>Macro_2f20979e-f305-46e7-be93-5cd00e43022c</ID>
+      <Name>Color Balance</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <Sequence Pause="120">
+        <ActionID Pause="40">Ctrl+B</ActionID>
+      </Sequence>
+    </ButtonAction>
+    <ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+      <ID>Macro_4c687d7b-0c64-4d33-b9b5-49db256f9e4f</ID>
+      <Name>Hue/Saturation</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <Sequence Pause="120">
+        <ActionID Pause="40">Ctrl+U</ActionID>
+      </Sequence>
+    </ButtonAction>
+    <ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+      <ID>RadialMenu_MenuRM_701895ac-6f98-4a24-8b35-50ebb3d5e141</ID>
+      <Name>Color Correction</Name>
+      <MenuID>MenuRM_701895ac-6f98-4a24-8b35-50ebb3d5e141</MenuID>
+    </ButtonAction>
+    <ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+      <ID>Macro_7af68b9b-5016-4c10-ac2f-0211420ddb39</ID>
+      <Name>Lens correction</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <Sequence Pause="120">
+        <ActionID Pause="40">Ctrl+Shift+R</ActionID>
+      </Sequence>
+    </ButtonAction>
+    <ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+      <ID>Macro_9b39e74b-7260-4059-942f-3ddaac482b73</ID>
+      <Name>Adaptive Wide Angle</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <Sequence Pause="120">
+        <ActionID Pause="40">Ctrl+Alt+Shift+A</ActionID>
+      </Sequence>
+    </ButtonAction>
+    <ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+      <ID>Macro_f8f5ba4f-9f57-4a77-95ab-823a7979527d</ID>
+      <Name>Camera Raw Filter</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <Sequence Pause="120">
+        <ActionID Pause="40">Ctrl+Shift+A</ActionID>
+      </Sequence>
+    </ButtonAction>
+    <ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+      <ID>Macro_fc12014c-c3b0-4e25-b2e2-c97e9a5c9974</ID>
+      <Name>Liquify</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <Sequence Pause="120">
+        <ActionID Pause="40">Ctrl+Shift+X</ActionID>
+      </Sequence>
+    </ButtonAction>
+    <ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+      <ID>RadialMenu_MenuRM_226fc948-4bf2-4966-a885-8548434b858a</ID>
+      <Name>Photo Editing</Name>
+      <MenuID>MenuRM_226fc948-4bf2-4966-a885-8548434b858a</MenuID>
+    </ButtonAction>
+    <ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+      <ID>Macro_622afc42-7578-4e0a-8423-29c24c5fab43</ID>
+      <Name>New Layer</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <Sequence Pause="120">
+        <ActionID Pause="40">Ctrl+Shift+N</ActionID>
+      </Sequence>
+    </ButtonAction>
+    <ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+      <ID>Macro_3f4ae044-cf51-412e-b352-de989aa8bb2a</ID>
+      <Name>New Layer via copy</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <Sequence Pause="120">
+        <ActionID Pause="40">Ctrl+J</ActionID>
+      </Sequence>
+    </ButtonAction>
+    <ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+      <ID>Macro_447f1dcb-8050-4d40-99b2-e5b276c98df7</ID>
+      <Name>Clipping Mask</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <Sequence Pause="120">
+        <ActionID Pause="40">Ctrl+Alt+G</ActionID>
+      </Sequence>
+    </ButtonAction>
+    <ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+      <ID>Macro_4d29c488-5c0c-44ed-85a8-8fc9da4a7f71</ID>
+      <Name>New Group</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <Sequence Pause="120">
+        <ActionID Pause="40">Ctrl+G</ActionID>
+      </Sequence>
+    </ButtonAction>
+    <ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+      <ID>Macro_5c7ee072-a609-4fad-afcd-d7f777262e97</ID>
+      <Name>Cycle move tool group</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <Sequence Pause="120">
+        <ActionID Pause="40">Shift+V</ActionID>
+      </Sequence>
+    </ButtonAction>
+    <ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+      <ID>Macro_ca315db0-45cb-4f93-b1d9-71326ae2f848</ID>
+      <Name>Cycle lasso tool group</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <Sequence Pause="120">
+        <ActionID Pause="40">Shift+L</ActionID>
+      </Sequence>
+    </ButtonAction>
+    <ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+      <ID>Macro_3fbf8321-4f05-4468-926b-6b1275345d98</ID>
+      <Name>Cycle eyedropper</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <Sequence Pause="120">
+        <ActionID Pause="40">Shift+I</ActionID>
+      </Sequence>
+    </ButtonAction>
+    <ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+      <ID>Macro_ad8d9f61-9572-4eb0-8f06-60785a08b730</ID>
+      <Name>Cycle brush tool group</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <Sequence Pause="120">
+        <ActionID Pause="40">Shift+B</ActionID>
+      </Sequence>
+    </ButtonAction>
+    <ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+      <ID>Macro_ed055814-b430-4dad-8df1-29c2c8b06af0</ID>
+      <Name>Cycle eraser tool group</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <Sequence Pause="120">
+        <ActionID Pause="40">Shift+E</ActionID>
+      </Sequence>
+    </ButtonAction>
+    <ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+      <ID>Macro_0d7f5afa-4c79-4702-a0e9-fe15c6d9f725</ID>
+      <Name>Cycle patch tool group</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <Sequence Pause="120">
+        <ActionID Pause="40">Shift+J</ActionID>
+      </Sequence>
+    </ButtonAction>
+    <ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+      <ID>Macro_7aa34ff4-a8a2-431a-be3a-bef082d92c4f</ID>
+      <Name>Cycle stamp tool group</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <Sequence Pause="120">
+        <ActionID Pause="40">Shift+S</ActionID>
+      </Sequence>
+    </ButtonAction>
+    <ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+      <ID>Macro_6a31eb3b-d2a4-4040-aeed-c5313c672080</ID>
+      <Name>Cycle object selection</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <Sequence Pause="120">
+        <ActionID Pause="40">Shift+W</ActionID>
+      </Sequence>
+    </ButtonAction>
+    <ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+      <ID>Macro_bfa22641-f36f-4916-864d-c8913e46d2d8</ID>
+      <Name>Cycle dodge tool group</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <Sequence Pause="120">
+        <ActionID Pause="40">Shift+O</ActionID>
+      </Sequence>
+    </ButtonAction>
+    <ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+      <ID>Macro_8a80ad11-5b0b-4d0e-8e69-3665390627f0</ID>
+      <Name>Cycle shape tool group</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <Sequence Pause="120">
+        <ActionID Pause="40">Shift+U</ActionID>
+      </Sequence>
+    </ButtonAction>
+    <ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+      <ID>Macro_bb1ca0e4-7135-49e3-adbd-8f88e8361c96</ID>
+      <Name>Rectangular Marquee</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <Sequence Pause="120">
+        <ActionID Pause="40">M</ActionID>
+      </Sequence>
+    </ButtonAction>
+    <ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+      <ID>Macro_ef81be13-98b6-421c-9d99-02805eeec867</ID>
+      <Name>Lasso</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <Sequence Pause="120">
+        <ActionID Pause="40">L</ActionID>
+      </Sequence>
+    </ButtonAction>
+    <ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+      <ID>Macro_2fe818b3-584f-47db-bb58-578b6b9c7b95</ID>
+      <Name>Magic Wand</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <Sequence Pause="120">
+        <ActionID Pause="40">W</ActionID>
+      </Sequence>
+    </ButtonAction>
+    <ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+      <ID>Macro_264824e6-3ca2-4e44-b88d-41754af6b029</ID>
+      <Name>Pen</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <Sequence Pause="120">
+        <ActionID Pause="40">P</ActionID>
+      </Sequence>
+    </ButtonAction>
+    <ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+      <ID>RadialMenu_MenuRM_ca8f9815-fc64-475a-a215-f06eb5f5082c</ID>
+      <Name>Select and Draw</Name>
+      <MenuID>MenuRM_ca8f9815-fc64-475a-a215-f06eb5f5082c</MenuID>
+    </ButtonAction>
+    <ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+      <ID>Macro_39ee3266-8c5b-4715-a06e-cdf5b215ba76</ID>
+      <Name>Fill</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <Sequence Pause="120">
+        <ActionID Pause="40">Shift+F5</ActionID>
+      </Sequence>
+    </ButtonAction>
+    <ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+      <ID>RadialMenu_MenuRM_e4954251-eb06-435e-a868-bbe3bad54b43</ID>
+      <Name>Edit and Common</Name>
+      <MenuID>MenuRM_e4954251-eb06-435e-a868-bbe3bad54b43</MenuID>
+    </ButtonAction>
+    <ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+      <ID>RadialMenu_MenuRM_bdd7e7ec-91bc-414b-a61b-53ec6ac809ee</ID>
+      <Name>Edit</Name>
+      <MenuID>MenuRM_bdd7e7ec-91bc-414b-a61b-53ec6ac809ee</MenuID>
+    </ButtonAction>
+    <ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+      <ID>Macro_06984cc8-889b-46e3-b29c-a510a6373ee7</ID>
+      <Name>Image Size...</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <Sequence Pause="120">
+        <ActionID Pause="40">Ctrl+Alt+I</ActionID>
+      </Sequence>
+    </ButtonAction>
+    <ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+      <ID>Macro_f8a8f23a-6cd0-4d59-828d-c203225fa4ae</ID>
+      <Name>Canvas Size...</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <Sequence Pause="120">
+        <ActionID Pause="40">Ctrl+Alt+C</ActionID>
+      </Sequence>
+    </ButtonAction>
+  </ButtonActions>
+  <Menus>
+    <Executable>3DxPieMenus.exe</Executable>
+    <Menu Type="Radial">
+      <ID>MenuRM_3e9a7036-ce39-4be6-9910-c5bbd71eca45</ID>
+      <Name>CadMouse RM</Name>
+      <GesturesEnabled>true</GesturesEnabled>
+      <Style>EightButton</Style>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_1</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_dc2b4046-ffa1-4731-a89a-dd060bac8a22</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_2</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_d79b1481-065b-4856-bef6-d923705a1b10</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_3</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_ab5daaf8-95e0-4c9f-aea3-4e84c87a7cf5</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_4</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_ead52091-070f-45b6-abfe-4bafe0643ce1</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_5</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_b1cfd735-b0f7-4861-9400-2573bfeba60e</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_6</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_7b35a3cc-caa9-4543-861e-f4284d385e55</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_7</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_52e6b299-f1fc-45bb-8041-ade1e1b73e1a</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_8</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_cbef8382-51f7-4540-8cb0-54473454a48f</ActionID>
+        </Output>
+      </Button>
+    </Menu>
+    <Menu Type="Radial">
+      <ID>MenuRM_f52a3525-9e9c-43f4-bd4a-488eeda7e430</ID>
+      <Name>CadMouse RM 4-section</Name>
+      <GesturesEnabled>true</GesturesEnabled>
+      <Style>FourButton</Style>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_1</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_ab5daaf8-95e0-4c9f-aea3-4e84c87a7cf5</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_2</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_6998a0f4-e2b4-4d3c-b680-59d3f18cfaf7</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_3</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Driver_ShowDriverGUI</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_4</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_Undo</ActionID>
+        </Output>
+      </Button>
+    </Menu>
+    <Menu Type="Radial">
+      <ID>MenuRM_2ab057e9-e908-4a77-a12f-5f0e938d1bb9</ID>
+      <Name>Selection tools</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <GesturesEnabled>true</GesturesEnabled>
+      <Style>FourButton</Style>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_1</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_SelectAll</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_2</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_0255660a-2738-4c0a-b0e9-d4c2049edfd7</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_3</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_1f67b670-9525-4600-9349-d81104f7895e</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_4</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_8619bea7-decf-4cb7-93d1-a58a9afce253</ActionID>
+        </Output>
+      </Button>
+    </Menu>
+    <Menu Type="Radial">
+      <ID>MenuRM_cddfa23a-4a46-41bd-90d9-6b7e5a5bd939</ID>
+      <Name>Align Text</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <GesturesEnabled>true</GesturesEnabled>
+      <Style>FourButton</Style>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_1</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_1e1b90e0-1dbc-4487-a520-b15eea84aff1</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_2</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_992cc0c6-5362-4153-8e7e-1da742dbd688</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_3</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_241bb554-8545-45af-b41a-22f8be0083c4</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_4</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_b70fed64-96b9-4287-9713-d98e5ecb4352</ActionID>
+        </Output>
+      </Button>
+    </Menu>
+    <Menu Type="Radial">
+      <ID>MenuRM_701895ac-6f98-4a24-8b35-50ebb3d5e141</ID>
+      <Name>Color Correction</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <GesturesEnabled>true</GesturesEnabled>
+      <Style>FourButton</Style>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_1</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_2f979532-4f7b-4448-9ac3-ba26578e9e47</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_2</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_72bab905-8443-4b23-88c4-a170406ee874</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_3</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_2f20979e-f305-46e7-be93-5cd00e43022c</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_4</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_4c687d7b-0c64-4d33-b9b5-49db256f9e4f</ActionID>
+        </Output>
+      </Button>
+    </Menu>
+    <Menu Type="Radial">
+      <ID>MenuRM_226fc948-4bf2-4966-a885-8548434b858a</ID>
+      <Name>Photo Editing</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <GesturesEnabled>true</GesturesEnabled>
+      <Style>FourButton</Style>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_1</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_7af68b9b-5016-4c10-ac2f-0211420ddb39</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_2</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_9b39e74b-7260-4059-942f-3ddaac482b73</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_3</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_f8f5ba4f-9f57-4a77-95ab-823a7979527d</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_4</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_fc12014c-c3b0-4e25-b2e2-c97e9a5c9974</ActionID>
+        </Output>
+      </Button>
+    </Menu>
+    <Menu Type="Radial">
+      <ID>MenuRM_ca8f9815-fc64-475a-a215-f06eb5f5082c</ID>
+      <Name>Select and Draw</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <GesturesEnabled>true</GesturesEnabled>
+      <Style>EightButton</Style>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_1</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_bb1ca0e4-7135-49e3-adbd-8f88e8361c96</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_2</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_ef81be13-98b6-421c-9d99-02805eeec867</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_3</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_2fe818b3-584f-47db-bb58-578b6b9c7b95</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_4</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_264824e6-3ca2-4e44-b88d-41754af6b029</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_5</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_ab5daaf8-95e0-4c9f-aea3-4e84c87a7cf5</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_6</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_52e6b299-f1fc-45bb-8041-ade1e1b73e1a</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_7</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_ead52091-070f-45b6-abfe-4bafe0643ce1</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_8</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_0255660a-2738-4c0a-b0e9-d4c2049edfd7</ActionID>
+        </Output>
+      </Button>
+    </Menu>
+    <Menu Type="Radial">
+      <ID>MenuRM_e4954251-eb06-435e-a868-bbe3bad54b43</ID>
+      <Name>Edit and Common</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <GesturesEnabled>true</GesturesEnabled>
+      <Style>EightButton</Style>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_1</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_dc2b4046-ffa1-4731-a89a-dd060bac8a22</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_2</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_39ee3266-8c5b-4715-a06e-cdf5b215ba76</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_3</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_6998a0f4-e2b4-4d3c-b680-59d3f18cfaf7</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_4</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_Paste</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_5</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_b753ae65-355c-44e6-a115-2021c01dd516</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_6</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_Copy</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_7</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_Undo</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_8</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_cbef8382-51f7-4540-8cb0-54473454a48f</ActionID>
+        </Output>
+      </Button>
+    </Menu>
+    <Menu Type="Radial">
+      <ID>MenuRM_bdd7e7ec-91bc-414b-a61b-53ec6ac809ee</ID>
+      <Name>Edit</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <GesturesEnabled>true</GesturesEnabled>
+      <Style>EightButton</Style>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_1</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_dc2b4046-ffa1-4731-a89a-dd060bac8a22</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_2</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_7b35a3cc-caa9-4543-861e-f4284d385e55</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_3</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_Paste</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_4</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_39ee3266-8c5b-4715-a06e-cdf5b215ba76</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_5</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_cbef8382-51f7-4540-8cb0-54473454a48f</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_6</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_b1cfd735-b0f7-4861-9400-2573bfeba60e</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_7</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_Copy</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_8</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_Cut</ActionID>
+        </Output>
+      </Button>
+    </Menu>
+  </Menus>
+  <Devices>
+    <Device>
+      <ID>ID_Standard_3D_Mouse</ID>
+      <Name>Standard 3D Mouse</Name>
+      <ButtonBank Default="true">
+        <ID>Default</ID>
+        <Name>STR_DEFAULT_BUTTONBANK</Name>
+        <InheritsFromID />
+        <Button>
+          <Input>
+            <ActionID>V3DK_MENU</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Driver_ShowDriverGUI</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_1</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_5c7ee072-a609-4fad-afcd-d7f777262e97</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_2</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_ca315db0-45cb-4f93-b1d9-71326ae2f848</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_3</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_Undo</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_4</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_6998a0f4-e2b4-4d3c-b680-59d3f18cfaf7</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_5</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_3fbf8321-4f05-4468-926b-6b1275345d98</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_6</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_ad8d9f61-9572-4eb0-8f06-60785a08b730</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_7</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_ed055814-b430-4dad-8df1-29c2c8b06af0</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_8</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_0d7f5afa-4c79-4702-a0e9-fe15c6d9f725</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_9</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_7aa34ff4-a8a2-431a-be3a-bef082d92c4f</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_10</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_6a31eb3b-d2a4-4040-aeed-c5313c672080</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_11</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_bfa22641-f36f-4916-864d-c8913e46d2d8</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_12</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_8a80ad11-5b0b-4d0e-8e69-3665390627f0</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_FIT</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_b753ae65-355c-44e6-a115-2021c01dd516</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_MENU_1</ActionID>
+          </Input>
+          <Output>
+            <ActionID>RadialMenu_MenuRM_ca8f9815-fc64-475a-a215-f06eb5f5082c</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_MENU_2</ActionID>
+          </Input>
+          <Output>
+            <ActionID>RadialMenu_MenuRM_e4954251-eb06-435e-a868-bbe3bad54b43</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_TOP</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Driver_Disabled</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_BOTTOM</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Driver_Disabled</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_FRONT</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Driver_Disabled</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_BACK</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Driver_Disabled</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_RIGHT</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Driver_Disabled</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_LEFT</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Driver_Disabled</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_ROLL_CW</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Driver_Disabled</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_ROLL_CCW</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Driver_Disabled</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_ISO1</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Driver_Disabled</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_ISO2</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Driver_Disabled</ActionID>
+          </Output>
+        </Button>
+      </ButtonBank>
+    </Device>
+    <Device>
+      <ID>ID_Standard_2D_Mouse</ID>
+      <Name>Standard 2D Mouse</Name>
+      <AlternateButtonBank>ID_SharedButtonBank</AlternateButtonBank>
+      <UseAlternateButtonBank>false</UseAlternateButtonBank>
+      <ButtonBank Default="true">
+        <ID>Default</ID>
+        <Name>STR_DEFAULT_BUTTONBANK</Name>
+        <InheritsFromID />
+        <Button>
+          <Input>
+            <ActionID>V2DK_MIDDLE</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Brush Adjustment</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V2DK_WHEEL</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Driver_SpaceKeyLeftButton</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V2DK_FORWARD</ActionID>
+          </Input>
+          <Output>
+            <ActionID>MotionMacro_MMBPR_MultiAxisY_In</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V2DK_BACKWARD</ActionID>
+          </Input>
+          <Output>
+            <ActionID>MotionMacro_MMBPR_MultiAxisY_Out</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V2DK_RADIALMENU</ActionID>
+          </Input>
+          <Output>
+            <ActionID>RadialMenu_MenuRM_3e9a7036-ce39-4be6-9910-c5bbd71eca45</ActionID>
+          </Output>
+        </Button>
+      </ButtonBank>
+    </Device>
+    <Device>
+      <ID>ID_Standard_Keyboard</ID>
+      <ButtonBank>
+        <ID>Default</ID>
+        <Name>STR_DEFAULT_BUTTONBANK</Name>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F1</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_b753ae65-355c-44e6-a115-2021c01dd516</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F2</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_593a9128-e678-4ab6-97d3-2384f234c4d9</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F5</ActionID>
+          </Input>
+          <Output>
+            <ActionID>RadialMenu_MenuRM_2ab057e9-e908-4a77-a12f-5f0e938d1bb9</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F6</ActionID>
+          </Input>
+          <Output>
+            <ActionID>RadialMenu_MenuRM_cddfa23a-4a46-41bd-90d9-6b7e5a5bd939</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F7</ActionID>
+          </Input>
+          <Output>
+            <ActionID>RadialMenu_MenuRM_701895ac-6f98-4a24-8b35-50ebb3d5e141</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F8</ActionID>
+          </Input>
+          <Output>
+            <ActionID>RadialMenu_MenuRM_226fc948-4bf2-4966-a885-8548434b858a</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F9</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_622afc42-7578-4e0a-8423-29c24c5fab43</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F10</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_3f4ae044-cf51-412e-b352-de989aa8bb2a</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F11</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_447f1dcb-8050-4d40-99b2-e5b276c98df7</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F12</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_4d29c488-5c0c-44ed-85a8-8fc9da4a7f71</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F3</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_06984cc8-889b-46e3-b29c-a510a6373ee7</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F4</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_f8a8f23a-6cd0-4d59-828d-c203225fa4ae</ActionID>
+          </Output>
+        </Button>
+      </ButtonBank>
+    </Device>
+    <Device>
+      <ID>ID_ProductID_C62B</ID>
+      <ButtonBank>
+        <ID>Default</ID>
+        <Name>STR_DEFAULT_BUTTONBANK</Name>
+        <Button>
+          <Input>
+            <ActionID>V3DK_1</ActionID>
+          </Input>
+          <Output>
+            <ActionID>RadialMenu_MenuRM_ca8f9815-fc64-475a-a215-f06eb5f5082c</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_2</ActionID>
+          </Input>
+          <Output>
+            <ActionID>RadialMenu_MenuRM_bdd7e7ec-91bc-414b-a61b-53ec6ac809ee</ActionID>
+          </Output>
+        </Button>
+      </ButtonBank>
+    </Device>
+  </Devices>
+</AppCfg>

@@ -1,0 +1,575 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+(c) Copyright 3Dconnexion. All rights reserved. 
+$Revision$
+-->
+<AppCfg  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Default="true" CfgFormatVersion="1.3" ThisFileVersion="1.14">
+  <CfgProperties>
+    <ID>ID_CETOL MultiCAD</ID>
+    <Name>CETOL MultiCAD</Name>
+    <InheritsFromID>ID_Default_S80_V3DCMD_Cfg</InheritsFromID>
+  </CfgProperties>
+  <AppInfo>
+    <Signature>
+      <Name>CETOL MultiCAD</Name>
+      <ExecutableName>cetolmc.exe</ExecutableName>
+      <Transport>S80</Transport>
+      <Hints>
+        <UsesV3DCMDs />
+      </Hints>
+    </Signature>
+    <Options>
+      <IgnoreMouseWheelInertia>true</IgnoreMouseWheelInertia>
+      <SendDeviceChangeEvent>true</SendDeviceChangeEvent>
+    </Options>
+  </AppInfo>
+  <AuthorInfo>
+    <DriverVersion>17.6.3.16588</DriverVersion>
+    <Created>
+      <Tool>3DxService.exe</Tool>
+      <Version>17.6.3.16588</Version>
+      <Date>2019:10:2:8:13:16:29:298</Date>
+      <User>tanderson</User>
+    </Created>
+    <LastChange>
+      <Tool>XMLCfgEditor.exe</Tool>
+      <Version>17.6.1</Version>
+      <Date>5/26/2023 10:24:25 AM UTC</Date>
+      <User>jwick</User>
+    </LastChange>
+  </AuthorInfo>
+  <Settings />
+  <ButtonActions xmlns:driver_images="./images/3DxService/">
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_actionNewModel</ID>
+      <Name>New...</Name>
+      <Image Type="Data">
+        <Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAACxIAAAsSAdLdfvwAAAC7SURBVDhPY2hsavpPLGbABkAShABMDVZDkCWxYWxyUK0QAFNELMBpAMx0fBimDqoVAmASxAKcBoBobLi8sfR/RL3ff686Wzj2rLNdENDgIIBiADZw9/mt/6FtHiiakfAFsCEwA5BthWF0m0EAme9VZ9eA1wWoirEZYPufKAPQwecvn0kzAIaxieE1oHddK4riL18RNoMwwVgAgexpiSiaYDi/M4M4A0Bgw7FVKJrBGmEAZACpGKoVCBgYAKQXoSNhAiyQAAAAAElFTkSuQmCC</Data>
+      </Image>
+      <AppCmdID xml:space="preserve">actionNewModel</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_actionOpenCxmAndCadModeler</ID>
+      <Name>Open...</Name>
+      <Image Type="Data">
+        <Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAACxIAAAsSAdLdfvwAAACOSURBVDhPrZDRDYAgDEQZwRHcxs7hJHw6h/rpp4O4h0OoTXsGQQTRl1wg7d2FYMDYD1tK1tpK7SFsiIHdY4lrcoUZ4LtGhIZoY7kmH5RBGhU43HbTWeCbfXimUcEvSJEs4DMm7DUq/PoCvr9VUDAva7YuBSVhIqo/FZx/UBxmfim4M8V0CQO8IlcaOzBmB1lwf1HUhqD/AAAAAElFTkSuQmCC</Data>
+      </Image>
+      <AppCmdID xml:space="preserve">actionOpenCxmAndCadModeler</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_actionImportCxmToCad</ID>
+      <Name>Import from File...</Name>
+      <Image Type="Data">
+        <Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAACxIAAAsSAdLdfvwAAACQSURBVDhPlZCxDYRADASvNHr5lJAGnoiEiDYICL409BLRwd55JQvZ+BhpBcK7E5C+45hbkyxwiGDHlOijFesm0wpLrbgC2p/CnkwrPLTiCvCMwp5MKzy04grwtAL6ecufaS3v+CbTCkseeqzokFDAsZdQYI10QgFgWVOGJBIACIbll/f/8f4n3jEFbyPTi5ROsDStlbsVL1QAAAAASUVORK5CYII=</Data>
+      </Image>
+      <AppCmdID xml:space="preserve">actionImportCxmToCad</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_actionEditOptionsModeler</ID>
+      <Name>Options</Name>
+      <Image Type="Data">
+        <Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAACxEAAAsRAX9kX5EAAAGLSURBVDhPpZI7S8NQGIaDFa+LuyhIwcvqLyiIHaSXOITg4IVesumgi2Ow0hYHhwqRIiJUkXIGBYviLyiCoIOKUK3W39CStoKJ31e/2EM8uvjCQ0J4ny/nnETioyiKJxwOr4RCoQdZli24ZoFpXdc7qPJ3oHwE2AIMqvyeYDA4LhAdGj6fr5Oq4sDSZwTiN7ClAaqKAyvYE4kccaqKA4Unl+AmS1VxoLAB1DmB5wpWOLmkH/QsZy66SfkZKOIQt7wbSRyOaXqhL5pir8AdDtG28l7S2vH7/f0g3HDydTyZHwXpnbCJZizFzIVNNkhqO4FAYMoZAF9GVbZZLwgNFCMp9gjXEg2pKox5SPsKCENAzhkwq85PRJPsmYQSCorOuuC+Qs/uJfxN8U0gXAIfjozI6qIXS1Quo4wHCfdv+Mw4LVbw4I55iQdOfo620HSGOPK6cV6zIThAKBO3sURuBA8MpDoNsdd2Cs3VzJlp2XYNB5guyc2+lmbDrb2n2YtxUizjmy3LqrZW8L9I0ic5sVj+N+O5bQAAAABJRU5ErkJggg==</Data>
+      </Image>
+      <AppCmdID xml:space="preserve">actionEditOptionsModeler</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_actionModelerSaveCxm</ID>
+      <Name>Save</Name>
+      <Image Type="Data">
+        <Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAACxIAAAsSAdLdfvwAAABbSURBVDhPYwCBxPbV/8nBFGmGYRQDiAXIeogyoLGpCYxhAFkPfQxAB8h6qBuI5GDqeYFUgNUAWGgTwiCA1QBSAFYDsNmGDYMAVgNIARgGkGIIsh6KciQDAwMDAMhvDlYeFzmbAAAAAElFTkSuQmCC</Data>
+      </Image>
+      <AppCmdID xml:space="preserve">actionModelerSaveCxm</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_actionModelerSaveCxmAs</ID>
+      <Name>Save As...</Name>
+      <Image Type="Data">
+        <Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAACxIAAAsSAdLdfvwAAAElSURBVDhPYwCBxPbV/8nBFGmGYRQDiAXIerAaEBEZBWVBQGNTExjDALIeDAPySqrABhw7dgzMBwGiDYBpBuHIqBgUQ5ABsh64Ac7JjXDN85au/X/l1sP/cQlJ/xesWIeiAR2juCA8Ph2oKfH/2w+f///79+//ldsPwIZUtE1B0YSMMcIgO6/of1V17f/fv3+DDXn37t3/+MSk//mVBMIAGUyZOhWrIfXtPVAVCENQDICFNggXFBb+Lyou/f/h40ewIWvWrgWHz8pVq8BqsRqADiZNhrjkypUr4Fi5cOHi/6NHj4PlsBqA7AIY7ujsAtu8Y8fO/3/+/Pu/b99+sFqsBuACmzdv+X/69Jn/r1+/+b906TKwGIYBhAxBBsh6KMqRDAwMDADHsPDYq9OWKQAAAABJRU5ErkJggg==</Data>
+      </Image>
+      <AppCmdID xml:space="preserve">actionModelerSaveCxmAs</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_actionAddMeasureAsm</ID>
+      <Name>Add Measurement</Name>
+      <Image Type="Data">
+        <Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAACxIAAAsSAdLdfvwAAACsSURBVDhPYwABrwYrA6862wNA/B+GPetsFwQ0OAiAFeADUM0fkDUj4QsEDQEqQrEZBJD5XnV2DVCl2AGqYmwG2P6HKsUOYIrQwecvn0kzAIZBAF0MqhQFxLetgoiDQhtZ8Zevn/8h80EKcWGwAaBQBiq8gKwJhvM7M3A6H24ADHjX2hYga4YKEwa+vn7/KcFgA67fuAnmkEqDMPUMgGFS+FgNIAVTzwDysd9/APIb3igivMTlAAAAAElFTkSuQmCC</Data>
+      </Image>
+      <AppCmdID xml:space="preserve">actionAddMeasureAsm</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_actionAddComponent</ID>
+      <Name>Add Component</Name>
+      <Image Type="Data">
+        <Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAACxIAAAsSAdLdfvwAAADNSURBVDhPYwABrwYrA6862wNA/B+GPetsFwQ0OAiAFeADUM0fkDUj4QsEDQEqQrEZBJD5XnV2DVCl2AGqYmwG2P43MbGBY6g2BIApQgefv3yGG+DjvwiM8RoAwyCALobXAFBoIyv+8vXzP2Q+SBNeA0ChDFR4AVkTDOd3ZhA2AAa8a20LkDWfOv4EjIk2AAZAimCakQ0A0dgwVBsCgATRDQBhH9/4/91dR8AYxLe18SHNAHSM00sgQWQD0DFM88AbgFUzCIAkiMEQ1QwMAOj2jVoLRXi/AAAAAElFTkSuQmCC</Data>
+      </Image>
+      <AppCmdID xml:space="preserve">actionAddComponent</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_actionAddJoint</ID>
+      <Name>Add Joint</Name>
+      <Image Type="Data">
+        <Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAACxIAAAsSAdLdfvwAAADeSURBVDhPYwABrwYrA6862wNA/B+GPetsFwQ0OAiAFeADUM0fkDUj4Qte1VbyUKXYAVARis0ggMz3qrNrgCrFDlAVYzPA9r8APxsGhmpHGIAOPn/5DDeg2XMuHOM0AIZBAF0M2eYgvSRUA0Chjaz4y9fP/5D5s+pmwzFIY7XLZFQDQFEFVHgBWRMM53dm4DQAhsGGaDopyms6yKFoRlaEjmdMEoWzQfoFQIyuVmGCGKYORNdWG0IMABGkYpBmFAN+f1tBNKaaAWDN4AAgwwC4ZhCACZCCQdoguikGDAwAVqWhE8eiJ3IAAAAASUVORK5CYII=</Data>
+      </Image>
+      <AppCmdID xml:space="preserve">actionAddJoint</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_actionShowPartLocations</ID>
+      <Name>Show Locations</Name>
+      <Image Type="Data">
+        <Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAACxIAAAsSAdLdfvwAAAC7SURBVDhPYyAFmJhY/UfHUClUgE0CJPbBPxCOcRoAk0BWgC4GwvcVNODyGABdAsT/vnQ5HOM0ACSAjKHCRBkgAOI0NW0AYxAbWRLERjcALg/jIGtOTFmLYQA6hkphSoI0oxuAF4AUXjj3HIyJNQBFDp8B6BiqhbABILq/f9//mTNOgzGID9MEY8P4GAaAMEwjyBAQH91LyGysBiBjZC9BtaACkATMAHRMNQOgmuUhOtAASJIQhirFAhgYAFbhV0aeIvQXAAAAAElFTkSuQmCC</Data>
+      </Image>
+      <AppCmdID xml:space="preserve">actionShowPartLocations</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_actionAddFeature</ID>
+      <Name>Add Feature</Name>
+      <Image Type="Data">
+        <Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAACxIAAAsSAdLdfvwAAACfSURBVDhPYwABrwYrA6862wNA/B+GPetsFwQ0OAiAFeADUM0fkDUj4QsEDQEqQrEZBJD5XnV2DVCl2AGqYmwG2P6HKsUOYIrQwecvn0kzAIZBAF0MqhQ7AIU2suIvXz//Q+ZDleEGoFAGKryArAmG8zsz/uupKuLFcEO8a20LkDWv6bf8/2OOGU4M14wMQILYFKPjQaiZWAzVMrwAAwMAmvwj7ZUoy3wAAAAASUVORK5CYII=</Data>
+      </Image>
+      <AppCmdID xml:space="preserve">actionAddFeature</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_actionAddDimension</ID>
+      <Name>Add Dimension</Name>
+      <Image Type="Data">
+        <Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAACxIAAAsSAdLdfvwAAAC2SURBVDhPzZCxDcIwEEUZgRE8AjWSES2mYQqLjiyA5ZYtGIURMgpSQm38LV9yRmcTOp70peT871nyChi/3RinHzGBcnD6fvL7dSq0yMtPvszSf5XEUnEz4P/G7XyuypRlSaCDtbaaSfDJMA6ToEYh4GVpJpEEeG1eHl/zzUiLJMArx2LPlyiX2zlXZ5RS+SsLiONVd3yZFzmY01khABhQYUlEAaCCBD+rCkBLQDQFS/hTwW+x4Q1FBEiqhj4+gAAAAABJRU5ErkJggg==</Data>
+      </Image>
+      <AppCmdID xml:space="preserve">actionAddDimension</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_actionAddGeometic_Tolerance</ID>
+      <Name>Geometric Tolerance</Name>
+      <Image Type="Data">
+        <Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAACxIAAAsSAdLdfvwAAADBSURBVDhPlZCxDcIwFEQZgVGokYxoMQ3egg4al7HcsgWjMEJGQUqojc/KD99fdhyedIpj3b1I2QDt9zvt1CsmUE5OPS/+uE2FJabxm49Z+qYklrIvA/6u3cFP1TJ5uSRQwVpbzSyQDOMwC2pkAl6Wd8aYdC9JAvxtXh4/vy8jGFMkSYC/HIs9H1Fuj2sq0lhKkoA4d+rOx7xcO2cCgAuAUiugKgBUArXzogBQWT6JpgBgRJGsEoDSGKwW1CgK/osNX6nJTPR13SkmAAAAAElFTkSuQmCC</Data>
+      </Image>
+      <AppCmdID xml:space="preserve">actionAddGeometic_Tolerance</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_actionViewResults</ID>
+      <Name>View Results</Name>
+      <Image Type="Data">
+        <Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAACxIAAAsSAdLdfvwAAAC2SURBVDhPY6AYKDjM+k8uHiQGUAywmYwNQ5VjAmyKsWGockyATTE2DFVOHgjrzf+fND/1f/L81PMJ8xMEoMIQgM02EIZKM/SWBiSANCNwWgNUCgKwaQZhqDTDTnfr86gGpN6HSkEANs0gDJK7r6BtcMDBHFkzGNe0RQaANRMC9xXU+7EZsDbYYT5UCX5wX0HjPzYDQGJAwzugyrADoOYG/AZogDBqgILAfQUDAZDToQoIGKDxHwBJJzVN9Cj0sAAAAABJRU5ErkJggg==</Data>
+      </Image>
+      <AppCmdID xml:space="preserve">actionViewResults</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_actionVisualizeWorstCase</ID>
+      <Name>Visualize Variation</Name>
+      <Image Type="Data">
+        <Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAACxIAAAsSAdLdfvwAAADQSURBVDhP3ZGxCsIwFEX7CeLo1NHPyOo3OCnUopOIg2Og0HR2EMRB6eDiR/kpT+8jt6S1Kbp64BLy3n03aZoMkedr6aoonPHtOOHAvjzJzp11DevW2pG3t6Fh42pZVA+Z25vMVlZX7FGPhrABYIbAeJKqGALo9aPtYQAjTuYwhD0DQCsAhCG8QRgweAOAb2Ijq+5NCE+GUKdH38AYI13RcCiPsnUXfTj8CdabYYCBPkJzKPh1kMQCYkQDnulUtbxmH2IP/HPAt/QG/Co/+iZJXpj5+wP0GRqrAAAAAElFTkSuQmCC</Data>
+      </Image>
+      <AppCmdID xml:space="preserve">actionVisualizeWorstCase</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_actionVisualizeSensitivities</ID>
+      <Name>Visualize Sensitivities</Name>
+      <Image Type="Data">
+        <Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAACxIAAAsSAdLdfvwAAADdSURBVDhPlZExDoJAFEQ5g6WV5yDxAJ7BykKJVsZYWFIBtYWJkcJY2HgXrvR1dv+Qz+JuwksmC//PzBLNUhTFXkLpKo0NnKubnOq7O+1crWNoONQv2TQfWZdPWe1Kd+Id82gJFwBmCMzmCyeWgFGJDQMYcTPDEN5ZAAYFwJbwC2xB8gsIF9vm3ZfwZgjzQThf5hKKhkt1lWP9cD8c/gnO+zBAoO3akazZCn6NemxBrCz0aNTDJc5UgfVp1MPlFGnUg0F4Syi7w6lRjw2lCuyzRj2xUEx/C6ZKoz+y7At0ncmOppVUVwAAAABJRU5ErkJggg==</Data>
+      </Image>
+      <AppCmdID xml:space="preserve">actionVisualizeSensitivities</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_actionImportFeatAnnot</ID>
+      <Name>Import Feature Annotations</Name>
+      <Image Type="Data">
+        <Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAACxIAAAsSAdLdfvwAAAChSURBVDhPrZDRDYAgDEQZgVEYgREYgcRF+PSPRdwReydETLRA4ksaCEcfVeO9L6tlenCwwrRAorp7MiUIIVAQY6wnN0OBHJWcM9eUUrHW1uRCFeBlNAOJuGIKiBqfAtkOC6gT9K9JxBV5mwqoAoBvhkgiXnbOsWHbD+ZDAcAUErWfyeYlAehfRvHyG18CZK1ZKwrealowYvqixm+Suu0w5gR8ZNZwgWh8YwAAAABJRU5ErkJggg==</Data>
+      </Image>
+      <AppCmdID xml:space="preserve">actionImportFeatAnnot</AppCmdID>
+    </ButtonAction>
+  </ButtonActions>
+  <Devices>
+    <Device>
+      <ID>ID_Standard_3D_Mouse</ID>
+      <Name>Standard 3D Mouse</Name>
+      <ButtonBank Default="true">
+        <ID>Default</ID>
+        <Name>STR_DEFAULT_BUTTONBANK</Name>
+        <InheritsFromID/>
+        <Button>
+          <Input>
+            <ActionID>V3DK_2</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Driver_Start_FileManager</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_3</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Driver_Start_Browser</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_4</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_Copy</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_5</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_Cut</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_6</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_Paste</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_7</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_AlignWindowLeft</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_8</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_AlignWindowRight</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_9</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_TabApplication</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_10</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_Undo</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_11</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_Redo</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_12</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_SelectAll</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_MENU_1</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Base_RadialMenu_CommonTools</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_MENU_2</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Base_RadialMenu_Views_V3DCMD</ActionID>
+          </Output>
+        </Button>
+      </ButtonBank>
+      <ButtonBank>
+        <ID>cetol_assemble_actions</ID>
+        <Name>Assemble Actions</Name>
+        <InheritsFromID>Default</InheritsFromID>
+        <Button>
+          <Input>
+            <ActionID>V3DK_1</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_actionNewModel</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_2</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_actionOpenCxmAndCadModeler</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_3</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_actionImportCxmToCad</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_4</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_actionEditOptionsModeler</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_5</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_actionModelerSaveCxm</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_6</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_actionModelerSaveCxmAs</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_7</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_actionAddMeasureAsm</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_8</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_actionAddComponent</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_9</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_actionAddJoint</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_12</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_actionShowPartLocations</ActionID>
+          </Output>
+        </Button>
+      </ButtonBank>
+      <ButtonBank>
+        <ID>cetol_dimension_actions</ID>
+        <Name>Dimension Actions</Name>
+        <InheritsFromID>Default</InheritsFromID>
+        <Button>
+          <Input>
+            <ActionID>V3DK_1</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_actionNewModel</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_2</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_actionOpenCxmAndCadModeler</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_3</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_actionImportCxmToCad</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_4</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_actionEditOptionsModeler</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_5</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_actionModelerSaveCxm</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_6</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_actionModelerSaveCxmAs</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_7</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_actionAddFeature</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_8</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_actionAddDimension</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_9</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_actionAddGeometic_Tolerance</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_12</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_actionShowPartLocations</ActionID>
+          </Output>
+        </Button>
+      </ButtonBank>
+      <ButtonBank>
+        <ID>cetol_analyze_actions</ID>
+        <Name>Analyze Actions</Name>
+        <InheritsFromID>Default</InheritsFromID>
+        <Button>
+          <Input>
+            <ActionID>V3DK_1</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_actionNewModel</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_2</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_actionOpenCxmAndCadModeler</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_3</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_actionImportCxmToCad</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_4</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_actionEditOptionsModeler</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_5</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_actionModelerSaveCxm</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_6</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_actionModelerSaveCxmAs</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_7</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_actionViewResults</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_8</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_actionVisualizeWorstCase</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_9</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_actionVisualizeSensitivities</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_12</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_actionShowPartLocations</ActionID>
+          </Output>
+        </Button>
+      </ButtonBank>
+    </Device>
+  </Devices>
+  <UI>
+    <ButtonFlyouts>
+      <Category Operation="delete" Sort="false">
+        <ID>UI_NavModes</ID>
+        <Name>STR_UI_NAVMODES</Name>
+      </Category>
+      <Category Sort="false">
+        <ID>AppCommand</ID>
+        <Name>Application</Name>
+      </Category>
+      <Category Operation="replace" Sort="false">
+        <ID>UI_RadialMenus</ID>
+        <Name>STR_UI_RADIALMENUS</Name>
+        <ButtonAction>
+          <ID>Base_RadialMenu_CommonTools</ID>
+        </ButtonAction>
+        <ButtonAction>
+          <ID>Base_RadialMenu_Views_V3DCMD</ID>
+        </ButtonAction>
+        <ButtonAction>
+          <ID>Base_RadialMenu_CommonMacros</ID>
+        </ButtonAction>
+      </Category>
+    </ButtonFlyouts>
+  </UI>
+</AppCfg>

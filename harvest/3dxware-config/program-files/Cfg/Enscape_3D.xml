@@ -1,0 +1,255 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<!--
+(c) Copyright 3Dconnexion. All rights reserved. 
+$Revision: 14493 $
+
+	Base Enscape_3D cfg file.  Parent to app-specific environments.
+	
+-->
+<AppCfg xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Default="true" CfgFormatVersion="1.3" ThisFileVersion="1.8" xml:space="preserve">
+  <CfgProperties>
+	<ID>ID_Enscape_3D</ID>
+	<Name>Enscape 3D Client</Name>
+	<InheritsFromID>ID_Default_S80_Navlib_Cfg</InheritsFromID>
+  </CfgProperties>
+  <AppInfo>
+    <Signature>
+      <Name>Enscape 3D Client</Name>
+      <ExecutableName>EnscapeClient.exe</ExecutableName>
+      <ExecutableName>EnscapeClientGLFW.exe</ExecutableName>
+      <ExecutableName>Enscape.HostLauncher.exe</ExecutableName>
+	  <SiOpenAppName>Enscape3D_Client</SiOpenAppName>
+    </Signature>
+	<Options>
+		<UseSiOpenAppName>true</UseSiOpenAppName>
+	</Options>
+  </AppInfo>
+	<AuthorInfo>
+		<DriverVersion>17.6.1</DriverVersion>
+		<Created>
+			<Tool>3DxService.exe</Tool>
+			<Version>17.5.5</Version>
+			<Date>2017:11:2:28:10:58:11:745</Date>
+			<User>3DxCfgAdmin</User>
+		</Created>
+		<LastChange>
+		  <Tool>XMLCfgEditor.exe</Tool>
+		  <Version>17.6.1</Version>
+		  <Date>5/26/2023 10:24:25 AM UTC</Date>
+		  <User>jwick</User>
+		</LastChange>
+	</AuthorInfo>
+	<ButtonActions xmlns:driver_images="./images/3DxService/">
+		<ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+			<ID>RadialMenu_MenuRM5</ID>
+			<Name>Views</Name>
+			<Image>
+				<Source>[driver_images:HIDMouse_RadialMenu.png]</Source>
+			</Image>
+			<MenuID>MenuRM5</MenuID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+		  <ID>AppCommand_ID_PERSPECTIVE</ID>
+		  <Name>Perspective mode</Name>
+		  <Image Type="Data">
+			<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAALEgAACxIB0t1+/AAAAZpJREFUSEvtVMt1gzAQpARfzONzCB2EElwCHcQdxB0kHYQOcAekA0qgBEqgBDwDIwKRwIbkkEPmvX1itbszWgnJ+1M4AEEQJGEYZhhPmn4cLD4ejynGM0guURQVGEuMdRzHLcYWfoOx1Nhg/sw6USxDBB3JYCTOKQLLEEu5eqWOYBeIX1VXrHaFBK6IIoWLbA3sQF0vd6XAMyznt5WwAuayU3bMWhg7ahUegGCFxL5FroZbxoI+KLCzyRl9sIZ5JIPxXHLGFK9VNgATV7Ym16yKqylo+iaROaMLck6u7USM3XzKHcCtYZHcESBrMP9KQU3dBWreaXIHOCcBCTzJfQioKX3fz+QO4PYgUMgdsUcAXDXPSu4AkNj7BuzsoNPnF6Cagmh+8sBWgSWe/q8hmdwRWwWQ69wJL0mSA8jmlwPYKoB858/SA0R8V2YHvUPA/oMM1AUv0pumNgs4/6ApKAJC3tpe5J4AbzJvNPORV2G0ttmCeSZg/eM1FfhOiBXzzapgfIecT4cTRgREHb5ffkzoghH5NcJ/2PC8G/r7k5NGV1RAAAAAAElFTkSuQmCC</Data>
+		  </Image>
+		  <AppCmdID xml:space="preserve">ID_PERSPECTIVE</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+		  <ID>AppCommand_ID_ORTHO</ID>
+		  <Name>Orthographic mode</Name>
+		  <Image Type="Data">
+			<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAALEgAACxIB0t1+/AAAAS9JREFUSEvtlN0RgjAQhCnBR35eKMUSLIES7AA70A6kA0qgBEugBEvA/ZyLRogBfFR35oYkt7ebZMglv4GNkOd5rbgo+izL9mmalpb+DIgipOgketX3JNEtoXGjwKgriqKCa2XzQECCZxUi2jF/J6BcJW4Llxq4lppChNqJKvZrdiXh0szcFR4t9YQSgxI9JI5NkaVmwWbYFJtTPacZLPWEW+SYIjYQ9W0VuzthBESN60QfVxQ1cDCBygQ42V3ARI+x61xk4EOiJUIK7hezw1jUx2oDB4QJm77F3+CXDfgdbRrEEgN+36CBHs6JhIIHFTSKGVBDrXsntvwKIx2MNDEiNy4Wx28X0Qf4ACQV0iZ4uS0irPsGHwmH4BnRdxCkATJmbVVbj2JkFOyw34gkuQEEOIrEZNuHywAAAABJRU5ErkJggg==</Data>
+		  </Image>
+		  <AppCmdID xml:space="preserve">ID_ORTHO</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+		  <ID>AppCommand_ID_TWO_POINT</ID>
+		  <Name>Two-point mode</Name>
+		  <Image Type="Data">
+			<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAALEgAACxIB0t1+/AAAATdJREFUSEvtlW2RwjAYhCshrQIkIAEJSMAB54BzcDgAB0hAAhKQgITj2cw2dGjTFugPZmBndvp+Zd+kmSTF2yCEMCvL8ijKdngaILhG+AJP8CwSWzn9PBAJiB0sOIe/plZzrqpqJ9vlj4GBC4tssYNjsUEsALLdfOHQMCgOiP51DZSgaDdCNZ7IxqE8KJ67eI8dZ92ExEW7CcRmcO9Jdf8yEnEj+WY3j1xngxoam10NiX8KejdsqIEgDWnZvaEzeIcxDYRvg09uwODW4WpiTAPy8TzZvYHElkTvvdLXgLiumB0aJ8zsac6fRCBx0W4CsfqKSRdjFuSz9wp+qwF+fcUsHRoHBrRW02zAt34r8r9kCBoI02pgbADTW+HS14DgD4J6MuNzKVtNnJ4GCGoFevCnf/SfR1FcAQpabVYqpAvXAAAAAElFTkSuQmCC</Data>
+		  </Image>
+		  <AppCmdID xml:space="preserve">ID_TWO_POINT</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+		  <ID>AppCommand_ID_HOME</ID>
+		  <Name>Home view</Name>
+		  <Image Type="Data">
+			<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAALEgAACxIB0t1+/AAAAPFJREFUSEvlkmENgzAUhJFQUIAEHDEHw8FwsDkYDpCChElAwnaXXJsxWkJbfrEvuaTvvfYOCsV/YYy5UCqPBcbXsixfFNad2scAw1bGNaV1q3EeMGqsuVrfvUatNGgKo9lnpBDOXHAUMudTBj8qZ79vtwtrXlVVr1YQ7O2iQrDR7DW34EivEKOWH5lPMeYWhUybITB+Qg+V0eDsQA+VSzC4I3xUmQw94LW+AQz4sd6UWtHY85u3kBugZZjQJjzVDbOZ4nWqvSA5gIbQwD8E1FxDq3tODuBT01il/Z1nlY6cgOTeinME+KSxw7eH0vg0FMUHeZ1cxoc8us4AAAAASUVORK5CYII=</Data>
+		  </Image>
+		  <AppCmdID xml:space="preserve">ID_HOME</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+		  <ID>AppCommand_ID_MINIMAP</ID>
+		  <Name>Minimap</Name>
+		  <Image Type="Data">
+			<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAALEgAACxIB0t1+/AAAAXBJREFUSEvtld1twzAMhD1CXwz450UjdISM0BEyQjaIN0g2cDfICB2hI3gEj5Dex1CBLLtu4fYhKHqAQIpH6WhJloqHx5PQNM2xrutB9qqG7auqCp5SFCQ4CbHz8CLglde5H+QPmvwcJ8S2bXsmHmMIXKlEgb1XMihpb6QAp/hB7Y1WluUzceX1aiaWAxGErYOAOQ4J7US+IiR7UfLIxMQ9xUA8VqncuApH+iEElm7EnwlEMBiOL/DQBOk4fArIY1NnAWtc+lXK68jFOvcCj79ZwCse8i+kT1z8bR+3CgBVyV713jVob06K3zYY/ETAN/NdzTYXS9/IiLVJ1jhVecAiIp8TxzGeLdlmgZTjxCGApY9vBPgNgRwT7l9gCX9MIL0Vc3w2iV8HXHBfj1On4weRnT04uQA8Z1zxUe3y3XEGJc0eHBKpVvH7g4NPzAYJ+Ti4RYEIr9IeHBJZQibOq8yRjLtf26vQAH7/SbUPhqL4APWWqjMJ6qyvAAAAAElFTkSuQmCC</Data>
+		  </Image>
+		  <AppCmdID xml:space="preserve">ID_MINIMAP</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+		  <ID>AppCommand_ID_VR</ID>
+		  <Name>VR</Name>
+		  <Image Type="Data">
+			<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAALEgAACxIB0t1+/AAAASVJREFUSEvdld0NgkAQhCnBFxJ+HqQESqAT7UA6gA60A+yEEiyBEihBZ8ggEjhyR87E+CUT2GPZYXEPg58jiqIMKkYdgC7th0WSJKniOO5w7HFsRyF+Qg2Nle4GilxUuA7DMNfyG5qj+Fk5lZb9ww5oApVamkjT9AT1andNnVI3oQnrLDplAV5kMS3NMK1bMxbYMnAVXtVVt9sZ6NSKLMs4db1C/wZkdo9vg10duAq/wU23D2Paf3WKPnai6Wms9gFB/oP1FPoFxfm9ahWaQSK3/FGhNeyW3yaFZvgUaLNQaA0NdLoNDO744Z3fo4tBCU1jJtgV37PCBdYG2ijDpxfHGmo4yoiHSVPaAmsDgoI5u6ABxw4a/rG8GZgYu1gTryntbwiCF2aoluNKWSB5AAAAAElFTkSuQmCC</Data>
+		  </Image>
+		  <AppCmdID xml:space="preserve">ID_VR</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+		  <ID>AppCommand_ID_SAFEFRAME</ID>
+		  <Name>Show safeframe</Name>
+		  <Image Type="Data">
+			<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAALEgAACxIB0t1+/AAAANdJREFUSEvtlVEOwjAMQ3eNbodlN9wRdhSIoyQNxStSuy/Ek6x0tpvBDyy/w7qup+h5k05bWyGlKdnaCivNyNZWqDlI9wUyH6IDUwMBGZPFH9DMzVLKgbltm07ALgy/QOYuwjfYNRBSFp/czuiG4ANkdqxQ02AZPCxNik4+B22hlUVB6+Vn1u8W/BkznzGdXqZksy2yCyzr9WnRYRd6HsvUzHKvnVcZ8Dx7QVu0o8Iu9DyWvZk4j8rv66IMNQe5fMGdsrUVVpqRra3Ij9xt/2jYZWv/fGNZXsLCJIGYfffwAAAAAElFTkSuQmCC</Data>
+		  </Image>
+		  <AppCmdID xml:space="preserve">ID_SAFEFRAME</AppCmdID>
+		</ButtonAction>
+	</ButtonActions>
+	<Devices>
+		<Device>
+		  <ID>ID_Standard_3D_Mouse</ID>
+		  <Name>Standard 3D Mouse</Name>
+		  <AxisFilter>None</AxisFilter>
+		  <ButtonBank Default="true">
+			<ID>Enscape3DDefault</ID>
+			<Name>Enscape3DDefault</Name>
+			<InheritsFromID>Default</InheritsFromID>
+			<Button>
+				<Input>
+					<ActionID>V3DK_MENU_2</ActionID>
+				</Input>
+				<Output>
+					<ActionID>Base_RadialMenu_Views_V3DCMD</ActionID>
+				</Output>
+			</Button>
+			<Button>
+			  <Input>
+				<ActionID>V3DK_1</ActionID>
+			  </Input>
+			  <Output>
+				<ActionID>AppCommand_ID_PERSPECTIVE</ActionID>
+			  </Output>
+			</Button>
+			<Button>
+			  <Input>
+				<ActionID>V3DK_2</ActionID>
+			  </Input>
+			  <Output>
+				<ActionID>AppCommand_ID_ORTHO</ActionID>
+			  </Output>
+			</Button>
+			<Button>
+			  <Input>
+				<ActionID>V3DK_3</ActionID>
+			  </Input>
+			  <Output>
+				<ActionID>AppCommand_ID_TWO_POINT</ActionID>
+			  </Output>
+			</Button>
+			<Button>
+			  <Input>
+				<ActionID>V3DK_4</ActionID>
+			  </Input>
+			  <Output>
+				<ActionID>AppCommand_ID_HOME</ActionID>
+			  </Output>
+			</Button>
+			<Button>
+			  <Input>
+				<ActionID>V3DK_5</ActionID>
+			  </Input>
+			  <Output>
+				<ActionID>AppCommand_ID_MINIMAP</ActionID>
+			  </Output>
+			</Button>
+			<Button>
+			  <Input>
+				<ActionID>V3DK_6</ActionID>
+			  </Input>
+			  <Output>
+				<ActionID>AppCommand_ID_VR</ActionID>
+			  </Output>
+			</Button>
+			<Button>
+			  <Input>
+				<ActionID>V3DK_7</ActionID>
+			  </Input>
+			  <Output>
+				<ActionID>AppCommand_ID_SAFEFRAME</ActionID>
+			  </Output>
+			</Button>
+		  </ButtonBank>
+	  </Device>
+	</Devices>
+	<UI>
+		<ButtonFlyouts>
+		    <Category Sort="false">
+			  <ID>UI_NavModes</ID>
+			  <Name>STR_UI_NAVMODES</Name>
+			  <ButtonAction><ID>V3DCMD_NAVMODE_WALK</ID></ButtonAction>
+		    </Category>
+		</ButtonFlyouts>
+		<AdvancedSettings>
+			<Tabs>
+				<Tab>
+					<Section>
+						<Name>STR_NAVIGATION_MODES</Name>
+						<RadioGroup ID="MotionModel">
+							<RadioButton ID="Examine">
+								<Name>STR_OBJECT_MODE</Name>
+							</RadioButton>
+							<RadioButton ID="FreeCamera">
+								<Name>STR_CAMERA_MODE</Name>
+							</RadioButton>
+							<RadioButton ID="TargetCamera">
+								<Name>STR_TARGET_CAMERA_MODE</Name>
+							</RadioButton>
+							<RadioButton ID="Helicopter">
+								<Name>STR_HELICOPTER_MODE</Name>
+							</RadioButton>
+							<RadioButton ID="Walk">
+								<Name>STR_WALK_MODE</Name>
+							</RadioButton>
+							<DefaultValue>Helicopter</DefaultValue>
+						</RadioGroup>
+						<CheckBox ID="LockHorizon">
+							<Name>STR_LOCK_HORIZON</Name>
+							<DefaultValue>true</DefaultValue>
+						</CheckBox>
+					</Section>
+				</Tab>
+				<Tab>
+					<Section>
+						<Name>STR_ROTATION_CENTER</Name>
+						<CheckBox ID="AutoPivot">
+							<Name>STR_AUTO_PIVOT</Name>
+							<DefaultValue>true</DefaultValue>
+						</CheckBox>
+						<RadioGroup ID="PivotVisibility">
+							<RadioButton ID="ShowPivot">
+								<Name>STR_ALWAYS_SHOW</Name>
+							</RadioButton>
+							<RadioButton ID="ShowMovingPivot">
+								<Name>STR_SHOW_ON_MOTION</Name>
+							</RadioButton>
+							<RadioButton ID="HidePivot">
+								<Name>STR_HIDE</Name>
+							</RadioButton>
+							<DefaultValue>ShowMovingPivot</DefaultValue>
+						</RadioGroup>
+					</Section>
+				</Tab>
+				<Tab>
+					<Section>
+						<Name>STR_OTHER</Name>
+						<CheckBox ID="SuspendInput">
+							<Name>STR_PAUSE_MOTION</Name>
+							<DefaultValue>false</DefaultValue>
+						</CheckBox>
+					</Section>
+				</Tab>
+			</Tabs>
+		</AdvancedSettings>
+
+	</UI>
+</AppCfg>

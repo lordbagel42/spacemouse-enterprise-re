@@ -1,0 +1,3112 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<!--
+(c) Copyright 3Dconnexion. All rights reserved.
+-->
+<LocalizationTables Default="true" CfgFormatVersion="1.3" ThisFileVersion="1.15">
+	<CfgProperties>
+		<ID>ID_DeDE_LocalizationTables</ID>
+		<Name>STR_DEDE_LOCALIZATIONTABLES</Name>
+		<InheritsFromID>ID_EnUS_LocalizationTables</InheritsFromID>
+	</CfgProperties>
+
+  <AuthorInfo>
+    <DriverVersion>17.6.1</DriverVersion>
+    <Created>
+      <Tool>3DxService.exe</Tool>
+      <Version>17.5.5</Version>
+      <Date>2017:11:2:28:10:58:11:745</Date>
+      <User>3DxCfgAdmin</User>
+    </Created>
+    <LastChange>
+      <Tool>XMLCfgEditor.exe</Tool>
+      <Version>17.6.1</Version>
+      <Date>6/27/2019 9:51:04 AM UTC</Date>
+      <User>jwick</User>
+    </LastChange>
+  </AuthorInfo>
+
+
+
+  <!-- See: http://msdn.microsoft.com/en-us/library/windows/desktop/dd373814(v=vs.85).aspx -->
+  <LocaleName>de-DE</LocaleName>
+
+  <StringTable>
+    <!-- ******************************************* -->
+    <!-- *************** Device Names ************** -->
+    <!-- ******************************************* -->
+    <!-- ******************************************** -->
+    <!-- *************** Axis Labels **************** -->
+    <!-- ******************************************** -->
+    <StringEntry>
+      <Key>STR_PAN_LEFT_RIGHT</Key>
+      <Value>Bewegen nach Rechts/Links</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ZOOM_IN_OUT</Key>
+      <Value>Vergrößern/Verkleinern</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_PAN_UP_DOWN</Key>
+      <Value>Schwenken nach oben/unten</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_TILT</Key>
+      <Value>Kippen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ROLL</Key>
+      <Value>Rollen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SPIN</Key>
+      <Value>Drehen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MOUSE_X</Key>
+      <Value>Mouse rechts/links</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MOUSE_Y</Key>
+      <Value>Mouse oben/unten</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MOUSE_WHEEL</Key>
+      <Value>Mausrad</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MOUSE_HWHEEL</Key>
+      <Value>Mausrad links/rechts</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MOUSE_LEFT</Key>
+      <Value>Primäre Maustaste</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MOUSE_MIDDLE</Key>
+      <Value>Mittlere Maustaste</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MOUSE_RIGHT</Key>
+      <Value>Sekundäre Maustaste</Value>
+    </StringEntry>
+    <!-- *************************************************** -->
+    <!-- *************** Device Button Labels ************** -->
+    <!-- *************************************************** -->
+    <StringEntry>
+      <Key>STR_Ctrl</Key>
+      <Value>STRG</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_Config</Key>
+      <Value>Konfig</Value>
+    </StringEntry>
+    <!-- ************************************************************** -->
+    <!-- *************** Standard 3D Mouse Button Labels ************** -->
+    <!-- ************************************************************** -->
+    <StringEntry>
+      <Key>STR_V3DK_TOP</Key>
+      <Value>Draufsicht</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DK_LEFT</Key>
+      <Value>Linke Seitenansicht</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DK_RIGHT</Key>
+      <Value>Rechte Seitenansicht</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DK_FRONT</Key>
+      <Value>Vorderansicht</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DK_BOTTOM</Key>
+      <Value>Ansicht von Unten</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DK_BACK</Key>
+      <Value>Ansicht von Hinten</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DK_ROLL_CW</Key>
+      <Value>Rollen +</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DK_ROLL_CCW</Key>
+      <Value>Rollen -</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DK_CTRL</Key>
+      <Value>STRG</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DK_SPIN_CW</Key>
+      <Value>Drehen +</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DK_SPIN_CCW</Key>
+      <Value>Drehen -</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DK_TILT_CW</Key>
+      <Value>Kippen +</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DK_TILT_CCW</Key>
+      <Value>Kippen -</Value>
+    </StringEntry>
+    <!-- ************************************************************** -->
+    <!-- *************** Standard 2D Mouse Button Labels ************** -->
+    <!-- ************************************************************** -->
+    <StringEntry>
+      <Key>STR_V2DK_LEFT</Key>
+      <Value>Linke</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V2DK_RIGHT</Key>
+      <Value>Rechte</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V2DK_MIDDLE</Key>
+      <Value>Mittlere</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V2DK_WHEEL</Key>
+      <Value>Mausrad</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V2DK_FORWARD</Key>
+      <Value>Vorwärts</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V2DK_BACKWARD</Key>
+      <Value>Zurück</Value>
+    </StringEntry>
+    <!-- ************************************************************** -->
+    <!-- *************** Standard New Thing Button Labels ************* -->
+    <!-- ************************************************************** -->
+    <!-- ************************************************** -->
+    <!-- *************** Virtual 3D Commands ************** -->
+    <!-- ************************************************** -->
+    <StringEntry>
+      <Key>STR_V3DCMD_NAVMODE_FLY</Key>
+      <Value>Flug Modus</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DCMD_NAVMODE_HELICOPTER</Key>
+      <Value>Drohnen Modus</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DCMD_NAVMODE_OBJECT</Key>
+      <Value>Objekt Modus</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DCMD_NAVMODE_TARGETCAMERA</Key>
+      <Value>Ziel Kamera Modus</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DCMD_NAVMODE_WALK</Key>
+      <Value>Geh Modus</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DCMD_TOGGLE_LOCKHORIZON</Key>
+      <Value>Horizont sperren</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DCMD_TOGGLE_MOVEOBJECT</Key>
+      <Value>Objekt bewegen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DCMD_TOGGLE_PAUSEMOTION</Key>
+      <Value>Bewegung pausieren</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DCMD_VIEW_TOP</Key>
+      <Value>Ansicht von Oben</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DCMD_VIEW_LEFT</Key>
+      <Value>Linke Seitenansicht</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DCMD_VIEW_RIGHT</Key>
+      <Value>Rechte Seitenansicht</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DCMD_VIEW_FRONT</Key>
+      <Value>Ansicht von Vorne</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DCMD_VIEW_BOTTOM</Key>
+      <Value>Ansicht von Unten</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DCMD_VIEW_BACK</Key>
+      <Value>Ansicht von Hinten</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DCMD_VIEW_ROLLCW</Key>
+      <Value>Ansicht Drehen +90</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DCMD_VIEW_ROLLCCW</Key>
+      <Value>Ansicht Drehen -90</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DCMD_KEY_CTRL</Key>
+      <Value>STRG</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DCMD_FILTER_ROTATE</Key>
+      <Value>Rotationsfilter</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DCMD_SCALE_PLUS</Key>
+      <Value>Plus Skalieren</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DCMD_SCALE_MINUS</Key>
+      <Value>Minus Skalieren</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DCMD_VIEW_SPINCW</Key>
+      <Value>Ansicht drehen +90</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DCMD_VIEW_SPINCCW</Key>
+      <Value>Ansicht drehen -90</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DCMD_VIEW_TILTCW</Key>
+      <Value>Ansicht Kippen +90</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DCMD_VIEW_TILTCCW</Key>
+      <Value>Ansicht Kippen -90</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DCMD_MOTIONMACRO_ZOOMIN_CENTERTOCENTER</Key>
+      <Value>QZ In Center To Center</Value>
+    </StringEntry>
+    <!--  ****************************************** -->
+    <!--  *********** Misc GUI strings ************* -->
+    <!--  ****************************************** -->
+    <StringEntry>
+      <Key>STR_OTHER</Key>
+    <Value>Andere</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_NAMED_MACRO</Key>
+      <Value>Makros</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SELECT_ACTION</Key>
+      <Value>Wähle Function</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DISMISS_MENU</Key>
+      <Value>Menu Schließen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DEFAULT_BUTTONBANK</Key>
+      <Value>Standard</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHAREDBUTTONBANK</Key>
+      <Value>Globale Einstellungen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AXISACTION_TYPE_APP</Key>
+      <Value>3D Maus</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AXISACTION_TYPE_MOUSE</Key>
+      <Value>2D Maus</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AXISACTION_TYPE_KEYBOARD</Key>
+      <Value>Tastatur</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AXISACTION_TYPE_DLL</Key>
+      <Value>Anwendungs Makros</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AXISACTION_TYPE_EXE</Key>
+      <Value>Starte Anwendung</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BUTTONACTION_TYPE_APP</Key>
+      <Value>Anwendungsspezifisch</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BUTTONACTION_TYPE_DRIVER_OTHER</Key>
+      <Value>Andere</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BUTTONACTION_TYPE_MOUSE</Key>
+      <Value>2D Maus</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BUTTONACTION_TYPE_MOUSEANDJOYSTICK</Key>
+      <Value>2D Maus und Joystick</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BUTTONACTION_TYPE_KEYBOARD</Key>
+      <Value>Tastatur</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BUTTONACTION_TYPE_MACRO</Key>
+      <Value>Makros</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BUTTONACTION_TYPE_DLL</Key>
+      <Value>Anwendungs Makros</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BUTTONACTION_TYPE_EXE</Key>
+      <Value>Starte Anwendung</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BUTTONACTION_TYPE_DLLEXE</Key>
+      <Value>Starte Anwendung und Makros</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BUTTONACTION_TYPE_V3DCMD</Key>
+      <Value>Virtual 3D Maus Befehl</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BUTTONACTION_TYPE_APPCOMMAND</Key>
+      <Value>Anwendungsbefehl</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MANAGE_KEYSTROKES</Key>
+      <Value>Tastenanschläge Verwalten...</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MANAGE_MACROS</Key>
+      <Value>Makros Verwalten...</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MANAGE_LAUNCHAPPLICATIONS</Key>
+      <Value>Start Anwendungen Verwalten...</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MANAGE_LAUNCHDLLS</Key>
+      <Value>Anwendungsmakros Verwalten...</Value>
+    </StringEntry>
+
+    <!-- ButtonFlyout category names -->
+    <StringEntry>
+      <Key>STR_UI_SYSTEMSHORTCUTS</Key>
+      <Value>System-Kurzbefehle</Value>
+    </StringEntry>
+
+
+	<!-- ************************************************************ -->
+	<!-- ******************* Notification Strings  ****************** -->
+	<!-- ************************************************************ -->
+	<StringEntry>
+		<Key>STR_NOTIFICATION_LogMessage_Content</Key>
+		<Value>Die Protokollierung sollte deaktiviert sein, wenn sie nicht explizit benötigt wird.</Value>
+	</StringEntry>
+	<StringEntry>
+		<Key>STR_NOTIFICATION_LogMessage_Title</Key>
+		<Value>3DxWare Protokollierung aktiviert</Value>
+	</StringEntry>
+	<StringEntry>
+		<Key>STR_NOTIFICATION_Dismiss</Key>
+		<Value>Verwerfen</Value>
+	</StringEntry>
+	<StringEntry>
+		<Key>STR_NOTIFICATION_TechSupport</Key>
+		<Value>Technischer Support</Value>
+	</StringEntry>
+	<StringEntry>
+		<Key>STR_NOTIFICATION_LogMessage_DisableLogging</Key>
+		<Value>Deaktivieren</Value>
+	</StringEntry>
+	<StringEntry>
+		<Key>STR_NOTIFICATION_UACConflict_Content</Key>
+		<Value>Der 3DxWare Treiber muss mit den gleichen Benutzerrechten gestartet werden.</Value>
+	</StringEntry>
+	<StringEntry>
+		<Key>STR_NOTIFICATION_UACConflict_Title</Key>
+		<Value>{ConflictingApp} läuft mit erweiterten Rechten</Value>
+	</StringEntry>
+	<StringEntry>
+		<Key>STR_NOTIFICATION_DisableDriverMessages</Key>
+		<Value>Diese Benachrichtigungen deaktivieren</Value>
+	</StringEntry>
+	<StringEntry>
+		<Key>STR_NOTIFICATION_DisableDeviceMessages </Key>
+		<Value>Diese Benachrichtigungen deaktivieren</Value>
+	</StringEntry>
+	<StringEntry>
+		<Key>STR_NOTIFICATION_DownloadDriver</Key>
+		<Value>Herunterladen</Value>
+	</StringEntry>
+	<StringEntry>
+		<Key>STR_NOTIFICATION_LowBattery_Content</Key>
+		<Value>{BatteryLevel}% verbleiben.</Value>
+	</StringEntry>
+	<StringEntry>
+		<Key>STR_NOTIFICATION_LowBattery_Title</Key>
+		<Value>Ihr {DevName} Akku-Ladezustand ist kritisch</Value>
+	</StringEntry>
+	<StringEntry>
+		<Key>STR_NOTIFICATION_SWUpdate_Content</Key>
+		<Value>Sie haben Version {InstalledVersion} installiert.  Version {AvailableVersion} ist verfügbar.</Value>
+	</StringEntry>
+	<StringEntry>
+		<Key>STR_NOTIFICATION_SWUpdate_Title</Key>
+		<Value>3DxWare Update verfügbar</Value>
+	</StringEntry>
+	<StringEntry>
+		<Key>STR_NOTIFICATION_DisableSWUpdateMessages</Key>
+		<Value>Diese Benachrichtigungen deaktivieren</Value>
+	</StringEntry>
+	<StringEntry>
+		<Key>STR_NOTIFICATION_DisableDriverCrashMessages</Key>
+		<Value>Diese Benachrichtigungen deaktivieren</Value>
+	</StringEntry>
+	<StringEntry>
+		<Key>STR_NOTIFICATION_DriverCrash_Content</Key>
+		<Value>Starten Sie den 3DxWare Treiber neu. Sollte das Problem weiterhin bestehen, kontaktieren Sie bitte den Technischen Support von 3Dconnexion.</Value>
+	</StringEntry>
+	<StringEntry>
+		<Key>STR_NOTIFICATION_DriverCrash_Title</Key>
+		<Value>3DxWare wurde unerwartet beendet</Value>
+	</StringEntry>
+	<StringEntry>
+		<Key>STR_NOTIFICATION_New3DxDevice_Title</Key>
+		<Value>{DevName} is not supported in this version ({InstalledVersion})</Value>
+	</StringEntry>
+	<StringEntry>
+		<Key>STR_NOTIFICATION_New3DxDevice_Content_Upgrade</Key>
+		<Value>An upgrade that supports it is available: Version {AvailableVersion}</Value>
+	</StringEntry>
+	<StringEntry>
+		<Key>STR_NOTIFICATION_New3DxDevice_Content_NoUpgrade</Key>
+		<Value>Contact 3Dconnexion Tech Support for assistance</Value>
+	</StringEntry>
+	<StringEntry>
+		<Key>STR_NOTIFICATION_NoLongerRecognized_Title</Key>
+		<Value>Unsupported Device Detected</Value>
+	</StringEntry>
+	<StringEntry>
+		<Key>STR_NOTIFICATION_NoLongerRecognized_Content</Key>
+		<Value>{DevName} is not supported in driver version {InstalledVersion}</Value>
+	</StringEntry>
+    <StringEntry>
+      <Key>STR_NOTIFICATION_UpgradeFirmware</Key>
+      <Value>Update</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_NOTIFICATION_FirmwareUpgrade_Title</Key>
+      <Value>Firmware Update verfügbar</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_NOTIFICATION_FirmwareUpgrade_Content_DevName</Key>
+      <Value>Eine neue Firmware Version {AvailableFWVersion} ist für Ihr {DevName} verfügbar. Wir empfehlen Ihnen ein Update.</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_NOTIFICATION_PluginWarning_Action</Key>
+      <Value>Mehr erfahren…</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_NOTIFICATION_PluginWarning_Title</Key>
+      <Value>{AppName} Aktion erforderlich</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_NOTIFICATION_PluginWarning_Content</Key>
+      <Value>Wir konnten keine Verbindung zu {AppName} herstellen. Klicken Sie auf &quot;Mehr erfahren…&quot; für weitere Unterstützung.</Value>
+    </StringEntry>
+
+
+	<!-- ************************************************************* -->
+    <!-- ******************* 3DMouse Function Names ****************** -->
+    <!-- ************************************************************* -->
+    <StringEntry>
+      <Key>STR_3DMOUSE_NEXTCONFIG</Key>
+      <Value>Nächste Konfiguration</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_3DMOUSE_TOPVIEW</Key>
+      <Value>Draufsicht</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_3DMOUSE_LEFTVIEW</Key>
+      <Value>Linke Seitenansicht</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_3DMOUSE_RIGHTVIEW</Key>
+      <Value>Rechte Seitenansicht</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_3DMOUSE_FRONTVIEW</Key>
+      <Value>Ansicht von Vorne</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_3DMOUSE_BOTTOMVIEW</Key>
+      <Value>Ansicht von Hinten</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_3DMOUSE_BACKVIEW</Key>
+      <Value>Ansicht von Hinten</Value>
+    </StringEntry>
+    <!-- ***************************************************-->
+    <!-- ****************** Driver Functions ***************-->
+    <!-- ***************************************************-->
+    <StringEntry>
+      <Key>STR_DRIVER_SWAPBUTTONS</Key>
+      <Value>Tasten Tauschen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_SHOWDRIVERGUI</Key>
+      <Value>Eigenschaften...</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_SHOWDRIVERPOPUPMENU</Key>
+      <Value>Zeige Popup Menu</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_SHOWHEADSUPDISPLAY</Key>
+      <Value>Zeige HUD</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_SHOW3DXNUMPAD</Key>
+      <Value>3DxNumPad</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DISABLED</Key>
+      <Value>Deaktiviert</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_SHOWAPPGUI</Key>
+      <Value>Zeige Anw GUI (fn)</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_TOGGLETRANSLATIONS</Key>
+      <Value>Pan Zoom An/Aus</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_TOGGLEROTATIONS</Key>
+      <Value>Rotation An/Aus</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_TOGGLEDOMINANTFILTER</Key>
+      <Value>Dominant An/Aus</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_TOGGLEPANONLY</Key>
+      <Value>Nur Pannen An/Aus</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_TOGGLEZOOMONLY</Key>
+      <Value>Nur Zoom An/Aus</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_DECREASEGLOBALSCALE</Key>
+      <Value>Globale Geschwindigkeit Verringern</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_INCREASEGLOBALSCALE</Key>
+      <Value>Globale Geschwindigkeit Erhöhen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_RESETGLOBALSCALE</Key>
+      <Value>Globale Geschwindigkeit Zurücksetzen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_DECREASEAPPSCALE</Key>
+      <Value>Sensibilität Verringern</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_INCREASEAPPSCALE</Key>
+      <Value>Sensibilität Erhöhen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_RESETAPPSCALE</Key>
+      <Value>Anwendungsgeschwindigkeit Zurücksetzen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_VERYSLOWGLOBALTRANSSCALE</Key>
+      <Value>PanZoom sehr langsam - Global</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_SLOWGLOBALTRANSSCALE</Key>
+      <Value>PanZoom langsam - Global</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_MODERATEGLOBALTRANSSCALE</Key>
+      <Value>PanZoom mittel - Global</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_FASTGLOBALTRANSSCALE</Key>
+      <Value>PanZoom schnell - Global</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_VERYFASTGLOBALTRANSSCALE</Key>
+      <Value>PanZoom sehr schnell - Global</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_VERYSLOWAPPTRANSSCALE</Key>
+      <Value>PanZoom sehr langsam - App</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_SLOWAPPTRANSSCALE</Key>
+      <Value>PanZoom langsam - App</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_MODERATEAPPTRANSSCALE</Key>
+      <Value>PanZoom mittel - App</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_FASTAPPTRANSSCALE</Key>
+      <Value>PanZoom schnell - App</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_VERYFASTAPPTRANSSCALE</Key>
+      <Value>PanZoom sehr schnell - App</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_VERYSLOWDEVICETRANSSCALE</Key>
+      <Value>PanZoom sehr langsam</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_SLOWDEVICETRANSSCALE</Key>
+      <Value>PanZoom langsam</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_MODERATEDEVICETRANSSCALE</Key>
+      <Value>PanZoom mittel</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_FASTDEVICETRANSSCALE</Key>
+      <Value>PanZoom schnell</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_VERYFASTDEVICETRANSSCALE</Key>
+      <Value>PanZoom sehr schnell</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_REZERODEVICE</Key>
+      <Value>Gerät Kalibrieren</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_MOUSE_LEFTBUTTON</Key>
+      <Value>Linke Maustaste</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_MOUSE_MIDDLEBUTTON</Key>
+      <Value>Mittlere Maustaste</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_MOUSE_RIGHTBUTTON</Key>
+      <Value>Rechte Maustaste</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_START_SEARCH</Key>
+      <Value>Suche Starten</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_START_MAIL</Key>
+      <Value>Mail Starten</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_START_BROWSER</Key>
+      <Value>Internet</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_START_SKYPE</Key>
+      <Value>Skype Starten</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_START_MEDIAPLAYER</Key>
+      <Value>MediaPlayer Starten</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_MEDIAPLAYER_DECREASEVOLUME</Key>
+      <Value>MediaPlayer Lautstärke Verringern</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_MEDIAPLAYER_INCREASEVOLUME</Key>
+      <Value>MediaPlayer Lautstärke Erhöhen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_MEDIAPLAYER_PREVIOUSTRACK</Key>
+      <Value>MediaPlayer Vorheriger Track</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_MEDIAPLAYER_NEXTTRACK</Key>
+      <Value>MediaPlayer Nächster Track</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_BROWSER_PREVIOUSPAGE</Key>
+      <Value>Browser Vorherige Seite</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_BROWSER_NEXTPAGE</Key>
+      <Value>Browser Nächste Seite</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_DESKTOP_TOGGLEGRAB</Key>
+      <Value>Desktop Modus An/Aus</Value>
+    </StringEntry>
+    <!-- AxisFilters -->
+    <!-- MotionMacros -->
+    <!-- For CATIA -->
+    <!-- ************************************************-->
+    <!-- ****************** App Functions ***************-->
+    <!-- ************************************************-->
+    <StringEntry>
+      <Key>STR_APPLICATION_COMMAND</Key>
+      <Value>Anwendungsbefehl</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_SHOWYOURGUI</Key>
+      <Value>Zeige Anw GUI</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_SHOWYOURPOPUPMENU</Key>
+      <Value>Zeige Anw Popup Menu</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_NEXTCONFIG</Key>
+      <Value>Nächste Konfiguration</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_FUNCTION1</Key>
+      <Value>Anw Funktion 1</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_FUNCTION2</Key>
+      <Value>Anw Funktion 2</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_FUNCTION3</Key>
+      <Value>Anw Funktion 3</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_FUNCTION4</Key>
+      <Value>Anw Funktion 4</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_FUNCTION5</Key>
+      <Value>Anw Funktion 5</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_FUNCTION6</Key>
+      <Value>Anw Funktion 6</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_FUNCTION7</Key>
+      <Value>Anw Funktion 7</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_FUNCTION8</Key>
+      <Value>Anw Funktion 8</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_FUNCTION9</Key>
+      <Value>Anw Funktion 9</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_FUNCTION10</Key>
+      <Value>Anw Funktion 10</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_FUNCTION11</Key>
+      <Value>Anw Funktion 11</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_FUNCTION12</Key>
+      <Value>Anw Funktion 12</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_FUNCTION13</Key>
+      <Value>Anw Funktion 13</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_FUNCTION14</Key>
+      <Value>Anw Funktion 14</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_FUNCTION15</Key>
+      <Value>Anw Funktion 15</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_FUNCTION16</Key>
+      <Value>Anw Funktion 16</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_FUNCTION17</Key>
+      <Value>Anw Funktion 17</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_FUNCTION18</Key>
+      <Value>Anw Funktion 18</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_FUNCTION19</Key>
+      <Value>Anw Funktion 19</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_FUNCTION20</Key>
+      <Value>Anw Funktion 20</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_FUNCTION21</Key>
+      <Value>Anw Funktion 21</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_FUNCTION22</Key>
+      <Value>Anw Funktion 22</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_FUNCTION23</Key>
+      <Value>Anw Funktion 23</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_FUNCTION24</Key>
+      <Value>Anw Funktion 24</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_FUNCTION25</Key>
+      <Value>Anw Funktion 25</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_FUNCTION26</Key>
+      <Value>Anw Funktion 26</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_FUNCTION27</Key>
+      <Value>Anw Funktion 27</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_FUNCTION28</Key>
+      <Value>Anw Funktion 28</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_FUNCTION29</Key>
+      <Value>Anw Funktion 29</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_INCREASEAPPSPEED</Key>
+      <Value>Anwendungsgeschwindigkeit Erhöhen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_DECREASEAPPSPEED</Key>
+      <Value>Anwendungsgeschwindigkeit Verringern</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_RESETAPPSPEED</Key>
+      <Value>Anwendungsgeschwindigkeit Zurücksetzen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_APPDOMINANTAXIS</Key>
+      <Value>Anw Dominant Achse</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_3DVIEWLOCK</Key>
+      <Value>3D Ansicht Sperren</Value>
+    </StringEntry>
+    <!-- Nonspecific names -->
+    <!-- Can be used when the specific action (e.g., Driver vs App) does not need to be disambigufied -->
+    <!-- ***************************************** -->
+    <!-- ************ DLL/Exe names ************** -->
+    <!-- ***************************************** -->
+    <!-- ***************************************** -->
+    <!-- ************ Menu names ***************** -->
+    <!-- ********* (Name of the Menu) ************ -->
+    <StringEntry>
+      <Key>STR_RADIALMENU_LEFT</Key>
+      <Value>Linkes RadialMenu</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_RADIALMENU_RIGHT</Key>
+      <Value>Rechtes RadialMenu</Value>
+    </StringEntry>
+    <!-- ********************************************** -->
+    <!-- ********** Menu ButtonAction Names *********** -->
+    <!-- ******* (Used to assign to a button) ********* -->
+    <!-- ********************************************** -->
+    <StringEntry>
+      <Key>STR_RUN_LEFTRADIALMENU</Key>
+      <Value>Linkes RadialMenu</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_RUN_RIGHTRADIALMENU</Key>
+      <Value>Rechtes RadialMenu</Value>
+    </StringEntry>
+    <!-- ***************************************** -->
+    <!-- ********** Application names ************ -->
+    <!-- ***************************************** -->
+    <StringEntry>
+      <Key>STR_CHOOSE_APP</Key>
+      <Value>Wähle eine Anwendung</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ZZ3DCONNEXION</Key>
+      <Value>Keine Anwendung ausgewählt</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ACWEBBROWSER</Key>
+      <Value>Neue Registerkarte</Value>
+    </StringEntry>
+    <!--
+            Templates are displayed in 3DxConfig in alphabetical order of these IDs.  Judicious use of _###_ here can control that.
+            Note that _11_ fits between _1_ and _2_.  Dewey would be proud.
+          -->
+    <StringEntry>
+      <Key>STR_1_KEYBOARD_TEMPLATE</Key>
+      <Value>Tastatur (Pfeiltasten)</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_2_KEYBOARD_WASD_TEMPLATE</Key>
+      <Value>Tastatur (WASD)</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_4_2DMOUSE_TEMPLATE</Key>
+      <Value>2D Maus</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_5_3DXSDK_TEMPLATE</Key>
+      <Value>3D Maus</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_6_RAWINPUT_MULTIAXISCONTROLLER_TEMPLATE</Key>
+      <Value>3Dx Standard 3DMause</Value>
+    </StringEntry>
+    <!-- **************************************************************-->
+    <!-- ****************** App Specific Function Names ***************-->
+    <!-- **************************************************************-->
+    <StringEntry>
+      <Key>STR_KEEPINVIEW</Key>
+      <Value>In Sicht Behalten</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SNAPTOGRIDONOFF</Key>
+      <Value>Grid Ein/Aus</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_PUZZLE_OBJECT_1</Key>
+      <Value>Teil 1</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_PUZZLE_OBJECT_2</Key>
+      <Value>Teil 2</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_PUZZLE_OBJECT_3</Key>
+      <Value>Teil 3</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_PUZZLE_OBJECT_4</Key>
+      <Value>Teil 4</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_PUZZLE_OBJECT_5</Key>
+      <Value>Teil 5</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_PUZZLE_OBJECT_6</Key>
+      <Value>Teil 6</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_PUZZLE_OBJECT_7</Key>
+      <Value>Teil 7</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_PUZZLE_NEXT_OBJECT</Key>
+      <Value>Nächtes Teil</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_PUZZLE_PREVIOUS_OBJECT</Key>
+      <Value>Vorheriges Teil</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_USE_UI_FOR_BUTTONS</Key>
+      <Value>Die Tastenbelgung innerhalb der Anwendung ändern</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_3DxCONFIG_NO_EDITING</Key>
+      <Value>Das Profil für den Configeditor kann nicht geändert werden</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_3DXTEST_NO_EDITING</Key>
+      <Value>Das 3DxTestprofil kann nicht editiert werden</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_READONLY_BUTTON</Key>
+      <Value>Diese Taste ist gesperrt um die Funktion des PopUp-Menüs zu erhalten.  Falls Sie die Taste dennoch umkonfigurieren möchten, drücken Sie die entriegeln Taste.</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_GUISYNC_SDK_USE_UI_FOR_BUTTONS</Key>
+      <Value>Bitte nutze Sie die Oberfläche in der GUISync_SDK Anwendung um Tasten zu belegen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_GUISYNC_MWM_USE_UI_FOR_BUTTONS</Key>
+      <Value>Bitte nutze Sie die Oberfläche in der GUISyncTest_MWM Anwendung um Tasten zu belegen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_PROE_USE_UI_FOR_BUTTONS</Key>
+      <Value>Bitte nutzen Sie die GUI in ProE um Tasten zu belegen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CATIA_USE_UI_FOR_BUTTONS</Key>
+      <Value>Bitte nutzen Sie die GUI in CATIA um Tasten zu belegen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DELMIA_USE_UI_FOR_BUTTONS</Key>
+      <Value>Bitte nutzen Sie die GUI in DELMIA um Tasten zu belegen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ENOVIA_DMU_USE_UI_FOR_BUTTONS</Key>
+      <Value>Bitte nutzen Sie die GUI in ENOVIA DMU um Tasten zu belegen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_RHINO_USE_UI_FOR_BUTTONS</Key>
+      <Value>Bitte nutzen Sie die GUI in Rhino um Tasten zu belegen</Value>
+    </StringEntry>
+    <!-- ***************************************** -->
+    <!-- ************ KB Macro names ************* -->
+    <!-- ***************************************** -->
+    <StringEntry>
+      <Key>STR_KB_Key</Key>
+      <Value>Taste</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KEYSTROKE</Key>
+      <Value>Tastendruck</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KB_ESC</Key>
+      <Value>Esc</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KB_ALT</Key>
+      <Value>Alt</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KB_SHIFT</Key>
+      <Value>Shift</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KB_CTRL</Key>
+      <Value>STRG</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KB_TAB</Key>
+      <Value>Tab</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KB_UPARROW</Key>
+      <Value>Pfeiltaste Hoch</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KB_DOWNARROW</Key>
+      <Value>Pfeiltaste Runter</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KB_LEFTARROW</Key>
+      <Value>Pfeiltaste Links</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KB_RIGHTARROW</Key>
+      <Value>Pfeiltaste Rechts</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KB_PAGEUP</Key>
+      <Value>Bild Auf</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KB_PAGEDOWN</Key>
+      <Value>Bild Ab</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KB_PLUS</Key>
+      <Value>+ Taste</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KB_SPACE</Key>
+      <Value>Leertaste</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KB_RETURN</Key>
+      <Value>Enter</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KB_HOME</Key>
+      <Value>Pos1</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KB_END</Key>
+      <Value>Ende</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KB_INSERT</Key>
+      <Value>Einfügen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KB_DELETE</Key>
+      <Value>Entfernen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KB_F1</Key>
+      <Value>F1</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KB_F2</Key>
+      <Value>F2</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KB_F3</Key>
+      <Value>F3</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KB_F4</Key>
+      <Value>F4</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KB_F5</Key>
+      <Value>F5</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KB_F6</Key>
+      <Value>F6</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KB_F7</Key>
+      <Value>F7</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KB_F8</Key>
+      <Value>F8</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KB_F9</Key>
+      <Value>F9</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KB_F10</Key>
+      <Value>F10</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KB_F11</Key>
+      <Value>F11</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KB_F12</Key>
+      <Value>F12</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_PRINT</Key>
+      <Value>Drucken</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SAVE</Key>
+      <Value>Speichern</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SAVEAS</Key>
+      <Value>Speichern Unter...</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_COPY</Key>
+      <Value>Kopieren</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_PASTE</Key>
+      <Value>Einfügen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_LOOKAT</Key>
+      <Value>Kamera Ausrichten</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MEASURE</Key>
+      <Value>Messung</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_PREVIOUS</Key>
+      <Value>Vorhergehende</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_PREVIOUSVIEW</Key>
+      <Value>Vorherige Ansicht</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_LASTVIEW</Key>
+      <Value>Letzte Ansicht</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_WINDOWSWITCH</Key>
+      <Value>Fensterwechsel</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ZOOMALL</Key>
+      <Value>Alles Zoomen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_FITALL</Key>
+      <Value>Fit Alles</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ISOVIEW</Key>
+      <Value>Iso Ansicht</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ISOVIEW1</Key>
+      <Value>Iso Ansicht 1</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ISOVIEW2</Key>
+      <Value>Iso Ansicht 2</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_NEXTVIEW</Key>
+      <Value>Nächste Ansicht</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_REPAINT</Key>
+      <Value>Nachzeichnen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHADE</Key>
+      <Value>Schatten</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_UNHIDE</Key>
+      <Value>Sichtbar Machen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CUT</Key>
+      <Value>Ausschneiden</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DELETE</Key>
+      <Value>Entfernen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_INSERT</Key>
+      <Value>Einfügen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SELECTALL</Key>
+      <Value>Alles Auswählen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_REDO</Key>
+      <Value>Wiederholen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_UNDO</Key>
+      <Value>Rückgängig</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_REDRAW</Key>
+      <Value>Neuzeichnen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ZOOMIN</Key>
+      <Value>Reinzoomen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ZOOMOUT</Key>
+      <Value>Rauszoomen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ZOOMEXTENTS</Key>
+      <Value>Zoom Erweitern</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_TOPVIEW</Key>
+      <Value>Ansicht von Oben</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_RIGHTVIEW</Key>
+      <Value>Ansicht von Rechts</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_LEFTVIEW</Key>
+      <Value>Ansicht von Links</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_FRONTVIEW</Key>
+      <Value>Ansicht von Vorne</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BOTTOMVIEW</Key>
+      <Value>Ansicht von Unten</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BACKVIEW</Key>
+      <Value>Ansicht von Hinten</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ROTATEVIEWCLOCKWISE</Key>
+      <Value>Ansicht drehen (Uhrzeigersinn)</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ROTATEVIEWCOUNTERCLOCKWISE</Key>
+      <Value>Ansicht drehen (gegen den Uhrzeigersinn)</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_PERSPECTIVE</Key>
+      <Value>Perspektive</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_IMPORT</Key>
+      <Value>Importieren</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_FRONT</Key>
+      <Value>Ansicht von Vorne</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BACK</Key>
+      <Value>Ansicht von Hinten</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_RIGHT</Key>
+      <Value>Ansicht von Rechts</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_LEFT</Key>
+      <Value>Ansicht von Links</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_TOP</Key>
+      <Value>Ansicht von Oben</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BOTTOM</Key>
+      <Value>Ansicht von Unten</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ISO</Key>
+      <Value>Iso Ansicht</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_REFRESH</Key>
+      <Value>Neu Laden</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_FULLSCREEN</Key>
+      <Value>Vollbild</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_3DXINVENTOR_ZOOMWINDOW</Key>
+      <Value>Zoom Fenster</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_3DXINVENTOR_ZOOMSELECTED</Key>
+      <Value>Zoom Ausgewähltes</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_3DXINVENTOR_COMMONVIEW</Key>
+      <Value>Standardansicht</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_3DXPROE_APPLYCHANGE</Key>
+      <Value>Änderungen Übernehmen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_3DXPROE_HIDE</Key>
+      <Value>Verstecken</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_3DXPROE_UNHIDEALL</Key>
+      <Value>Alles Sichbar Machen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_3DXPROE_3DMOUSEORIENTATION</Key>
+      <Value>3DMause Orientierung</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_3DXPROE_REGENERATE</Key>
+      <Value>Regenerieren</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_3DXPROE_SKETCHORIENTATION</Key>
+      <Value>Sketch Orientierung</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_3DXPROE_MODELANALYSIS</Key>
+      <Value>Model Analyse..</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_3DXPROE_CLOSEWINDOW</Key>
+      <Value>Fenster Schließen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_3DXPROE_CYCLEBUTTONMAPPING</Key>
+      <Value>Tastenbelegung Weiterschalten</Value>
+    </StringEntry>
+    <!--Altium Designer Strings-->
+    <StringEntry>
+      <Key>STR_ADOBEREADER_FITPAGE</Key>
+      <Value>Fit Seite</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ADOBE_FIRSTPAGE</Key>
+      <Value>Erste Seite</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ADOBE_LASTPAGE</Key>
+      <Value>Letzte Seite</Value>
+    </StringEntry>
+
+    <StringEntry>
+      <Key>STR_AdobeSubstance3D_Open project</Key>
+      <Value>Projekt öffnen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AdobeSubstance3D_Close project</Key>
+      <Value>Projekt schließen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AdobeSubstance3D_Save project</Key>
+      <Value>Projekt speichern</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AdobeSubstance3D_New project</Key>
+      <Value>Neues Projekt</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AdobeSubstance3D_Show/Hide manipulator</Key>
+      <Value>Manipulator anzeigen/ausblenden</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AdobeSubstance3D_Increase the manipulator size</Key>
+      <Value>Größe des Manipulators erhöhen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AdobeSubstance3D_Decrease the manipulator size</Key>
+      <Value>Größe des manipulators verringern</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AdobeSubstance3D_Cycle through manipulaton spaces</Key>
+      <Value>Manipalationsräume durchlaufen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AdobeSubstance3D_Toggle warp edition mode</Key>
+      <Value>Modus für Verkrümmungsausgabe umschalten</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AdobeSubstance3D_Translate tool</Key>
+      <Value>Verschieben Werkzeug</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AdobeSubstance3D_Rotate tool</Key>
+      <Value>Drehen-Werkzeug</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AdobeSubstance3D_Scale tool</Key>
+      <Value>Skalieren-Werkzeug</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AdobeSubstance3D_Surface tool</Key>
+      <Value>Oberflächen Werkzeug</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AdobeSubstance3D_Symmetry</Key>
+      <Value>Symmetrie</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AdobeSubstance3D_Pause Engine Computation</Key>
+      <Value>Engine-Berechnung pausieren</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AdobeSubstance3D_Select Paint Tool</Key>
+      <Value>Werkzeug Malen auswählen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AdobeSubstance3D_Select Physical paint tool</Key>
+      <Value>Werkzeug Physikalisch malen auswählen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AdobeSubstance3D_Select Eraser tool</Key>
+      <Value>Werkzeug Radiergummi auswählen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AdobeSubstance3D_Select Physical eraser tool</Key>
+      <Value>Werkzeug Physischer Radiergummi auswählen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AdobeSubstance3D_Select Projection tool</Key>
+      <Value>Werkzeug Projektion auswählen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AdobeSubstance3D_Select Physical projection tool</Key>
+      <Value>Werkzeug Physische Projektion auswählen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AdobeSubstance3D_Select Polygon Fill tool</Key>
+      <Value>Werkzeug Polygronfüllung auswählen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AdobeSubstance3D_Select Smudge tool</Key>
+      <Value>Werkzeug Wischfinger-Werkzeug auswählen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AdobeSubstance3D_Select Clone (relative source)</Key>
+      <Value>Klonen (relative Quelle) auswählen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AdobeSubstance3D_Select Clone (absolute source)</Key>
+      <Value>Klonen (absolute Quelle) auswählen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AdobeSubstance3D_Bake Mesh Maps</Key>
+      <Value>Mesh-Maps backen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AdobeSubstance3D_Increase tool size</Key>
+      <Value>Werkzeug Größe erhöhen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AdobeSubstance3D_Decrease tool size</Key>
+      <Value>Werzeug Größe verkleinern</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AdobeSubstance3D_Invert grayscale tool</Key>
+      <Value>Graustufenwerkzeug umkehren</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AdobeSubstance3D_Pick stroke material</Key>
+      <Value>Konturmaterial auswählen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AdobeSubstance3D_Color Picker sample tool</Key>
+      <Value>Color Picker sample tool</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AdobeSubstance3D_Lazy Mouse</Key>
+      <Value>Erleichterte Mausbewegung</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AdobeSubstance3D_Hide/ignore excluded geometry</Key>
+      <Value>Ausgeschlossene Geometrie ausblenden/ignorieren</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AdobeSubstance3D_Camera projection: Perspective view</Key>
+      <Value>Kameraprojektion: Perspektiven-Ansicht</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AdobeSubstance3D_Camera projection: Orthographic view</Key>
+      <Value>Kameraprojektion: Orthografische Ansicht</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AdobeSubstance3D_Display next channel</Key>
+      <Value>Nächsten Kanal anzeigen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AdobeSubstance3D_Display previous channel</Key>
+      <Value>Vorherigen Kanal anzeigen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AdobeSubstance3D_Display material</Key>
+      <Value>Material anzeigen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AdobeSubstance3D_Display next mesh map</Key>
+      <Value>Nächste Mesh-Map anzeigen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AdobeSubstance3D_Display previous mesh map</Key>
+      <Value>Vorherige Mesh-Map anzeigen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AdobeSubstance3D_Toggle animation</Key>
+      <Value>Animation aktivieren/deaktivieren</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AdobeSubstance3D_Export Textures...</Key>
+      <Value>Texturen exportieren…</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AdobeSubstance3D_Show entire mesh</Key>
+      <Value>Gesamtes Mesh anzeigen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AdobeSubstance3D_Select next camera</Key>
+      <Value>Nächste Kamera auswählen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AdobeSubstance3D_Select previous camera</Key>
+      <Value>Vorherige Kamera auswählen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AdobeSubstance3D_Enable quick mask</Key>
+      <Value>Maskierungsmodus aktivieren</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AdobeSubstance3D_Edit quick mask</Key>
+      <Value>Maskierungsmodus bearbeiten</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AdobeSubstance3D_Invert quick mask</Key>
+      <Value>Maskierungsmodus umkehren</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AdobeSubstance3D_Viewers layout: 3D/2D</Key>
+      <Value>Viewers layout: 3D/2D</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AdobeSubstance3D_Viewers layout: 3D only</Key>
+      <Value>Viewers layout: nur 3D</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AdobeSubstance3D_Viewers layout: 2D only</Key>
+      <Value>Viewers layout: nur 2D</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AdobeSubstance3D_Viewers layout: Swap 3D/2D</Key>
+      <Value>Viewers layout: 3D/2D austauschen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AdobeSubstance3D_Texture set isolate</Key>
+      <Value>Textur-Set isolieren</Value>
+    </StringEntry>
+
+    <StringEntry>
+      <Key>STR_ARCHICAD_PREVIOUSZOOM</Key>
+      <Value>Vorheriger Zoom</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ARCHICAD_NEXTZOOM</Key>
+      <Value>Nächster Zoom</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ARCHICAD_3DWINDOWSETTINGS</Key>
+      <Value>3D Fenster Einstellungen...</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ARCHICAD_3DPROJECTIONSETTINGS</Key>
+      <Value>3D Projection Einstellungen...</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ARCHICAD_NAVIGATORPREVIEW</Key>
+      <Value>Navigator Vorschau</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ARCHICAD_RESETROLLANGLE</Key>
+      <Value>Reset Roll Winkel</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ARCHICAD_HORIZONTALVIEW</Key>
+      <Value>Horizontale Ansicht</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ARCHICAD_FILTERELEMENTSIN3D</Key>
+      <Value>Filter Elemente in 3D...</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ARCHICAD_SHOWALLIN3D</Key>
+      <Value>Alles in 3D Anzeigen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ARCHICAD_SHOWSELECTIONIN3D</Key>
+      <Value>Selektiertes in 3D Anzeigen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ARCHICAD_SHOWSTOREDSELECTIONIN3D</Key>
+      <Value>Gesicherte Selektiertes in 3D Anzeigen</Value>
+    </StringEntry>
+    <!-- AutoCAD -->
+    <StringEntry>
+      <Key>STR_AUTOCAD_HOMEVIEW</Key>
+      <Value>Home Ansicht</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AUTOCAD_ROTATEVIEWCW</Key>
+      <Value>Ansicht Rotieren (Uhrzeigersinn)</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AUTOCAD_ROTATEVIEWCCW</Key>
+      <Value>Ansicht Rotieren (Gegen den Uhrzeigersinn)</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AUTOCAD_2DMODE</Key>
+      <Value>2D Modus</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AUTOCAD_REWINDVIEW</Key>
+      <Value>Rewind Ansicht</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AUTOCAD_REDOVIEW</Key>
+      <Value>Ansicht Rückgängig</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AUTOCAD_CIRCLE</Key>
+      <Value>Kreis</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AUTOCAD_RECTANGLE</Key>
+      <Value>Recheck</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AUTOCAD_ARC</Key>
+      <Value>Bogen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AUTOCAD_MEASURE</Key>
+      <Value>Messung</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AUTOCAD_SHADED</Key>
+      <Value>Schattiert</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AUTOCAD_LAYER</Key>
+      <Value>Ebene</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AUTOCADLT_MIRROR</Key>
+      <Value>Spiegel</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AUTOCADLT_MOVE</Key>
+      <Value>Verschieben</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AUTOCADLT_SCALE</Key>
+      <Value>Strecken</Value>
+    </StringEntry>
+    <!-- AutoCAD Web Browser -->
+    <StringEntry>
+      <Key>STR_ACWEBBROWSER_NEWDRAWING</Key>
+      <Value>Neue Zeichnung…</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ACWEBBROWSER_OPENDRAWING</Key>
+      <Value>Geöffnete Zeichnung</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ACWEBBROWSER_NEWTAB</Key>
+      <Value>Neue Registerkarte</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ACWEBBROWSER_NEXTTAB</Key>
+      <Value>Nächste Registerkarte</Value>
+    </StringEntry>
+    <!-- Blender -->
+    <StringEntry>
+      <Key>STR_BLENDER_APP_PASSTOAPPLICATION</Key>
+      <Value>NDOF Taste</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BLENDER_FRONT</Key>
+      <Value>Ansicht von Vorne</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BLENDER_RIGHT</Key>
+      <Value>Ansicht von Rechts</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BLENDER_TOP</Key>
+      <Value>Ansicht von Oben</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BLENDER_EXTRUDE</Key>
+      <Value>Extrudieren</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BLENDER_SCALE</Key>
+      <Value>Skalieren</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BLENDER_BACK</Key>
+      <Value>Ansicht von Hinten</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BLENDER_BOTTOM</Key>
+      <Value>Ansicht von Unten</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BLENDER_LEFT</Key>
+      <Value>Ansicht von Links</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BLENDER_FIT</Key>
+      <Value>Fit Ansicht</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BLENDER_ROTATE</Key>
+      <Value>Rotieren</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BLENDER_DELETE</Key>
+      <Value>Entfernen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BLENDER_DUPLICATE</Key>
+      <Value>Dublizieren</Value>
+    </StringEntry>
+    <!-- BricsCAD -->
+    <StringEntry>
+      <Key>STR_BRICSCAD_CRICLE</Key>
+      <Value>Kreis</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BRICSCAD_RECTANGLE</Key>
+      <Value>Rechteck</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BRICSCAD_ARC</Key>
+      <Value>Bogen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BRICSCAD_SPLINE</Key>
+      <Value>Kurvenlineal</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BRICSCAD_DONUT</Key>
+      <Value>Anschlussfläche</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CATIA_CMD_NORMALVIEWHEADER</Key>
+      <Value>Normal Ansicht</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CATIA_CMD_3DXFASTZOOMTOGGLE</Key>
+      <Value>3Dx Schnellzoom</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CATIA_CMD_ISOVIEW</Key>
+      <Value>Iso Ansicht</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CATIA_CMD_TOPVIEW</Key>
+      <Value>Ansicht von Oben</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CATIA_CMD_RIGHTVIEW</Key>
+      <Value>Ansicht von Rechts</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CATIA_CMD_FRONTVIEW</Key>
+      <Value>Ansicht von Vorne</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CATIA_CMD_LEFTVIEW</Key>
+      <Value>Ansicht von Links</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CATIA_CMD_TRANSLATIONTOGGLE</Key>
+      <Value>CATIA Translation Ein/Aus</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CATIA_CMD_ROTATIONTOGGLE</Key>
+      <Value>CATIA Rotation Ein/Aus</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CATIA_CMD_DOMINANTTOGGLE</Key>
+      <Value>CATIA Dominant Ein/Aus</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CATIA_CMD_BOTTOMVIEW</Key>
+      <Value>Ansicht von Unten</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CATIA_CMD_BACKVIEW</Key>
+      <Value>Ansicht von Hinten</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CATIA_CMD_NEXTVIEW</Key>
+      <Value>Nächste Ansicht</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CATIA_CMD_PREVIOUSVIEW</Key>
+      <Value>Vorherige Ansicht</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CATIA_CMD_REVERSEVIEW</Key>
+      <Value>Ansicht Umkehren</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CATIA_CMD_UNDO</Key>
+      <Value>Rückgängig</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CATIA_CMD_REDO</Key>
+      <Value>Wiederholen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CATIA_CMD_PROPERTIES</Key>
+      <Value>Eigenschaften</Value>
+    </StringEntry>
+    <!-- C4D -->
+    <StringEntry>
+      <Key>STR_C4D_PREVIOUSFRAME</Key>
+      <Value>Vorheriges Bild</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_C4D_NEXTFRAME</Key>
+      <Value>Nächstes Bild</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_C4D_EOT</Key>
+      <Value>Zum Ende der Zeitleiste springen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_C4D_BOT</Key>
+      <Value>Zum Anfang der Zeitleiste springen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_C4D_PERSPECTIVE</Key>
+      <Value>Perspektivische Ansicht</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_C4D_RAV</Key>
+      <Value>Aktive Ansicht Rendern</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_C4D_PFORWARDS</Key>
+      <Value>Play Vorwärts</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_C4D_MOVETOOL</Key>
+      <Value>Bewegungswerkzeug</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_C4D_ROTATETOOL</Key>
+      <Value>Rotationswerkzeug</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_C4D_SCALETOOL</Key>
+      <Value>Skalierungswerkzeug</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_C4D_RENDERSETTINGS</Key>
+      <Value>Render Einstellungen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_C4D_TIMELINE</Key>
+      <Value>Zeitleiste</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_C4D_MATERIALSMANAGER</Key>
+      <Value>Materialverwaltung</Value>
+    </StringEntry>
+
+    <StringEntry>
+      <Key>STR_CIROS_STANDARDVIEW</Key>
+      <Value>Voreingestellte Ansicht</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CIROS_FORMAT</Key>
+      <Value>Formatfüllend</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CIROS_CAMCRUISE</Key>
+      <Value>Kamerafahrt</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CIROS_OPEN_POPUP</Key>
+      <Value>Popupmenue oeffnen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CIROS_TOGGLE_SIM</Key>
+      <Value>Simulation starten/stoppen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CIROS_TOGGLE_MODE</Key>
+      <Value>Modus umstellen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CIROS_ROT_CW</Key>
+      <Value>Auswahl +90° rotieren</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CIROS_ROT_CCW</Key>
+      <Value>Auswahl -90° rotieren</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CIROS_CLICK_FUNC_1</Key>
+      <Value>Modellfunktion 1 klicken</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CIROS_CLICK_FUNC_2</Key>
+      <Value>Modellfunktion 2 klicken</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CIROS_CLICK_FUNC_3</Key>
+      <Value>Modellfunktion 3 klicken</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CIROS_CLICK_FUNC_4</Key>
+      <Value>Modellfunktion 4 klicken</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CIROS_CLICK_FUNC_5</Key>
+      <Value>Modellfunktion 5 klicken</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CIROS_CLICK_FUNC_6</Key>
+      <Value>Modellfunktion 6 klicken</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CIROS_CLICK_FUNC_7</Key>
+      <Value>Modellfunktion 7 klicken</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CIROS_CLICK_FUNC_8</Key>
+      <Value>Modellfunktion 8 klicken</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CIROS_TOGGLE_FUNC_1</Key>
+      <Value>Modellfunktion 1 umschalten</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CIROS_TOGGLE_FUNC_2</Key>
+      <Value>Modellfunktion 2 umschalten</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CIROS_TOGGLE_FUNC_3</Key>
+      <Value>Modellfunktion 3 umschalten</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CIROS_TOGGLE_FUNC_4</Key>
+      <Value>Modellfunktion 4 umschalten</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CIROS_TOGGLE_FUNC_5</Key>
+      <Value>Modellfunktion 5 umschalten</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CIROS_TOGGLE_FUNC_6</Key>
+      <Value>Modellfunktion 6 umschalten</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CIROS_TOGGLE_FUNC_7</Key>
+      <Value>Modellfunktion 7 umschalten</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CIROS_TOGGLE_FUNC_8</Key>
+      <Value>Modellfunktion 8 umschalten</Value>
+    </StringEntry>
+
+    <StringEntry>
+      <Key>STR_EXCEL_SELECTTABLE</Key>
+      <Value>Tabelle Selektieren</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_EXCEL_SELECTCOLUMN</Key>
+      <Value>Spalte Selektieren</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_EXCEL_FIRSTROW</Key>
+      <Value>Erste Reihe</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_EXCEL_LASTROW</Key>
+      <Value>Letzte Reihe</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_EXCEL_FIRSTCOLUMNANDROW</Key>
+      <Value>Erste Spalte und Reihe</Value>
+    </StringEntry>
+
+	<StringEntry>
+		<Key>STR_EXOCADDENTAL_MEASUREMENTTOOL</Key>
+		<Value>Abstandsmesser</Value>
+	</StringEntry>
+	<StringEntry>
+		<Key>STR_EXOCADDENTAL_DISTANCETOOL</Key>
+		<Value>Abstand anzeigen</Value>
+	</StringEntry>
+	<StringEntry>
+		<Key>STR_EXOCADDENTAL_CLIPPLANETOOL</Key>
+		<Value>Schnittansicht</Value>
+	</StringEntry>
+	<StringEntry>
+		<Key>STR_EXOCADDENTAL_SETCENTER</Key>
+		<Value>Set center</Value>
+	</StringEntry>
+	<StringEntry>
+		<Key>STR_EXOCADDENTAL_PAGEUP</Key>
+		<Value>Roll model +</Value>
+	</StringEntry>
+	<StringEntry>
+		<Key>STR_EXOCADDENTAL_PAGEDOWN</Key>
+		<Value>Roll model -</Value>
+	</StringEntry>
+
+    <StringEntry>
+      <Key>STR_Firefox_Fit</Key>
+      <Value>100% Ansicht</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_Firefox_TopPage</Key>
+      <Value>Zum Seitenanfang</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_Firefox_Bottom</Key>
+      <Value>Zum Seitenende</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_Firefox_InPrivate</Key>
+      <Value>Privates Surfen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_Firefox_NewTab</Key>
+      <Value>Neuer Tab</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_Firefox_CloseTab</Key>
+      <Value>Tab Schließen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_Firefox_PreviousPage</Key>
+      <Value>Eine Seite zurück</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_Firefox_Forward</Key>
+      <Value>Eine Seite Vor</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_Firefox_ForceReload</Key>
+      <Value>Neu Laden Erzwingen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_Firefox_Find</Key>
+      <Value>Suchen</Value>
+    </StringEntry>
+    <!--General Commands-->
+    <StringEntry>
+      <Key>STR_GENERAL_LINE</Key>
+      <Value>Linie</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_GENERAL_RECTANGLE</Key>
+      <Value>Rechteck</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_GENERAL_DIMENSIONLINEAR</Key>
+      <Value>Bemaßung Linear</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_GENERAL_MIRROR</Key>
+      <Value>Spiegel</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_GENERAL_ARC</Key>
+      <Value>Bogen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_GENERAL_CIRCLE</Key>
+      <Value>Kreis</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_GENERAL_CHANGELENGTH</Key>
+      <Value>Länge Ändern</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_GOOGLEEARTH_FLY_FORWARD_BACKWARD</Key>
+      <Value>Vorwärts/Rückwärts Fliegen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_GOOGLEEARTH_FLY_UP_DOWN</Key>
+      <Value>Hoch/Runter Fliegen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_GOOGLEEARTH_RESETTILTANDNORTH</Key>
+      <Value>Nach Norden und Horizont Ausrichten</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_GOOGLEEARTH_RESETTILT</Key>
+      <Value>Horizont Ausrichten</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_GOOGLEEARTH_RESETNORTH</Key>
+      <Value>Nach Norden Ausrichten</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_GOOGLEEARTH_PATH</Key>
+      <Value>Weg</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_GOOGLEEARTH_OVERVIEWMAP</Key>
+      <Value>Übersichtskarte</Value>
+    </StringEntry>
+
+    <StringEntry>
+      <Key>STR_IE_INPRIVATE</Key>
+      <Value>In Private Browsen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KEYCREATOR_CONSTRUCTIONPLANE</Key>
+      <Value>Konstruktionsebene</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KEYCREATOR_WIREFRAME</Key>
+      <Value>Drahtmodell</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KEYCREATOR_TREEWINDOW</Key>
+      <Value>Baumansicht</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KEYCREATOR_LAYOUTTOGGLE</Key>
+      <Value>Layout wechseln</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KEYCREATOR_AUTOSCALE</Key>
+      <Value>Autoskalieren</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MASTERCAMX_ZOOMTARGET</Key>
+      <Value>Zoom - Ziel</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MASTERCAMX_ZOOMWINDOW</Key>
+      <Value>Zoom - Fenster</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MASTERCAMX_PICKROTATIONCENTER</Key>
+      <Value>Rotation Punkt</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MASTERCAMX_ANALYZEPROPERTIES</Key>
+      <Value>Analyze Einstellungen</Value>
+    </StringEntry>
+    <!-- MicroStation Strings -->
+    <StringEntry>
+      <Key>STR_MICROSTATION_SPINVIEWCW</Key>
+      <Value>Ansicht drehen Uhrzeigersinn</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MICROSTATION_SPINVIEWCCW</Key>
+      <Value>Ansicht drehen gegen den Uhrzeigersinn</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MICROSTATION_TILTVIEWCW</Key>
+      <Value>Ansicht kippen Uhrzeigersinn</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MICROSTATION_TILTVIEWCCW</Key>
+      <Value>Ansicht kippen gegen den Uhrzeigersinn</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MICROSTATION_CTRLALTF1</Key>
+      <Value>STRG Alt F1</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MICROSTATION_CTRLALTF2</Key>
+      <Value>STRG Alt F2</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MICROSTATION_CTRLALTF3</Key>
+      <Value>STRG Alt F3</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MICROSTATION_CTRLALTF4</Key>
+      <Value>STRG Alt F4</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MICROSTATION_CTRLALTF5</Key>
+      <Value>STRG Alt F5</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MICROSTATION_CTRLALTF6</Key>
+      <Value>STRG Alt F6</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MICROSTATION_CTRLALTF7</Key>
+      <Value>STRG Alt F7</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MICROSTATION_CTRLALTF8</Key>
+      <Value>STRG Alt F8</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MICROSTATION_CTRLALTF9</Key>
+      <Value>STRG Alt F9</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MICROSTATION_CTRLALTF10</Key>
+      <Value>STRG Alt F10</Value>
+    </StringEntry>
+    <!-- Navisworks strings -->
+    <StringEntry>
+      <Key>STR_NAVISWORKS_TOGGLEFULLSCREEN</Key>
+      <Value>Vollbild Umschalten</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_NAVISWORKS_MAGNIFYSELECTEDOBJECTS</Key>
+      <Value>Markierte Objekte Vergrößern</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ONESPACEDESIGNER_FITTOWINDOW</Key>
+      <Value>In Fenster Einpassen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ONESPACEDESIGNER_SHADEDWIRE</Key>
+      <Value>Schattiert/Draht</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ONESPACEDESIGNER_WPBORDERSONOFF</Key>
+      <Value>WP Borders An/Aus</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ONESPACEDESIGNER_WPAXESONOFF</Key>
+      <Value>WP Achsen An/Aus</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ONESPACEDESIGNER_3DGEOMETRYONOFF</Key>
+      <Value>3D Geometrie An/Aus</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ONESPACEDESIGNER_MAINTASKBAR</Key>
+      <Value>Haupt Task Bar</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_PHOTOSHOP_CANCEL</Key>
+      <Value>Abbrechen (Escape)</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_PHOTOSHOP_FITONSCREEN</Key>
+      <Value>Ansicht einpassen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_PHOTOSHOP_UNDOREDO</Key>
+      <Value>Rückgängig/Wiederholen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_PHOTOSHOP_STEPBACKWARD</Key>
+      <Value>Schritt zurück</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_PHOTOSHOP_STEPFORWARD</Key>
+      <Value>Schritt vorwärts</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_PHOTOSHOP_BRUSHLARGER</Key>
+      <Value>Pinsel--Größer</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_PHOTOSHOP_BRUSHSMALLER</Key>
+      <Value>Pinsel--Kleiner</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_PHOTOSHOP_PAN</Key>
+      <Value>Panen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_PHOTOSHOP_NEWLAYER</Key>
+      <Value>Neuen Layer Erstellen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_PHOTOSHOP_INVERTSELECTION</Key>
+      <Value>Auswahl Umkehren</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_PHOTOSHOP_INVERT</Key>
+      <Value>Umkehren</Value>
+    </StringEntry>
+    <!--Quartis-->
+    <StringEntry>
+      <Key>STR_QUARTIS_ZOOMALL</Key>
+      <Value>Zoom- CADModel</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_QUARTIS_ANZEIGE</Key>
+      <Value>Anzeigeoptionen ein/aus</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_QUARTIS_DISPLAYOPT</Key>
+      <Value>Messgerätkomponenten ein/ aus</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_QUARTIS_EINFO</Key>
+      <Value>Element- Infobox ein/aus</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_QUARTIS_MINFO</Key>
+      <Value>Merkmal- Infobox ein/aus</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_QUARTIS_DISPLAYPP</Key>
+      <Value>Tastpunke ein/aus</Value>
+    </StringEntry>
+    <!-- REVIT strings -->
+    <StringEntry>
+      <Key>STR_REVIT_DISABLE_ALLOW_NAVIGATION_DURING_REDRAW</Key>
+      <Value>Deaktivieren von &apos;Navigation während des Neuaufbaus zulassen&apos;</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_REVIT_WIREFRAMEMODELDISPLAY</Key>
+      <Value>Drahtgittermodel Zeigen</Value>
+    </StringEntry>
+    <!-- Rhinoceros Strings -->
+    <StringEntry>
+      <Key>STR_RHINOCEROS_MAXIMIZE</Key>
+      <Value>Fenster maximieren</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_RHINOCEROS_SHADESELECTED</Key>
+      <Value>Schattierung auswählen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_RHINOCEROS_ZOOMSELECTED</Key>
+      <Value>Auswahl vergrößern</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_RHINOCEROS_LAYER</Key>
+      <Value>Ebene</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_RHINOCEROS_EXTENTSALL</Key>
+      <Value>Alle erweitern</Value>
+    </StringEntry>
+    <!-- Showcase Strings -->
+    <StringEntry>
+      <Key>STR_SHOWCASE_DUPLICATE</Key>
+      <Value>Dublizieren</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_DEFAULTBOTHSHADOWS</Key>
+      <Value>Standard beide Schatten</Value>
+    </StringEntry>
+    <!-- Tebis -->
+    <StringEntry>
+      <Key>STR_TEBISFRONTVIEW</Key>
+      <Value>Vorderansicht (+X+Z)</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_TEBISTOPVIEW</Key>
+      <Value>Draufsicht (+X+Y)</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_TEBISLEFTVIEW</Key>
+      <Value>Seitenansicht links (-Y+Z)</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_TEBISRIGHTVIEW</Key>
+      <Value>Seitenansicht rechts (+Y+Z)</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_TEBISBOTTOM</Key>
+      <Value>Untersicht (+X-Y)</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_TEBISREARVIEW</Key>
+      <Value>RÃ¼ckansicht (-X+Z)</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_TEBISCOLOR</Key>
+      <Value>Farbpalette an/aus</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_TEBISDHELP</Key>
+      <Value>Direkthilfe</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_TEBISCENTER</Key>
+      <Value>Zentrieren</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_TEBISSTANDARD</Key>
+      <Value>Standard an/aus</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_TEBISVIEWS</Key>
+      <Value>Ansichten an/aus</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_TEBISAXISSYS</Key>
+      <Value>Achsensysteme an/aus</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_TEBISISO</Key>
+      <Value>Isometrische Ansicht</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_TEBISBREP</Key>
+      <Value>BRep an/aus</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_TEBISQUIT</Key>
+      <Value>Beenden</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_TEBIS_OUT</Key>
+      <Value>Rauszoomen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_TEBIS_IN</Key>
+      <Value>Reinzoomen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_IE_OPEN</Key>
+      <Value>Öffnen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_IE_NEWTAB</Key>
+      <Value>Neuer Tab</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_IE_FINDONPAGE</Key>
+      <Value>Suchen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_IE_DUPLICATETAB</Key>
+      <Value>Tab Dublizieren</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_IE_NEWWINDOW</Key>
+      <Value>Neues Fenster</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_IE_CLOSETAB</Key>
+      <Value>Tab Schließen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_OPEN_FILE</Key>
+      <Value>Datei Öffnen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MSOFFICE_LINERIGHTLEFT</Key>
+      <Value>Line Rechts Links</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MSOFFICE_LINEUPDOWN</Key>
+      <Value>Line Hoch Runter</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MSOFFICE_THUMBRIGHTLEFT</Key>
+      <Value>Thumb Rechts Links</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MSOFFICE_THUMBUPDOWN</Key>
+      <Value>Thumb Hoch Runter</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MSOFFICE_VERTICALSCROLL</Key>
+      <Value>Vertical Scrollen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MSOFFICE_HORIZONTALSCROLL</Key>
+      <Value>Horizontal Scrollen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_VERTICALSCROLL</Key>
+      <Value>Vertical Scrollen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_HORIZONTALSCROLL</Key>
+      <Value>Horizontal Scrollen</Value>
+    </StringEntry>
+    <!-- This stuff for the test_action_interface app -->
+    <StringEntry>
+      <Key>STR_PAUSE_MOTION</Key>
+      <Value>Bewegung Stoppen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_NAVIGATION_MODES</Key>
+      <Value>Navigations Modi</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_OBJECT_MODE</Key>
+      <Value>Objekt Modus</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CAMERA_MODE</Key>
+      <Value>Flug Modus</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_TARGET_CAMERA_MODE</Key>
+      <Value>Ziel Kamera Modus</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_HELICOPTER_MODE</Key>
+      <Value>Drohnen Modus</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_LOCK_HORIZON</Key>
+      <Value>Horizont Sperren</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ROTATION_CENTER</Key>
+      <Value>Rotations Punkt</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_USE_SELECTED_ITEM</Key>
+      <Value>Nutze Ausgewähltes Objekt</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ALWAYS_SHOW</Key>
+      <Value>Immer anzeigen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOW_ON_MOTION</Key>
+      <Value>Bei Bewegung Anzeigen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_HIDE</Key>
+      <Value>Verstecken</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_OTHER_OPTIONS</Key>
+      <Value>Andere Optionen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MOVE_OBJECTS</Key>
+      <Value>Objekt Bewegen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ONLY_MOVE_3D_VIEW</Key>
+      <Value>Nur die 3D-Ansicht navigieren</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_FLY_MODE</Key>
+      <Value>Flug Modus</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_OBJECT_PIVOT</Key>
+      <Value>Objekt / Szene</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_FOCAL_PIVOT</Key>
+      <Value>Schwerpunkt</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_USE_REFERENCE_COORDINATES</Key>
+      <Value>Den Referenzkoordinaten anordnen</Value>
+    </StringEntry>
+    <!-- This stuff for the Solid Edge and SOLIDWORKS plug-ins (SolidEdge.xml, SolidWorks.xml) -->
+    <StringEntry>
+      <Key>STR_MOVE_SELECTED_OBJECTS</Key>
+      <Value>Ausgewählte Objekte Bewegen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SCROLL_TREE_VIEWS</Key>
+      <Value>Modelbaumansichten Scrollen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CHECK_FOR_COLLISION</Key>
+      <Value>Kollision Überprüfen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ZOOM_TO_CURSOR</Key>
+      <Value>Zum Mauszeiger Zoomen (Mittlere Maustaste)</Value>
+    </StringEntry>
+    <!-- This stuff for the Solid Edge plug-in (SolidEdge.xml) -->
+    <StringEntry>
+      <Key>STR_DRAFT_MOVE_DRAWING_VIEWS_ON_SELECT</Key>
+      <Value>Entwurf: Bewege gewählte gezeichnete Ansichten</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRAFT_ZY_CHANGE</Key>
+      <Value>Entwurf: Z / Y Wechseln</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRAFT_KEEP_SCALE_CONSTANT</Key>
+      <Value>Entwurf: Skalierung konstant halten</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SKETCH_DISABLE_ROTATION</Key>
+      <Value>Skizze / Profil: Rotation ausschalten (2D)</Value>
+    </StringEntry>
+    <!-- This stuff for the SOLIDWORKS plug-in (SolidWorks.xml) -->
+    <StringEntry>
+      <Key>STR_STOP_PART_DETACHMENT</Key>
+      <Value>Teiltrennung Unterbinden</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRAWING_ZY_CHANGE</Key>
+      <Value>Entwurf: Z / Y Wechseln</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRAWING_KEEP_SCALE_CONSTANT</Key>
+      <Value>Entwurf: Skalierung konstant halten</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DISABLE_DYNAMIC_HIGHLIGHTING_ON_MOTION</Key>
+      <Value>Dynamisches Hervorheben während der Bewegung deaktivieren</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_FILE_NEW</Key>
+      <Value>Neu...</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_FILE_OPEN</Key>
+      <Value>Öffnen...</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_FILE_CLOSE</Key>
+      <Value>Schließen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_FILE_SAVE</Key>
+      <Value>Speichern</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_EDIT_UNDO</Key>
+      <Value>Rückgängig</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_EDIT_REDO</Key>
+      <Value>Wiederherstellen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_EDIT_COPY</Key>
+      <Value>Kopieren</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_EDIT_PASTE</Key>
+      <Value>Einfügen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_STARTOFDOC</Key>
+      <Value>Zum Start des Dokuments</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ENDOFDOC</Key>
+      <Value>Zum Ende des Dokuments</Value>
+    </StringEntry>
+    <!-- Abaqus -->
+    <StringEntry>
+      <Key>STR_ABAQUS_PAGEUP</Key>
+      <Value>Bild auf</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ABAQUS_PAGEDOWN</Key>
+      <Value>Bild ab</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ABAQUS_SHOWMODELTREE</Key>
+      <Value>Modellbaum zeigen</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ABAQUS_QUERY</Key>
+      <Value>Abfrage</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ABAQUS_EDITMESH</Key>
+      <Value>Netz bearbeiten</Value>
+    </StringEntry>
+
+    <!-- ************************************************************** -->
+    <!-- ************************ Custom Views ************************ -->
+    <!-- ************************************************************** -->
+    <StringEntry>
+      <Key>STR_HOLD_TO_SAVE</Key>
+      <Value>Drücken und Halten, um die aktuelle Ansicht zu speichern</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>3Dconnexion V1 saved</Key>
+      <Value>3Dconnexion V1 gespeichert</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>3Dconnexion V2 saved</Key>
+      <Value>3Dconnexion V2 gespeichert</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>3Dconnexion V3 saved</Key>
+      <Value>3Dconnexion V3 gespeichert</Value>
+    </StringEntry>
+  </StringTable>
+
+  <MacroTable>
+    <!-- ******* Common Predefined Keystrokes ******* -->
+    <!-- ************* Common Macros ************** -->
+    <MacroEntry>
+      <ID>Macro_Cut</ID>
+      <Sequence>
+        <KeyPress>E0</KeyPress>
+        <KeyPress>1B</KeyPress>
+        <KeyRelease>1B</KeyRelease>
+        <KeyRelease>E0</KeyRelease>
+      </Sequence>
+    </MacroEntry>
+    <!-- Mouse DoubleClick Macros -->
+    <!-- ********** App-Specific Macros *********** -->
+    <!--Altium Designer Macros-->
+    <MacroEntry>
+      <ID>Macro_AutoCADLT_QZ</ID>
+      <Sequence>
+        <KeyPress>29</KeyPress>
+        <KeyRelease>29</KeyRelease>
+        <KeyPress>E1</KeyPress>
+        <KeyPress>38</KeyPress>
+        <KeyRelease>38</KeyRelease>
+        <KeyRelease>E1</KeyRelease>
+        <KeyPress>1C</KeyPress>
+        <KeyRelease>1C</KeyRelease>
+        <KeyPress>12</KeyPress>
+        <KeyRelease>12</KeyRelease>
+        <KeyPress>28</KeyPress>
+        <KeyRelease>28</KeyRelease>
+        <Pause>150</Pause>
+        <MouseX>-50</MouseX>
+        <MouseY>50</MouseY>
+        <Pause>150</Pause>
+        <MouseButtonPress>Left</MouseButtonPress>
+        <MouseButtonRelease>Left</MouseButtonRelease>
+        <MouseX>100</MouseX>
+        <MouseY>-100</MouseY>
+        <MouseButtonPress>Left</MouseButtonPress>
+        <MouseButtonRelease>Left</MouseButtonRelease>
+        <MouseX>-50</MouseX>
+        <MouseY>50</MouseY>
+      </Sequence>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Macro_AutoCADLT_Line</ID>
+      <Sequence>
+        <KeyPress>E1</KeyPress>
+        <KeyPress>38</KeyPress>
+        <KeyRelease>38</KeyRelease>
+        <KeyRelease>E1</KeyRelease>
+        <KeyPress>0F</KeyPress>
+        <KeyRelease>0F</KeyRelease>
+        <KeyPress>0C</KeyPress>
+        <KeyRelease>0C</KeyRelease>
+        <KeyPress>11</KeyPress>
+        <KeyRelease>11</KeyRelease>
+        <KeyPress>08</KeyPress>
+        <KeyRelease>08</KeyRelease>
+        <KeyPress>28</KeyPress>
+        <KeyRelease>28</KeyRelease>
+      </Sequence>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Macro_AutoCADLT_Rectangle</ID>
+      <Sequence>
+        <KeyPress>E1</KeyPress>
+        <KeyPress>38</KeyPress>
+        <KeyRelease>38</KeyRelease>
+        <KeyRelease>E1</KeyRelease>
+        <KeyPress>15</KeyPress>
+        <KeyRelease>15</KeyRelease>
+        <KeyPress>08</KeyPress>
+        <KeyRelease>08</KeyRelease>
+        <KeyPress>06</KeyPress>
+        <KeyRelease>06</KeyRelease>
+        <KeyPress>17</KeyPress>
+        <KeyRelease>17</KeyRelease>
+        <KeyPress>04</KeyPress>
+        <KeyRelease>04</KeyRelease>
+        <KeyPress>11</KeyPress>
+        <KeyRelease>11</KeyRelease>
+        <KeyPress>0A</KeyPress>
+        <KeyRelease>0A</KeyRelease>
+        <KeyPress>0F</KeyPress>
+        <KeyRelease>0F</KeyRelease>
+        <KeyPress>08</KeyPress>
+        <KeyRelease>08</KeyRelease>
+        <KeyPress>28</KeyPress>
+        <KeyRelease>28</KeyRelease>
+      </Sequence>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Macro_AutoCADLT_Circle</ID>
+      <Sequence>
+        <KeyPress>E1</KeyPress>
+        <KeyPress>38</KeyPress>
+        <KeyRelease>38</KeyRelease>
+        <KeyRelease>E1</KeyRelease>
+        <KeyPress>06</KeyPress>
+        <KeyRelease>06</KeyRelease>
+        <KeyPress>0C</KeyPress>
+        <KeyRelease>0C</KeyRelease>
+        <KeyPress>15</KeyPress>
+        <KeyRelease>15</KeyRelease>
+        <KeyPress>06</KeyPress>
+        <KeyRelease>06</KeyRelease>
+        <KeyPress>0F</KeyPress>
+        <KeyRelease>0F</KeyRelease>
+        <KeyPress>08</KeyPress>
+        <KeyRelease>08</KeyRelease>
+        <KeyPress>28</KeyPress>
+        <KeyRelease>28</KeyRelease>
+      </Sequence>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Macro_AutoCADLT_Arc</ID>
+      <Sequence>
+        <KeyPress>E1</KeyPress>
+        <KeyPress>38</KeyPress>
+        <KeyRelease>38</KeyRelease>
+        <KeyRelease>E1</KeyRelease>
+        <KeyPress>04</KeyPress>
+        <KeyPress>15</KeyPress>
+        <KeyRelease>04</KeyRelease>
+        <KeyRelease>15</KeyRelease>
+        <KeyPress>06</KeyPress>
+        <KeyRelease>06</KeyRelease>
+        <KeyPress>28</KeyPress>
+        <KeyRelease>28</KeyRelease>
+      </Sequence>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Macro_AutoCADLT_Polyline</ID>
+      <Sequence>
+        <KeyPress>E1</KeyPress>
+        <KeyPress>38</KeyPress>
+        <KeyRelease>38</KeyRelease>
+        <KeyRelease>E1</KeyRelease>
+        <KeyPress>13</KeyPress>
+        <KeyRelease>13</KeyRelease>
+        <KeyPress>0F</KeyPress>
+        <KeyRelease>0F</KeyRelease>
+        <KeyPress>0C</KeyPress>
+        <KeyRelease>0C</KeyRelease>
+        <KeyPress>11</KeyPress>
+        <KeyRelease>11</KeyRelease>
+        <KeyPress>08</KeyPress>
+        <KeyRelease>08</KeyRelease>
+      </Sequence>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Macro_AutoCADLT_Mirror</ID>
+      <Sequence>
+        <KeyPress>E1</KeyPress>
+        <KeyPress>38</KeyPress>
+        <KeyRelease>38</KeyRelease>
+        <KeyRelease>E1</KeyRelease>
+        <KeyPress>10</KeyPress>
+        <KeyRelease>10</KeyRelease>
+        <KeyPress>0C</KeyPress>
+        <KeyRelease>0C</KeyRelease>
+        <KeyPress>15</KeyPress>
+        <KeyRelease>15</KeyRelease>
+        <KeyPress>15</KeyPress>
+        <KeyRelease>15</KeyRelease>
+        <KeyPress>12</KeyPress>
+        <KeyRelease>12</KeyRelease>
+        <KeyPress>15</KeyPress>
+        <KeyRelease>15</KeyRelease>
+        <KeyPress>28</KeyPress>
+        <KeyRelease>28</KeyRelease>
+      </Sequence>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Macro_AutoCADLT_Move</ID>
+      <Sequence>
+        <KeyPress>E1</KeyPress>
+        <KeyPress>38</KeyPress>
+        <KeyRelease>38</KeyRelease>
+        <KeyRelease>E1</KeyRelease>
+        <KeyPress>10</KeyPress>
+        <KeyRelease>10</KeyRelease>
+        <KeyPress>12</KeyPress>
+        <KeyRelease>12</KeyRelease>
+        <KeyPress>19</KeyPress>
+        <KeyRelease>19</KeyRelease>
+        <KeyPress>08</KeyPress>
+        <KeyRelease>08</KeyRelease>
+        <KeyPress>28</KeyPress>
+        <KeyRelease>28</KeyRelease>
+      </Sequence>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Macro_AutoCADLT_Copy</ID>
+      <Sequence>
+        <KeyPress>E1</KeyPress>
+        <KeyPress>38</KeyPress>
+        <KeyRelease>38</KeyRelease>
+        <KeyRelease>E1</KeyRelease>
+        <KeyPress>06</KeyPress>
+        <KeyRelease>06</KeyRelease>
+        <KeyPress>12</KeyPress>
+        <KeyRelease>12</KeyRelease>
+        <KeyPress>13</KeyPress>
+        <KeyRelease>13</KeyRelease>
+        <KeyPress>1D</KeyPress>
+        <KeyRelease>1D</KeyRelease>
+        <KeyPress>28</KeyPress>
+        <KeyRelease>28</KeyRelease>
+      </Sequence>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Macro_AutoCADLT_Scale</ID>
+      <Sequence>
+        <KeyPress>E1</KeyPress>
+        <KeyPress>38</KeyPress>
+        <KeyRelease>38</KeyRelease>
+        <KeyRelease>E1</KeyRelease>
+        <KeyPress>16</KeyPress>
+        <KeyRelease>16</KeyRelease>
+        <KeyPress>06</KeyPress>
+        <KeyRelease>06</KeyRelease>
+        <KeyPress>04</KeyPress>
+        <KeyRelease>04</KeyRelease>
+        <KeyPress>0F</KeyPress>
+        <KeyRelease>0F</KeyRelease>
+        <KeyPress>08</KeyPress>
+        <KeyRelease>08</KeyRelease>
+        <KeyPress>28</KeyPress>
+        <KeyRelease>28</KeyRelease>
+      </Sequence>
+    </MacroEntry>
+    <!-- Cinema4D -->
+    <MacroEntry>
+      <ID>Macro_GoogleEarth_Path</ID>
+      <Sequence>
+        <KeyPress>17</KeyPress>
+        <KeyRelease>17</KeyRelease>
+      </Sequence>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Macro_GoogleEarth_Grid</ID>
+      <Sequence>
+        <KeyPress>0F</KeyPress>
+        <KeyRelease>0F</KeyRelease>
+      </Sequence>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Macro_GoogleEarth_Polygon</ID>
+      <Sequence>
+        <KeyPress>0A</KeyPress>
+        <KeyRelease>0A</KeyRelease>
+      </Sequence>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Macro_MastercamX_TopView</ID>
+      <Sequence>
+        <KeyPress>E2</KeyPress>
+        <KeyPress>1E</KeyPress>
+        <KeyRelease>1E</KeyRelease>
+        <KeyRelease>E2</KeyRelease>
+        <KeyPress>E2</KeyPress>
+        <KeyPress>3A</KeyPress>
+        <KeyRelease>3A</KeyRelease>
+        <KeyRelease>E2</KeyRelease>
+      </Sequence>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Macro_MastercamX_FrontView</ID>
+      <Sequence>
+        <KeyPress>E2</KeyPress>
+        <KeyPress>1F</KeyPress>
+        <KeyRelease>1F</KeyRelease>
+        <KeyRelease>E2</KeyRelease>
+        <KeyPress>E2</KeyPress>
+        <KeyPress>3A</KeyPress>
+        <KeyRelease>3A</KeyRelease>
+        <KeyRelease>E2</KeyRelease>
+      </Sequence>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Macro_MastercamX_IsoView</ID>
+      <Sequence>
+        <KeyPress>E2</KeyPress>
+        <KeyPress>24</KeyPress>
+        <KeyRelease>24</KeyRelease>
+        <KeyRelease>E2</KeyRelease>
+        <KeyPress>E2</KeyPress>
+        <KeyPress>3A</KeyPress>
+        <KeyRelease>3A</KeyRelease>
+        <KeyRelease>E2</KeyRelease>
+      </Sequence>
+    </MacroEntry>
+    <!-- Abaqus -->
+  </MacroTable>
+</LocalizationTables>

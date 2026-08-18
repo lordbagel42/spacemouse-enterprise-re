@@ -1,0 +1,194 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<MenuCfg Default="false" xmlns="" FormatVersion="1.00">
+<AppInfo>
+	<HashCode>5548</HashCode>
+	<DeviceContext>5548</DeviceContext>
+</AppInfo>
+<Menus>
+	<CurrentMenu>MenuRM_dab1ddca-2ccc-4182-a5b4-87f3ea5bdcb7</CurrentMenu>
+	<Menu Type="Radial">
+		<ID>MenuRM5</ID>
+		<Name>Sketch</Name>
+		<GesturesEnabled>true</GesturesEnabled>
+		<Layout>
+			<Style>FourButton</Style>
+		</Layout>
+	</Menu>
+	<Menu Type="Radial">
+		<ID>MenuRMPart</ID>
+		<Name>Part</Name>
+		<GesturesEnabled>true</GesturesEnabled>
+		<Layout>
+			<Style>FourButton</Style>
+		</Layout>
+	</Menu>
+	<Menu Type="Radial">
+		<ID>MenuRMAsm</ID>
+		<Name>Assembly</Name>
+		<GesturesEnabled>true</GesturesEnabled>
+		<Layout>
+			<Style>FourButton</Style>
+		</Layout>
+	</Menu>
+	<Menu Type="Radial">
+		<ID>MenuRM_58abd342-5223-46ce-9d26-f0d429004b56</ID>
+		<Name>Create Group Sketch</Name>
+		<GesturesEnabled>true</GesturesEnabled>
+		<Layout>
+			<Style>EightButton</Style>
+		</Layout>
+	</Menu>
+	<Menu Type="Radial">
+		<ID>MenuRM_9ec09ad8-8249-4721-81be-23e155da2b51</ID>
+		<Name>Sketch SMC</Name>
+		<GesturesEnabled>true</GesturesEnabled>
+		<Layout>
+			<Style>EightButton</Style>
+		</Layout>
+	</Menu>
+	<Menu Type="Radial">
+		<ID>MenuRM_18dbe9b5-940d-4f1c-ad8d-308d56aa5361</ID>
+		<Name>New Views</Name>
+		<GesturesEnabled>true</GesturesEnabled>
+		<Layout>
+			<Style>EightButton</Style>
+		</Layout>
+	</Menu>
+	<Menu Type="Radial">
+		<ID>MenuRM_7b55db9f-9b98-40ca-9eb1-f8220c704f9b</ID>
+		<Name>Sketch CM</Name>
+		<GesturesEnabled>true</GesturesEnabled>
+		<Layout>
+			<Style>EightButton</Style>
+		</Layout>
+	</Menu>
+	<Menu Type="Radial">
+		<ID>MenuRM_582661c4-7ce6-4ea9-877a-4c944f8b0175</ID>
+		<Name>Create Group Part</Name>
+		<GesturesEnabled>true</GesturesEnabled>
+		<Layout>
+			<Style>EightButton</Style>
+		</Layout>
+	</Menu>
+	<Menu Type="Radial">
+		<ID>MenuRM_9c5b30c1-3435-44cd-9fbc-be3ed714bb7c</ID>
+		<Name>Mate Group</Name>
+		<GesturesEnabled>true</GesturesEnabled>
+		<Layout>
+			<Style>EightButton</Style>
+		</Layout>
+	</Menu>
+	<Menu Type="Radial">
+		<ID>MenuRM_c6c7b180-f5cf-485c-8ab8-c9f70bc42271</ID>
+		<Name>Assembly Tools</Name>
+		<GesturesEnabled>true</GesturesEnabled>
+		<Layout>
+			<Style>EightButton</Style>
+		</Layout>
+	</Menu>
+	<Menu Type="Radial">
+		<ID>MenuRM_35eeec56-3a43-4d00-8c88-ace4a4679c88</ID>
+		<Name>Assembly SMC</Name>
+		<GesturesEnabled>true</GesturesEnabled>
+		<Layout>
+			<Style>EightButton</Style>
+		</Layout>
+	</Menu>
+	<Menu Type="Radial">
+		<ID>MenuRM_45344aec-a752-42df-a573-9691c1a30dfb</ID>
+		<Name>Assembly CM</Name>
+		<GesturesEnabled>true</GesturesEnabled>
+		<Layout>
+			<Style>EightButton</Style>
+		</Layout>
+	</Menu>
+	<Menu Type="Radial">
+		<ID>MenuRM_dab1ddca-2ccc-4182-a5b4-87f3ea5bdcb7</ID>
+		<Name>Sketch Tools</Name>
+		<GesturesEnabled>true</GesturesEnabled>
+		<Layout>
+			<Style>EightButton</Style>
+		</Layout>
+	</Menu>
+	<Menu Type="Radial">
+		<ID>MenuRM_16d50ec9-11e1-422c-bcfa-2cc291fe0ed7</ID>
+		<Name>Part SMC</Name>
+		<GesturesEnabled>true</GesturesEnabled>
+		<Layout>
+			<Style>EightButton</Style>
+		</Layout>
+	</Menu>
+	<Menu Type="Radial">
+		<ID>MenuRM_b680823f-d897-4b3c-900b-25b0ba60cdb0</ID>
+		<Name>Part Tools</Name>
+		<GesturesEnabled>true</GesturesEnabled>
+		<Layout>
+			<Style>EightButton</Style>
+		</Layout>
+	</Menu>
+	<Menu Type="Radial">
+		<ID>MenuRM_454ae45a-4f49-4585-9a5a-7106391068ec</ID>
+		<Name>Part CM</Name>
+		<GesturesEnabled>true</GesturesEnabled>
+		<Layout>
+			<Style>EightButton</Style>
+		</Layout>
+	</Menu>
+	<Menu Type="Radial">
+		<ID>MenuRM_705b1ca9-2cd2-45ad-935f-6587ba962db3</ID>
+		<Name>Render Studio</Name>
+		<GesturesEnabled>true</GesturesEnabled>
+		<Layout>
+			<Style>FourButton</Style>
+		</Layout>
+	</Menu>
+	<Menu Type="Radial">
+		<ID>MenuRM1</ID>
+		<Name>CadMouse</Name>
+		<GesturesEnabled>true</GesturesEnabled>
+		<Layout>
+			<Style>FourButton</Style>
+		</Layout>
+	</Menu>
+	<Menu Type="Radial">
+		<ID>MenuRM1</ID>
+		<Name>CadMouse</Name>
+		<GesturesEnabled>true</GesturesEnabled>
+		<Layout>
+			<Style>FourButton</Style>
+		</Layout>
+	</Menu>
+	<Menu Type="Radial">
+		<ID>Base_MenuRM1</ID>
+		<Name>Common Tools</Name>
+		<GesturesEnabled>true</GesturesEnabled>
+		<Layout>
+			<Style>FourButton</Style>
+		</Layout>
+	</Menu>
+	<Menu Type="Radial">
+		<ID>Base_MenuRM3</ID>
+		<Name>Common Macros</Name>
+		<GesturesEnabled>true</GesturesEnabled>
+		<Layout>
+			<Style>FourButton</Style>
+		</Layout>
+	</Menu>
+	<Menu Type="Radial">
+		<ID>Base_Views_V3DCMD</ID>
+		<Name>Views</Name>
+		<GesturesEnabled>true</GesturesEnabled>
+		<Layout>
+			<Style>FourButton</Style>
+		</Layout>
+	</Menu>
+	<Menu Type="Radial">
+		<ID>Base_Views_V3DK</ID>
+		<Name>Views</Name>
+		<GesturesEnabled>true</GesturesEnabled>
+		<Layout>
+			<Style>FourButton</Style>
+		</Layout>
+	</Menu>
+</Menus>
+</MenuCfg>

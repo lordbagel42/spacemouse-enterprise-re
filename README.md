@@ -51,6 +51,9 @@ missing.
 | [RUNBOOK.md](RUNBOOK.md) | Install, build, run and verify the shim on a real machine, step by step |
 | [PLAN-display-shim.md](PLAN-display-shim.md) | Design for restyling the native 3Dconnexion LCD content (dark mode), and what was built |
 | [tools/README.md](tools/README.md) | The Windows tools: build, usage, measured performance |
+| [harvest/3dxware-config/README.md](harvest/3dxware-config/README.md) | A verbatim copy of every 3DxWare config file on this machine, and how the driver layers them |
+| [harvest/derived/keymap-spacemouse-enterprise.md](harvest/derived/keymap-spacemouse-enterprise.md) | Every key the Enterprise can report — all 40, not just the 12 programmable ones |
+| [harvest/derived/lcd-bindings/](harvest/derived/lcd-bindings/) | What each key does, and what the LCD prints on it, for all 282 applications 3DxWare ships a profile for |
 
 ## Headline findings
 
@@ -68,6 +71,15 @@ missing.
 - **Button numbering:** HID Button usage *n* maps to 3Dconnexion's `V3DK` index *n + 13*,
   verified at four independent anchor points. Buttons beyond the 31-bit map (Tab, Space,
   Enter, Delete, keys 11–12, the View keys) appear **only** in report `0x1C`.
+- **The extended scan codes are named in the driver's own config, not just guessable.**
+  `Base.xml` lists every physical key of every device with its report ID, code and `V3DK`
+  name, which settles 36/37/77/78/103/104/105/175/176 without pressing anything. The
+  numbering is neither dense nor positional — keys 11 and 12 sit at 77–78 while keys 1–10
+  sit at 13–22.
+- **The Enterprise has 40 distinct keys, and 16 of them are long presses** that share a bit
+  with the key above: Bottom, Left, Back, Roll−, ISO2 and the three Save-View keys have no
+  switch of their own. The driver assigns long press to report `0x1D`, which never fires in
+  practice, so the timing appears to be decided host-side.
 - **The frame stream is stateful.** Killing a writer mid-payload desyncs the device
   permanently; only re-enumeration recovers it. Pipe resets and port-cycling do not.
 - **It is a full-speed device**, and saturating it can starve other USB devices sharing the

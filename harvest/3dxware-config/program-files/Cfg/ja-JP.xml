@@ -1,0 +1,3112 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<!--
+(c) Copyright 3Dconnexion. All rights reserved.
+-->
+<LocalizationTables Default="true" CfgFormatVersion="1.3" ThisFileVersion="1.12">
+	<CfgProperties>
+		<ID>ID_JaJP_LocalizationTables</ID>
+		<Name>STR_JAJP_LOCALIZATIONTABLES</Name>
+		<InheritsFromID>ID_EnUS_LocalizationTables</InheritsFromID>
+	</CfgProperties>
+
+  <AuthorInfo>
+    <DriverVersion>17.6.1</DriverVersion>
+    <Created>
+      <Tool>3DxService.exe</Tool>
+      <Version>17.5.5</Version>
+      <Date>2017:11:2:28:10:58:11:745</Date>
+      <User>3DxCfgAdmin</User>
+    </Created>
+    <LastChange>
+      <Tool>XMLCfgEditor.exe</Tool>
+      <Version>17.6.1</Version>
+      <Date>6/27/2019 9:51:04 AM UTC</Date>
+      <User>jwick</User>
+    </LastChange>
+  </AuthorInfo>
+
+
+  <!-- See: http://msdn.microsoft.com/en-us/library/windows/desktop/dd373814(v=vs.85).aspx -->
+  <LocaleName>ja-JP</LocaleName>
+
+  <StringTable>
+    <!-- ******************************************* -->
+    <!-- *************** Device Names ************** -->
+    <!-- ******************************************* -->
+    <!-- ******************************************** -->
+    <!-- *************** Axis Labels **************** -->
+    <!-- ******************************************** -->
+    <StringEntry>
+      <Key>STR_PAN_LEFT_RIGHT</Key>
+      <Value>左右方向 のパン</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ZOOM_IN_OUT</Key>
+      <Value>ズーム</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_PAN_UP_DOWN</Key>
+      <Value>上下方向のパン</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_TILT</Key>
+      <Value>チルト</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ROLL</Key>
+      <Value>ロール</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SPIN</Key>
+      <Value>スピン</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MOUSE_X</Key>
+      <Value>マウス左右</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MOUSE_Y</Key>
+      <Value>マウス前後</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MOUSE_WHEEL</Key>
+      <Value>マウスホイール</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MOUSE_HWHEEL</Key>
+      <Value>マウス水平ホイール</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MOUSE_LEFT</Key>
+      <Value>主ボタン機能</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MOUSE_MIDDLE</Key>
+      <Value>中ボタン機能</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MOUSE_RIGHT</Key>
+      <Value>副ボタン機能</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_JOYSTICK_X</Key>
+      <Value>ジョイスティック X</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_JOYSTICK_Y</Key>
+      <Value>ジョイスティック Y</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_JOYSTICK_Z</Key>
+      <Value>ジョイスティック Z</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_JOYSTICK_RX</Key>
+      <Value>ジョイスティック Rx</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_JOYSTICK_RY</Key>
+      <Value>ジョイスティック Ry</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_JOYSTICK_RZ</Key>
+      <Value>ジョイスティック Rz</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_JOYSTICK_THROTTLE</Key>
+      <Value>ジョイスティックスロットル</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_JOYSTICK_HAT_NS</Key>
+      <Value>ジョイスティックハット NS</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_JOYSTICK_HAT_EW</Key>
+      <Value>ジョイスティックハット EW</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_JOYSTICK_1</Key>
+      <Value>ジョイスティック 1</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_JOYSTICK_2</Key>
+      <Value>ジョイスティック 2</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_JOYSTICK_3</Key>
+      <Value>ジョイスティック 3</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_JOYSTICK_4</Key>
+      <Value>ジョイスティック 4</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_JOYSTICK_HAT_N</Key>
+      <Value>ジョイスティックハット N</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_JOYSTICK_HAT_E</Key>
+      <Value>ジョイスティックハット E</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_JOYSTICK_HAT_S</Key>
+      <Value>ジョイスティックハット S</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_JOYSTICK_HAT_W</Key>
+      <Value>ジョイスティックハット W</Value>
+    </StringEntry>
+    <!-- *************************************************** -->
+    <!-- *************** Device Button Labels ************** -->
+    <!-- *************************************************** -->
+    <!-- ************************************************************** -->
+    <!-- *************** Standard 3D Mouse Button Labels ************** -->
+    <!-- ************************************************************** -->
+    <!-- ************************************************************** -->
+    <!-- *************** Standard 2D Mouse Button Labels ************** -->
+    <!-- ************************************************************** -->
+    <StringEntry>
+      <Key>STR_V2DK_LEFT</Key>
+      <Value>左</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V2DK_RIGHT</Key>
+      <Value>右</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V2DK_MIDDLE</Key>
+      <Value>中</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V2DK_WHEEL</Key>
+      <Value>ホイール</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V2DK_FORWARD</Key>
+      <Value>前方の</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V2DK_BACKWARD</Key>
+      <Value>後方</Value>
+    </StringEntry>
+    <!-- ************************************************************** -->
+    <!-- *************** Standard New Thing Button Labels ************* -->
+    <!-- ************************************************************** -->
+    <!-- ************************************************** -->
+    <!-- *************** Virtual 3D Commands ************** -->
+    <!-- ************************************************** -->
+    <StringEntry>
+      <Key>STR_V3DCMD_MENU_OPTIONS</Key>
+      <Value>メニュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DCMD_NAVMODE_FLY</Key>
+      <Value>フライモード</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DCMD_NAVMODE_HELICOPTER</Key>
+      <Value>ドローンモード</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DCMD_NAVMODE_OBJECT</Key>
+      <Value>オブジェクトモード</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DCMD_NAVMODE_TARGETCAMERA</Key>
+      <Value>ターゲットカメラモード</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DCMD_NAVMODE_WALK</Key>
+      <Value>ウォークモード</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DCMD_TOGGLE_LOCKHORIZON</Key>
+      <Value>ロックホライズン</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DCMD_TOGGLE_MOVEOBJECT</Key>
+      <Value>選択したオブジェクトを移動する オン/オフ</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DCMD_TOGGLE_PAUSEMOTION</Key>
+      <Value>ポーズモーション</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DCMD_VIEW_FIT</Key>
+      <Value>フィット</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DCMD_VIEW_TOP</Key>
+      <Value>上面ビュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DCMD_VIEW_LEFT</Key>
+      <Value>左側面ビュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DCMD_VIEW_RIGHT</Key>
+      <Value>右側面ビュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DCMD_VIEW_FRONT</Key>
+      <Value>正面ビュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DCMD_VIEW_BOTTOM</Key>
+      <Value>下面ビュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DCMD_VIEW_BACK</Key>
+      <Value>戻る</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DCMD_VIEW_ROLLCW</Key>
+      <Value>ロールビュー +90</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DCMD_VIEW_ROLLCCW</Key>
+      <Value>ロールビュー -90</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DCMD_VIEW_ISO1</Key>
+      <Value>ISO1 ビュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DCMD_VIEW_ISO2</Key>
+      <Value>ISO2 ビュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DCMD_FILTER_ROTATE</Key>
+      <Value>回転フィルタ</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DCMD_FILTER_PANZOOM</Key>
+      <Value>パン/ズームフィルタ</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DCMD_FILTER_DOMINANT</Key>
+      <Value>ドミナントフィルタ</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DCMD_SCALE_PLUS</Key>
+      <Value>プラススケール</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DCMD_SCALE_MINUS</Key>
+      <Value>マイナススケール</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DCMD_VIEW_SPINCW</Key>
+      <Value>スピンビュー +90</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DCMD_VIEW_SPINCCW</Key>
+      <Value>スピンビュー -90</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DCMD_VIEW_TILTCW</Key>
+      <Value>チルトビュー +90</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_V3DCMD_VIEW_TILTCCW</Key>
+      <Value>チルトビュー -90</Value>
+    </StringEntry>
+    <!--  ****************************************** -->
+    <!--  *********** Misc GUI strings ************* -->
+    <!--  ****************************************** -->
+    <StringEntry>
+      <Key>STR_OTHER</Key>
+      <Value>その他</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_NAMED_MACRO</Key>
+      <Value>マクロ</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SELECT_ACTION</Key>
+      <Value>機能の選択</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DISMISS_MENU</Key>
+      <Value>メニューを閉じる</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DEFAULT_BUTTONBANK</Key>
+      <Value>初期設定</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHAREDBUTTONBANK</Key>
+      <Value>全体設定</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AXISACTION_TYPE_APP</Key>
+      <Value>3D マウス</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AXISACTION_TYPE_MOUSE</Key>
+      <Value>2D マウス</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AXISACTION_TYPE_JOYSTICK</Key>
+      <Value>ジョイスティック</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AXISACTION_TYPE_KEYBOARD</Key>
+      <Value>キーボード</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AXISACTION_TYPE_DLL</Key>
+      <Value>アプリケーションマクロ</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AXISACTION_TYPE_EXE</Key>
+      <Value>アプリケーションの起動</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BUTTONACTION_TYPE_APP</Key>
+      <Value>アプリケーション固有</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BUTTONACTION_TYPE_DRIVER</Key>
+      <Value>3Dconnexion SAM</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BUTTONACTION_TYPE_DRIVER_OTHER</Key>
+      <Value>その他</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BUTTONACTION_TYPE_MOUSE</Key>
+      <Value>2D マウス</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BUTTONACTION_TYPE_JOYSTICK</Key>
+      <Value>ジョイスティック</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BUTTONACTION_TYPE_MOUSEANDJOYSTICK</Key>
+      <Value>2D マウスとジョイスティック</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BUTTONACTION_TYPE_KEYBOARD</Key>
+      <Value>キーボード</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BUTTONACTION_TYPE_MACRO</Key>
+      <Value>マクロ</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BUTTONACTION_TYPE_DLL</Key>
+      <Value>アプリケーションマクロ</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BUTTONACTION_TYPE_EXE</Key>
+      <Value>アプリケーションの起動</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BUTTONACTION_TYPE_DLLEXE</Key>
+      <Value>アプリケーションとマクロの起動</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BUTTONACTION_TYPE_S3DM</Key>
+      <Value>標準 3D マウス</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BUTTONACTION_TYPE_V3DCMD</Key>
+      <Value>仮想 3D マウスコマンド</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BUTTONACTION_TYPE_APPCOMMAND</Key>
+      <Value>アプリケーションコマンド</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BUTTONACTION_TYPE_MENU</Key>
+      <Value>ラジアルメニュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MANAGE_KEYSTROKES</Key>
+      <Value>キーストロークの管理...</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MANAGE_MACROS</Key>
+      <Value>マクロの管理...</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MANAGE_LAUNCHAPPLICATIONS</Key>
+      <Value>アプリケーションの起動の管理...</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MANAGE_LAUNCHDLLS</Key>
+      <Value>アプリケーションマクロの管理...</Value>
+    </StringEntry>
+
+    <!-- ButtonFlyout category names -->
+    <StringEntry>
+      <Key>STR_UI_SYSTEMSHORTCUTS</Key>
+      <Value>システムショートカット</Value>
+    </StringEntry>
+
+
+	<!-- ************************************************************ -->
+	<!-- ******************* Notification Strings  ****************** -->
+	<!-- ************************************************************ -->
+	<StringEntry>
+		<Key>STR_NOTIFICATION_LogMessage_Content</Key>
+		<Value>3DxWareの機能によりログファイルを作成する設定が有効になりました。この機能は、PCのパフォーマンスに大きな影響を与えますので必要のない場合は、この設定を無効にしてください。</Value>
+	</StringEntry>
+	<StringEntry>
+		<Key>STR_NOTIFICATION_LogMessage_Title</Key>
+		<Value>3DxWareログファイル作成の設定が完了しました。</Value>
+	</StringEntry>
+	<StringEntry>
+		<Key>STR_NOTIFICATION_Dismiss</Key>
+		<Value>設定解除</Value>
+	</StringEntry>
+	<StringEntry>
+		<Key>STR_NOTIFICATION_TechSupport</Key>
+		<Value>技術サポートスタッフへお問い合わせください。</Value>
+	</StringEntry>
+	<StringEntry>
+		<Key>STR_NOTIFICATION_LogMessage_DisableLogging</Key>
+		<Value>ログファイル作成機能を無効にします。</Value>
+	</StringEntry>
+	<StringEntry>
+		<Key>STR_NOTIFICATION_UACConflict_Content</Key>
+		<Value>3DxWareドライバは、同じ管理者権限で実行する必要があります。</Value>
+	</StringEntry>
+	<StringEntry>
+		<Key>STR_NOTIFICATION_UACConflict_Title</Key>
+		<Value>{ConflictingApp}は管理者権限で実行されていますが、3DxWareドライバーはそうではありません。</Value>
+	</StringEntry>
+	<StringEntry>
+		<Key>STR_NOTIFICATION_DisableDriverMessages</Key>
+		<Value>これらのメッセージを無効にします。</Value>
+	</StringEntry>
+	<StringEntry>
+		<Key>STR_NOTIFICATION_DisableDeviceMessages </Key>
+		<Value>これらのメッセージを無効にします。</Value>
+	</StringEntry>
+	<StringEntry>
+		<Key>STR_NOTIFICATION_DownloadDriver</Key>
+		<Value>ダウンロード中</Value>
+	</StringEntry>
+	<StringEntry>
+		<Key>STR_NOTIFICATION_LowBattery_Content</Key>
+		<Value>バッテリー残り{BatteryLevel}%</Value>
+	</StringEntry>
+	<StringEntry>
+		<Key>STR_NOTIFICATION_LowBattery_Title</Key>
+		<Value>{DevName}のバッテリーが残り少ないです。</Value>
+	</StringEntry>
+	<StringEntry>
+		<Key>STR_NOTIFICATION_SWUpdate_Content</Key>
+		<Value>現在使用されているドライバのバージョンは{InstalledVersion}です。 バージョン{AvailableVersion}が利用可能です。</Value>
+	</StringEntry>
+	<StringEntry>
+		<Key>STR_NOTIFICATION_SWUpdate_Title</Key>
+		<Value>新しいバージョンの 3DxWare が利用可能です。</Value>
+	</StringEntry>
+	<StringEntry>
+		<Key>STR_NOTIFICATION_DisableSWUpdateMessages</Key>
+		<Value>これらのメッセージを無効にします。</Value>
+	</StringEntry>
+	<StringEntry>
+		<Key>STR_NOTIFICATION_DisableDriverCrashMessages</Key>
+		<Value>これらのメッセージを無効にします。</Value>
+	</StringEntry>
+	<StringEntry>
+		<Key>STR_NOTIFICATION_DriverCrash_Content</Key>
+		<Value>手動でドライバーを再スタートしてください。それでもこの問題が生じるようでしたら、3Dconnexionのサポートスタッフへお問い合わせください。</Value>
+	</StringEntry>
+	<StringEntry>
+		<Key>STR_NOTIFICATION_DriverCrash_Title</Key>
+		<Value>3DxWareドライバが停止しました。</Value>
+	</StringEntry>
+	<StringEntry>
+		<Key>STR_NOTIFICATION_New3DxDevice_Title</Key>
+		<Value>{DevName} is not supported in this version ({InstalledVersion})</Value>
+	</StringEntry>
+	<StringEntry>
+		<Key>STR_NOTIFICATION_New3DxDevice_Content_Upgrade</Key>
+		<Value>An upgrade that supports it is available: Version {AvailableVersion}</Value>
+	</StringEntry>
+	<StringEntry>
+		<Key>STR_NOTIFICATION_New3DxDevice_Content_NoUpgrade</Key>
+		<Value>Contact 3Dconnexion Tech Support for assistance</Value>
+	</StringEntry>
+	<StringEntry>
+		<Key>STR_NOTIFICATION_NoLongerRecognized_Title</Key>
+		<Value>Unsupported Device Detected</Value>
+	</StringEntry>
+	<StringEntry>
+		<Key>STR_NOTIFICATION_NoLongerRecognized_Content</Key>
+		<Value>{DevName} is not supported in driver version {InstalledVersion}</Value>
+	</StringEntry>
+    <StringEntry>
+      <Key>STR_NOTIFICATION_UpgradeFirmware</Key>
+      <Value>更新</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_NOTIFICATION_FirmwareUpgrade_Title</Key>
+      <Value>ファームウェアのアップデートが可能です</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_NOTIFICATION_FirmwareUpgrade_Content_DevName</Key>
+      <Value>{DevName}の新しいファームウェアバージョン {AvailableFWVersion} が利用可能です。アップデートすることをお勧めします。</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_NOTIFICATION_PluginWarning_Action</Key>
+      <Value>詳細情報...</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_NOTIFICATION_PluginWarning_Title</Key>
+      <Value>{AppName} 問題発生</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_NOTIFICATION_PluginWarning_Content</Key>
+      <Value>{AppName}に接続できませんでした。詳細については、&quot;詳細情報...&quot;をクリックしてください。</Value>
+    </StringEntry>
+
+
+    <!-- ************************************************************* -->
+    <!-- ******************* 3DMouse Function Names ****************** -->
+    <!-- ************************************************************* -->
+    <StringEntry>
+      <Key>STR_3DMOUSE_RESETYOURVIEW</Key>
+      <Value>アプリケーションビューのリセット</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_3DMOUSE_SHOWYOURGUI</Key>
+      <Value>アプリケーション GUI の表示</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_3DMOUSE_NEXTCONFIG</Key>
+      <Value>次の設定</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_3DMOUSE_TOPVIEW</Key>
+      <Value>上面ビュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_3DMOUSE_LEFTVIEW</Key>
+      <Value>左側面ビュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_3DMOUSE_RIGHTVIEW</Key>
+      <Value>右側面ビュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_3DMOUSE_FRONTVIEW</Key>
+      <Value>正面ビュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_3DMOUSE_BOTTOMVIEW</Key>
+      <Value>下面ビュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_3DMOUSE_BACKVIEW</Key>
+      <Value>背面ビュー</Value>
+    </StringEntry>
+    <!-- ***************************************************-->
+    <!-- ****************** Driver Functions ***************-->
+    <!-- ***************************************************-->
+    <StringEntry>
+      <Key>STR_DRIVER_SWAPBUTTONS</Key>
+      <Value>ボタンの切り替え</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_SHOWDRIVERGUI</Key>
+      <Value>プロパティー...</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_SHOWDRIVERPOPUPMENU</Key>
+      <Value>ポップアップメニューの表示</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_SHOWHEADSUPDISPLAY</Key>
+      <Value>HUD の表示</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_SHOW3DXNUMPAD</Key>
+      <Value>3DxNumPad の実行</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_RESETAPPVIEW</Key>
+      <Value>フィット (fn)</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_SHOWAPPGUI</Key>
+      <Value>アプリ GUI の表示 (fn)</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_TOGGLETRANSLATIONS</Key>
+      <Value>パン/ズーム オン/オフ</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_TOGGLEROTATIONS</Key>
+      <Value>ローテーションオン/オフ</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_TOGGLEDOMINANTFILTER</Key>
+      <Value>ドミナントオン/オフ</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_TOGGLEPANONLY</Key>
+      <Value>パンのみオン/オフ</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_TOGGLEZOOMONLY</Key>
+      <Value>ズームのみオン/オフ</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_DECREASEGLOBALSCALE</Key>
+      <Value>グローバルスピードを下げる</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_INCREASEGLOBALSCALE</Key>
+      <Value>グローバルスピードを上げる</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_RESETGLOBALSCALE</Key>
+      <Value>グローバルスピードのリセット</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_DECREASEAPPSCALE</Key>
+      <Value>感度を上げる</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_INCREASEAPPSCALE</Key>
+      <Value>感度を下げる</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_RESETAPPSCALE</Key>
+      <Value>アプリスピードのリセット</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_VERYSLOWGLOBALTRANSSCALE</Key>
+      <Value>PanZoom 非常に遅い - Global</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_SLOWGLOBALTRANSSCALE</Key>
+      <Value>PanZoom 遅い - Global</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_MODERATEGLOBALTRANSSCALE</Key>
+      <Value>PanZoom 普通 - Global</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_FASTGLOBALTRANSSCALE</Key>
+      <Value>PanZoom 速い - Global</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_VERYFASTGLOBALTRANSSCALE</Key>
+      <Value>PanZoom 非常に速い - Global</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_VERYSLOWAPPTRANSSCALE</Key>
+      <Value>PanZoom 非常に遅い - App</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_SLOWAPPTRANSSCALE</Key>
+      <Value>PanZoom 遅い - App</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_MODERATEAPPTRANSSCALE</Key>
+      <Value>PanZoom 普通 - App</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_FASTAPPTRANSSCALE</Key>
+      <Value>PanZoom 速い - App</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_VERYFASTAPPTRANSSCALE</Key>
+      <Value>PanZoom 非常に速い - App</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_VERYSLOWDEVICETRANSSCALE</Key>
+      <Value>PanZoom 非常に遅い</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_SLOWDEVICETRANSSCALE</Key>
+      <Value>PanZoom 遅い</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_MODERATEDEVICETRANSSCALE</Key>
+      <Value>PanZoom 普通</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_FASTDEVICETRANSSCALE</Key>
+      <Value>PanZoom 速い</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_VERYFASTDEVICETRANSSCALE</Key>
+      <Value>PanZoom 非常に速い</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_REZERODEVICE</Key>
+      <Value>デバイスのリゼロ</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_MOUSE_LEFTBUTTON</Key>
+      <Value>左マウスボタン</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_MOUSE_MIDDLEBUTTON</Key>
+      <Value>中マウスボタン</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_MOUSE_RIGHTBUTTON</Key>
+      <Value>右マウスボタン</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_START_SEARCH</Key>
+      <Value>検索の開始</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_START_MAIL</Key>
+      <Value>メールの開始</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_START_BROWSER</Key>
+      <Value>ブラウザの開始</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_START_SKYPE</Key>
+      <Value>Skype の開始</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_START_MEDIAPLAYER</Key>
+      <Value>MediaPlayer 開始</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_MEDIAPLAYER_MUTE</Key>
+      <Value>MediaPlayer 消音</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_MEDIAPLAYER_DECREASEVOLUME</Key>
+      <Value>MediaPlayer 音量を下げる</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_MEDIAPLAYER_INCREASEVOLUME</Key>
+      <Value>MediaPlayer 音量を上げる</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_MEDIAPLAYER_PREVIOUSTRACK</Key>
+      <Value>MediaPlayer 前のトラック</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_MEDIAPLAYER_PLAY</Key>
+      <Value>MediaPlayer 再生</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_MEDIAPLAYER_PAUSE</Key>
+      <Value>MediaPlayer 一時停止</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_MEDIAPLAYER_NEXTTRACK</Key>
+      <Value>MediaPlayer 次のトラック</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_BROWSER_PREVIOUSPAGE</Key>
+      <Value>ブラウザ前のページ</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_BROWSER_NEXTPAGE</Key>
+      <Value>ブラウザ次のページ</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_DESKTOP_TOGGLEGRAB</Key>
+      <Value>デスクトップモードのオン/オフ</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_TOGGLE_3DXLCD</Key>
+      <Value>仮想LCD</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRIVER_TOGGLE_3DXNUMPAD</Key>
+      <Value>仮想テンキー</Value>
+    </StringEntry>
+    <!-- AxisFilters -->
+    <!-- MotionMacros -->
+    <!-- For CATIA -->
+    <!-- ************************************************-->
+    <!-- ****************** App Functions ***************-->
+    <!-- ************************************************-->
+    <StringEntry>
+      <Key>STR_APPLICATION_COMMAND</Key>
+      <Value>アプリケーションコマンド</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_PASSTOAPPLICATION</Key>
+      <Value>アプリケーション使用</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_RESETYOURVIEW</Key>
+      <Value>フィット</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_SHOWYOURGUI</Key>
+      <Value>アプリ GUI の表示</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_SHOWYOURPOPUPMENU</Key>
+      <Value>アプリポップアップメニューの表示</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_NEXTCONFIG</Key>
+      <Value>次の設定</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_FUNCTION1</Key>
+      <Value>アプリ機能 1</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_FUNCTION2</Key>
+      <Value>アプリ機能 2</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_FUNCTION3</Key>
+      <Value>上面ビュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_FUNCTION4</Key>
+      <Value>左側面ビュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_FUNCTION5</Key>
+      <Value>右側面ビュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_FUNCTION6</Key>
+      <Value>正面ビュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_FUNCTION7</Key>
+      <Value>下面ビュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_FUNCTION8</Key>
+      <Value>背面ビュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_FUNCTION9</Key>
+      <Value>CW ロール</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_FUNCTION10</Key>
+      <Value>CCW ロール</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_FUNCTION11</Key>
+      <Value>アイソメトリックビュー 1</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_FUNCTION12</Key>
+      <Value>アイソメトリックビュー 2</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_FUNCTION13</Key>
+      <Value>アプリ機能 13</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_FUNCTION14</Key>
+      <Value>アプリ機能 14</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_FUNCTION15</Key>
+      <Value>アプリ機能 15</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_FUNCTION16</Key>
+      <Value>アプリ機能 16</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_FUNCTION17</Key>
+      <Value>アプリ機能 17</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_FUNCTION18</Key>
+      <Value>アプリ機能 18</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_FUNCTION19</Key>
+      <Value>アプリ機能 19</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_FUNCTION20</Key>
+      <Value>アプリ機能 20</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_FUNCTION21</Key>
+      <Value>アプリ機能 21</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_FUNCTION22</Key>
+      <Value>アプリ機能 22</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_FUNCTION23</Key>
+      <Value>アプリ機能 23</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_FUNCTION24</Key>
+      <Value>アプリ機能 24</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_FUNCTION25</Key>
+      <Value>アプリ機能 25</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_FUNCTION26</Key>
+      <Value>アプリ機能 26</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_FUNCTION27</Key>
+      <Value>アプリ機能 27</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_FUNCTION28</Key>
+      <Value>アプリ機能 28</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_FUNCTION29</Key>
+      <Value>アプリ機能 29</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_INCREASEAPPSPEED</Key>
+      <Value>アプリスピードを上げる</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_DECREASEAPPSPEED</Key>
+      <Value>アプリスピードを下げる</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_RESETAPPSPEED</Key>
+      <Value>アプリスピードのリセット</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_APPDOMINANTAXIS</Key>
+      <Value>アプリドミナント軸</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_3DVIEWLOCK</Key>
+      <Value>3D ビューロック</Value>
+    </StringEntry>
+    <!-- Nonspecific names -->
+    <!-- Can be used when the specific action (e.g., Driver vs App) does not need to be disambigufied -->
+    <StringEntry>
+      <Key>STR_NONSPECIFIC_SHOWPOPUPMENU</Key>
+      <Value>ポップアップメニュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_NONSPECIFIC_FIT</Key>
+      <Value>フィット</Value>
+    </StringEntry>
+    <!-- ***************************************** -->
+    <!-- ************ DLL/Exe names ************** -->
+    <!-- ***************************************** -->
+    <!-- ***************************************** -->
+    <!-- ************ Menu names ***************** -->
+    <!-- ********* (Name of the Menu) ************ -->
+    <StringEntry>
+      <Key>STR_RADIALMENU_LEFT</Key>
+      <Value>左ラジアルメニュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_RADIALMENU_RIGHT</Key>
+      <Value>右ラジアルメニュー</Value>
+    </StringEntry>
+    <!-- ********************************************** -->
+    <!-- ********** Menu ButtonAction Names *********** -->
+    <!-- ******* (Used to assign to a button) ********* -->
+    <!-- ********************************************** -->
+    <StringEntry>
+      <Key>STR_RUN_LEFTRADIALMENU</Key>
+      <Value>左ラジアルメニュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_RUN_RIGHTRADIALMENU</Key>
+      <Value>右ラジアルメニュー</Value>
+    </StringEntry>
+    <!-- ***************************************** -->
+    <!-- ********** Application names ************ -->
+    <!-- ***************************************** -->
+    <StringEntry>
+      <Key>STR_CHOOSE_APP</Key>
+      <Value>アプリケーションの選択</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DEFAULT_MWM</Key>
+      <Value>初期設定-MWM</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DEFAULT_S80</Key>
+      <Value>初期設定-S80</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DEFAULT_KMJ</Key>
+      <Value>初期設定-KMJ</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_3DXCONFIG</Key>
+      <Value>3DxConfig - 読み取り専用</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_3DXSMARTUI</Key>
+      <Value>3DxSmartUI - 読み取り専用</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_3DXGUI</Key>
+      <Value>3DxGUI - 読み取り専用</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DESKTOP</Key>
+      <Value>デスクトップモード</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CITYFLY</Key>
+      <Value>CityFly SDK デモ</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_JET</Key>
+      <Value>Jet デモ</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_PUZZLE</Key>
+      <Value>Puzzle デモ</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BICYCLE</Key>
+      <Value>Bicycle Direct Input デモ</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_S3DMSDK_MCAD_DEMO</Key>
+      <Value>SDK MCAD デモ</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_S3DMSDK_VIEWER_DEMO</Key>
+      <Value>Viewer デモ</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_WIDGET</Key>
+      <Value>Widget SDK デモ</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_WM_INPUTExample</Key>
+      <Value>WM_INPUT 例</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_3DXTSTMFC</Key>
+      <Value>3DxTstMFC SDK デモ</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_JOYSTICK_TEST_PROGRAM</Key>
+      <Value>ジョイスティックテストプログラム</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_GAME_CONTROLLERS_PANEL</Key>
+      <Value>ゲームコントローラーパネル</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_GUISYNC_SDK</Key>
+      <Value>GUI Sync SDK デモ</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_GUISYNCTEST_MWM</Key>
+      <Value>GUI Sync MWM デモ</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_EXPLORER</Key>
+      <Value>Windows エクスプローラ</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_NOTEPAD</Key>
+      <Value>メモ帳</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ZZ3DCONNEXION</Key>
+      <Value>アプリケーションが選択されていません</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CITRIXCLIENTWINDOW</Key>
+      <Value>Citrix Receiver (読み取り専用)</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ACWEBBROWSER</Key>
+      <Value>新しいタブを作成</Value>
+    </StringEntry>
+    <!--
+            Templates are displayed in 3DxConfig in alphabetical order of these IDs.  Judicious use of _###_ here can control that.
+            Note that _11_ fits between _1_ and _2_.  Dewey would be proud.
+          -->
+    <StringEntry>
+      <Key>STR_1_KEYBOARD_TEMPLATE</Key>
+      <Value>キーボード (Arrows)</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_2_KEYBOARD_WASD_TEMPLATE</Key>
+      <Value>キーボード (WASD)</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_3_JOYSTICK_TEMPLATE</Key>
+      <Value>ジョイスティック</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_4_2DMOUSE_TEMPLATE</Key>
+      <Value>2D マウス</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_5_3DXSDK_TEMPLATE</Key>
+      <Value>3D マウス</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_6_RAWINPUT_MULTIAXISCONTROLLER_TEMPLATE</Key>
+      <Value>3Dx スタンダード 3D マウス</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_7_DIRECTINPUT_MULTIAXISCONTROLLER_TEMPLATE</Key>
+      <Value>Direct Input MultiAxis コントローラー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_8_INTERNETEXPLOREREMBEDDEDAPP_TEMPLATE</Key>
+      <Value>Internet Explorer 組み込みアプリ</Value>
+    </StringEntry>
+    <!-- **********************************************************************-->
+    <!-- ****************** App Specific Function Names/Strings ***************-->
+    <!-- **********************************************************************-->
+    <StringEntry>
+      <Key>STR_KEEPINVIEW</Key>
+      <Value>Keep in View</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SNAPTOGRIDONOFF</Key>
+      <Value>グリッドへのスナップオン/オフ</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_PUZZLE_OBJECT_1</Key>
+      <Value>ピース 1</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_PUZZLE_OBJECT_2</Key>
+      <Value>ピース 2</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_PUZZLE_OBJECT_3</Key>
+      <Value>ピース 3</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_PUZZLE_OBJECT_4</Key>
+      <Value>ピース 4</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_PUZZLE_OBJECT_5</Key>
+      <Value>ピース 5</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_PUZZLE_OBJECT_6</Key>
+      <Value>ピース 6</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_PUZZLE_OBJECT_7</Key>
+      <Value>ピース 7</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_PUZZLE_NEXT_OBJECT</Key>
+      <Value>次のピース</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_PUZZLE_PREVIOUS_OBJECT</Key>
+      <Value>前のピース</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_APP_USE_UI_FOR_BUTTONS</Key>
+      <Value>アプリケーションの GUI を使用してボタンを割り当てます</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_3DxCONFIG_NO_EDITING</Key>
+      <Value>3DxConfig エディタ用の cfg は編集できません</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_3DXTEST_NO_EDITING</Key>
+      <Value>3DxTest プロファイルは編集できません</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_READONLY_BUTTON</Key>
+      <Value>ポップアップメニューへのアクセスを確保するため、このボタンは意図的にロックされています。ボタンを割り当て直す場合は、[Unlock] ボタンを押します。</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_GUISYNC_SDK_USE_UI_FOR_BUTTONS</Key>
+      <Value>GUISync_SDK アプリケーションの GUI を使用してボタンを割り当ててください</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_GUISYNC_MWM_USE_UI_FOR_BUTTONS</Key>
+      <Value>GUISyncTest_MWM アプリケーションの GUI を使用してボタンを割り当ててください</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_PROE_USE_UI_FOR_BUTTONS</Key>
+      <Value>ProE の GUI を使用してボタンを割り当ててください</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CATIA_USE_UI_FOR_BUTTONS</Key>
+      <Value>CATIA の GUI を使用してボタンを割り当ててください</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DELMIA_USE_UI_FOR_BUTTONS</Key>
+      <Value>DELMIA の GUI を使用してボタンを割り当ててください</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ENOVIA_DMU_USE_UI_FOR_BUTTONS</Key>
+      <Value>ENOVIA DMU の GUI を使用してボタンを割り当ててください</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_RHINO_USE_UI_FOR_BUTTONS</Key>
+      <Value>Rhino の GUI を使用してボタンを割り当ててください</Value>
+    </StringEntry>
+    <!-- ***************************************** -->
+    <!-- ************ KB Macro names ************* -->
+    <!-- ***************************************** -->
+    <StringEntry>
+      <Key>STR_KB_Key</Key>
+      <Value>キーボードキー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KEYSTROKE</Key>
+      <Value>キーストローク</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KB_ESC</Key>
+      <Value>Esc キー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KB_ALT</Key>
+      <Value>Alt キー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KB_SHIFT</Key>
+      <Value>Shift キー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KB_CTRL</Key>
+      <Value>Ctrl キー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KB_TAB</Key>
+      <Value>Tab キー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KB_UPARROW</Key>
+      <Value>上矢印キー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KB_DOWNARROW</Key>
+      <Value>下矢印キー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KB_LEFTARROW</Key>
+      <Value>左矢印キー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KB_RIGHTARROW</Key>
+      <Value>右矢印キー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KB_PAGEUP</Key>
+      <Value>PageUp キー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KB_PAGEDOWN</Key>
+      <Value>PageDown キー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KB_PLUS</Key>
+      <Value>+ キー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KB_SPACE</Key>
+      <Value>Space キー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KB_RETURN</Key>
+      <Value>リターンキー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KB_ENTER</Key>
+      <Value>Enter キー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KB_HOME</Key>
+      <Value>Home キー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KB_END</Key>
+      <Value>End キー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KB_INSERT</Key>
+      <Value>Insert キー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KB_DELETE</Key>
+      <Value>Delete キー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KB_F1</Key>
+      <Value>F1 キー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KB_F2</Key>
+      <Value>F2 キー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KB_F3</Key>
+      <Value>F3 キー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KB_F4</Key>
+      <Value>F4 キー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KB_F5</Key>
+      <Value>F5 キー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KB_F6</Key>
+      <Value>F6 キー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KB_F7</Key>
+      <Value>F7 キー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KB_F8</Key>
+      <Value>F8 キー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KB_F9</Key>
+      <Value>F9 キー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KB_F10</Key>
+      <Value>F10 キー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KB_F11</Key>
+      <Value>F11 キー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KB_F12</Key>
+      <Value>F12 キー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_NAMEDMACRO</Key>
+      <Value>名前付きマクロ</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_NEW</Key>
+      <Value>新規</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_OPEN</Key>
+      <Value>開く</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CLOSE</Key>
+      <Value>閉じる</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_EXIT</Key>
+      <Value>終了</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_PRINT</Key>
+      <Value>印刷</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SAVE</Key>
+      <Value>保存</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SAVEAS</Key>
+      <Value>名前を付けて保存...</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_COPY</Key>
+      <Value>コピー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_PASTE</Key>
+      <Value>貼り付け</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_LOOKAT</Key>
+      <Value>検索</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MEASURE</Key>
+      <Value>測定</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_PREVIOUS</Key>
+      <Value>前</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_PREVIOUSVIEW</Key>
+      <Value>前のビュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_LASTVIEW</Key>
+      <Value>最後のビュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_WINDOWSWITCH</Key>
+      <Value>ウィンドウ切り替え</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ZOOMALL</Key>
+      <Value>すべてズーム</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_FITALL</Key>
+      <Value>すべてフィット</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_FIT</Key>
+      <Value>フィット</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ISOVIEW</Key>
+      <Value>ISO ビュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ISOVIEW1</Key>
+      <Value>ISO ビュー 1</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ISOVIEW2</Key>
+      <Value>ISO ビュー 2</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_NEXTVIEW</Key>
+      <Value>次のビュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_REPAINT</Key>
+      <Value>塗り直し</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHADE</Key>
+      <Value>シェード</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_UNHIDE</Key>
+      <Value>非表示解除</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_REFIT</Key>
+      <Value>再フィット</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_TAB</Key>
+      <Value>タブ</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CUT</Key>
+      <Value>切り取り</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DELETE</Key>
+      <Value>削除</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_INSERT</Key>
+      <Value>挿入</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SELECTALL</Key>
+      <Value>すべて選択</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_REDO</Key>
+      <Value>やり直し</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_UNDO</Key>
+      <Value>元に戻す</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_REDRAW</Key>
+      <Value>再描画</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ZOOMIN</Key>
+      <Value>ズームイン</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ZOOMOUT</Key>
+      <Value>ズームアウト</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ZOOMEXTENTS</Key>
+      <Value>ズーム範囲</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHADED</Key>
+      <Value>シェード付き</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_TOPVIEW</Key>
+      <Value>上面ビュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_RIGHTVIEW</Key>
+      <Value>右側面ビュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_LEFTVIEW</Key>
+      <Value>左側面ビュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_FRONTVIEW</Key>
+      <Value>正面ビュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BOTTOMVIEW</Key>
+      <Value>下面ビュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BACKVIEW</Key>
+      <Value>背面ビュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ROTATEVIEWCLOCKWISE</Key>
+      <Value>ビューを時計回りに回転</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ROTATEVIEWCOUNTERCLOCKWISE</Key>
+      <Value>ビューを反時計回りに回転</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_PERSPECTIVE</Key>
+      <Value>透視図</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_IMPORT</Key>
+      <Value>インポート</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_FRONT</Key>
+      <Value>正面</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BACK</Key>
+      <Value>背面ビュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_RIGHT</Key>
+      <Value>右側面ビュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_LEFT</Key>
+      <Value>左側面ビュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_TOP</Key>
+      <Value>上面ビュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BOTTOM</Key>
+      <Value>下面ビュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ISO</Key>
+      <Value>ISO ビュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_REFRESH</Key>
+      <Value>リフレッシュ</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_FULLSCREEN</Key>
+      <Value>全画面</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_3DXINVENTOR_ZOOMWINDOW</Key>
+      <Value>ウィンドウのズーム</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_3DXINVENTOR_ZOOMSELECTED</Key>
+      <Value>選択対象のズーム</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_3DXINVENTOR_COMMONVIEW</Key>
+      <Value>一般ビュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_3DXINVENTOR_SKETCH</Key>
+      <Value>スケッチ</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_3DXINVENTOR_NEXTCONFIG</Key>
+      <Value>次の Inv 設定</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_3DXPROE_APPLYCHANGE</Key>
+      <Value>変更の適用</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_3DXPROE_HIDE</Key>
+      <Value>非表示</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_3DXPROE_UNHIDEALL</Key>
+      <Value>すべて表示</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_3DXPROE_3DMOUSEORIENTATION</Key>
+      <Value>3D マウス方向</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_3DXPROE_REGENERATE</Key>
+      <Value>再生成</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_3DXPROE_SKETCHORIENTATION</Key>
+      <Value>スケッチ方向</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_3DXPROE_FEATUREINFO</Key>
+      <Value>機能情報</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_3DXPROE_MODELINFO</Key>
+      <Value>モデル情報</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_3DXPROE_PARENTCHILD</Key>
+      <Value>親/子...</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_3DXPROE_MODELANALYSIS</Key>
+      <Value>モデル分析...</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_3DXPROE_CLOSEWINDOW</Key>
+      <Value>ウィンドウを閉じる</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_3DXPROE_CYCLEBUTTONMAPPING</Key>
+      <Value>ボタンマッピングのサイクル</Value>
+    </StringEntry>
+    <!--Altium Designer Strings-->
+    <StringEntry>
+      <Key>STR_ADOBEREADER_FITPAGE</Key>
+      <Value>ページをフィット</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ADOBE_FIRSTPAGE</Key>
+      <Value>最初のページ</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ADOBE_LASTPAGE</Key>
+      <Value>最後のページ</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ARCHICAD_FITINWINDOW</Key>
+      <Value>ウィンドウでフィット</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ARCHICAD_PREVIOUSZOOM</Key>
+      <Value>前のズーム</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ARCHICAD_NEXTZOOM</Key>
+      <Value>次のズーム</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ARCHICAD_3DWINDOWSETTINGS</Key>
+      <Value>3D ウィンドウ設定...</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ARCHICAD_3DPROJECTIONSETTINGS</Key>
+      <Value>3D 投影設定...</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ARCHICAD_NAVIGATORPREVIEW</Key>
+      <Value>ナビゲータープレビュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ARCHICAD_RESETROLLANGLE</Key>
+      <Value>ロール角度のリセット</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ARCHICAD_HORIZONTALVIEW</Key>
+      <Value>水平ビュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ARCHICAD_FILTERELEMENTSIN3D</Key>
+      <Value>3D での要素のフィルタリング...</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ARCHICAD_3DCUTTINGPLANES</Key>
+      <Value>3D 切断面...</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ARCHICAD_3DCUTAWAY</Key>
+      <Value>3D 切取図...</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ARCHICAD_SHOWALLIN3D</Key>
+      <Value>すべて 3D で表示</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ARCHICAD_SHOWSELECTIONIN3D</Key>
+      <Value>選択最小を 3D で表示</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ARCHICAD_SHOWSTOREDSELECTIONIN3D</Key>
+      <Value>保存された選択最小を 3D で表示</Value>
+    </StringEntry>
+    <!-- AutoCAD -->
+    <StringEntry>
+      <Key>STR_AUTOCAD_HOMEVIEW</Key>
+      <Value>ホームビュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AUTOCAD_ROTATEVIEWCW</Key>
+      <Value>ビューを CW 回転</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AUTOCAD_ROTATEVIEWCCW</Key>
+      <Value>ビューを CCW 回転</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AUTOCAD_2DMODE</Key>
+      <Value>2D モード</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AUTOCAD_REWINDVIEW</Key>
+      <Value>ビューの巻き戻し</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AUTOCAD_REDOVIEW</Key>
+      <Value>ビューのやり直し</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AUTOCAD_PLOT</Key>
+      <Value>プロット</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AUTOCAD_CIRCLE</Key>
+      <Value>円</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AUTOCAD_RECTANGLE</Key>
+      <Value>長方形</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AUTOCAD_LINE</Key>
+      <Value>線</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AUTOCAD_ARC</Key>
+      <Value>円弧</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AUTOCAD_POLYLINE</Key>
+      <Value>多角形</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AUTOCAD_WIREFRAME</Key>
+      <Value>ワイヤーフレーム</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AUTOCAD_MEASURE</Key>
+      <Value>測定</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AUTOCAD_SHADED</Key>
+      <Value>シェード付き</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AUTOCAD_LAYER</Key>
+      <Value>レイヤー</Value>
+    </StringEntry>
+    <!-- AutoCAD Web Browser -->
+    <StringEntry>
+      <Key>STR_ACWEBBROWSER_NEWDRAWING</Key>
+      <Value>図面を新規作成…</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ACWEBBROWSER_OPENDRAWING</Key>
+      <Value>図面ファイルを開く…</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ACWEBBROWSER_NEWTAB</Key>
+      <Value>新しいタブを作成</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ACWEBBROWSER_NEXTTAB</Key>
+      <Value>次のファイルタブ</Value>
+    </StringEntry>
+    <!-- Blender -->
+    <StringEntry>
+      <Key>STR_BLENDER_APP_PASSTOAPPLICATION</Key>
+      <Value>NDOFボタン</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BLENDER_FRONT</Key>
+      <Value>正面ビュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BLENDER_RIGHT</Key>
+      <Value>右側面ビュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BLENDER_TOP</Key>
+      <Value>上面ビュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BLENDER_EXTRUDE</Key>
+      <Value>押し出し</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BLENDER_SCALE</Key>
+      <Value>スケール</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BLENDER_BACK</Key>
+      <Value>背面ビュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BLENDER_BOTTOM</Key>
+      <Value>下面ビュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BLENDER_LEFT</Key>
+      <Value>左側面ビュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BLENDER_FIT</Key>
+      <Value>フィットビュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BLENDER_TRANSLATE</Key>
+      <Value>移動</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BLENDER_ROTATE</Key>
+      <Value>回転</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BLENDER_DELETE</Key>
+      <Value>削除</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BLENDER_DUPLICATE</Key>
+      <Value>複製</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BLENDER_TAB</Key>
+      <Value>タブ</Value>
+    </StringEntry>
+    <!-- BricsCAD -->
+    <StringEntry>
+      <Key>STR_BRICSCAD_CRICLE</Key>
+      <Value>円</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BRICSCAD_RECTANGLE</Key>
+      <Value>長方形</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BRICSCAD_LINE</Key>
+      <Value>線</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BRICSCAD_ARC</Key>
+      <Value>円弧</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BRICSCAD_HELIX</Key>
+      <Value>ヘリックス</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BRICSCAD_SPLINE</Key>
+      <Value>スプライン</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BRICSCAD_DONUT</Key>
+      <Value>ドーナツ</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_BRICSCAD_SOLID</Key>
+      <Value>ソリッド</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CATIA_CMD_SWAPHIDESHOW</Key>
+      <Value>非表示/表示</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CATIA_CMD_NORMALVIEWHEADER</Key>
+      <Value>通常ビュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CATIA_CMD_SHADING</Key>
+      <Value>シェード付け</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CATIA_CMD_NHR</Key>
+      <Value>ワイヤーフレーム (NHR)</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CATIA_CMD_FLY</Key>
+      <Value>フライ</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CATIA_CMD_EXAMINE</Key>
+      <Value>検査</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CATIA_CMD_3DXFASTZOOMTOGGLE</Key>
+      <Value>3Dx 高速ズーム</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CATIA_CMD_ISOVIEW</Key>
+      <Value>ISO ビュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CATIA_CMD_TOPVIEW</Key>
+      <Value>上面ビュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CATIA_CMD_RIGHTVIEW</Key>
+      <Value>右側面ビュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CATIA_CMD_FRONTVIEW</Key>
+      <Value>正面ビュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CATIA_CMD_LEFTVIEW</Key>
+      <Value>左側面ビュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CATIA_CMD_REFRAME</Key>
+      <Value>すべて内側にフィット</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CATIA_CMD_LAUNCHGUI</Key>
+      <Value>CATIA パネル</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CATIA_CMD_TRANSLATIONTOGGLE</Key>
+      <Value>CATIA 移動切り替え</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CATIA_CMD_ROTATIONTOGGLE</Key>
+      <Value>CATIA 回転切り替え</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CATIA_CMD_DOMINANTTOGGLE</Key>
+      <Value>CATIA ドミナント切り替え</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CATIA_CMD_BOTTOMVIEW</Key>
+      <Value>下面ビュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CATIA_CMD_BACKVIEW</Key>
+      <Value>背面ビュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CATIA_CMD_NEXTVIEW</Key>
+      <Value>次のビュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CATIA_CMD_PREVIOUSVIEW</Key>
+      <Value>前のビュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CATIA_CMD_REVERSEVIEW</Key>
+      <Value>ビューの逆転</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CATIA_CMD_UNDO</Key>
+      <Value>元に戻す</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CATIA_CMD_REDO</Key>
+      <Value>やり直し</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CATIA_CMD_PROPERTIES</Key>
+      <Value>プロパティー</Value>
+    </StringEntry>
+    <!-- C4D -->
+    <StringEntry>
+      <Key>STR_C4D_PREVIOUSFRAME</Key>
+      <Value>前のフレーム</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_C4D_NEXTFRAME</Key>
+      <Value>次のフレーム</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_C4D_EOT</Key>
+      <Value>タイムラインの最後にジャンプ</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_C4D_BOT</Key>
+      <Value>タイムラインの最初にジャンプ</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_C4D_PERSPECTIVE</Key>
+      <Value>透視図ビュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_C4D_RAV</Key>
+      <Value>描画有効ビュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_C4D_PFORWARDS</Key>
+      <Value>順方向再生</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_C4D_MOVETOOL</Key>
+      <Value>移動ツール</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_C4D_ROTATETOOL</Key>
+      <Value>回転ツール</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_C4D_SCALETOOL</Key>
+      <Value>スケールツール</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_C4D_RENDERSETTINGS</Key>
+      <Value>描画設定</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_C4D_TIMELINE</Key>
+      <Value>タイムライン</Value>
+    </StringEntry>
+
+	<StringEntry>
+		<Key>STR_EXOCADDENTAL_MEASUREMENTTOOL</Key>
+		<Value>空間定規</Value>
+	</StringEntry>
+	<StringEntry>
+		<Key>STR_EXOCADDENTAL_DISTANCETOOL</Key>
+		<Value>距離を表示する</Value>
+	</StringEntry>
+	<StringEntry>
+		<Key>STR_EXOCADDENTAL_CLIPPLANETOOL</Key>
+		<Value>切断面</Value>
+	</StringEntry>
+	<StringEntry>
+		<Key>STR_EXOCADDENTAL_SETCENTER</Key>
+		<Value>Set center</Value>
+	</StringEntry>
+	<StringEntry>
+		<Key>STR_EXOCADDENTAL_PAGEUP</Key>
+		<Value>Roll model +</Value>
+	</StringEntry>
+	<StringEntry>
+		<Key>STR_EXOCADDENTAL_PAGEDOWN</Key>
+		<Value>Roll model -</Value>
+	</StringEntry>
+
+    <StringEntry>
+      <Key>STR_C4D_MATERIALSMANAGER</Key>
+      <Value>素材マネージャ</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_Firefox_Fit</Key>
+      <Value>100% ビュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_Firefox_TopPage</Key>
+      <Value>ページの最初に移動</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_Firefox_Bottom</Key>
+      <Value>ページの最後に移動</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_Firefox_InPrivate</Key>
+      <Value>プライベートブラウジング</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_Firefox_NewTab</Key>
+      <Value>新規タブ</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_Firefox_CloseTab</Key>
+      <Value>タブを閉じる</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_Firefox_PreviousPage</Key>
+      <Value>前のページ</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_Firefox_Forward</Key>
+      <Value>1 ページ進む</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_Firefox_ForceReload</Key>
+      <Value>強制リロード</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_Firefox_Find</Key>
+      <Value>ページ内検索</Value>
+    </StringEntry>
+    <!--General Commands-->
+    <StringEntry>
+      <Key>STR_GOOGLEEARTH_FLY_FORWARD_BACKWARD</Key>
+      <Value>フライ (順方向/逆方向)</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_GOOGLEEARTH_FLY_UP_DOWN</Key>
+      <Value>フライ (上/下)</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_GOOGLEEARTH_RESETTILTANDNORTH</Key>
+      <Value>チルトと北のリセット</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_GOOGLEEARTH_RESETTILT</Key>
+      <Value>チルトのリセット</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_GOOGLEEARTH_RESETNORTH</Key>
+      <Value>北のリセット</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_GOOGLEEARTH_PATH</Key>
+      <Value>パス</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_GOOGLEEARTH_GRID</Key>
+      <Value>グリッド</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_GOOGLEEARTH_MODEL</Key>
+      <Value>モデル</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_GOOGLEEARTH_POLYGON</Key>
+      <Value>ポリゴン</Value>
+    </StringEntry>
+
+    <StringEntry>
+      <Key>STR_IE_INPRIVATE</Key>
+      <Value>プライベートブラウジング</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KEYCREATOR_CONSTRUCTIONPLANE</Key>
+      <Value>コンストラクションプレーン</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KEYCREATOR_WIREFRAME</Key>
+      <Value>ワイヤーフレーム</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KEYCREATOR_TREEWINDOW</Key>
+      <Value>ツリーウィンドウ</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KEYCREATOR_LAYOUTTOGGLE</Key>
+      <Value>レイアウト切り替え</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_KEYCREATOR_AUTOSCALE</Key>
+      <Value>自動スケール</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MASTERCAMX_ZOOMTARGET</Key>
+      <Value>ズーム - 対象</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MASTERCAMX_ZOOMWINDOW</Key>
+      <Value>ズーム - ウィンドウ</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MASTERCAMX_UNZOOM50</Key>
+      <Value>ズームアウト 50%</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MASTERCAMZ_SHADETOGGLE</Key>
+      <Value>シェード切り替え</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MASTERCAMX_HIDEENTITIES</Key>
+      <Value>エンティティを非表示</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MASTERCAMX_PICKROTATIONCENTER</Key>
+      <Value>回転中心の選択</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MASTERCAMX_ANALYZEPROPERTIES</Key>
+      <Value>プロパティーの分析</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MASTERCAMX_LEVELMANAGER</Key>
+      <Value>レベルマネージャ</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MASTERCAMX_OPERATIONSMANAGERTOGGLE</Key>
+      <Value>オペレーションマネージャ切り替え</Value>
+    </StringEntry>
+    <!-- MicroStation Strings -->
+    <StringEntry>
+      <Key>STR_MICROSTATION_SPINVIEWCW</Key>
+      <Value>スピンビュー CW</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MICROSTATION_SPINVIEWCCW</Key>
+      <Value>スピンビュー CCW</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MICROSTATION_TILTVIEWCW</Key>
+      <Value>チルトビュー CW</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MICROSTATION_TILTVIEWCCW</Key>
+      <Value>チルトビュー CCW</Value>
+    </StringEntry>
+    <!-- Navisworks strings -->
+    <StringEntry>
+      <Key>STR_NAVISWORKS_TOGGLEFULLSCREEN</Key>
+      <Value>全画面切り替え</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_NAVISWORKS_MAGNIFYSELECTEDOBJECTS</Key>
+      <Value>選択オブジェクトの拡大</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_NAVISWORKS_TOGGLEPLANVIEWWINDOW</Key>
+      <Value>プランビューウィンドウの切り替え</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_NAVISWORKS_TOGGLESECTIONVIEWWINDOW</Key>
+      <Value>セクションビューウィンドウの切り替え</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_NAVISWORKS_TOGGLESAVEDVIEWPOINTSWINDOW</Key>
+      <Value>保存した視点ウィンドウの切り替え</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_NAVISWORKS_HOMEVIEW</Key>
+      <Value>ホームビュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ONESPACEDESIGNER_FITTOWINDOW</Key>
+      <Value>ウィンドウにフィット</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ONESPACEDESIGNER_SHADEDWIRE</Key>
+      <Value>シェード付き/ワイヤー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ONESPACEDESIGNER_WPBORDERSONOFF</Key>
+      <Value>WP 境界オン/オフ</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ONESPACEDESIGNER_WPAXESONOFF</Key>
+      <Value>WP 軸オン/オフ</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ONESPACEDESIGNER_3DGEOMETRYONOFF</Key>
+      <Value>3D ジオメトリオン/オフ</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ONESPACEDESIGNER_MAINTASKBAR</Key>
+      <Value>メインタスクバー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_PHOTOSHOP_CANCEL</Key>
+      <Value>キャンセル (Escape)</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_PHOTOSHOP_FITONSCREEN</Key>
+      <Value>画面にフィット</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_PHOTOSHOP_UNDOREDO</Key>
+      <Value>元に戻す/やり直し</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_PHOTOSHOP_STEPBACKWARD</Key>
+      <Value>後方に進む</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_PHOTOSHOP_STEPFORWARD</Key>
+      <Value>前方に進む</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_PHOTOSHOP_BRUSHLARGER</Key>
+      <Value>ブラシ--大</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_PHOTOSHOP_BRUSHSMALLER</Key>
+      <Value>ブラシ--小</Value>
+    </StringEntry>
+    <!--Quartis-->
+    <!-- REVIT strings -->
+    <StringEntry>
+      <Key>STR_REVIT_COARSEDETAILLEVEL</Key>
+      <Value>粗詳細レベル</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_REVIT_DISABLE_ALLOW_NAVIGATION_DURING_REDRAW</Key>
+      <Value>「再描画中にナビゲーションを許可する」を無効にする</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_REVIT_MEDIUMDETAILLEVEL</Key>
+      <Value>中詳細レベル</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_REVIT_FINEDETAILLEVEL</Key>
+      <Value>高詳細レベル</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_REVIT_GRAPHICDISPLAYOPTIONS</Key>
+      <Value>グラフィック表示オプション</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_REVIT_WIREFRAMEMODELDISPLAY</Key>
+      <Value>ワイヤーフレームモデル表示</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_REVIT_HIDDENLINEMODELDISPLAY</Key>
+      <Value>非表示線モデル表示</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_REVIT_SHADEDMODELDISPLAY</Key>
+      <Value>シェード付きモデル表示</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_REVIT_CONSISTENTCOLORSMODELDISPLAY</Key>
+      <Value>整合的カラーモデル表示</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_REVIT_REALISTICMODELDISPLAY</Key>
+      <Value>現実的モデル表示</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_REVIT_SUNPATHON</Key>
+      <Value>太陽パスオン</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_REVIT_SUNPATHOFF</Key>
+      <Value>太陽パスオフ</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_REVIT_SHADOWSON</Key>
+      <Value>影オン</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_REVIT_SHADOWSOFF</Key>
+      <Value>影オフ</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_REVIT_THINLINESTOGGLE</Key>
+      <Value>細線の切り替え</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_REVIT_WORKPLANEVISIBILITY</Key>
+      <Value>作業面の可視性</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_REVIT_WORKPLANEVIEWER</Key>
+      <Value>作業面ビューア</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_REVIT_REVEALHIDDENELEMENTSMODETOGGLE</Key>
+      <Value>非表示エレメントの表示モードの切り替え</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_REVIT_PREVIOUSPANZOOM</Key>
+      <Value>前のパン/ズーム</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_REVIT_NEXTPANZOOM</Key>
+      <Value>次のパン/ズーム</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_REVIT_DEFAULT3DVIEW</Key>
+      <Value>初期設定 3D ビュー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_REVIT_VISIBILITYGRAPHICS</Key>
+      <Value>可視性/グラフィックス...</Value>
+    </StringEntry>
+    <!-- Rhinoceros Strings -->
+    <StringEntry>
+      <Key>STR_RHINOCEROS_MAXIMIZE</Key>
+      <Value>最大化</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_RHINOCEROS_SHADESELECTED</Key>
+      <Value>選択対象のシェード</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_RHINOCEROS_ZOOMSELECTED</Key>
+      <Value>選択対象のズーム</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_RHINOCEROS_LAYER</Key>
+      <Value>レイヤー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_RHINOCEROS_EXTENTSALL</Key>
+      <Value>全範囲</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_RHINOCEROS_EXTENTS</Key>
+      <Value>範囲</Value>
+    </StringEntry>
+    <!-- Showcase Strings -->
+    <StringEntry>
+      <Key>STR_SHOWCASE_DUPLICATE</Key>
+      <Value>複製</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_ORGANIZER</Key>
+      <Value>オーガナイザー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_REVERSENORMALS</Key>
+      <Value>通常に戻す</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_SHOWTRANSFORMHANDLES</Key>
+      <Value>変形ハンドルの表示</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_COPYTRANSFORM</Key>
+      <Value>変形のコピー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_PASTETRANSFORM</Key>
+      <Value>変形の貼り付け</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_REVERTTRANSFORM</Key>
+      <Value>変形を元に戻す</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_IMPORTMODELS</Key>
+      <Value>モデルのインポート...</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_IMPORTSTATUSWINDOW</Key>
+      <Value>インポートステータスウィンドウ</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_SAVEIMAGE</Key>
+      <Value>画像の保存</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_SHOWCASEHELP</Key>
+      <Value>Showcase ヘルプ</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_COPYMATERIAL</Key>
+      <Value>素材のコピー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_CROSSSECTIONPROPERTIES</Key>
+      <Value>断面のプロパティー...</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_CROSSSECTIONS</Key>
+      <Value>断面</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_LIGHTPROPERTIES</Key>
+      <Value>ライトのプロパティー...</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_LIGHTS</Key>
+      <Value>ライト</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_MATERIALLIBRARY</Key>
+      <Value>素材ライブラリー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_MATERIALPROPERTIES</Key>
+      <Value>素材のプロパティー...</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_PASTEMATERIAL</Key>
+      <Value>素材の貼り付け</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_RAYTRACINGCONTROLPANEL</Key>
+      <Value>光線追跡コントロールパネル</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_MOVEDOWN</Key>
+      <Value>下へ移動</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_MOVETOBOTTOM</Key>
+      <Value>一番下へ移動</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_MOVETOTOP</Key>
+      <Value>一番上へ移動</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_MOVEUP</Key>
+      <Value>上へ移動</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_VISUALSTYLESLIBRARY</Key>
+      <Value>ビジュアルスタイルライブラリー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_HIDEALL</Key>
+      <Value>すべて非表示</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_SHOWCROSSSECTIONGRIPS</Key>
+      <Value>断面グリップを表示</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_SHOWDECALGRIPS</Key>
+      <Value>転写グリップを表示</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_SHOWLIGHTGRIPS</Key>
+      <Value>ライトグリップを表示</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_BROWSERPANEL</Key>
+      <Value>ブラウザパネル</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_COMPARESCENES</Key>
+      <Value>シーンの比較</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_COMPARENEXT</Key>
+      <Value>次と比較</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_COMPAREPREVIOUS</Key>
+      <Value>前と比較</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_SWAPLEFTANDRIGHT</Key>
+      <Value>左右の入れ替え</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_POINTER</Key>
+      <Value>ポインター</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_PRESENTATIONMODE</Key>
+      <Value>プレゼンテーションモード</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_DESELECTALL</Key>
+      <Value>すべて選択解除</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_DESELECTHIDDEN</Key>
+      <Value>非表示オブジェクトを選択解除</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_HIDE</Key>
+      <Value>非表示</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_ISOLATESELECTED</Key>
+      <Value>選択対象の分離</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_SELECTALLVISIBLE</Key>
+      <Value>表示オブジェクトをすべて選択</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_SWAPHIDDENANDVISIBLE</Key>
+      <Value>非表示と表示の入れ替え</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_UNHIDEALL</Key>
+      <Value>すべて表示</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_UNHIDESELECTED</Key>
+      <Value>選択対象を表示</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_ALTERNATIVES</Key>
+      <Value>選択肢</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_BEHAVIORS</Key>
+      <Value>挙動</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_CAMERASHOTS</Key>
+      <Value>カメラショット</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_STARTTOEND</Key>
+      <Value>開始から終了</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_STILL</Key>
+      <Value>スチル</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_CREATESTORYBOARDSLIDE</Key>
+      <Value>ストーリーボードスライドの作成</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_ENVIRONMENTLIBRARY</Key>
+      <Value>環境ライブラリー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_FULLSCREENANDPLAYFROMFIRSTSLIDE</Key>
+      <Value>全画面で最初のスライドから再生</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_PLAYCURRENTSLIDE</Key>
+      <Value>現在のスライドを再生</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_PLAYNEXTSLIDE</Key>
+      <Value>次のスライドを再生</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_PLAYPREVIOUSSLIDE</Key>
+      <Value>前のスライドを再生</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_STORYBOARD</Key>
+      <Value>ストーリーボード</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_BORDERLESSWINDOW</Key>
+      <Value>境界なしウィンドウ</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_FITTOVIEW</Key>
+      <Value>ビューにフィット</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_FULLSCREEN</Key>
+      <Value>全画面</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_GOTOHOMEVIEW</Key>
+      <Value>ホームビューに移動</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_SETHOMEVIEW</Key>
+      <Value>ホームビューの設定</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_SHOWSTEERINGWHEELS</Key>
+      <Value>SteeringWheels を表示</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_SHOWVIEWCUBE</Key>
+      <Value>ViewCube を表示</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_SNAP</Key>
+      <Value>スナップ</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_TOGGLEPIVOTMODE</Key>
+      <Value>ピボットモードの切り替え</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_DROPPIVOTTOBOTTOM</Key>
+      <Value>ピボットを下面に落とす</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_TOGGLEBETWEENCENTERANDNATURALPIVOT</Key>
+      <Value>中心/自然ピボットの切り替え</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_DEFAULTBOTHSHADOWS</Key>
+      <Value>両方の影を初期設定に戻す</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_NORMALSDISPLAY</Key>
+      <Value>通常表示</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOWCASE_RAYTRACING</Key>
+      <Value>光線追跡</Value>
+    </StringEntry>
+    <!-- Tebis -->
+    <StringEntry>
+      <Key>STR_XSI_3DVIEWLOCKSE</Key>
+      <Value>3D ビューロック SE</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_XSI_CYCLEBUTTONMAPPING</Key>
+      <Value>ボタンマッピングのサイクル</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_IE_OPEN</Key>
+      <Value>開く</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_IE_NEWTAB</Key>
+      <Value>新規タブ</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_IE_FINDONPAGE</Key>
+      <Value>ページ内検索</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_IE_DUPLICATETAB</Key>
+      <Value>タブの複製</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_IE_NEWWINDOW</Key>
+      <Value>新規ウィンドウ</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_IE_CLOSETAB</Key>
+      <Value>タブを閉じる</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_OPEN_FILE</Key>
+      <Value>ファイルを開く</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MSOFFICE_LINERIGHTLEFT</Key>
+      <Value>線 (左/右)</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MSOFFICE_LINEUPDOWN</Key>
+      <Value>線 (上/下)</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MSOFFICE_THUMBRIGHTLEFT</Key>
+      <Value>親指 (左/右)</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MSOFFICE_THUMBUPDOWN</Key>
+      <Value>親指 (上/下)</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MSOFFICE_VERTICALSCROLL</Key>
+      <Value>縦スクロール</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MSOFFICE_HORIZONTALSCROLL</Key>
+      <Value>横スクロール</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MSOFFICE_ZOOM</Key>
+      <Value>ズーム</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MSOFFICE_ZOOM100</Key>
+      <Value>ズーム 100%</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_VERTICALSCROLL</Key>
+      <Value>縦スクロール</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_HORIZONTALSCROLL</Key>
+      <Value>横スクロール</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ZOOM100</Key>
+      <Value>ズーム 100%</Value>
+    </StringEntry>
+    <!-- This stuff for the test_action_interface app -->
+    <StringEntry>
+      <Key>STR_NAVIGATION</Key>
+      <Value>ナビゲーション</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_PAN_ZOOM</Key>
+      <Value>パン/ズーム</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ROTATION</Key>
+      <Value>ローテーション</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DOMINANT</Key>
+      <Value>ドミナント</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_PAUSE_MOTION</Key>
+      <Value>移動を停止</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_NAVIGATION_MODES</Key>
+      <Value>ナビゲーションモード</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_OBJECT_MODE</Key>
+      <Value>オブジェクトモード</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CAMERA_MODE</Key>
+      <Value>フライモード</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_TARGET_CAMERA_MODE</Key>
+      <Value>ターゲットカメラモード</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_HELICOPTER_MODE</Key>
+      <Value>ドローンモード</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_LOCK_HORIZON</Key>
+      <Value>水平線ロック</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ROTATION_CENTER</Key>
+      <Value>回転中心</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AUTO_PIVOT</Key>
+      <Value>自動</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_USE_SELECTED_ITEM</Key>
+      <Value>選択したアイテムを使用</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ALWAYS_SHOW</Key>
+      <Value>常に表示</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SHOW_ON_MOTION</Key>
+      <Value>動作時に表示</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_HIDE</Key>
+      <Value>非表示</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_OTHER_OPTIONS</Key>
+      <Value>その他のオプション</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_MOVE_OBJECTS</Key>
+      <Value>選択したオブジェクトを移動する オン/オフ</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ONLY_MOVE_3D_VIEW</Key>
+      <Value>3D ビューのみをナビゲート</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_AUTOKEY_ANIMATION</Key>
+      <Value>オートキー・アニメーション</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_FLY_MODE</Key>
+      <Value>フライモード</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_OBJECT_PIVOT</Key>
+      <Value>オブジェクト/シーン</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_FOCAL_PIVOT</Key>
+      <Value>焦点</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CAMERA_PIVOT</Key>
+      <Value>眼点</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_USE_REFERENCE_COORDINATES</Key>
+      <Value>基準座標に整列</Value>
+    </StringEntry>
+    <!-- This stuff for the Solid Edge and SOLIDWORKS plug-ins (SolidEdge.xml, SolidWorks.xml) -->
+    <StringEntry>
+      <Key>STR_MOVE_SELECTED_OBJECTS</Key>
+      <Value>選択したオブジェクトを移動</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SCROLL_TREE_VIEWS</Key>
+      <Value>ツリービューのスクロール</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_CHECK_FOR_COLLISION</Key>
+      <Value>衝突のチェック</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ZOOM_TO_CURSOR</Key>
+      <Value>カーソルにズーム (中マウスボタン)</Value>
+    </StringEntry>
+    <!-- This stuff for the Solid Edge plug-in (SolidEdge.xml) -->
+    <StringEntry>
+      <Key>STR_DRAFT_MOVE_DRAWING_VIEWS_ON_SELECT</Key>
+      <Value>ドラフト:選択時に描画ビューを移動</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRAFT_ZY_CHANGE</Key>
+      <Value>ドラフト:Z/Y 変化</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRAFT_KEEP_SCALE_CONSTANT</Key>
+      <Value>ドラフト:スケールを一定に維持</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_SKETCH_DISABLE_ROTATION</Key>
+      <Value>スケッチ/プロフィール:回転を無効にする(2D)</Value>
+    </StringEntry>
+    <!-- This stuff for the SOLIDWORKS plug-in (SolidWorks.xml) -->
+    <StringEntry>
+      <Key>STR_STOP_PART_DETACHMENT</Key>
+      <Value>パーツ分離の停止</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRAWING_ZY_CHANGE</Key>
+      <Value>描画:Z/Y 変化</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DRAWING_KEEP_SCALE_CONSTANT</Key>
+      <Value>描画:スケールを一定に維持</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_DISABLE_DYNAMIC_HIGHLIGHTING_ON_MOTION</Key>
+      <Value>移動中にダイナミックハイライトを無効にする</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_FILE_NEW</Key>
+      <Value>新規...</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_FILE_OPEN</Key>
+      <Value>開く...</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_FILE_CLOSE</Key>
+      <Value>閉じる</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_FILE_SAVE</Key>
+      <Value>保存</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_EDIT_UNDO</Key>
+      <Value>元に戻す</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_EDIT_REDO</Key>
+      <Value>やり直し</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_EDIT_COPY</Key>
+      <Value>コピー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_EDIT_PASTE</Key>
+      <Value>貼り付け</Value>
+    </StringEntry>
+    <!-- Abaqus -->
+    <StringEntry>
+      <Key>STR_ABAQUS_MOVIEMODE</Key>
+      <Value>ムービーモード</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ABAQUS_AUTOFIT</Key>
+      <Value>自動フィット</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ABAQUS_KEEPINVIEW</Key>
+      <Value>画面内に表示</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ABAQUS_ZOOMTOCURSOR</Key>
+      <Value>カーソル位置でズーム</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ABAQUS_WIREFRAMESHADED</Key>
+      <Value>ワイヤーフレーム/シェード</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ABAQUS_PERSPECTIVE</Key>
+      <Value>パース</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ABAQUS_MANIPULATELAYERS</Key>
+      <Value>操作レイヤー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ABAQUS_PAGEUP</Key>
+      <Value>ページアップ</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ABAQUS_PAGEDOWN</Key>
+      <Value>ページダウン</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ABAQUS_SHOWMODELTREE</Key>
+      <Value>モデル ツリーを表示</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ABAQUS_QUERY</Key>
+      <Value>クエリー</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ABAQUS_EDITMESH</Key>
+      <Value>メッシュを編集</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>STR_ABAQUS_DATUM</Key>
+      <Value>データ</Value>
+    </StringEntry>
+
+    <!-- ************************************************************** -->
+    <!-- ************************ Custom Views ************************ -->
+    <!-- ************************************************************** -->
+    <StringEntry>
+      <Key>STR_HOLD_TO_SAVE</Key>
+      <Value>プレスアンドホールドボタンは、現在のビューを保存します</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>3Dconnexion V1 saved</Key>
+      <Value>3Dconnexion V1 保存</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>3Dconnexion V2 saved</Key>
+      <Value>3Dconnexion V2 保存</Value>
+    </StringEntry>
+    <StringEntry>
+      <Key>3Dconnexion V3 saved</Key>
+      <Value>3Dconnexion V3 保存</Value>
+    </StringEntry>
+  </StringTable>
+  <MacroTable>
+    <!-- ******* Common Predefined Keystrokes ******* -->
+    <!-- ************* Common Macros ************** -->
+    <MacroEntry>
+      <ID>Macro_Cut</ID>
+      <Sequence>
+        <KeyPress>E0</KeyPress>
+        <KeyPress>1B</KeyPress>
+        <KeyRelease>1B</KeyRelease>
+        <KeyRelease>E0</KeyRelease>
+      </Sequence>
+    </MacroEntry>
+    <!-- Mouse DoubleClick Macros -->
+    <!-- ********** App-Specific Macros *********** -->
+    <!--Altium Designer Macros-->
+    <!-- Cinema4D -->
+    <!-- Abaqus -->
+  </MacroTable>
+</LocalizationTables>

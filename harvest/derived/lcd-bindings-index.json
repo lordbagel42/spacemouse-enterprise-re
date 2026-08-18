@@ -1,0 +1,6663 @@
+[
+  {
+    "id": "ID_3DCoat",
+    "name": "3DCoat",
+    "exe": "3DCoatGL64\\.exe",
+    "file": "3DCoat.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "3DCoat.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_3DF_Zephyr",
+    "name": "3DF Zephyr",
+    "exe": "3DF Zephyr\\.exe",
+    "file": "3DF_Zephyr.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "3DF_Zephyr.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_3DSprint",
+    "name": "3D Sprint",
+    "exe": "3DSprint\\.exe",
+    "file": "3DSprint.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "3DSprint.xml",
+      "AppDefCfg_S80.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_3DViewStation",
+    "name": "3DViewStation",
+    "exe": "3DViewStation\\.exe",
+    "file": "3DViewStation.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "3DViewStation.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_3Dconnexion Viewer",
+    "name": "3Dconnexion Viewer",
+    "exe": "3DXVIEWER.EXE",
+    "file": "3DxViewer.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "3DxViewer.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_3DxNumPad_Cfg",
+    "name": "STR_3DXNUMPAD",
+    "exe": "3DxNumPad.EXE",
+    "file": "3DxNumPad.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "3DxNumPad.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_3DxPieMenus_Cfg",
+    "name": "STR_3DXPIEMENUS",
+    "exe": "3DXPieMenus.EXE",
+    "file": "3DxPieMenus.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "3DxPieMenus.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_3DxService_Cfg",
+    "name": "STR_3DXSERVICE",
+    "exe": "3DXService.EXE",
+    "file": "3DxService.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "3DxService.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_3DxSmartUI_Cfg",
+    "name": "3DxSmartUI - Read Only",
+    "exe": "3DXSMARTUI.EXE",
+    "file": "3DxSmartUI.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "3DxSmartUI.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_3DxUnity3D",
+    "name": "3DxUnity3D Editor",
+    "exe": "Unity\\.exe",
+    "file": "3DxUnity3D.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "3DxUnity3D.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_3DxUnity3D_PM",
+    "name": "3DxUnity3D PlayMode",
+    "exe": "Unity\\.exe",
+    "file": "3DxUnity3D_PM.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "3DxUnity3D_PM.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank",
+      "Joystick"
+    ]
+  },
+  {
+    "id": "ID_3DxViewer10",
+    "name": "3Dconnexion Viewer",
+    "exe": "3DxViewer10.exe",
+    "file": "3DxViewer10.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "3DxViewer10.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_3Shape_3D_Viewer",
+    "name": "3Shape 3D Viewer",
+    "exe": "3Shape_3DViewer\\.exe",
+    "file": "3Shape_3D_Viewer.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "3Shape_3D_Viewer.xml",
+      "AppDefCfg_S80.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_3Shape_DentalDesigner",
+    "name": "3Shape DentalDesigner",
+    "exe": "DentalDesigner\\.exe",
+    "file": "3Shape_DentalDesigner.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "3Shape_DentalDesigner.xml",
+      "AppDefCfg_S80.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_3Shape_ModelBuilder",
+    "name": "3Shape ModelBuilder",
+    "exe": "ModelBuilder\\.exe",
+    "file": "3Shape_ModelBuilder.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "3Shape_ModelBuilder.xml",
+      "AppDefCfg_S80.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_3Shape_ScanItDental",
+    "name": "3Shape ScanIt Dental",
+    "exe": "DentalDesktop\\.exe",
+    "file": "3Shape_ScanItDental.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "3Shape_ScanItDental.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_3Shape_ScanItLibrary",
+    "name": "3Shape ScanItLibrary",
+    "exe": "ScanItLibrary\\.exe",
+    "file": "3Shape_ScanItLibrary.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "3Shape_ScanItLibrary.xml",
+      "AppDefCfg_S80.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_7-zip",
+    "name": "7-Zip",
+    "exe": "7zFM.exe",
+    "file": "7-zip.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "7-zip.xml",
+      "AppDefCfg_KMJ.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_AC3D",
+    "name": "AC3D",
+    "exe": "ac3d\\.exe",
+    "file": "AC3D.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "AC3D.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_ALLPLAN",
+    "name": "ALLPLAN",
+    "exe": "Allplan_20(0[0-9]|1[0-9]|2[0-5])\\.exe",
+    "file": "ALLPLAN.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "ALLPLAN.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_ALLPLAN2026",
+    "name": "ALLPLAN",
+    "exe": "Allplan_20(2[6-9]|[3-9][0-9])\\.exe",
+    "file": "ALLPLAN2026.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "ALLPLAN2026.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_ANSYS CFD Viewer",
+    "name": "Ansys CFD Viewer",
+    "exe": "PreGui_ogl\\.exe",
+    "file": "Ansys_CFD_Viewer.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Ansys_CFD_Viewer.xml",
+      "AppDefCfg_S80.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_ARCHLine.XP",
+    "name": "ARCHLine.XP",
+    "exe": "ARCHlineXP[0-9]+\\.bin",
+    "file": "ARCHLineXP.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "ARCHLineXP.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "ARCHLine.XP 2024",
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_ARC_BROWSER_KMJ",
+    "name": "Arc",
+    "exe": "Arc\\.exe",
+    "file": "ArcBrowser.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "ArcBrowser.xml",
+      "AppDefCfg_KMJ.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_ARES_Commander",
+    "name": "ARES Commander",
+    "exe": "ARESC\\.exe",
+    "file": "ARES_Commander.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "ARES_Commander.xml",
+      "AppDefCfg_S80.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank",
+      "Main"
+    ]
+  },
+  {
+    "id": "ID_AlibreDesign",
+    "name": "Alibre Design",
+    "exe": "Alibre Design\\.exe",
+    "file": "Alibre Design V2.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Alibre Design V2.xml",
+      "AppDefCfg_S80_V3DCMDs.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_Altair_EDEM",
+    "name": "Altair EDEM",
+    "exe": "edem\\.exe",
+    "file": "Altair_EDEM.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Altair_EDEM.xml",
+      "AppDefCfg_S80_V3DCMDs.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_Altair_SimSolid",
+    "name": "Altair SimSolid",
+    "exe": "Simsolid\\.exe",
+    "file": "Altair_SimSolid.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Altair_SimSolid.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_Ansys Discovery",
+    "name": "Ansys Discovery",
+    "exe": "Discovery\\.exe",
+    "file": "Ansys_Discovery.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Ansys_Discovery.xml",
+      "AppDefCfg_S80.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_Anycubic-Slicer",
+    "name": "AnycubicSlicer",
+    "exe": "Anycubic-Slicer\\.exe",
+    "file": "AnycubicSlicer.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "AnycubicSlicer.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_AnycubicSlicerNext",
+    "name": "Anycubic Slicer Next",
+    "exe": "AnycubicSlicerNext\\.exe",
+    "file": "AnycubicSlicerNext.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "AnycubicSlicerNext.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_ApplianceDesigner",
+    "name": "ApplianceDesigner",
+    "exe": "ApplianceDesigner\\.exe",
+    "file": "ApplianceDesigner.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "ApplianceDesigner.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_ArcGIS_Earth",
+    "name": "ArcGISEarth",
+    "exe": "ArcGISEarth\\.exe",
+    "file": "ArcGIS_Earth.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "ArcGIS_Earth.xml",
+      "AppDefCfg_S80.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_ArcGIS_Pro",
+    "name": "ArcGIS Pro",
+    "exe": "ArcGISPro\\.exe",
+    "file": "ArcGIS_Pro.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "ArcGIS_Pro.xml",
+      "AppDefCfg_S80.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_AutoCad LT",
+    "name": "AutoCad LT",
+    "exe": "acadlt.exe",
+    "file": "AutoCADlt.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "AutoCADlt.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_Autodesk Netfabb",
+    "name": "Autodesk Netfabb",
+    "exe": "netfabb\\.exe",
+    "file": "Autodesk_Netfabb.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Autodesk_Netfabb.xml",
+      "AppDefCfg_S80.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_Avogadro2",
+    "name": "Avogadro2",
+    "exe": "avogadro2.exe",
+    "file": "Avogadro2.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Avogadro2.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_BENTLEY_MICROSTATION_NL",
+    "name": "MicroStation",
+    "exe": "microstation\\.exe",
+    "file": "MicroStationNL.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "MicroStationNL.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_BIMcollab ZOOM",
+    "name": "BIMcollab Zoom",
+    "exe": "BIMcollab ZOOM\\.exe",
+    "file": "BIMcollabZOOM.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "BIMcollabZOOM.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_Base_Cfg",
+    "name": "Base Cfg",
+    "exe": "",
+    "file": "Base.xml",
+    "layers": [
+      "default"
+    ],
+    "chain": [
+      "Base.xml"
+    ],
+    "banks": [
+      "Default"
+    ]
+  },
+  {
+    "id": "ID_CETOL MultiCAD",
+    "name": "CETOL MultiCAD",
+    "exe": "cetolmc.exe",
+    "file": "CETOL MultiCAD.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "CETOL MultiCAD.xml",
+      "AppDefCfg_S80_V3DCMDs.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank",
+      "cetol_analyze_actions",
+      "cetol_assemble_actions",
+      "cetol_dimension_actions"
+    ]
+  },
+  {
+    "id": "ID_CHITUBOX Pro",
+    "name": "CHITUBOX Pro",
+    "exe": "CHITUBOX Pro\\.exe",
+    "file": "CHITUBOX_Pro.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "CHITUBOX_Pro.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_CHITUBOX_Basic",
+    "name": "CHITUBOX Basic",
+    "exe": "CHITUBOX_Basic\\.exe",
+    "file": "CHITUBOX_Basic.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "CHITUBOX_Basic.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_CIROS Studio",
+    "name": "CIROS Studio",
+    "exe": "CIROS Studio.DoNotShip.RIF.exe",
+    "file": "CIROS.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "CIROS.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_CMM-Manager",
+    "name": "CMM-Manager",
+    "exe": "CMMMgr.exe",
+    "file": "CMM-Manager.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "CMM-Manager.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_CMS_IntelliCAD",
+    "name": "CMS IntelliCAD",
+    "exe": "CmsIcad.exe",
+    "file": "CMS_IntelliCAD.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "CMS_IntelliCAD.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "DGN",
+      "DWG",
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_CST STUDIO SUITE",
+    "name": "CST STUDIO SUITE",
+    "exe": "modeler.exe",
+    "file": "CST STUDIO SUITE.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "CST STUDIO SUITE.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_Cadwork 3D",
+    "name": "Cadwork 3D",
+    "exe": "3d\\.exe",
+    "file": "Cadwork_3D.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Cadwork_3D.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank",
+      "Shortcut"
+    ]
+  },
+  {
+    "id": "ID_Calculator",
+    "name": "Calculator",
+    "exe": "Calculator.exe",
+    "file": "MSCalc.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "MSCalc.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_Capture",
+    "name": "Capture",
+    "exe": "Capture [0-9]+\\.exe",
+    "file": "Capture.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Capture.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_Chaos Vantage",
+    "name": "Chaos Vantage",
+    "exe": "vantage\\.exe",
+    "file": "Chaos_Vantage.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Chaos_Vantage.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Chaos Vantage",
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_CharacterCreator",
+    "name": "CharacterCreator",
+    "exe": "CharacterCreator.exe",
+    "file": "CharacterCreator.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "CharacterCreator.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_CrealityPrint",
+    "name": "Creality Print",
+    "exe": "CrealityPrint\\.exe",
+    "file": "CrealityPrint.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "CrealityPrint.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_Creo Elements/Direct Modeling",
+    "name": "Creo Elements/Direct Modeling",
+    "exe": "SolidDesigner\\.EXE",
+    "file": "Creo Elements.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Creo Elements.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_CreoView",
+    "name": "CreoView",
+    "exe": "productview.exe",
+    "file": "CreoView.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "CreoView.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_Cyclone 3DR",
+    "name": "Cyclone 3DR",
+    "exe": "3DRViewer\\.exe",
+    "file": "Cyclone_3DR.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Cyclone_3DR.xml",
+      "AppDefCfg_S80.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_D5_Render",
+    "name": "D5 Render",
+    "exe": "d5_launcher\\.exe",
+    "file": "D5_Render.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "D5_Render.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_DWOS Client",
+    "name": "DWOS Client",
+    "exe": "javaw.exe",
+    "file": "DWOS Client.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "DWOS Client.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "DESIGN_STATION",
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_Default_Cfg",
+    "name": "Default-All",
+    "exe": "",
+    "file": "AppDefCfg.xml",
+    "layers": [
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_Default_KMJ_Cfg",
+    "name": "Default-KMJ",
+    "exe": "",
+    "file": "AppDefCfg_KMJ.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "AppDefCfg_KMJ.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_Default_MWM_Cfg",
+    "name": "Default-MWM",
+    "exe": "",
+    "file": "AppDefCfg_MWM.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "AppDefCfg_MWM.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_Default_S80_Cfg",
+    "name": "Default-S80",
+    "exe": "",
+    "file": "AppDefCfg_S80.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "AppDefCfg_S80.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_Default_S80_Navlib_Cfg",
+    "name": "Default-S80-Navlib",
+    "exe": "",
+    "file": "AppDefCfg_S80_Navlib.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_Default_S80_V3DCMD_Cfg",
+    "name": "Default-S80-V3DCMD",
+    "exe": "",
+    "file": "AppDefCfg_S80_V3DCMDs.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "AppDefCfg_S80_V3DCMDs.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_Dental Wings Chairside CAD",
+    "name": "Dental Wings Chairside CAD",
+    "exe": "javaw.exe",
+    "file": "Dental Wings Chairside CAD.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Dental Wings Chairside CAD.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "ANATOMY_DESIGN",
+      "Default",
+      "ID_SharedButtonBank",
+      "SCENE_DEFAULT"
+    ]
+  },
+  {
+    "id": "ID_Dental Wings Easy Mode",
+    "name": "Dental Wings Easy Mode",
+    "exe": "javaw.exe",
+    "file": "Dental Wings Easy Mode.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Dental Wings Easy Mode.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "ANATOMY_DESIGN",
+      "Default",
+      "ID_SharedButtonBank",
+      "SCENE_DEFAULT"
+    ]
+  },
+  {
+    "id": "ID_DesignSpark Mechanical Creator",
+    "name": "DesignSpark Mechanical Creator",
+    "exe": "SpaceClaim\\.exe",
+    "file": "DesignSpark_Mechanical_Creator.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "DesignSpark_Mechanical_Creator.xml",
+      "AppDefCfg_S80.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_DesignSpark Mechanical Engineer",
+    "name": "DesignSpark Mechanical Engineer",
+    "exe": "SpaceClaim\\.exe",
+    "file": "DesignSpark_Mechanical_Engineer.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "DesignSpark_Mechanical_Engineer.xml",
+      "AppDefCfg_S80.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_DesignSpark Mechanical Explorer",
+    "name": "DesignSpark Mechanical Explorer",
+    "exe": "SpaceClaim\\.exe",
+    "file": "DesignSpark_Mechanical_Explorer.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "DesignSpark_Mechanical_Explorer.xml",
+      "AppDefCfg_S80.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_Desktop_Cfg",
+    "name": "Windows Desktop",
+    "exe": "Desktop",
+    "file": "Desktop.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Desktop.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_Deswik.CAD",
+    "name": "Deswik.CAD",
+    "exe": "Deswik\\.CAD\\.exe",
+    "file": "Deswik_CAD.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Deswik_CAD.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_DraftSight",
+    "name": "DraftSight",
+    "exe": "DraftSight.exe",
+    "file": "DraftSight.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "DraftSight.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_EPLAN_CStudio",
+    "name": "CStudio",
+    "exe": "CStudio\\.exe",
+    "file": "EPLAN_CStudio.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "EPLAN_CStudio.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_EPLAN_HLibrary",
+    "name": "HLibrary",
+    "exe": "HLibrary\\.exe",
+    "file": "EPLAN_HLibrary.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "EPLAN_HLibrary.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_EPLAN_HStudio",
+    "name": "HStudio",
+    "exe": "HStudio\\.exe",
+    "file": "EPLAN_HStudio.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "EPLAN_HStudio.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_EPLAN_Pro_Panel",
+    "name": "EPLAN Pro Panel",
+    "exe": "EPLAN\\.exe",
+    "file": "EPLAN_Pro_Panel.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "EPLAN_Pro_Panel.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_EXModel",
+    "name": "EXModel",
+    "exe": "QuickSurface\\.exe",
+    "file": "EXModel.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "EXModel.xml",
+      "AppDefCfg_S80.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_EarMouldDesigner",
+    "name": "EarMouldDesigner",
+    "exe": "EarMouldDesigner\\.exe",
+    "file": "EarMouldDesigner.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "EarMouldDesigner.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_Enscape_3D",
+    "name": "Enscape 3D Client",
+    "exe": "EnscapeClient.exe",
+    "file": "Enscape_3D.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Enscape_3D.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "Enscape3DDefault",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_Enscape_3D_ArchiCAD",
+    "name": "Enscape Archicad",
+    "exe": "ArchiCAD\\.exe",
+    "file": "Enscape_3D_ArchiCAD.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Enscape_3D_ArchiCAD.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "Enscape3DDefault",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_Enscape_3D_Revit",
+    "name": "Enscape Revit",
+    "exe": "Revit\\.exe",
+    "file": "Enscape_3D_Revit.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Enscape_3D_Revit.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "Enscape3DDefault",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_Enscape_3D_Rhino",
+    "name": "Enscape Rhino",
+    "exe": "Rhino\\.exe",
+    "file": "Enscape_3D_Rhino.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Enscape_3D_Rhino.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "Enscape3DDefault",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_Enscape_3D_SketchUp",
+    "name": "Enscape SketchUp",
+    "exe": "SKETCHUP\\.EXE",
+    "file": "Enscape_3D_SketchUp.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Enscape_3D_SketchUp.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "Enscape3DDefault",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_Enscape_Vectorworks",
+    "name": "Enscape Vectorworks",
+    "exe": "Vectorworks.*\\.exe",
+    "file": "Enscape_3D_Vectorworks.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Enscape_3D_Vectorworks.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "Enscape3DDefault",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_FreeCAD",
+    "name": "FreeCAD",
+    "exe": "FreeCAD.exe",
+    "file": "FreeCAD.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "FreeCAD.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_FreeCAD_Navlib",
+    "name": "FreeCAD",
+    "exe": "freecad\\.exe",
+    "file": "FreeCAD_Navlib.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "FreeCAD_Navlib.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "A2plusWorkbench",
+      "AssemblyWorkbench",
+      "BIMWorkbench",
+      "CAMWorkbench",
+      "Default",
+      "DraftWorkbench",
+      "FemWorkbench",
+      "ID_SharedButtonBank",
+      "InspectionWorkbench",
+      "MaterialWorkbench",
+      "MeshWorkbench",
+      "OpenSCADWorkbench",
+      "PartDesignWorkbench",
+      "PartWorkbench",
+      "PointsWorkbench",
+      "ReverseEngineeringWorkbench",
+      "RobotWorkbench",
+      "SketcherWorkbench",
+      "SpreadsheetWorkbench",
+      "SurfaceWorkbench",
+      "TechDrawWorkbench"
+    ]
+  },
+  {
+    "id": "ID_GO2cam",
+    "name": "GO2cam",
+    "exe": "GO2cam\\.exe",
+    "file": "GO2cam.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "GO2cam.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_GPlay",
+    "name": "GPlay",
+    "exe": "gplay\\.exe",
+    "file": "SideFX_GPlay.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "SideFX_GPlay.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_GrabCAD_Print",
+    "name": "GrabCAD Print",
+    "exe": "3dxnlserver\\.exe",
+    "file": "GrabCAD_Print.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "GrabCAD_Print.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_GstarCAD",
+    "name": "GstarCAD",
+    "exe": "gcad\\.exe",
+    "file": "GstarCAD.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "GstarCAD.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_HYPERCAD",
+    "name": "hyperCAD-S",
+    "exe": "hmc.EXE",
+    "file": "hyperCAD.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "hyperCAD.xml",
+      "AppDefCfg_MWM.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_HiCAD",
+    "name": "HiCAD",
+    "exe": "HiCAD\\.exe",
+    "file": "HiCAD.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "HiCAD.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_Houdini",
+    "name": "Houdini",
+    "exe": "houdini\\.exe",
+    "file": "SideFX_Houdini.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "SideFX_Houdini.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "Dop",
+      "ID_SharedButtonBank",
+      "Lop",
+      "Object",
+      "Sop"
+    ]
+  },
+  {
+    "id": "ID_Houdini Core",
+    "name": "Houdini Core",
+    "exe": "houdinicore.exe",
+    "file": "SideFX_HoudiniCore.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "SideFX_HoudiniCore.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank",
+      "Lop",
+      "Object",
+      "Sop"
+    ]
+  },
+  {
+    "id": "ID_HyperWorks",
+    "name": "HyperWorks",
+    "exe": "hw_\\.exe",
+    "file": "HyperWorks.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "HyperWorks.xml",
+      "AppDefCfg_S80.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_IGNOREDAPPS",
+    "name": "STR_IGNOREDAPPS",
+    "exe": "LogiOverlay.EXE",
+    "file": "IgnoredApps.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "IgnoredApps.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_IntelliCAD",
+    "name": "IntelliCAD",
+    "exe": "Icad.exe",
+    "file": "IntelliCAD.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "IntelliCAD.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "DGN",
+      "DWG",
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_IronCAD",
+    "name": "IRONCAD",
+    "exe": "IRONCAD\\.exe",
+    "file": "IronCAD.XML",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "IronCAD.XML",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_IronCAD_ICCompose",
+    "name": "IRONCAD COMPOSE",
+    "exe": "ICCompose\\.exe",
+    "file": "IRONCAD_COMPOSE.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "IRONCAD_COMPOSE.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_IronCAD_ICDraft",
+    "name": "IRONCAD DRAFT",
+    "exe": "ICDraft\\.exe",
+    "file": "IRONCAD_DRAFT.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "IRONCAD_DRAFT.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_IronCAD_INOVATE",
+    "name": "IRONCAD INOVATE",
+    "exe": "INOVATE\\.exe",
+    "file": "IRONCAD_INOVATE.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "IRONCAD_INOVATE.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_K-Compare Revision 4.0",
+    "name": "K-Compare Revision 4.0",
+    "exe": "KCompareRevision.exe",
+    "file": "K-Compare Revision 4.0.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "K-Compare Revision 4.0.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_K-Display View 4.0",
+    "name": "K-Display View 4.0",
+    "exe": "KDisplayView.exe",
+    "file": "K-Display View 4.0.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "K-Display View 4.0.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_KeyShot",
+    "name": "KeyShot",
+    "exe": "keyshot\\.exe",
+    "file": "KeyShot.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "KeyShot.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_KiCad 3D",
+    "name": "KiCad",
+    "exe": "kicad\\.exe",
+    "file": "KiCad 3D.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "KiCad 3D.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "EDA_3D_CANVAS",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_KiCad Eeschema",
+    "name": "KiCad",
+    "exe": "kicad\\.exe",
+    "file": "KiCad Eeschema.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "KiCad Eeschema.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank",
+      "SCHEMATIC_EDITOR"
+    ]
+  },
+  {
+    "id": "ID_KiCad PCB",
+    "name": "KiCad",
+    "exe": "kicad\\.exe",
+    "file": "KiCad PCB.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "KiCad PCB.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank",
+      "PCB_DRAW_PANEL_GAL"
+    ]
+  },
+  {
+    "id": "ID_KiCad PM",
+    "name": "KiCad",
+    "exe": "kicad\\.exe",
+    "file": "KiCad.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "KiCad.xml",
+      "AppDefCfg_KMJ.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_LightWave",
+    "name": "LightWave",
+    "exe": "MODELER.EXE",
+    "file": "LightWave.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "LightWave.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_LycheeSlicer",
+    "name": "Lychee Slicer",
+    "exe": "LycheeSlicer\\.exe",
+    "file": "LycheeSlicer.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "LycheeSlicer.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_MSEdge",
+    "name": "Microsoft Edge",
+    "exe": "msedge.exe",
+    "file": "MSEdge.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "MSEdge.xml",
+      "AppDefCfg_KMJ.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_MSPHOTOS",
+    "name": "Photos",
+    "exe": "Photos\\.exe",
+    "file": "MSPhotos.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "MSPhotos.xml",
+      "AppDefCfg_KMJ.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_MSPOWERTOYS",
+    "name": "PowerToys Settings",
+    "exe": "PowerToys\\.Settings\\.exe",
+    "file": "MSPowerToys.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "MSPowerToys.xml",
+      "AppDefCfg_KMJ.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_MSTeams",
+    "name": "Microsoft Teams",
+    "exe": "Teams.exe",
+    "file": "MSTeams.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "MSTeams.xml",
+      "AppDefCfg_KMJ.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_Magics",
+    "name": "Magics",
+    "exe": "Magics\\.exe",
+    "file": "Materialise_Magics.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Materialise_Magics.xml",
+      "AppDefCfg_MWM.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_Mastercam_NL",
+    "name": "Mastercam X",
+    "exe": "Mastercam\\.exe",
+    "file": "MastercamNL.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "MastercamNL.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_Medit_Link",
+    "name": "MEDIT Link",
+    "exe": "Medit_Link\\.exe",
+    "file": "Medit_Link.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Medit_Link.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_MoI",
+    "name": "MoI",
+    "exe": "MoI\\.exe",
+    "file": "MoI.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "MoI.xml",
+      "AppDefCfg_S80.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_NAVISWORKSNL",
+    "name": "Autodesk Navisworks",
+    "exe": "Roamer\\.exe",
+    "file": "NavisworksNL.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "NavisworksNL.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_Notepad++",
+    "name": "Notepad++",
+    "exe": "Notepad\\+\\+.EXE",
+    "file": "Notepad++.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Notepad++.xml",
+      "AppDefCfg_KMJ.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_ONYXCEPH",
+    "name": "OnyxCeph\u00b3",
+    "exe": "OnyxCeph.EXE",
+    "file": "OnyxCeph.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "OnyxCeph.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_OrthoAnalyzer",
+    "name": "OrthoAnalyzer",
+    "exe": "OrthoAnalyzer\\.exe",
+    "file": "OrthoAnalyzer.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "OrthoAnalyzer.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_Outlook",
+    "name": "Outlook",
+    "exe": "OUTLOOK\\.EXE",
+    "file": "Outlook.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Outlook.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_Palette CAD",
+    "name": "Palette CAD",
+    "exe": "Plan3D.exe",
+    "file": "Palette CAD.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Palette CAD.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_ParaView",
+    "name": "ParaView",
+    "exe": "paraview.exe",
+    "file": "ParaView.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "ParaView.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_Plasticity",
+    "name": "Plasticity",
+    "exe": "Plasticity\\.exe",
+    "file": "Plasticity.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Plasticity.xml",
+      "AppDefCfg_S80_V3DCMDs.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_PreForm",
+    "name": "PreForm",
+    "exe": "PreForm\\.exe",
+    "file": "PreForm.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "PreForm.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_ProgeCAD",
+    "name": "ProgeCAD",
+    "exe": "pcad.exe",
+    "file": "ProgeCAD.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "ProgeCAD.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "DGN",
+      "DWG",
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_PrusaSlicer",
+    "name": "PrusaSlicer",
+    "exe": "prusa-slicer\\.exe",
+    "file": "prusa-slicer.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "prusa-slicer.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_QUICKSURFACE",
+    "name": "QUICKSURFACE",
+    "exe": "QuickSurface\\.exe",
+    "file": "QuickSurface.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "QuickSurface.xml",
+      "AppDefCfg_S80.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_Quartis",
+    "name": "Quartis",
+    "exe": "Quartis.exe",
+    "file": "Quartis.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Quartis.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_Revizto",
+    "name": "Revizto",
+    "exe": "Revizto5\\.exe",
+    "file": "Revizto.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Revizto.xml",
+      "AppDefCfg_S80.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_Revu",
+    "name": "Revu",
+    "exe": "Revu\\.exe",
+    "file": "Bluebeam_Revu.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Bluebeam_Revu.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_RhinoNL",
+    "name": "RhinoNL",
+    "exe": "Rhino\\.exe",
+    "file": "RhinoNL.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "RhinoNL.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_SEBuilder",
+    "name": "Secret Ear Builder",
+    "exe": "SEBuilder\\.exe",
+    "file": "SEBuilder.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "SEBuilder.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_SEDesigner",
+    "name": "Secret Ear Designer",
+    "exe": "SEDesigner\\.exe",
+    "file": "SEDesigner.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "SEDesigner.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_SEViewer",
+    "name": "Secret Ear Viewer",
+    "exe": "SEViewer\\.exe",
+    "file": "SEViewer.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "SEViewer.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STRAKON_CUBE",
+    "name": "STRAKON Cube",
+    "exe": "plan-x64\\.exe",
+    "file": "STRAKON_Cube.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "STRAKON_Cube.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_123D",
+    "name": "Autodesk 123D",
+    "exe": "123D.EXE",
+    "file": "123D.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "123D.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_1_KEYBOARD_TEMPLATE",
+    "name": "Keyboard (Arrows)",
+    "exe": "",
+    "file": "KeyboardTemplate.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "KeyboardTemplate.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_2_KEYBOARD_WASD_TEMPLATE",
+    "name": "Keyboard (WASD)",
+    "exe": "",
+    "file": "KeyboardWASDTemplate.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "KeyboardWASDTemplate.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_3DEXPERIENCE",
+    "name": "3DEXPERIENCE",
+    "exe": "3DEXPERIENCE.EXE",
+    "file": "3DEXPERIENCE.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "3DEXPERIENCE.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_3DEXPERIENCE_FS",
+    "name": "3DEXPERIENCE",
+    "exe": "3DEXPERIENCE.EXE",
+    "file": "3DEXPERIENCE_FS.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "3DEXPERIENCE_FS.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_3DSMAX",
+    "name": "3ds Max",
+    "exe": "3DSMAX\\.EXE",
+    "file": "3DsMax.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "3DsMax.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_3DXDIAG",
+    "name": "STR_3DXDIAG",
+    "exe": "MSHTA.EXE",
+    "file": "3DxDiag.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "3DxDiag.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_3DXHOME",
+    "name": "STR_3DXHOME",
+    "exe": "3DxHome.EXE",
+    "file": "3DxHome.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "3DxHome.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_3DXLCD",
+    "name": "STR_3DXLCD",
+    "exe": "3DXLCD.EXE",
+    "file": "3DxLCD.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "3DxLCD.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_3DXNLSERVER",
+    "name": "Web/JS Application",
+    "exe": "3DxNLServer.exe",
+    "file": "3DxNLServer.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "3DxNLServer.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_3DXSMARTUI",
+    "name": "3DxSmartUI - Read Only",
+    "exe": "3DXSMARTUI.EXE",
+    "file": "3DxVirtualLCD.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "3DxVirtualLCD.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_3DXTEST",
+    "name": "3DxTest",
+    "exe": "3DXTEST.EXE",
+    "file": "3DxTest.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "3DxTest.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_3_JOYSTICK_TEMPLATE",
+    "name": "Joystick",
+    "exe": "",
+    "file": "JoystickTemplate.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "JoystickTemplate.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_5_3DXSDK_TEMPLATE",
+    "name": "3D Mouse",
+    "exe": "",
+    "file": "3DxSDKTemplate.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "3DxSDKTemplate.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_ABAQUS_CAE",
+    "name": "ABAQUS/CAE",
+    "exe": "ABQcaeG.exe",
+    "file": "Abaqus.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Abaqus.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_ABAQUS_VIEWER",
+    "name": "ABAQUS/Viewer",
+    "exe": "ABQvwrG.exe",
+    "file": "ABQViewer.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "ABQViewer.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_ACWEBBROWSER",
+    "name": "AutoCAD Start Tab",
+    "exe": "ACWEBBROWSER.EXE",
+    "file": "AcWebBrowser.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "AcWebBrowser.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_ADCEFWEBBROWSER",
+    "name": "Home",
+    "exe": "ADCEFWEBBROWSER.EXE",
+    "file": "AdCefWebBrowser.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "AdCefWebBrowser.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_ADOBEACROBAT",
+    "name": "Adobe Acrobat",
+    "exe": "Acrobat\\.exe",
+    "file": "AdobeAcrobat.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "AdobeAcrobat.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_ADOBEREADER",
+    "name": "Adobe Reader",
+    "exe": "AcroRd32\\.exe",
+    "file": "AdobeReader.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "AdobeReader.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_ALTIUMDESIGNER",
+    "name": "Altium Designer",
+    "exe": "DXP.EXE",
+    "file": "AltiumDesigner.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "AltiumDesigner.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_ARCHICAD",
+    "name": "Archicad",
+    "exe": "Archicad.EXE",
+    "file": "ArchiCAD.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "ArchiCAD.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_AUTOCAD",
+    "name": "AutoCAD",
+    "exe": "ACAD.EXE",
+    "file": "AutoCAD.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "AutoCAD.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_BLENDER",
+    "name": "Blender",
+    "exe": "BLENDER\\.exe",
+    "file": "Blender.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Blender.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_BRICSCAD",
+    "name": "BricsCAD",
+    "exe": "bricscad\\.exe",
+    "file": "BricsCAD.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "BricsCAD.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_CATIA",
+    "name": "CATIA",
+    "exe": "CNEXT.EXE",
+    "file": "CATIA.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "CATIA.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_CHICKEN",
+    "name": "Chicken",
+    "exe": "CHICKEN.EXE",
+    "file": "Chicken.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Chicken.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_CHIEFARCHITECT",
+    "name": "Chief Architect",
+    "exe": "Chief Architect Premier X[0-9]+\\.exe",
+    "file": "ChiefArchitect.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "ChiefArchitect.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_CHROME",
+    "name": "Chrome",
+    "exe": "CHROME.EXE",
+    "file": "Chrome.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Chrome.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_CINEMA4D",
+    "name": "CINEMA 4D",
+    "exe": "CINEMA 4D.exe",
+    "file": "CINEMA 4D.XML",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "CINEMA 4D.XML",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_CINEMA4D64BIT",
+    "name": "CINEMA 4D 64 Bit",
+    "exe": "CINEMA 4D 64 Bit.exe",
+    "file": "CINEMA 4D 64Bit.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "CINEMA 4D 64Bit.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_CINEMA4DDEMO",
+    "name": "CINEMA 4D Demo",
+    "exe": "CINEMA 4D Demo.exe",
+    "file": "CINEMA 4D Demo.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "CINEMA 4D Demo.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_CINEMA4D_NL",
+    "name": "CINEMA 4D",
+    "exe": "CINEMA 4D\\.exe",
+    "file": "CINEMA 4D_NL.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "CINEMA 4D_NL.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_CITRIXCLIENTWINDOW",
+    "name": "Citrix Receiver (read-only)",
+    "exe": "wfica32.exe",
+    "file": "CitrixClientWindow.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "CitrixClientWindow.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_CUBE3D",
+    "name": "Cube3D",
+    "exe": "CUBE3D.EXE",
+    "file": "Cube3d.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Cube3d.xml",
+      "AppDefCfg_MWM.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_DELMIA",
+    "name": "DELMIA",
+    "exe": "DELMIA.EXE",
+    "file": "DELMIA.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "DELMIA.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_DEZIGNWORKS_FOR_SOLIDWORKS",
+    "name": "DezignWorks for SOLIDWORKS",
+    "exe": "SLDWORKS.EXE",
+    "file": "DezignWorks.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "DezignWorks.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_DRAFTSIGHT_S80",
+    "name": "DraftSight",
+    "exe": "DraftSight.exe",
+    "file": "DraftSight_S80.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "DraftSight_S80.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank",
+      "Main"
+    ]
+  },
+  {
+    "id": "ID_STR_ENOVIA_DMU",
+    "name": "ENOVIA DMU",
+    "exe": "DMU.EXE",
+    "file": "ENOVIA_DMU.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "ENOVIA_DMU.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_EXCEL",
+    "name": "Microsoft Excel",
+    "exe": "EXCEL\\.EXE",
+    "file": "Excel.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Excel.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_EXOCADDENTAL",
+    "name": "DentalCAD",
+    "exe": "DentalCADApp\\.exe",
+    "file": "ExoCADDental.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "ExoCADDental.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_EXOVIEWER",
+    "name": "ExoViewer 3D",
+    "exe": "ExoViewer3D.exe",
+    "file": "ExoViewer3D.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "ExoViewer3D.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_EXPLORER",
+    "name": "Windows Explorer",
+    "exe": "EXPLORER.EXE",
+    "file": "Explorer.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Explorer.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_EXPLORER_BACKGROUND",
+    "name": "Desktop",
+    "exe": "EXPLORER.EXE",
+    "file": "Explorer_Background.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Explorer_Background.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_EXPLORER_TRAY",
+    "name": "Windows Tray - Ignored",
+    "exe": "EXPLORER.EXE",
+    "file": "Explorer_Tray.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Explorer_Tray.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_FIREFOX",
+    "name": "Firefox",
+    "exe": "FIREFOX.EXE",
+    "file": "Firefox.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Firefox.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_FUSION360",
+    "name": "Autodesk Fusion",
+    "exe": "Fusion360.exe",
+    "file": "Fusion360.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Fusion360.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_FUSION360FS",
+    "name": "Autodesk Fusion",
+    "exe": "",
+    "file": "Fusion360FS.xml",
+    "layers": [
+      "user",
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Fusion360FS.xml",
+      "Fusion360FS.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "CAMEnvironmentAdditiveTab",
+      "CAMEnvironmentFabricationTab",
+      "CAMEnvironmentMillingTab",
+      "CAMEnvironmentProbingTab",
+      "CAMEnvironmentTurningTab",
+      "CAMEnvironmentUtilitiesTab",
+      "Default",
+      "FusionDocumentationEnvironmentFusionDocTab",
+      "FusionRenderEnvironmentRenderTab",
+      "FusionSolidEnvironmentFormTab",
+      "FusionSolidEnvironmentParaMeshOuterTab",
+      "FusionSolidEnvironmentSheetMetalTab",
+      "FusionSolidEnvironmentSketchTab",
+      "FusionSolidEnvironmentSolidTab",
+      "FusionSolidEnvironmentSurfaceTab",
+      "ID_SharedButtonBank",
+      "Publisher3DEnvironmentAnimation"
+    ]
+  },
+  {
+    "id": "ID_STR_FUSION360_ELECTRONICS",
+    "name": "Fusion Electronics",
+    "exe": "Fusion360\\.exe",
+    "file": "Fusion360_Electronics.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Fusion360_Electronics.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "BoardLayoutEnvironementEaglePcbDesign",
+      "BoardLayoutEnvironementEaglePcbDocument",
+      "BoardLayoutEnvironementEaglePcbLibrary",
+      "BoardLayoutEnvironementEaglePcbManufacturing",
+      "BoardLayoutEnvironementEaglePcbRulesDrcErc",
+      "BoardLayoutEnvironementEaglePcbSimulate",
+      "Default",
+      "ElectronDeviceEnvironmentLbrDeviceTab",
+      "ElectronDeviceEnvironmentLbrDocumentTab",
+      "ElectronDeviceEnvironmentLbrManagementTab",
+      "ElectronEmptyLbrEnvironmentLbrDocumentTab",
+      "ElectronEmptyLbrEnvironmentLbrEmptyTab",
+      "ElectronEmptyLbrEnvironmentLbrManagementTab",
+      "ElectronFootprintEnvironmentLbrDocumentTab",
+      "ElectronFootprintEnvironmentLbrFootprintTab",
+      "ElectronFootprintEnvironmentLbrManagementTab",
+      "ElectronSymbolEnvironmentLbrDocumentTab",
+      "ElectronSymbolEnvironmentLbrManagementTab",
+      "ElectronSymbolEnvironmentLbrSymbolTab",
+      "ID_SharedButtonBank",
+      "PCBDesignEnvironementCommon",
+      "SchEditorEnvironementEagleSchDesign",
+      "SchEditorEnvironementEagleSchDocument",
+      "SchEditorEnvironementEagleSchLibrary",
+      "SchEditorEnvironementEagleSchValidate"
+    ]
+  },
+  {
+    "id": "ID_STR_GOOGLEEARTH",
+    "name": "Google Earth",
+    "exe": "GOOGLEEARTH.EXE",
+    "file": "GoogleEarth.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "GoogleEarth.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_GUISYNC_SDK",
+    "name": "GUI Sync SDK Demo",
+    "exe": "GUISync_SDK.EXE",
+    "file": "GUISync_SDK.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "GUISync_SDK.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_INTERNETEXPLORER",
+    "name": "Internet Explorer",
+    "exe": "IEXPLORE.EXE",
+    "file": "InternetExplorer.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "InternetExplorer.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_INVENTOR",
+    "name": "Inventor",
+    "exe": "INVENTOR.EXE",
+    "file": "Inventor.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Inventor.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "AEC_Exchange:Environment",
+      "AMxAssemblyEnvironment",
+      "AMxAssemblySketchEnvironment",
+      "AMxWeldmentEnvironment",
+      "AMxWeldmentFeatureEnvironment",
+      "Archon:Env",
+      "DLxDrawingEnvironment",
+      "DLxDrawingSketchEnvironment",
+      "DXxPresentationEnvironment",
+      "Default",
+      "DynamicSimulationEnvironmentInternalName",
+      "FEA Environment Internal Name",
+      "FWxMainFrameEnvironment",
+      "FrameAnalysisEnvironment",
+      "HSL:Cable:AssemblyEnvironment",
+      "ID_SharedButtonBank",
+      "MBxSheetMetalEnvironment",
+      "MoldCoreCavityEnvironment",
+      "MoldEnvironment",
+      "PMx3DPrintEnvironment",
+      "PMxPartEnvironment",
+      "PMxPartFlatPatternEditEnvironment",
+      "PMxPartSketch3dEnvironment",
+      "PMxPartSketchEnvironment",
+      "PMxPartTSplineEnvironment",
+      "Piping Run Environment",
+      "Piping Runs Environment",
+      "ToleranceAnalysis:Environment"
+    ]
+  },
+  {
+    "id": "ID_STR_INVENTOR_LT",
+    "name": "Inventor LT",
+    "exe": "INVENTOR.EXE",
+    "file": "Inventorlt.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Inventorlt.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "AMxAssemblyEnvironment",
+      "Default",
+      "ID_SharedButtonBank",
+      "PMxPartEnvironment"
+    ]
+  },
+  {
+    "id": "ID_STR_INVENTOR_RO",
+    "name": "Inventor RO",
+    "exe": "InvRO.EXE",
+    "file": "InventorRO.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "InventorRO.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "AMxAssemblyEnvironment",
+      "Default",
+      "ID_SharedButtonBank",
+      "PMxPartEnvironment"
+    ]
+  },
+  {
+    "id": "ID_STR_JET",
+    "name": "Jet Demo",
+    "exe": "JET.EXE",
+    "file": "Jet.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Jet.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_KEYCREATOR",
+    "name": "KeyCreator",
+    "exe": "KC.EXE",
+    "file": "KeyCreator.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "KeyCreator.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_KOMPAS",
+    "name": "KOMPAS-3D",
+    "exe": "KOMPAS.Exe",
+    "file": "KOMPAS.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "KOMPAS.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_MASTERCAM",
+    "name": "Mastercam X",
+    "exe": "MASTERCAM.EXE",
+    "file": "Mastercam.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Mastercam.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_MAYA",
+    "name": "Maya",
+    "exe": "MAYA\\.EXE",
+    "file": "Maya.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Maya.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_MICROSOFTEDGE",
+    "name": "Microsoft Edge",
+    "exe": "MicrosoftEdge.exe",
+    "file": "MicrosoftEdge.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "MicrosoftEdge.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_MICROSTATION",
+    "name": "MicroStation",
+    "exe": "USTATION.EXE",
+    "file": "MicroStation.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "MicroStation.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_MICROSTATION_CONNECT",
+    "name": "MicroStation CONNECT",
+    "exe": "MICROSTATION.EXE",
+    "file": "MicroStationConnect.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "MicroStationConnect.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_MODO",
+    "name": "MODO",
+    "exe": "modo.exe",
+    "file": "Modo.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Modo.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_NAVISWORKS",
+    "name": "Autodesk Navisworks",
+    "exe": "ROAMER.EXE",
+    "file": "Navisworks.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Navisworks.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_ONSHAPE",
+    "name": "Onshape",
+    "exe": "",
+    "file": "Onshape.xml",
+    "layers": [
+      "user",
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Onshape.xml",
+      "Onshape.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Assembly",
+      "Default",
+      "ID_SharedButtonBank",
+      "Part Studio",
+      "Render Studio",
+      "Sketch"
+    ]
+  },
+  {
+    "id": "ID_STR_PHOTOSHOP",
+    "name": "Photoshop",
+    "exe": "PHOTOSHOP.EXE",
+    "file": "Photoshop.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Photoshop.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_POWERPOINT",
+    "name": "Microsoft PowerPoint",
+    "exe": "POWERPNT\\.EXE",
+    "file": "Microsoft PowerPoint.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Microsoft PowerPoint.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_PROE",
+    "name": "Creo Parametric",
+    "exe": "XTOP.EXE",
+    "file": "ProE.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "ProE.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank",
+      "PRO_MODE_ASSEMBLY",
+      "PRO_MODE_DRAWING",
+      "PRO_MODE_FORMAT",
+      "PRO_MODE_LAYOUT",
+      "PRO_MODE_MANUFACTURE",
+      "PRO_MODE_NC_MODEL",
+      "PRO_MODE_PART",
+      "PRO_MODE_PROCESS",
+      "PRO_MODE_SHEET_METAL",
+      "PRO_MODE_SKETCHER",
+      "PRO_MODE_UNUSED"
+    ]
+  },
+  {
+    "id": "ID_STR_REVIT",
+    "name": "Autodesk Revit",
+    "exe": "REVIT.EXE",
+    "file": "Revit.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Revit.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_RHINOCEROS",
+    "name": "Rhinoceros",
+    "exe": "RHINO.EXE",
+    "file": "Rhino.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Rhino.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_RHINOCEROS_FS",
+    "name": "Rhinoceros",
+    "exe": "Rhino\\.exe",
+    "file": "RhinoFS.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "RhinoFS.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_RHINOCEROS_V4",
+    "name": "Rhinoceros 4",
+    "exe": "RHINO4.EXE",
+    "file": "Rhino3D.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Rhino3D.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_S3DMSDK_MCAD_DEMO",
+    "name": "SDK MCAD Demo",
+    "exe": "MCAD.EXE",
+    "file": "MCAD.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "MCAD.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_S3DMSDK_VIEWER_DEMO",
+    "name": "Viewer Demo",
+    "exe": "S3DM_VIEWER.EXE",
+    "file": "S3DM_Viewer.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "S3DM_Viewer.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_SHOWCASE",
+    "name": "Autodesk Showcase",
+    "exe": "SHOWCASE.EXE",
+    "file": "Showcase.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Showcase.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_SKETCHUP",
+    "name": "Trimble SketchUp",
+    "exe": "SKETCHUP.EXE",
+    "file": "SketchUp.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "SketchUp.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_SOLIDEDGE",
+    "name": "Solid Edge",
+    "exe": "Edge\\.exe",
+    "file": "SolidEdge.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "SolidEdge.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Assembly",
+      "DMPart",
+      "DMSheetMetal",
+      "Default",
+      "Detail",
+      "FEAResultsPart",
+      "Frame",
+      "ID_SharedButtonBank",
+      "LayoutInPart",
+      "Motion",
+      "Part",
+      "SheetMetal",
+      "Sketch3d",
+      "Studio",
+      "SubDModeling"
+    ]
+  },
+  {
+    "id": "ID_STR_SOLIDWORKS",
+    "name": "SOLIDWORKS",
+    "exe": "SLDWORKS.EXE",
+    "file": "SolidWorks.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "SolidWorks.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank",
+      "swDocASSEMBLY",
+      "swDocDRAWING",
+      "swDocPART"
+    ]
+  },
+  {
+    "id": "ID_STR_SOLIDWORKS_VISUALIZE",
+    "name": "SOLIDWORKS Visualize",
+    "exe": "SLDWORKSVisualize.exe",
+    "file": "SLDWORKSVisualize.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "SLDWORKSVisualize.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_SUI_VIEWER_DEMO",
+    "name": "3Dconnexion Viewer",
+    "exe": "SUI_VIEWER.EXE",
+    "file": "SUI_Viewer.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "SUI_Viewer.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_TEAMCENTER",
+    "name": "Teamcenter",
+    "exe": "VisView\\.exe",
+    "file": "VisView.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "VisView.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_TEST_ACTION_INTERFACE",
+    "name": "test_action_interface",
+    "exe": "TEST_ACTION_INTERFACE.EXE",
+    "file": "test_action_interface.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "test_action_interface.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_UGSNX",
+    "name": "NX",
+    "exe": "UGRAF.EXE",
+    "file": "UGSNX.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "UGSNX.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "APP_MFG_VIEW_MAKER",
+      "Default",
+      "ID_SharedButtonBank",
+      "UG_APP_AEROSM",
+      "UG_APP_DRAFTING",
+      "UG_APP_FLEXIBLEPIPE",
+      "UG_APP_GATEWAY",
+      "UG_APP_INSPECTION",
+      "UG_APP_MANUFACTURING",
+      "UG_APP_MODELING",
+      "UG_APP_NOPART",
+      "UG_APP_ROUTE_ELEC",
+      "UG_APP_ROUTE_LGCL",
+      "UG_APP_ROUTE_MECH",
+      "UG_APP_SBSM",
+      "UG_APP_SFEM",
+      "UG_APP_SINUCAST",
+      "UG_APP_SKETCH_TASK",
+      "UG_APP_STUDIO",
+      "UG_APP_STYLER1",
+      "UG_SUBDIVISION_MODELING",
+      "UG_TRUE_STUDIO_TE_APP"
+    ]
+  },
+  {
+    "id": "ID_STR_UNREALEDITOR",
+    "name": "Unreal Editor",
+    "exe": "UE4Editor.*.exe",
+    "file": "UnrealEditor.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "UnrealEditor.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_WINDOWSPHOTOVIEWER",
+    "name": "Windows Photo Viewer",
+    "exe": "dllhost.EXE",
+    "file": "WindowsPhotoViewer.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "WindowsPhotoViewer.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_WINDOWSSHELLEXPERIENCE",
+    "name": "STR_WINDOWSSHELLEXPERIENCE",
+    "exe": "ShellUI.EXE",
+    "file": "WindowsShellExperience.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "WindowsShellExperience.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_WINWORD",
+    "name": "Microsoft Word",
+    "exe": "WINWORD\\.EXE",
+    "file": "Winword.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Winword.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_WYSIWYG",
+    "name": "WYSIWYG",
+    "exe": "Wyg.exe",
+    "file": "WYSIWYG.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "WYSIWYG.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_WYSIWYGDEMO",
+    "name": "WYSIWYG Demo",
+    "exe": "Wygdemo.exe",
+    "file": "WYSIWYG Demo.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "WYSIWYG Demo.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_XSI",
+    "name": "SOFTIMAGE|XSI",
+    "exe": "XSI.EXE",
+    "file": "XSI.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "XSI.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_STR_XVLSTUDIO",
+    "name": "XVL Studio",
+    "exe": "xvlstudio2.exe",
+    "file": "XVLStudio.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "XVLStudio.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_Search and Cortana",
+    "name": "Search and Cortana",
+    "exe": "SearchUI.EXE",
+    "file": "SearchAndCortana.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "SearchAndCortana.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_Shapr3D",
+    "name": "Shapr3D",
+    "exe": "SpaceMouseBridge.exe",
+    "file": "Shapr3D.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Shapr3D.xml",
+      "AppDefCfg_S80_V3DCMDs.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_Shared_Cfg",
+    "name": "STR_SHARED_CFG",
+    "exe": "",
+    "file": "SharedCfg.xml",
+    "layers": [
+      "default",
+      "default"
+    ],
+    "chain": [
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_ShellDesigner",
+    "name": "ShellDesigner",
+    "exe": "ShellDesigner\\.exe",
+    "file": "3Shape_ShellDesigner.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "3Shape_ShellDesigner.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_Shining3D_3Dx",
+    "name": "Shining3D",
+    "exe": "EXScan S.exe",
+    "file": "Shining3D_3Dx.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Shining3D_3Dx.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_SketchUp_for_Web",
+    "name": "SketchUp for Web",
+    "exe": "3dxnlserver\\.exe",
+    "file": "SketchUp_for_Web.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "SketchUp_for_Web.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_SmartCAM_Pturn",
+    "name": "SmartCAM Production Turning",
+    "exe": "pturn\\.exe",
+    "file": "SmartCAM_Pturn.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "SmartCAM_Pturn.xml",
+      "AppDefCfg_S80.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_SpaceClaim",
+    "name": "SpaceClaim",
+    "exe": "SpaceClaim\\.exe",
+    "file": "SpaceClaim.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "SpaceClaim.xml",
+      "AppDefCfg_S80.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_SpaceMouse Demo",
+    "name": "SpaceMouse Demo",
+    "exe": "3DXASSEMBLY.EXE",
+    "file": "3DxAssembly.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "3DxAssembly.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_SpinFire",
+    "name": "SpinFire",
+    "exe": "SpinFire\\.Viewer\\.exe",
+    "file": "SpinFire.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "SpinFire.xml",
+      "AppDefCfg_S80.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_Straumann_Nova",
+    "name": "Straumann Nova",
+    "exe": "javaw\\.exe",
+    "file": "Straumann_Nova.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Straumann_Nova.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_Straumann_coDiagnostiX",
+    "name": "coDiagnostiX",
+    "exe": "coDiagnostiX\\.exe",
+    "file": "Straumann_coDiagnostiX.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Straumann_coDiagnostiX.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_Substance_3D_Painter",
+    "name": "Substance 3D Painter",
+    "exe": "Adobe Substance 3D Painter.*\\.exe",
+    "file": "AdobeSubstance3DPainter.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "AdobeSubstance3DPainter.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_Tebis",
+    "name": "Tebis",
+    "exe": "tebis.exe",
+    "file": "tebis.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "tebis.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_TeklaStructures",
+    "name": "Tekla Structures",
+    "exe": "TeklaStructures.exe",
+    "file": "Tekla Structures.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Tekla Structures.xml",
+      "AppDefCfg_S80_V3DCMDs.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank",
+      "TS_ACTION_SET"
+    ]
+  },
+  {
+    "id": "ID_TopSolid",
+    "name": "TopSolid",
+    "exe": "TopSolid.exe",
+    "file": "TopSolid.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "TopSolid.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank",
+      "TopSolid.Cad.Design.DB.Bom.Documents.BomDocument",
+      "TopSolid.Cad.Design.DB.Documents.AssemblyDocument",
+      "TopSolid.Cad.Design.DB.Documents.PartDocument",
+      "TopSolid.Cad.Design.DB.Explosions.Documents.ExplodedDocument",
+      "TopSolid.Cad.Design.DB.Studio.Documents.StudioDocument",
+      "TopSolid.Cad.Drafting.DB.Documents.DraftingDocument",
+      "TopSolid.Cad.Electrode.DB.Documents.ElectrodesDocument",
+      "TopSolid.Cad.Mold.DB.Documents.MoldDocument",
+      "TopSolid.Cad.Progress.DB.Documents.ProgressDocument",
+      "TopSolid.Cad.Split.DB.Documents.SplitBlocksDocument",
+      "TopSolid.Cad.Strip.DB.Documents.StripDocument",
+      "TopSolid.Cad.Wood.DB.Documents.PanelDocument",
+      "TopSolid.Cae.Kernel.DB.Documents.FeaAnalysisPreparationDocument",
+      "TopSolid.Cam.NC.Kernel.DB.PartSetting.Documents.PartSettingDocument",
+      "TopSolid.Cam.NC.MillTurn.DB.Documents.MillTurnDocument",
+      "TopSolid.Cam.NC.Wire.DB.Documents.WireDocument",
+      "TopSolid.Kernel.DB.D2.Modeling.Documents.DrawingDocument",
+      "TopSolid.Kernel.WX.StartPage.StartTabPage"
+    ]
+  },
+  {
+    "id": "ID_TopSolid_Cam_NC_Operator",
+    "name": "TopSolid Cam NC Operator",
+    "exe": "TopSolid.Cam.NC.Operator.exe",
+    "file": "TopSolidCamNCOperator.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "TopSolidCamNCOperator.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank",
+      "TopSolid.Cam.NC.MillTurn.DB.Documents.MillTurnDocument",
+      "TopSolid.Kernel.WX.StartPage.StartTabPage"
+    ]
+  },
+  {
+    "id": "ID_TopSolid_Pdm_Explorer",
+    "name": "TopSolid Pdm Explorer",
+    "exe": "TopSolid.Pdm.Explorer.exe",
+    "file": "TopSolidPdmExplorer.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "TopSolidPdmExplorer.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_TopSolid_Viewer",
+    "name": "TopSolid Viewer",
+    "exe": "TopSolid.Viewer.exe",
+    "file": "TopSolidViewer.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "TopSolidViewer.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_TrueGage_TrueMap",
+    "name": "TrueMap",
+    "exe": "TrueMap[0-9]+\\.exe",
+    "file": "TrueMap.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "TrueMap.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_TurboCAD",
+    "name": "TurboCAD",
+    "exe": "tcw[1-9]+\\.exe",
+    "file": "TurboCAD.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "TurboCAD.xml",
+      "AppDefCfg_S80.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_Twinmotion",
+    "name": "Twinmotion",
+    "exe": "Twinmotion.*\\.exe",
+    "file": "Twinmotion.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Twinmotion.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_UltiMaker Cura",
+    "name": "UltiMaker Cura",
+    "exe": "UltiMaker-Cura\\.exe",
+    "file": "UltiMaker_Cura.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "UltiMaker_Cura.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_Unreal Editor (Play-in-Editor)",
+    "name": "Unreal Editor (Asset & Play-in-Editor)",
+    "exe": "UE4Editor.*\\.exe",
+    "file": "UnrealEditor_PIE.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "UnrealEditor_PIE.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_VISIQT",
+    "name": "VISI Qt",
+    "exe": "VisiQt\\.exe",
+    "file": "VisiQt.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "VisiQt.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_VMscope_CMPS",
+    "name": "Cognition Master Professional Suite",
+    "exe": "CognitionMasterProfessionalSuite\\.exe",
+    "file": "VMscope_CMPS.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "VMscope_CMPS.xml",
+      "AppDefCfg_S80.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_Vectorworks 2021",
+    "name": "Vectorworks",
+    "exe": "Vectorworks201[5-9]\\.exe|Vectorworks202[0-6]\\.exe",
+    "file": "Vectorworks2021.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Vectorworks2021.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_VectorworksNL",
+    "name": "Vectorworks",
+    "exe": "Vectorworks202[6-9]\\.exe",
+    "file": "VectorworksNL.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "VectorworksNL.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_VectorworksViewer",
+    "name": "Vectorworks Viewer",
+    "exe": "Vectorworks[0-9]*Viewer\\.exe",
+    "file": "VectorworksViewer.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "VectorworksViewer.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_Visi",
+    "name": "Visi",
+    "exe": "Visi\\.exe",
+    "file": "Visi.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Visi.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_WinRAR",
+    "name": "WinRAR",
+    "exe": "WinRAR.exe",
+    "file": "WinRAR.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "WinRAR.xml",
+      "AppDefCfg_KMJ.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_WindowsMediaCenter",
+    "name": "WindowsMediaCenter",
+    "exe": "ehshell.exe",
+    "file": "WindowsMediaCenter.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "WindowsMediaCenter.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_ZBrush",
+    "name": "ZBrush",
+    "exe": "ZBrush.exe",
+    "file": "ZBrush.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "ZBrush.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_ZBrushCore",
+    "name": "ZBrushCore",
+    "exe": "ZBrushCore\\.exe",
+    "file": "ZBrushCore.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "ZBrushCore.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_ZBrushCoreMini",
+    "name": "ZBrushCoreMini",
+    "exe": "ZBrushCoreMini.exe",
+    "file": "ZBrushCoreMini.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "ZBrushCoreMini.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_ZEISS_CALYPSO",
+    "name": "ZEISS CALYPSO",
+    "exe": "acis35\\.exe",
+    "file": "ZEISS_CALYPSO.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "ZEISS_CALYPSO.xml",
+      "AppDefCfg_S80_V3DCMDs.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_ZEISS_INSPECT",
+    "name": "ZEISS INSPECT",
+    "exe": "ZEISS_INSPECT\\.exe",
+    "file": "ZEISS_INSPECT.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "ZEISS_INSPECT.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_ZW3D",
+    "name": "ZW3D",
+    "exe": "zw3d\\.exe",
+    "file": "ZW3D.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "ZW3D.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_ZW3D_NavLib",
+    "name": "ZW3D_NavLib",
+    "exe": "zw3d\\.exe",
+    "file": "ZW3D_NL.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "ZW3D_NL.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "0",
+      "1",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "2",
+      "3",
+      "4",
+      "6",
+      "7",
+      "8",
+      "9",
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_ZWCAD",
+    "name": "ZWCAD",
+    "exe": "ZWCAD\\.exe",
+    "file": "ZWCAD.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "ZWCAD.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank",
+      "_ZWCAD_"
+    ]
+  },
+  {
+    "id": "ID_bambu-studio",
+    "name": "Bambu Studio",
+    "exe": "bambu-studio\\.exe",
+    "file": "BambuStudio.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "BambuStudio.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_fe.screen-sim Client SimulationRenderController",
+    "name": "fe.screen-sim Client Simulation",
+    "exe": "fe.screen-sim Client\\.exe",
+    "file": "fe.screen-sim_Client_Simulation.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "fe.screen-sim_Client_Simulation.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_iClone",
+    "name": "iClone",
+    "exe": "iClone.exe",
+    "file": "iClone.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "iClone.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_ideaMaker",
+    "name": "ideaMaker",
+    "exe": "ideaMaker\\.exe",
+    "file": "ideaMaker.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "ideaMaker.xml",
+      "AppDefCfg_S80.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_med",
+    "name": "Ansys ICEM CFD",
+    "exe": "med\\.exe",
+    "file": "Ansys_ICEM_CFD.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Ansys_ICEM_CFD.xml",
+      "AppDefCfg_S80.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_mspaint",
+    "name": "Microsoft Paint",
+    "exe": "mspaint.exe",
+    "file": "MSPaint.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "MSPaint.xml",
+      "AppDefCfg_KMJ.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_mwWndUserInputHijacker",
+    "name": "SolidCAM",
+    "exe": "Solidcam\\.exe",
+    "file": "SolidCAM_MachineSimulation.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "SolidCAM_MachineSimulation.xml",
+      "AppDefCfg_S80.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_notepad",
+    "name": "Notepad",
+    "exe": "notepad.exe",
+    "file": "Notepad.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "Notepad.xml",
+      "AppDefCfg_KMJ.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_onecnc_x64",
+    "name": "OneCNC",
+    "exe": "onecnc_x64\\.exe",
+    "file": "OneCNC.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "OneCNC.xml",
+      "AppDefCfg_S80.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_orca-slicer",
+    "name": "OrcaSlicer",
+    "exe": "orca-slicer\\.exe",
+    "file": "OrcaSlicer.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "OrcaSlicer.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "ID_taskmgr",
+    "name": "Task Manager",
+    "exe": "taskmgr.exe",
+    "file": "TaskManager.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "TaskManager.xml",
+      "AppDefCfg_KMJ.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  },
+  {
+    "id": "hyperMILL",
+    "name": "hyperMILL",
+    "exe": "hmc\\.exe",
+    "file": "hyperMILL.xml",
+    "layers": [
+      "default",
+      "default",
+      "default",
+      "default",
+      "default"
+    ],
+    "chain": [
+      "hyperMILL.xml",
+      "AppDefCfg_S80_Navlib.xml",
+      "AppDefCfg.xml",
+      "SharedCfg.xml",
+      "Base.xml"
+    ],
+    "banks": [
+      "Default",
+      "ID_SharedButtonBank"
+    ]
+  }
+]

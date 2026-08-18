@@ -1,0 +1,426 @@
+action_id	kind	type	name_key	english
+AltMouseAxis_Y	AxisAction	App	STR_ALTMOUSE_Y	
+App_Function1	ButtonAction	App	STR_APP_FUNCTION1	App Function 1
+App_Function10	ButtonAction	App	STR_APP_FUNCTION10	Roll CCW
+App_Function11	ButtonAction	App	STR_APP_FUNCTION11	Isometric View 1
+App_Function12	ButtonAction	App	STR_APP_FUNCTION12	Isometric View 2
+App_Function13	ButtonAction	App	STR_APP_FUNCTION13	App Function 13
+App_Function14	ButtonAction	App	STR_APP_FUNCTION14	App Function 14
+App_Function15	ButtonAction	App	STR_APP_FUNCTION15	App Function 15
+App_Function16	ButtonAction	App	STR_APP_FUNCTION16	App Function 16
+App_Function17	ButtonAction	App	STR_APP_FUNCTION17	App Function 17
+App_Function18	ButtonAction	App	STR_APP_FUNCTION18	App Function 18
+App_Function19	ButtonAction	App	STR_APP_FUNCTION19	App Function 19
+App_Function2	ButtonAction	App	STR_APP_FUNCTION2	App Function 2
+App_Function20	ButtonAction	App	STR_APP_FUNCTION20	App Function 20
+App_Function21	ButtonAction	App	STR_APP_FUNCTION21	App Function 21
+App_Function22	ButtonAction	App	STR_APP_FUNCTION22	App Function 22
+App_Function23	ButtonAction	App	STR_APP_FUNCTION23	App Function 23
+App_Function24	ButtonAction	App	STR_APP_FUNCTION24	App Function 24
+App_Function25	ButtonAction	App	STR_APP_FUNCTION25	App Function 25
+App_Function26	ButtonAction	App	STR_APP_FUNCTION26	App Function 26
+App_Function27	ButtonAction	App	STR_APP_FUNCTION27	App Function 27
+App_Function28	ButtonAction	App	STR_APP_FUNCTION28	App Function 28
+App_Function29	ButtonAction	App	STR_APP_FUNCTION29	App Function 29
+App_Function3	ButtonAction	App	STR_APP_FUNCTION3	Top View
+App_Function4	ButtonAction	App	STR_APP_FUNCTION4	Left View
+App_Function5	ButtonAction	App	STR_APP_FUNCTION5	Right View
+App_Function6	ButtonAction	App	STR_APP_FUNCTION6	Front View
+App_Function7	ButtonAction	App	STR_APP_FUNCTION7	Bottom View
+App_Function8	ButtonAction	App	STR_APP_FUNCTION8	Back View
+App_Function9	ButtonAction	App	STR_APP_FUNCTION9	Roll CW
+App_NextConfig	ButtonAction	App	STR_APP_NEXTCONFIG	Next Config
+App_PassToApplication	ButtonAction	App	STR_APP_PASSTOAPPLICATION	Application Use
+App_ResetYourView	ButtonAction	App	STR_APP_RESETYOURVIEW	Fit
+App_ShowYourGUI	ButtonAction	App	STR_APP_SHOWYOURGUI	Show App GUI
+App_ShowYourPopupMenu	ButtonAction	App	STR_APP_SHOWYOURPOPUPMENU	Show App Popup Menu
+AxisFilter_Dominant	ButtonAction	AxisFilter	STR_AXISFILTER_DOMINANT	Dominant
+AxisFilter_DominantSetOfSix	ButtonAction	AxisFilter	STR_AXISFILTER_DOMINANTSETOFSIX	Dominant Set of Six
+AxisFilter_FastZoomOnly	ButtonAction	AxisFilter	STR_AXISFILTER_FASTZOOMONLY	Fast Zoom Only
+AxisFilter_LargestOfTranslationOrRotation	ButtonAction	AxisFilter	STR_AXISFILTER_LARGESTOFTRANSLATIONORROTATION	Largest Of T or R
+AxisFilter_None	ButtonAction	AxisFilter	STR_AXISFILTER_NONE	No Filter
+AxisFilter_RotationOnly	ButtonAction	AxisFilter	STR_AXISFILTER_ROTATIONONLY	Rotation Only
+AxisFilter_RxOnly	ButtonAction	AxisFilter	STR_AXISFILTER_RXONLY	Rx Only
+AxisFilter_RyOnly	ButtonAction	AxisFilter	STR_AXISFILTER_RYONLY	Ry Only
+AxisFilter_RzOnly	ButtonAction	AxisFilter	STR_AXISFILTER_RZONLY	Rz Only
+AxisFilter_TopRotation	ButtonAction	AxisFilter	STR_AXISFILTER_TOPROTATION	Top Rotation
+AxisFilter_TopTranslation	ButtonAction	AxisFilter	STR_AXISFILTER_TOPTRANSLATION	Top Translation
+AxisFilter_TranslationOnly	ButtonAction	AxisFilter	STR_AXISFILTER_TRANSLATIONONLY	Translation Only
+AxisFilter_XOnly	ButtonAction	AxisFilter	STR_AXISFILTER_XONLY	X Only
+AxisFilter_XYOnly	ButtonAction	AxisFilter	STR_AXISFILTER_XYONLY	XY Only
+AxisFilter_XZOnly	ButtonAction	AxisFilter	STR_AXISFILTER_XZONLY	XZ Only
+AxisFilter_YOnly	ButtonAction	AxisFilter	STR_AXISFILTER_YONLY	Y Only
+AxisFilter_YZOnly	ButtonAction	AxisFilter	STR_AXISFILTER_YZONLY	YZ Only
+AxisFilter_ZOnly	ButtonAction	AxisFilter	STR_AXISFILTER_ZONLY	Z Only
+AxisFilter_ZoomOnly	ButtonAction	AxisFilter	STR_AXISFILTER_ZOOMONLY	Zoom Only
+Base_RadialMenu_CommonMacros	ButtonAction	Menu	Common Macros	
+Base_RadialMenu_CommonTools	ButtonAction	Menu	Common Tools	
+Base_RadialMenu_MenuRM1	ButtonAction	Menu	Common Tools (old)	
+Base_RadialMenu_MenuRM2	ButtonAction	Menu	Views (V3DK)	
+Base_RadialMenu_MenuRM3	ButtonAction	Menu	Common Macros (old)	
+Base_RadialMenu_Views_V3DCMD	ButtonAction	Menu	Views	
+Base_RadialMenu_Views_V3DK	ButtonAction	Menu	Views V3DK	
+DriverFunctions_MuteMicrophone	ButtonAction	DLL	STR_MUTE_MICROPHONE	Mute Microphone
+Driver_AppDialogToggle	ButtonAction	Driver	STR_DRIVER_SHOWAPPGUI	Show App GUI (fn)
+Driver_AppFit	ButtonAction	Driver	STR_DRIVER_RESETAPPVIEW	Fit (fn)
+Driver_Browser_NextPage	ButtonAction	Driver_Other	STR_DRIVER_BROWSER_NEXTPAGE	Browser Next Page
+Driver_Browser_PreviousPage	ButtonAction	Driver_Other	STR_DRIVER_BROWSER_PREVIOUSPAGE	Browser Previous Page
+Driver_CtrlLock	ButtonAction	Driver	STR_DRIVER_CTRLLOCK	Ctrl Lock
+Driver_DecreaseAppScale	ButtonAction	Driver	STR_DRIVER_DECREASEAPPSCALE	Decrease Speed
+Driver_DecreaseGlobalScale	ButtonAction	Driver	STR_DRIVER_DECREASEGLOBALSCALE	Decrease Global Speed
+Driver_Desktop_ToggleGrab	ButtonAction	Driver_Other	STR_DRIVER_DESKTOP_TOGGLEGRAB	Desktop Mode On/Off
+Driver_DevNull	ButtonAction	Driver	STR_DRIVER_DEVNULL	
+Driver_Disabled	ButtonAction	Driver	STR_DISABLED	Disabled
+Driver_FastAppTransScale	ButtonAction	Driver	STR_DRIVER_FASTAPPTRANSSCALE	PanZoom Fast - App
+Driver_FastDeviceTransScale	ButtonAction	Driver	STR_DRIVER_FASTDEVICETRANSSCALE	PanZoom Fast
+Driver_FastGlobalTransScale	ButtonAction	Driver	STR_DRIVER_FASTGLOBALTRANSSCALE	PanZoom Fast - Global
+Driver_FastSpeedAppScale	ButtonAction	Driver	STR_DRIVER_FASTSPEEDAPPSCALE	Fast Speed
+Driver_GrabAppExclusive_Explorer_Background	ButtonAction	DriverFunction	STR_DRIVER_GRABAPPEXCLUSIVE_EXPLORER_BACKGROUND	
+Driver_GrabHard_Explorer_Background	ButtonAction	DriverFunction	STR_DRIVER_GRABHARD_EXPLORER_BACKGROUND	
+Driver_IncreaseAppScale	ButtonAction	Driver	STR_DRIVER_INCREASEAPPSCALE	Increase Speed
+Driver_IncreaseGlobalScale	ButtonAction	Driver	STR_DRIVER_INCREASEGLOBALSCALE	Increase Global Speed
+Driver_LCDDecrease	ButtonAction	Driver	STR_DRIVER_LCDDECREASE	LCD -
+Driver_LCDIncrease	ButtonAction	Driver	STR_DRIVER_LCDINCREASE	LCD +
+Driver_LCDOff	ButtonAction	Driver	STR_DRIVER_LCDOFF	LCD Off
+Driver_LCDOn	ButtonAction	Driver	STR_DRIVER_LCDON	LCD On
+Driver_LCDToggle	ButtonAction	Driver	STR_DRIVER_LCDTOGGLE	LCD Toggle
+Driver_LEDsOff	ButtonAction	Driver	LEDs Off	
+Driver_LEDsOn	ButtonAction	Driver	LEDs On	
+Driver_LEDsToggle	ButtonAction	Driver	LEDs Toggle	
+Driver_LowSpeedAppScale	ButtonAction	Driver	STR_DRIVER_LOWSPEEDAPPSCALE	Low Speed
+Driver_MediaPlayer_NextTrack	ButtonAction	Driver_Other	STR_DRIVER_MEDIAPLAYER_NEXTTRACK	Media Next
+Driver_MediaPlayer_PlayPause	ButtonAction	Driver_Other	STR_DRIVER_MEDIAPLAYER_PLAYPAUSE	Media Play/Pause
+Driver_MediaPlayer_PreviousTrack	ButtonAction	Driver_Other	STR_DRIVER_MEDIAPLAYER_PREVIOUSTRACK	Media Previous
+Driver_ModerateAppTransScale	ButtonAction	Driver	STR_DRIVER_MODERATEAPPTRANSSCALE	PanZoom Moderate - App
+Driver_ModerateDeviceTransScale	ButtonAction	Driver	STR_DRIVER_MODERATEDEVICETRANSSCALE	PanZoom Moderate
+Driver_ModerateGlobalTransScale	ButtonAction	Driver	STR_DRIVER_MODERATEGLOBALTRANSSCALE	PanZoom Moderate - Global
+Driver_ModerateSpeedAppScale	ButtonAction	Driver	STR_DRIVER_MODERATESPEEDAPPSCALE	Moderate Speed
+Driver_ResetAppScale	ButtonAction	Driver	STR_DRIVER_RESETAPPSCALE	Reset Speed
+Driver_ResetGlobalScale	ButtonAction	Driver	STR_DRIVER_RESETGLOBALSCALE	Reset Global Speed
+Driver_RezeroDevice	ButtonAction	Driver	STR_DRIVER_REZERODEVICE	Calibrate SpaceMouse
+Driver_ShiftLock	ButtonAction	Driver	STR_DRIVER_SHIFTLOCK	Shift Lock
+Driver_ShowDriverGUI	ButtonAction	Driver	STR_DRIVER_SHOWDRIVERGUI	Properties...
+Driver_ShowDriverGUI_Buttons_Dev	ButtonAction	DriverFunction	STR_DRIVER_SHOWGUI_BUTTONS_DEV	
+Driver_ShowDriverGUI_Buttons_KB	ButtonAction	Driver	STR_DRIVER_SHOWDRIVERGUI_BUTTONS_KB	Buttons...
+Driver_ShowDriverGUI_Buttons_NP	ButtonAction	Driver	STR_DRIVER_SHOWDRIVERGUI_BUTTONS_NP	Buttons...
+Driver_ShowDriverPopupMenu	ButtonAction	Driver	STR_DRIVER_SHOWDRIVERPOPUPMENU	Show Popup Menu
+Driver_ShowHeadsUpDisplay	ButtonAction	Driver	STR_DRIVER_SHOWHEADSUPDISPLAY	Show HUD
+Driver_SlowAppTransScale	ButtonAction	Driver	STR_DRIVER_SLOWAPPTRANSSCALE	PanZoom Slow - App
+Driver_SlowDeviceTransScale	ButtonAction	Driver	STR_DRIVER_SLOWDEVICETRANSSCALE	PanZoom Slow
+Driver_SlowGlobalTransScale	ButtonAction	Driver	STR_DRIVER_SLOWGLOBALTRANSSCALE	PanZoom Slow - Global
+Driver_SpaceKeyLeftButton	ButtonAction	Driver	Space+LMB	
+Driver_Start_3DxViewer	ButtonAction	Driver	STR_DRIVER_START3DXVIEWER	Viewer
+Driver_Start_Browser	ButtonAction	Driver_Other	STR_DRIVER_START_BROWSER	Internet
+Driver_Start_FileManager	ButtonAction	Driver_Other	STR_DRIVER_START_FILEMANAGER	File Explorer
+Driver_Start_Mail	ButtonAction	Driver_Other	STR_DRIVER_START_MAIL	Start Mail
+Driver_Start_MediaPlayer	ButtonAction	Driver_Other	STR_DRIVER_START_MEDIAPLAYER	Start MediaPlayer
+Driver_Start_Search	ButtonAction	Driver_Other	STR_DRIVER_START_SEARCH	Start Search
+Driver_Start_Skype	ButtonAction	Driver_Other	STR_DRIVER_START_SKYPE	Start Skype
+Driver_SwapApplications	ButtonAction	Driver_Other	STR_DRIVER_SWAPAPPLICATIONS	Swap Applications
+Driver_ToggleDominantFilter	ButtonAction	Driver	STR_DRIVER_TOGGLEDOMINANTFILTER	Dominant On/Off
+Driver_TogglePanOnly	ButtonAction	Driver	STR_DRIVER_TOGGLEPANONLY	Pan Only On/Off
+Driver_ToggleRotations	ButtonAction	Driver	STR_DRIVER_TOGGLEROTATIONS	Rotation On/Off
+Driver_ToggleTranslations	ButtonAction	Driver	STR_DRIVER_TOGGLETRANSLATIONS	Pan Zoom On/Off
+Driver_ToggleZoomOnly	ButtonAction	Driver	STR_DRIVER_TOGGLEZOOMONLY	Zoom Only On/Off
+Driver_Toggle_3DxLCD	ButtonAction	Driver	STR_DRIVER_TOGGLE_3DXLCD	Virtual LCD
+Driver_Toggle_3DxNumPad	ButtonAction	Driver	STR_DRIVER_TOGGLE_3DXNUMPAD	Virtual NumPad
+Driver_VeryFastAppTransScale	ButtonAction	Driver	STR_DRIVER_VERYFASTAPPTRANSSCALE	PanZoom Very Fast - App
+Driver_VeryFastDeviceTransScale	ButtonAction	Driver	STR_DRIVER_VERYFASTDEVICETRANSSCALE	PanZoom Very Fast
+Driver_VeryFastGlobalTransScale	ButtonAction	Driver	STR_DRIVER_VERYFASTGLOBALTRANSSCALE	PanZoom Very Fast - Global
+Driver_VerySlowAppTransScale	ButtonAction	Driver	STR_DRIVER_VERYSLOWAPPTRANSSCALE	PanZoom Very Slow - App
+Driver_VerySlowDeviceTransScale	ButtonAction	Driver	STR_DRIVER_VERYSLOWDEVICETRANSSCALE	PanZoom Very Slow
+Driver_VerySlowGlobalTransScale	ButtonAction	Driver	STR_DRIVER_VERYSLOWGLOBALTRANSSCALE	PanZoom Very Slow - Global
+Driver_VolumeDown	ButtonAction	Driver_Other	STR_DRIVER_VOLUMEDOWN	Volume Down
+Driver_VolumeMute	ButtonAction	Driver_Other	STR_DRIVER_VOLUMEMUTE	Volume Mute
+Driver_VolumeUp	ButtonAction	Driver_Other	STR_DRIVER_VOLUMEUP	Volume Up
+HIDJoystick_1	ButtonAction	Joystick	STR_JOYSTICK_1	Joystick 1
+HIDJoystick_2	ButtonAction	Joystick	STR_JOYSTICK_2	Joystick 2
+HIDJoystick_3	ButtonAction	Joystick	STR_JOYSTICK_3	Joystick 3
+HIDJoystick_4	ButtonAction	Joystick	STR_JOYSTICK_4	Joystick 4
+HIDJoystick_Hat_E	ButtonAction	Joystick	STR_JOYSTICK_HAT_E	Joystick Hat E
+HIDJoystick_Hat_EW	AxisAction	Joystick	STR_JOYSTICK_HAT_EW	Joystick Hat EW
+HIDJoystick_Hat_N	ButtonAction	Joystick	STR_JOYSTICK_HAT_N	Joystick Hat N
+HIDJoystick_Hat_NS	AxisAction	Joystick	STR_JOYSTICK_HAT_NS	Joystick Hat NS
+HIDJoystick_Hat_S	ButtonAction	Joystick	STR_JOYSTICK_HAT_S	Joystick Hat S
+HIDJoystick_Hat_W	ButtonAction	Joystick	STR_JOYSTICK_HAT_W	Joystick Hat W
+HIDJoystick_Rx	AxisAction	Joystick	STR_JOYSTICK_RX	Joystick Rx
+HIDJoystick_Ry	AxisAction	Joystick	STR_JOYSTICK_RY	Joystick Ry
+HIDJoystick_Rz	AxisAction	Joystick	STR_JOYSTICK_RZ	Joystick Rz
+HIDJoystick_Throttle	AxisAction	Joystick	STR_JOYSTICK_THROTTLE	Joystick Throttle
+HIDJoystick_X	AxisAction	Joystick	STR_JOYSTICK_X	Joystick X
+HIDJoystick_Y	AxisAction	Joystick	STR_JOYSTICK_Y	Joystick Y
+HIDJoystick_Z	AxisAction	Joystick	STR_JOYSTICK_Z	Joystick Z
+HIDKB_F1	ButtonAction	Keyboard	STR_HIDKB_F1	F1
+HIDKB_F10	ButtonAction	Keyboard	STR_HIDKB_F10	F10
+HIDKB_F11	ButtonAction	Keyboard	STR_HIDKB_F11	F11
+HIDKB_F12	ButtonAction	Keyboard	STR_HIDKB_F12	F12
+HIDKB_F2	ButtonAction	Keyboard	STR_HIDKB_F2	F2
+HIDKB_F3	ButtonAction	Keyboard	STR_HIDKB_F3	F3
+HIDKB_F4	ButtonAction	Keyboard	STR_HIDKB_F4	F4
+HIDKB_F5	ButtonAction	Keyboard	STR_HIDKB_F5	F5
+HIDKB_F6	ButtonAction	Keyboard	STR_HIDKB_F6	F6
+HIDKB_F7	ButtonAction	Keyboard	STR_HIDKB_F7	F7
+HIDKB_F8	ButtonAction	Keyboard	STR_HIDKB_F8	F8
+HIDKB_F9	ButtonAction	Keyboard	STR_HIDKB_F9	F9
+HIDKB_NP_0	ButtonAction	Keyboard	STR_HIDKB_NP_0	
+HIDKB_NP_1	ButtonAction	Keyboard	STR_HIDKB_NP_1	
+HIDKB_NP_2	ButtonAction	Keyboard	STR_HIDKB_NP_2	
+HIDKB_NP_3	ButtonAction	Keyboard	STR_HIDKB_NP_3	
+HIDKB_NP_4	ButtonAction	Keyboard	STR_HIDKB_NP_4	
+HIDKB_NP_5	ButtonAction	Keyboard	STR_HIDKB_NP_5	
+HIDKB_NP_6	ButtonAction	Keyboard	STR_HIDKB_NP_6	
+HIDKB_NP_7	ButtonAction	Keyboard	STR_HIDKB_NP_7	
+HIDKB_NP_8	ButtonAction	Keyboard	STR_HIDKB_NP_8	
+HIDKB_NP_9	ButtonAction	Keyboard	STR_HIDKB_NP_9	
+HIDKB_NP_BACKSPACE	ButtonAction	Keyboard	STR_HIDKB_NP_BACKSPACE	Backspace
+HIDKB_NP_CLOSEPAREN	ButtonAction	Keyboard	STR_HIDKB_NP_CLOSEPAREN	Close Paren
+HIDKB_NP_DELETE	ButtonAction	Keyboard	STR_HIDKB_NP_DELETE	Delete
+HIDKB_NP_Dot	ButtonAction	Keyboard	STR_HIDKB_NP_DOT	
+HIDKB_NP_ENTER	ButtonAction	Keyboard	STR_HIDKB_NP_ENTER	
+HIDKB_NP_EQUALS	ButtonAction	Keyboard	STR_HIDKB_NP_EQUALS	Equals
+HIDKB_NP_F1	ButtonAction	Keyboard	STR_HIDKB_NP_F1	
+HIDKB_NP_F2	ButtonAction	Keyboard	STR_HIDKB_NP_F2	
+HIDKB_NP_F3	ButtonAction	Keyboard	STR_HIDKB_NP_F3	
+HIDKB_NP_F4	ButtonAction	Keyboard	STR_HIDKB_NP_F4	
+HIDKB_NP_MINUS	ButtonAction	Keyboard	STR_HIDKB_NP_MINUS	
+HIDKB_NP_OPENPAREN	ButtonAction	Keyboard	STR_HIDKB_NP_OPENPAREN	Open Paren
+HIDKB_NP_PLUS	ButtonAction	Keyboard	STR_HIDKB_NP_PLUS	
+HIDKB_NP_SLASH	ButtonAction	Keyboard	STR_HIDKB_NP_SLASH	
+HIDKB_NP_STAR	ButtonAction	Keyboard	STR_HIDKB_NP_STAR	
+HIDKB_RightUI	ButtonAction	Keyboard	STR_HIDKB_RIGHTUI	
+HIDKB_VolumeDown	ButtonAction	Keyboard	STR_HIDKB_VOLUMEDOWN	Volume Down
+HIDKB_VolumeMute	ButtonAction	Keyboard	STR_HIDKB_VOLUMEMUTE	Volume Mute
+HIDKB_VolumeUp	ButtonAction	Keyboard	STR_HIDKB_VOLUMEUP	Volume Up
+HIDMouse_Backward	ButtonAction	Mouse	STR_MOUSE_BACKWARD	Backward Mouse Button
+HIDMouse_Forward	ButtonAction	Mouse	STR_MOUSE_FORWARD	Forward Mouse Button
+HIDMouse_Left	ButtonAction	Mouse	STR_MOUSE_LEFT	Primary Mouse Function
+HIDMouse_Middle	ButtonAction	Mouse	STR_MOUSE_MIDDLE	Middle Mouse Function
+HIDMouse_RadialMenu	ButtonAction	Mouse	STR_MOUSE_RADIALMENU	Radial Menu Mouse Button
+HIDMouse_Right	ButtonAction	Mouse	STR_MOUSE_RIGHT	Secondary Mouse Function
+HIDMouse_SmoothWheel	AxisAction	Mouse	STR_MOUSE_SMOOTHWHEEL	
+HIDMouse_Wheel	AxisAction	Mouse	STR_MOUSE_WHEEL	Mouse Wheel
+HIDMouse_WheelButton	ButtonAction	Mouse	STR_MOUSE_WHEELBUTTON	Mouse Wheel Button
+HIDMouse_X	AxisAction	Mouse	STR_MOUSE_X	Mouse left/right
+HIDMouse_Y	AxisAction	Mouse	STR_MOUSE_Y	Mouse forward/backward
+HIDMultiAxis_Rx	AxisAction	App	STR_TILT	Tilt
+HIDMultiAxis_Ry	AxisAction	App	STR_ROLL	Roll
+HIDMultiAxis_Rz	AxisAction	App	STR_SPIN	Spin
+HIDMultiAxis_X	AxisAction	App	STR_PAN_LEFT_RIGHT	Pan left/right
+HIDMultiAxis_Y	AxisAction	App	STR_ZOOM_IN_OUT	Zoom
+HIDMultiAxis_Z	AxisAction	App	STR_PAN_UP_DOWN	Pan up/down
+KB_Alt	ButtonAction	Keyboard	STR_KB_ALT	Alt Key
+KB_CloseParen	ButtonAction	Keyboard	STR_KB_CLOSEPAREN	
+KB_Ctrl	ButtonAction	Keyboard	STR_KB_CTRL	Ctrl Key
+KB_Delete	ButtonAction	Keyboard	STR_KB_DELETE	Delete Key
+KB_Dot	ButtonAction	Keyboard	STR_KB_DOT	
+KB_DownArrow	ButtonAction	Keyboard	STR_KB_DOWNARROW	Down Arrow Key
+KB_End	ButtonAction	Keyboard	STR_KB_END	End Key
+KB_Enter	ButtonAction	Keyboard	STR_KB_ENTER	Enter Key
+KB_Equals	ButtonAction	Keyboard	STR_KB_EQUALS	
+KB_Esc	ButtonAction	Keyboard	STR_KB_ESC	Esc Key
+KB_F1	ButtonAction	Keyboard	STR_KB_F1	F1 Key
+KB_F10	ButtonAction	Keyboard	STR_KB_F10	F10 Key
+KB_F11	ButtonAction	Keyboard	STR_KB_F11	F11 Key
+KB_F12	ButtonAction	Keyboard	STR_KB_F12	F12 Key
+KB_F2	ButtonAction	Keyboard	STR_KB_F2	F2 Key
+KB_F3	ButtonAction	Keyboard	STR_KB_F3	F3 Key
+KB_F4	ButtonAction	Keyboard	STR_KB_F4	F4 Key
+KB_F5	ButtonAction	Keyboard	STR_KB_F5	F5 Key
+KB_F6	ButtonAction	Keyboard	STR_KB_F6	F6 Key
+KB_F7	ButtonAction	Keyboard	STR_KB_F7	F7 Key
+KB_F8	ButtonAction	Keyboard	STR_KB_F8	F8 Key
+KB_F9	ButtonAction	Keyboard	STR_KB_F9	F9 Key
+KB_Home	ButtonAction	Keyboard	STR_KB_HOME	Home Key
+KB_Insert	ButtonAction	Keyboard	STR_KB_INSERT	Insert Key
+KB_Keypad_0	ButtonAction	Keyboard	STR_KB_KEYPAD_0	
+KB_Keypad_1	ButtonAction	Keyboard	STR_KB_KEYPAD_1	
+KB_Keypad_2	ButtonAction	Keyboard	STR_KB_KEYPAD_2	
+KB_Keypad_3	ButtonAction	Keyboard	STR_KB_KEYPAD_3	
+KB_Keypad_4	ButtonAction	Keyboard	STR_KB_KEYPAD_4	
+KB_Keypad_5	ButtonAction	Keyboard	STR_KB_KEYPAD_5	
+KB_Keypad_6	ButtonAction	Keyboard	STR_KB_KEYPAD_6	
+KB_Keypad_7	ButtonAction	Keyboard	STR_KB_KEYPAD_7	
+KB_Keypad_8	ButtonAction	Keyboard	STR_KB_KEYPAD_8	
+KB_Keypad_9	ButtonAction	Keyboard	STR_KB_KEYPAD_9	
+KB_Keystroke	AxisAction	Keyboard	STR_KEYSTROKE	Keystroke
+KB_LeftArrow	ButtonAction	Keyboard	STR_KB_LEFTARROW	Left Arrow Key
+KB_OpenParen	ButtonAction	Keyboard	STR_KB_OPENPAREN	
+KB_PageDown	ButtonAction	Keyboard	STR_KB_PAGEDOWN	PageDown Key
+KB_PageUp	ButtonAction	Keyboard	STR_KB_PAGEUP	PageUp Key
+KB_RightArrow	ButtonAction	Keyboard	STR_KB_RIGHTARROW	Right Arrow Key
+KB_RightUI	ButtonAction	Keyboard	STR_KB_RIGHTUI	
+KB_Shift	ButtonAction	Keyboard	STR_KB_SHIFT	Shift Key
+KB_Space	ButtonAction	Keyboard	STR_KB_SPACE	Space Key
+KB_Tab	ButtonAction	Keyboard	STR_KB_TAB	Tab Key
+KB_UpArrow	ButtonAction	Keyboard	STR_KB_UPARROW	Up Arrow Key
+Macro_AlignWindowLeft	ButtonAction	Macro	STR_MACRO_ALIGNWINDOWLEFT	Align Window Left
+Macro_AlignWindowRight	ButtonAction	Macro	STR_MACRO_ALIGNWINDOWRIGHT	Align Window Right
+Macro_Calendar	ButtonAction	Macro	Calendar	
+Macro_Copy	ButtonAction	Macro	STR_COPY	Copy
+Macro_Cut	ButtonAction	Macro	STR_CUT	Cut
+Macro_DoubleClickLeft	ButtonAction	Macro	STR_MACRO_DOUBLECLICKLEFT	Double-Click Left
+Macro_DoubleClickMiddle	ButtonAction	Macro	STR_MACRO_DOUBLECLICKMIDDLE	Double-Click Middle
+Macro_FileManager	ButtonAction	Macro	STR_MACRO_FILEMANAGER	File Manager
+Macro_Find	ButtonAction	Macro	STR_MACRO_FIND	Find
+Macro_FindNext	ButtonAction	Macro	STR_MACRO_FINDNEXT	Find Next
+Macro_InternetBrowser	ButtonAction	Macro	STR_MACRO_INTERNETBROWSER	Internet Browser
+Macro_LockScreen	ButtonAction	Macro	STR_MACRO_LOCKSCREEN	Lock Screen
+Macro_MagnifierZoomIn	ButtonAction	Macro	Magnifier Zoom In	
+Macro_MagnifierZoomOut	ButtonAction	Macro	Magnifier Zoom Out	
+Macro_MaximizeWindow	ButtonAction	Macro	STR_MACRO_MAXIMIZEWINDOW	Maximize Window
+Macro_MinimizeAll	ButtonAction	Macro	STR_MACRO_MINIMIZEALL	Minimize All
+Macro_New	ButtonAction	Macro	STR_NEW	New
+Macro_Open	ButtonAction	Macro	STR_OPEN	Open
+Macro_Paste	ButtonAction	Macro	STR_PASTE	Paste
+Macro_Print	ButtonAction	Macro	STR_PRINT	Print
+Macro_QuitProgram	ButtonAction	Macro	STR_MACRO_QUITPROGRAM	Quit Program
+Macro_Redo	ButtonAction	Macro	STR_REDO	Redo
+Macro_Save	ButtonAction	Macro	STR_SAVE	Save
+Macro_SaveAs	ButtonAction	Macro	STR_SAVEAS	Save As...
+Macro_Search	ButtonAction	Macro	STR_MACRO_SEARCH	Search
+Macro_SelectAll	ButtonAction	Macro	STR_SELECTALL	Select All
+Macro_Settings	ButtonAction	Macro	STR_MACRO_SETTINGS	Settings
+Macro_SnippingTool	ButtonAction	Macro	STR_MACRO_SNIPPINGTOOL	Snipping Tool
+Macro_Symbols	ButtonAction	Macro	Symbols	
+Macro_TabApplication	ButtonAction	Macro	STR_MACRO_TABAPPLICATION	Cycle Apps
+Macro_TaskManager	ButtonAction	Macro	STR_MACRO_TASKMANAGER	Taskmanager
+Macro_Undo	ButtonAction	Macro	STR_UNDO	Undo
+MotionMacro_Wheel_25_In	ButtonAction	MotionMacro	STR_MOTIONMACRO_WHEEL_25_IN	Wheel Forward 25x
+MotionMacro_Wheel_25_Out	ButtonAction	MotionMacro	STR_MOTIONMACRO_WHEEL_25_OUT	Wheel Backward 25x
+MotionMacro_Wheel_5_In	ButtonAction	MotionMacro	STR_MOTIONMACRO_WHEEL_5_IN	Wheel Forward 5x
+MotionMacro_Wheel_5_Out	ButtonAction	MotionMacro	STR_MOTIONMACRO_WHEEL_5_OUT	Wheel Backward 5x
+MotionMacro_Wheel_In	ButtonAction	MotionMacro	STR_MOTIONMACRO_WHEEL_IN	Wheel Forward 10x
+MotionMacro_Wheel_Out	ButtonAction	MotionMacro	STR_MOTIONMACRO_WHEEL_OUT	Wheel Backward 10x
+RadialMenu_MenuRM1	ButtonAction	Menu	Tools (old)	
+RadialMenu_MenuRM2	ButtonAction	Menu	Views (old)	
+RadialMenu_MenuRM3	ButtonAction	Menu	Pro (old)	
+SE_Open_Manual	ButtonAction	ShellExecuteEx	Open Manual	
+SE_Sleep	ButtonAction	ShellExecuteEx	Sleep	
+SE_Start_SettingsDynamicHighlighting	ButtonAction	ShellExecuteEx	STR_DRIVER_START_SETTINGSDYNAMICHIGHLIGHTING	
+SE_Start_SnipAndSketch	ButtonAction	ShellExecuteEx	STR_DRIVER_START_SNIPANDSKETCH	
+SE_Start_mscalendar	ButtonAction	ShellExecuteEx	STR_DRIVER_START_MSCALENDAR	
+SE_Start_msclock	ButtonAction	ShellExecuteEx	STR_DRIVER_START_MSCLOCK	
+UWP_StartChatGPT	ButtonAction	UWP	ChatGPT	
+UWP_StartSpotify	ButtonAction	UWP	Spotify	
+User_Defined_Macros	ButtonAction	Macro	STR_USER_DEFINED_MACROS	
+V3DCMD_FILTER_DOMINANT	ButtonAction	V3DCMD	STR_V3DCMD_FILTER_DOMINANT	Dominant Filter
+V3DCMD_FILTER_PANZOOM	ButtonAction	V3DCMD	STR_V3DCMD_FILTER_PANZOOM	Pan Zoom Filter
+V3DCMD_FILTER_ROTATE	ButtonAction	V3DCMD	STR_V3DCMD_FILTER_ROTATE	Rotate Filter
+V3DCMD_KEY_ALT	ButtonAction	V3DCMD	STR_V3DCMD_KEY_ALT	Alt
+V3DCMD_KEY_CTRL	ButtonAction	V3DCMD	STR_V3DCMD_KEY_CTRL	Ctrl
+V3DCMD_KEY_ESC	ButtonAction	V3DCMD	STR_V3DCMD_KEY_ESC	Esc
+V3DCMD_KEY_F1	ButtonAction	V3DCMD	STR_V3DCMD_KEY_F1	1
+V3DCMD_KEY_F10	ButtonAction	V3DCMD	STR_V3DCMD_KEY_F10	10
+V3DCMD_KEY_F11	ButtonAction	V3DCMD	STR_V3DCMD_KEY_F11	11
+V3DCMD_KEY_F12	ButtonAction	V3DCMD	STR_V3DCMD_KEY_F12	12
+V3DCMD_KEY_F2	ButtonAction	V3DCMD	STR_V3DCMD_KEY_F2	2
+V3DCMD_KEY_F3	ButtonAction	V3DCMD	STR_V3DCMD_KEY_F3	3
+V3DCMD_KEY_F4	ButtonAction	V3DCMD	STR_V3DCMD_KEY_F4	4
+V3DCMD_KEY_F5	ButtonAction	V3DCMD	STR_V3DCMD_KEY_F5	5
+V3DCMD_KEY_F6	ButtonAction	V3DCMD	STR_V3DCMD_KEY_F6	6
+V3DCMD_KEY_F7	ButtonAction	V3DCMD	STR_V3DCMD_KEY_F7	7
+V3DCMD_KEY_F8	ButtonAction	V3DCMD	STR_V3DCMD_KEY_F8	8
+V3DCMD_KEY_F9	ButtonAction	V3DCMD	STR_V3DCMD_KEY_F9	9
+V3DCMD_KEY_SHIFT	ButtonAction	V3DCMD	STR_V3DCMD_KEY_SHIFT	Shift
+V3DCMD_MENU_ADVANCEDSETTINGSEDITOR	ButtonAction	V3DCMD	STR_V3DCMD_MENU_ADVANCEDSETTINGSEDITOR	
+V3DCMD_MENU_BUTTONMAPPINGEDITOR	ButtonAction	V3DCMD	STR_V3DCMD_MENU_BUTTONMAPPINGEDITOR	
+V3DCMD_MENU_OPTIONS	ButtonAction	V3DCMD	STR_V3DCMD_MENU_OPTIONS	Menu
+V3DCMD_MENU_POPUP	ButtonAction	V3DCMD	STR_V3DCMD_MENU_POPUP	Popup Menu
+V3DCMD_MOTIONMACRO_ZOOMIN	ButtonAction	V3DCMD	STR_V3DCMD_MOTIONMACRO_ZOOMIN	QuickZoom In
+V3DCMD_MOTIONMACRO_ZOOMIN_CENTERTOCENTER	ButtonAction	V3DCMD	STR_V3DCMD_MOTIONMACRO_ZOOMIN_CENTERTOCENTER	QuickZoom In Center To Center
+V3DCMD_MOTIONMACRO_ZOOMIN_CURSORTOCENTER	ButtonAction	V3DCMD	STR_V3DCMD_MOTIONMACRO_ZOOMIN_CURSORTOCENTER	QuickZoom In Cursor To Center
+V3DCMD_MOTIONMACRO_ZOOMIN_CURSORTOCURSOR	ButtonAction	V3DCMD	STR_V3DCMD_MOTIONMACRO_ZOOMIN_CURSORTOCURSOR	QuickZoom In Cursor To Cursor
+V3DCMD_MOTIONMACRO_ZOOMOUT	ButtonAction	V3DCMD	STR_V3DCMD_MOTIONMACRO_ZOOMOUT	QuickZoom Out
+V3DCMD_MOTIONMACRO_ZOOMOUT_CENTERTOCENTER	ButtonAction	V3DCMD	STR_V3DCMD_MOTIONMACRO_ZOOMOUT_CENTERTOCENTER	QuickZoom Out Center To Center
+V3DCMD_MOTIONMACRO_ZOOMOUT_CURSORTOCENTER	ButtonAction	V3DCMD	STR_V3DCMD_MOTIONMACRO_ZOOMOUT_CURSORTOCENTER	QuickZoom Out Cursor To Center
+V3DCMD_MOTIONMACRO_ZOOMOUT_CURSORTOCURSOR	ButtonAction	V3DCMD	STR_V3DCMD_MOTIONMACRO_ZOOMOUT_CURSORTOCURSOR	QuickZoom Out Cursor To Cursor
+V3DCMD_NAVMODE_FLY	ButtonAction	V3DCMD	STR_V3DCMD_NAVMODE_FLY	Fly Mode
+V3DCMD_NAVMODE_HELICOPTER	ButtonAction	V3DCMD	STR_V3DCMD_NAVMODE_HELICOPTER	Drone Mode
+V3DCMD_NAVMODE_OBJECT	ButtonAction	V3DCMD	STR_V3DCMD_NAVMODE_OBJECT	Object Mode
+V3DCMD_NAVMODE_TARGETCAMERA	ButtonAction	V3DCMD	STR_V3DCMD_NAVMODE_TARGETCAMERA	Target Camera Mode
+V3DCMD_NAVMODE_WALK	ButtonAction	V3DCMD	STR_V3DCMD_NAVMODE_WALK	Walk Mode
+V3DCMD_SAVE_VIEW_1	ButtonAction	V3DCMD	STR_V3DCMD_SAVE_VIEW_1	3Dconnexion V1 Save
+V3DCMD_SAVE_VIEW_2	ButtonAction	V3DCMD	STR_V3DCMD_SAVE_VIEW_2	3Dconnexion V2 Save
+V3DCMD_SAVE_VIEW_3	ButtonAction	V3DCMD	STR_V3DCMD_SAVE_VIEW_3	3Dconnexion V3 Save
+V3DCMD_SCALE_MINUS	ButtonAction	V3DCMD	STR_V3DCMD_SCALE_MINUS	Minus Scale
+V3DCMD_SCALE_PLUS	ButtonAction	V3DCMD	STR_V3DCMD_SCALE_PLUS	Plus Scale
+V3DCMD_TOGGLE_LCDBUTTONMAP	ButtonAction	V3DCMD	STR_TOGGLE_LCDBUTTONMAP	
+V3DCMD_TOGGLE_LOCKHORIZON	ButtonAction	V3DCMD	STR_V3DCMD_TOGGLE_LOCKHORIZON	Lock Horizon
+V3DCMD_TOGGLE_MOVEOBJECT	ButtonAction	V3DCMD	STR_V3DCMD_TOGGLE_MOVEOBJECT	Move Object
+V3DCMD_TOGGLE_PAUSEMOTION	ButtonAction	V3DCMD	STR_V3DCMD_TOGGLE_PAUSEMOTION	Pause Motion
+V3DCMD_VIEW_1	ButtonAction	V3DCMD	STR_V3DCMD_VIEW_1	3Dconnexion V1 Restore
+V3DCMD_VIEW_2	ButtonAction	V3DCMD	STR_V3DCMD_VIEW_2	3Dconnexion V2 Restore
+V3DCMD_VIEW_3	ButtonAction	V3DCMD	STR_V3DCMD_VIEW_3	3Dconnexion V3 Restore
+V3DCMD_VIEW_BACK	ButtonAction	V3DCMD	STR_V3DCMD_VIEW_BACK	Back View
+V3DCMD_VIEW_BOTTOM	ButtonAction	V3DCMD	STR_V3DCMD_VIEW_BOTTOM	Bottom View
+V3DCMD_VIEW_FIT	ButtonAction	V3DCMD	STR_V3DCMD_VIEW_FIT	Fit
+V3DCMD_VIEW_FRONT	ButtonAction	V3DCMD	STR_V3DCMD_VIEW_FRONT	Front View
+V3DCMD_VIEW_ISO1	ButtonAction	V3DCMD	STR_V3DCMD_VIEW_ISO1	ISO1 View
+V3DCMD_VIEW_ISO2	ButtonAction	V3DCMD	STR_V3DCMD_VIEW_ISO2	ISO2 View
+V3DCMD_VIEW_LEFT	ButtonAction	V3DCMD	STR_V3DCMD_VIEW_LEFT	Left View
+V3DCMD_VIEW_QZ_IN	ButtonAction	V3DCMD	STR_V3DCMD_VIEW_QZ_IN	QuickZoom In
+V3DCMD_VIEW_QZ_OUT	ButtonAction	V3DCMD	STR_V3DCMD_VIEW_QZ_OUT	QuickZoom Out
+V3DCMD_VIEW_RIGHT	ButtonAction	V3DCMD	STR_V3DCMD_VIEW_RIGHT	Right View
+V3DCMD_VIEW_ROLLCCW	ButtonAction	V3DCMD	STR_V3DCMD_VIEW_ROLLCCW	Roll View -90
+V3DCMD_VIEW_ROLLCW	ButtonAction	V3DCMD	STR_V3DCMD_VIEW_ROLLCW	Roll View +90
+V3DCMD_VIEW_SPINCCW	ButtonAction	V3DCMD	STR_V3DCMD_VIEW_SPINCCW	Spin View -90
+V3DCMD_VIEW_SPINCW	ButtonAction	V3DCMD	STR_V3DCMD_VIEW_SPINCW	Spin View +90
+V3DCMD_VIEW_TILTCCW	ButtonAction	V3DCMD	STR_V3DCMD_VIEW_TILTCCW	Tilt View -90
+V3DCMD_VIEW_TILTCW	ButtonAction	V3DCMD	STR_V3DCMD_VIEW_TILTCW	Tilt View +90
+V3DCMD_VIEW_TOP	ButtonAction	V3DCMD	STR_V3DCMD_VIEW_TOP	Top View
+V3DK_1	ButtonAction	S3DM	STR_V3DK_1	1
+V3DK_10	ButtonAction	S3DM	STR_V3DK_10	10
+V3DK_11	ButtonAction	S3DM	STR_V3DK_11	11
+V3DK_12	ButtonAction	S3DM	STR_V3DK_12	12
+V3DK_2	ButtonAction	S3DM	STR_V3DK_2	2
+V3DK_3	ButtonAction	S3DM	STR_V3DK_3	3
+V3DK_4	ButtonAction	S3DM	STR_V3DK_4	4
+V3DK_5	ButtonAction	S3DM	STR_V3DK_5	5
+V3DK_6	ButtonAction	S3DM	STR_V3DK_6	6
+V3DK_7	ButtonAction	S3DM	STR_V3DK_7	7
+V3DK_8	ButtonAction	S3DM	STR_V3DK_8	8
+V3DK_9	ButtonAction	S3DM	STR_V3DK_9	9
+V3DK_ALT	ButtonAction	S3DM	STR_V3DK_ALT	ALT
+V3DK_BACK	ButtonAction	S3DM	STR_V3DK_BACK	Back View
+V3DK_BOTTOM	ButtonAction	S3DM	STR_V3DK_BOTTOM	Bottom View
+V3DK_CTRL	ButtonAction	S3DM	STR_V3DK_CTRL	CTRL
+V3DK_DELETE	ButtonAction	S3DM	STR_V3DK_DELETE	
+V3DK_DOMINANT	ButtonAction	S3DM	STR_V3DK_DOMINANT	Dom
+V3DK_ENTER	ButtonAction	S3DM	STR_V3DK_ENTER	
+V3DK_ESC	ButtonAction	S3DM	STR_V3DK_ESC	ESC
+V3DK_FIT	ButtonAction	S3DM	STR_V3DK_FIT	FIT
+V3DK_FRONT	ButtonAction	S3DM	STR_V3DK_FRONT	Front View
+V3DK_ISO1	ButtonAction	S3DM	STR_V3DK_ISO1	ISO1
+V3DK_ISO2	ButtonAction	S3DM	STR_V3DK_ISO2	ISO2
+V3DK_LEFT	ButtonAction	S3DM	STR_V3DK_LEFT	Left View
+V3DK_MENU	ButtonAction	S3DM	STR_V3DK_MENU	MENU
+V3DK_MENU_1	ButtonAction	S3DM	STR_V3DK_MENU_1	Radial Menu 1
+V3DK_MENU_2	ButtonAction	S3DM	STR_V3DK_MENU_2	Radial Menu 2
+V3DK_MENU_3	ButtonAction	S3DM	STR_V3DK_MENU_3	Radial Menu 3
+V3DK_MENU_4	ButtonAction	S3DM	STR_V3DK_MENU_4	Radial Menu 4
+V3DK_MENU_5	ButtonAction	S3DM	STR_V3DK_MENU_5	Radial Menu 5
+V3DK_MENU_6	ButtonAction	S3DM	STR_V3DK_MENU_6	Radial Menu 6
+V3DK_MENU_7	ButtonAction	S3DM	STR_V3DK_MENU_7	Radial Menu 7
+V3DK_MENU_8	ButtonAction	S3DM	STR_V3DK_MENU_8	Radial Menu 8
+V3DK_MINUS	ButtonAction	S3DM	STR_V3DK_MINUS	-
+V3DK_PANZOOM	ButtonAction	S3DM	STR_V3DK_PANZOOM	Pan Zoom
+V3DK_PLUS	ButtonAction	S3DM	STR_V3DK_PLUS	+
+V3DK_RIGHT	ButtonAction	S3DM	STR_V3DK_RIGHT	Right View
+V3DK_ROLL_CCW	ButtonAction	S3DM	STR_V3DK_ROLL_CCW	Roll -
+V3DK_ROLL_CW	ButtonAction	S3DM	STR_V3DK_ROLL_CW	Roll +
+V3DK_ROTATE	ButtonAction	S3DM	STR_V3DK_ROTATE	Rotate
+V3DK_SAVE_VIEW_1	ButtonAction	S3DM	STR_V3DK_SAVE_VIEW_1	3Dconnexion V1 Save
+V3DK_SAVE_VIEW_2	ButtonAction	S3DM	STR_V3DK_SAVE_VIEW_2	3Dconnexion V2 Save
+V3DK_SAVE_VIEW_3	ButtonAction	S3DM	STR_V3DK_SAVE_VIEW_3	3Dconnexion V3 Save
+V3DK_SHIFT	ButtonAction	S3DM	STR_V3DK_SHIFT	SHIFT
+V3DK_SPACE	ButtonAction	S3DM	STR_V3DK_SPACE	
+V3DK_SPIN_CCW	ButtonAction	S3DM	STR_V3DK_SPIN_CCW	Spin -
+V3DK_SPIN_CW	ButtonAction	S3DM	STR_V3DK_SPIN_CW	Spin +
+V3DK_TAB	ButtonAction	S3DM	STR_V3DK_TAB	
+V3DK_TILT_CCW	ButtonAction	S3DM	STR_V3DK_TILT_CCW	Tilt -
+V3DK_TILT_CW	ButtonAction	S3DM	STR_V3DK_TILT_CW	Tilt +
+V3DK_TOP	ButtonAction	S3DM	STR_V3DK_TOP	Top View
+V3DK_USER	ButtonAction	S3DM	STR_V3DK_USER	User
+V3DK_VIEW_1	ButtonAction	S3DM	STR_V3DK_VIEW_1	3Dconnexion V1 Restore
+V3DK_VIEW_2	ButtonAction	S3DM	STR_V3DK_VIEW_2	3Dconnexion V2 Restore
+V3DK_VIEW_3	ButtonAction	S3DM	STR_V3DK_VIEW_3	3Dconnexion V3 Restore

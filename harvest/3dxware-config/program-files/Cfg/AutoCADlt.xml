@@ -1,0 +1,419 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+(c) Copyright 3Dconnexion. All rights reserved. 
+-->
+<AppCfg xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Default="true" CfgFormatVersion="1.3" ThisFileVersion="1.7">
+	<CfgProperties>
+		<ID>ID_AutoCad LT</ID>
+		<Name>AutoCad LT</Name>
+		<InheritsFromID>ID_Default_Cfg</InheritsFromID>
+	</CfgProperties>
+	<AppInfo>
+		<Signature>
+			<Name>AutoCad LT</Name>
+			<ExecutableName>acadlt.exe</ExecutableName>
+			<Transport>S80</Transport>
+		</Signature>
+		<Options>
+			<IgnoreMouseWheelInertia>true</IgnoreMouseWheelInertia>
+		</Options>
+	</AppInfo>
+	<AuthorInfo>
+		<DriverVersion>17.6.1</DriverVersion>
+		<Created>
+			<Tool>3DxService.exe</Tool>
+			<Version>17.5.5</Version>
+			<Date>2017:11:2:28:10:58:11:745</Date>
+			<User>3DxCfgAdmin</User>
+		</Created>
+		<LastChange>
+			<Tool>XMLCfgEditor.exe</Tool>
+			<Version>17.6.1</Version>
+			<Date>6/27/2019 10:04:45 AM UTC</Date>
+			<User>jwick</User>
+		</LastChange>
+	</AuthorInfo>
+	<Settings>
+		<ResponseCurve>1.7</ResponseCurve>
+		<ScaleX>1.45</ScaleX>
+		<ScaleY>1.0</ScaleY>
+		<ScaleZ>1.45</ScaleZ>
+		<ScaleRx>1.0</ScaleRx>
+		<ScaleRy>1.0</ScaleRy>
+		<ScaleRz>1.0</ScaleRz>
+	</Settings>
+	<MacroTable>
+		<MacroEntry>
+			<ID>Fit</ID>
+			<Sequence>
+				<KeyPress>29</KeyPress>
+				<KeyRelease>29</KeyRelease>
+				<Pause>20</Pause>
+				<MouseButtonPress>Middle</MouseButtonPress>
+				<Pause>20</Pause>
+				<MouseButtonRelease>Middle</MouseButtonRelease>
+				<Pause>20</Pause>
+				<MouseButtonPress>Middle</MouseButtonPress>
+				<Pause>20</Pause>
+				<MouseButtonRelease>Middle</MouseButtonRelease>
+			</Sequence>
+		</MacroEntry>
+		<MacroEntry>
+			<ID>Stretch</ID>
+			<Sequence>
+				<KeyPress>29</KeyPress>
+				<KeyRelease>29</KeyRelease>
+				<KeyPress>16</KeyPress>
+				<KeyRelease>16</KeyRelease>
+				<KeyPress>17</KeyPress>
+				<KeyRelease>17</KeyRelease>
+				<KeyPress>15</KeyPress>
+				<KeyRelease>15</KeyRelease>
+				<KeyPress>08</KeyPress>
+				<KeyRelease>08</KeyRelease>
+				<KeyPress>28</KeyPress>
+				<KeyRelease>28</KeyRelease>
+			</Sequence>
+		</MacroEntry>
+		<MacroEntry>
+			<ID>Fillet</ID>
+			<Sequence>
+				<KeyPress>29</KeyPress>
+				<KeyRelease>29</KeyRelease>
+				<KeyPress>09</KeyPress>
+				<KeyPress>0C</KeyPress>
+				<KeyRelease>09</KeyRelease>
+				<KeyRelease>0C</KeyRelease>
+				<KeyPress>0F</KeyPress>
+				<KeyRelease>0F</KeyRelease>
+				<KeyPress>0F</KeyPress>
+				<KeyRelease>0F</KeyRelease>
+				<KeyPress>08</KeyPress>
+				<KeyRelease>08</KeyRelease>
+				<KeyPress>17</KeyPress>
+				<KeyRelease>17</KeyRelease>
+				<KeyPress>28</KeyPress>
+				<KeyRelease>28</KeyRelease>
+			</Sequence>
+		</MacroEntry>
+	</MacroTable>
+	<ButtonActions xmlns:driver_images="./images/3DxService/">
+		<ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+			<ID>Fit</ID>
+			<Name>STR_Fit</Name>
+			<Image>
+				<Source>[driver_images:V3DK_FIT.png]</Source>
+			</Image>
+		</ButtonAction>
+		<ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+			<ID>Macro_AutoCADLT_Line</ID>
+			<Name>STR_AUTOCAD_LINE</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAABfSURBVFhH7dcxDQAgDERRXOAAKShpagcD1YcNCEOX7lxJuJ+w0OGVkVISqmMuP3EG6d8FRKTFO1gHV9WVsgRx4tCIE4fmuJn1OLveEy8nDo04cWjEU3APjqd9k7zvF9gPw6UrLyiDwAAAAABJRU5ErkJggg==</Data>
+			</Image>
+		</ButtonAction>
+		<ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+			<ID>Macro_AutoCADLT_Rectangle</ID>
+			<Name>STR_AUTOCAD_RECTANGLE</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAABTSURBVFhH7daxCQAgDERRt3DDrOOWrqFYKEStL4L/w1VpXpmU6PtyqW1uv0naAWbWVLsCVC1AVA4QoQEAAAAAAAAAAHCpAccbOACqXQHqwgH0VB1Gs/MBfw4ANAAAAABJRU5ErkJggg==</Data>
+			</Image>
+		</ButtonAction>
+		<ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+			<ID>Macro_AutoCADLT_Circle</ID>
+			<Name>STR_AUTOCAD_CIRCLE</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAJ2SURBVFhHxZexjtNAEIaPowcJgXwFEg06UgGPcsAF+njmdwpCB21eABIEDTxGoKTJNScogAdIgw7b6KCB61HQ79vNxeNcYjuO+KRotZ7ZGcc7OzuztVUSAC0ATwGMAEwA/AYwdeNEVd85ecuuXYcLAPZE5COARFVfRVG03+12bwG4TAWOYRjeVNUHlFPP6e9xvTVYGhHZBTAG8JXG2u32RauziH6/v019t27Ml7U6KwHQFpFfAHo0aOVl4DpVfezstK38XEREVfVIRO5aWR1ox9lTKyvA/QXwrdPp3LCydaA92hWRh1Y2g3suIsdRFN2xsqpcf3F0ZWeQ7geD5E0wTD/wGe3SPv1YfcJoH3PPrKAqwTB5Egzjv8EwnZ7+4rdeRvv0Uzgd7qh9rhtwOfrT7WCQjvwL7Lz8MQtA2qcfd0TPEJHDwsOaXH0e79LxtUHynl+C2zEvd3/2cP5BS0TiJv69d87x9EskPavjvkI8y5gufb62ilXJOV8B/anqMz8ZMY1apSpUcU4A3KdfP5nUSpeGss6Ju0sm2URE/vR6vUtWaRVnxyydWtkq6I9+swmvVKtQhnVegMz8/q8vAOAkmzQVA1XIxUATp6AquVPA89hEHqiCzQONZcIyuIrpe652nKvhNk7hLph72MxtuIRzb0PezyJy0EQ9sAxXIx4U6gHSZEW0CF8RLT3yrNk2WRMCeGRlBXxVHIbhbSurA+2Uroo9rOMB/OSe1Q3Mub7guFJf4HExwcD8UqczYrRz/dI9L0HWG6rqJ98bMm3z5fwFxpG9oYjc870h9TlfGO11YeZi+nRdMLvjE9cdc8y6Y5fWG+2ON84/GX+hWAukKa4AAAAASUVORK5CYII=</Data>
+			</Image>
+		</ButtonAction>
+		<ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+			<ID>Macro_AutoCADLT_Arc</ID>
+			<Name>STR_AUTOCAD_ARC</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAExSURBVFhH7ZY9SgNRFIXTxFbSKFhZCnERVtnBbGC457w3kD5VKhuxySLEBcRK92DjDqys0iTEWjkwA+FiI+TdKSYfTHPehblv5v6c0WiIXK6+frrHnx0VM5sCmJvZM8kPM/uWXjQBkjcAHkh+mtmW5JrkAsAspXStmCIJpJTuSL7qlgCe9MKqqs583NHRZzazNzPbAFg2TTPxMUXQ7QDck9wDeCR57mOKkXO+IPmuJ+d8689DALAiOfZ6MYpU7n8YbgJ1XV95LQy1mipdBefPQmj7XO0WV+0dmnAaMr31ucarJpzXQ9Bi0WwPHa+HaKtpsXg9BO1zrdSwreaRmdA+93oYcjIyE14PoW29XYiT+QsZSAAvXg+jda8Lr4ch69zb/xdqv846D4/eDEfHKYG++AV657i/h+763wAAAABJRU5ErkJggg==</Data>
+			</Image>
+		</ButtonAction>
+		<ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+			<ID>Macro_AutoCADLT_Polyline</ID>
+			<Name>STR_AUTOCAD_POLYLINE</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAEBSURBVFhH7dU9TsNAEAXg0BAhIC134C/iMO5c2W/erixt4RIJrkBSJBKH4ArcAsENIlFDAVXQIqV5hIYkU6D9pG1mPKuRPd4dDIqi+G9OJovlamnOhTYA4IPkM8m7EMKpPr912kBKaRhCGJvZLYBXkvd93x9onYuU0ojkA8nHqqr2Ne9lLzdhZjNNuMlvAsACwJnm3JjZtZlNNO7GzC4AvGjcTR5Ckp8ad9N13RGAN427adv2kuSTxt3kISQ51biL1W8YYzzXnIfvg4jkXBM71zTN8Y+jWC+PTel+dV0fxhivSN6svYy0gOTyr+uX/d7ztOeBW/vNtWBT296vKIqd+wIStbhS9OiexgAAAABJRU5ErkJggg==</Data>
+			</Image>
+		</ButtonAction>
+		<ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+			<ID>Macro_AutoCADLT_Mirror</ID>
+			<Name>STR_AUTOCADLT_MIRROR</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAElSURBVFhH1ZdNDoIwFAa9gW6Mx8MF9BzcgCPqwp8tN8CMFIPQ0vdKqXESUiAx+WbCxt3uXynL8sx5ap7vMzvGmCvnsbm9z6xgb4zpuD81jy57BezHA7JWsPbtd4F7m60C9lVV1ZMBdZYKg31RFIfxgH1zOWSpMNjb+8+A/ty4wtie5+mAzSuM7e3z14D+fqMKU3twDdiswtTevpsN6J8TV3DZg29A8goue/veOaB/l6iCzx6WBiSr4LOHpQGwusKSPYQGrK6wZA+hARBdIWQPkgHRFUL2IBkA6goSe5AOUFeQ2IN0AIgrSO1BM0BcQWoPmgEQrKCxB+2AYAWNPWgHgLeC1h5iBngraO0hZgDMKsTYQ+yAWYXhX07Mxe8ZEHM5v4Vf8AKCd8LS/LGLyQAAAABJRU5ErkJggg==</Data>
+			</Image>
+		</ButtonAction>
+		<ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+			<ID>Macro_AutoCADLT_Move</ID>
+			<Name>STR_AUTOCADLT_MOVE</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAEQSURBVFhH5ZfhDcIgEIU7giO4AeZe+t9RHKEjOEpH6AiO4ghuoHkGGnw2to2FS/RLLmng4F7DcUDTfAGAM03bqxBC2AO40/it/cUxs0sSwG/tL4qZnVLwTMRJ/YoQQtgBuKkAtrFP/TcHQD8RPFmv/psC4DgRVO2o4zYDwHUioNpVxxUjBdX2avy2gJhwH9dziYCYN8sTM+7zcatpf84aH845WydihXspMuqTs8Yn2m2yYvIwyWt7QQFPY6zxAItH6ptTJTv7CyBt2x5qLwFjqi+TsKuQhJ36vMCtYmbDmsm1PSf762F2G+a4FaI1LBFQlP8T4H4hcb+SEddLKXG/lhPXh0nC9WlG3B+nZIvn+QNS04cGzlPyfwAAAABJRU5ErkJggg==</Data>
+			</Image>
+		</ButtonAction>
+		<ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+			<ID>Macro_AutoCADLT_Copy</ID>
+			<Name>STR_COPY</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAIySURBVFhH3ZXBattAEIZNMCWH0kNBkm+++2BYr8/pKafgS1/AYMT4BXrXAxRJLfTWBoyfoZQ4x7xIL8qUQJKSQ0N9kcov1sEey+sNsRD0A7HszL/a2dnZ3VZrjfF4fExEcyK6I6KciArToj+Hf11/UIhoRETLMAwfiWg2nU5PJ5NJFy36xr6ETo59MWbyPAzDRRRFbekHsMNvMvIUhNa62Pdt/klg0o6VL6SvChPE0nU79gaAvUV6d61cYjKB7ZhLXxUuAaDAZtJuA3qMk/YqXALIUWjSbsMUZi7tVbgEUKDapd0G9Bgn7VW4BHDwDGitr+RJMN+V1NZSA8PhUGmtczF5DrvU1nYKlFJf1wNAX2pK6roH+v2+r5R6MJM/oC81T7zkJrQxGAw+IAC00rdFHW9Br9d7pZT6jlb6KqnpNTyShv+EqKislS1cdfvoRj+PgzSb+wnfB3GWBykXZRvzbz+9nr39fPsGOu/LzetOyiew23TPIkiykZfy0kv5ET/xP12fdj5ytxPzOz/mcy/mP17Mf72U30Nf9hP+hkBsOicwuVnJYmc6o6IdxHxR6pJs1IqK6sLb0P06k+4tkHasvJzcgSDhS+gxTvrWcdW1sOdI+86VS6KiDT3GSdcGrjoUHPZc2m2UNZLwvbRLnHTYKxSctNuAHuOkXeKkwxFCFUu7DegxTtolTrrGM+ClfNdsDTR9Chq/B4DrTejH2Y+D34QrGn0LVqxeQxSm7ZV77mv4D2ndWjzhvBKjAAAAAElFTkSuQmCC</Data>
+			</Image>
+		</ButtonAction>
+		<ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+			<ID>Macro_AutoCADLT_Scale</ID>
+			<Name>STR_AUTOCADLT_SCALE</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAABSSURBVFhH7c6xCQAgDETRbOGGWcctXUMhoEUqlUBS/INLEzietD5mZsVOUgAAAAAAQA1AZgygqjOifvwmB+Afr/ndAAAAAAAAAADUAUR0D752AZrwclGzT7cPAAAAAElFTkSuQmCC</Data>
+			</Image>
+		</ButtonAction>
+		<ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+			<ID>Macro_AutoCADLT_QZ</ID>
+			<Name>STR_V3DCMD_VIEW_QZ_IN</Name>
+		</ButtonAction>
+		<ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+			<ID>Fillet</ID>
+			<Name>Fillet</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAE/SURBVFhH7ZYxSgRBEEVHECMzt6tnNhd1QUETE72BeAGNJzBZ9QJ7ge2uEQU9gCB6B2+wgYKmJttVs4oewGikMCswWLF7EebBJP/PDL+b5ndl2S8AN1kHpGPwdGeRHwzyh0H+FK8sy2aaR//7R8zF6yIgnxofno0PLxbpEjwdFJ62uudhqTd4WtDf/A2DZh489Y0Lbwb5xlS0kzXNnH4tCp1qvAyeRwbpPj/jnvajYqt6T1adOz7SXnSg4kPrwsRiva296ACGfYuhLoa0qr3odDGszGzl36edR+C51FYSpFjktGs9CVIysvU58pr2kiANZ5GvtZ4MqdfC067WkwDVeEO6PVm9asDzifV0pfVkANKt3GpaT4Z1/NgZhk2tJ8M4fpf7XOvJkEkm3jDxH5hqLotBG6AN0AZoA7QBZh3gC62MsdTBjJ76AAAAAElFTkSuQmCC</Data>
+			</Image>
+		</ButtonAction>
+		<ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+			<ID>Stretch</ID>
+			<Name>Stretch</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAHsSURBVFhHrZexTsMwEIYDCwsSOyMkLupmpxK8AbwBLEhM5REYWRjYEKIx9Alg6gpvAG+AxIpoXCExIjEFXYRDfHFsn9VPuqFn/39OjmNfk/F4XMVGkiQJk6qyxvRjB8a9aCMqLl0m1SUryjOct+IycuHSZZNyl0n1gvNWXEYunLrzapVJ9T64+dzEQx2cRg58OlaUd9mtOsX5Dj6jPny6gVzsZ0X5hPMdfEZ9+HTp9dsam6jF1vRrA48Z+Iz6CNGlUj2wojzEeYMQIxshOng4FIHzBiFGNkJ0sPzwGuB14LGGECMboTrYiLAhcb4h1AgTqoNPET5JnG8INcKE6uAwgkMJDic8VhNqhKHo4FiG4xnnayhGbSg6uJjggsL5GopRG4oOrua0UK84X0MxakPVQQHWHoFqpKHqensEqpGGquvtEahGGrKur0cgG/0Ro7P2CDFGQFuX5/lMCLFtzuhi7RGWVEDFOf8WQlwMh8N1c+Y/1h4htoA2UIAOzvl8NBodJ0mygucBrFD3mSyPmkRIAe0HEOIK+wCdHiGkAB94BYQQJ30r0OkRYgvAeyDP8x/fHtBksnxkk8VB/WNJBcw456k5ox+jR1hGAVSMHiHWKFanYZP5cyrVXrRRrE7T9AhgFBu1Ef5bTgi4on8BRzy4k4xPuKwAAAAASUVORK5CYII=</Data>
+			</Image>
+		</ButtonAction>
+		<ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+			<ID>RadialMenu_MenuRM4</ID>
+			<Name>CadMouse</Name>
+			<Image>
+				<Source>[driver_images:HIDMouse_RadialMenu.png]</Source>
+			</Image>
+			<MenuID>MenuRM4</MenuID>
+		</ButtonAction>
+	</ButtonActions>
+	<Menus>
+		<Executable>3DxPieMenus.exe</Executable>
+		<Menu Type="Radial">
+			<ID>MenuRM4</ID>
+			<Name>CadMouse</Name>
+			<GesturesEnabled>true</GesturesEnabled>
+			<Style>FourButton</Style>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_1</ActionID>
+				</Input>
+				<Output>
+					<ActionID>Driver_Toggle_3DxNumPad</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_2</ActionID>
+				</Input>
+				<Output>
+					<ActionID>Macro_AutoCADLT_Line</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_3</ActionID>
+				</Input>
+				<Output>
+					<ActionID>Macro_AutoCADLT_Rectangle</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_4</ActionID>
+				</Input>
+				<Output>
+					<ActionID>Macro_AutoCADLT_Circle</ActionID>
+				</Output>
+			</Button>
+		</Menu>
+	</Menus>
+	<Devices>
+		<Device>
+			<ID>ID_Standard_2D_Mouse</ID>
+			<Name>Standard 2D Mouse</Name>
+			<AlternateButtonBank>ID_SharedButtonBank</AlternateButtonBank>
+			<UseAlternateButtonBank>false</UseAlternateButtonBank>
+			<ButtonBank Default="true">
+				<ID>Default</ID>
+				<Name>STR_DEFAULT_BUTTONBANK</Name>
+				<InheritsFromID/>
+				<Button>
+					<Input>
+						<ActionID>V2DK_FORWARD</ActionID>
+					</Input>
+					<Output>
+						<ActionID>MotionMacro_Wheel_5_In</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V2DK_BACKWARD</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Fit</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V2DK_RADIALMENU</ActionID>
+					</Input>
+					<Output>
+						<ActionID>RadialMenu_MenuRM4</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+		</Device>
+		<Device>
+			<ID>ID_Standard_3D_Mouse</ID>
+			<Name>Standard 3D Mouse</Name>
+			<ButtonBank Default="true">
+				<ID>Default</ID>
+				<Name>STR_DEFAULT_BUTTONBANK</Name>
+				<InheritsFromID/>
+				<Button ReadOnly="true">
+					<Input>
+						<ActionID>V3DK_MENU</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Driver_ShowDriverGUI</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_FIT</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Fit</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_2</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Macro_AutoCADLT_Line</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_3</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Macro_AutoCADLT_Rectangle</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_4</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Macro_AutoCADLT_Circle</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_5</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Macro_AutoCADLT_Arc</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_6</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Macro_AutoCADLT_Polyline</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_7</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Macro_AutoCADLT_Mirror</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_8</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Macro_AutoCADLT_Move</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_9</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Macro_AutoCADLT_Copy</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_10</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Macro_AutoCADLT_Scale</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_11</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Fillet</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_12</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Stretch</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+		</Device>
+	</Devices>
+	<UI>
+		<ButtonFlyouts>
+			<Category Sort="false">
+				<ID>UI_3Dx</ID>
+				<Name>STR_UI_3DX</Name>
+				<Category Sort="false">
+					<ID>UI_3Dx_QuickZoom</ID>
+					<Name>STR_UI_3DX_QUICKZOOM</Name>
+					<ButtonAction>
+						<ID>MotionMacro_Wheel_In</ID>
+					</ButtonAction>
+					<ButtonAction>
+						<ID>MotionMacro_Wheel_Out</ID>
+					</ButtonAction>
+					<ButtonAction>
+						<ID>MotionMacro_Wheel_5_In</ID>
+					</ButtonAction>
+					<ButtonAction>
+						<ID>MotionMacro_Wheel_5_Out</ID>
+					</ButtonAction>
+					<ButtonAction>
+						<ID>MotionMacro_Wheel_25_In</ID>
+					</ButtonAction>
+					<ButtonAction>
+						<ID>MotionMacro_Wheel_25_Out</ID>
+					</ButtonAction>
+				</Category>
+			</Category>
+		</ButtonFlyouts>
+	</UI>
+</AppCfg>

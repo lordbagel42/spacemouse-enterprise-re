@@ -1,0 +1,455 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<AppCfg xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Default="true" CfgFormatVersion="1.3" ThisFileVersion="1.4" xml:space="preserve">
+  <CfgProperties>
+    <ID>ID_TopSolid_Cam_NC_Operator</ID>
+    <Name>TopSolid Cam NC Operator</Name>
+    <InheritsFromID>ID_Default_S80_Navlib_Cfg</InheritsFromID>
+  </CfgProperties>
+  <AppInfo>
+    <Signature>
+      <Name>TopSolid Cam NC Operator</Name>
+      <ExecutableName>TopSolid.Cam.NC.Operator.exe</ExecutableName>
+    </Signature>
+  </AppInfo>
+  <AuthorInfo>
+    <DriverVersion>17.8.17.20595</DriverVersion>
+    <Created>
+      <Tool>3DxSmartUI.exe</Tool>
+      <Version>1.2.23313.20540</Version>
+      <Date>11/17/2023 7:32:38 AM UTC</Date>
+      <User>E9592E46-5D5A-4950-9E2B-FD87BE31E93C</User>
+    </Created>
+    <LastChange>
+      <Tool>3DxSmartUI.exe</Tool>
+      <Version>1.2.23333.20595</Version>
+      <Date>12/13/2023 9:15:32 AM UTC</Date>
+      <User>E9592E46-5D5A-4950-9E2B-FD87BE31E93C</User>
+    </LastChange>
+  </AuthorInfo>
+  <MacroTable>
+    <MacroEntry>
+      <ID>RET.ARR</ID>
+      <KeyStroke>
+        <Key>2A</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>7 (PAVE NUM.)</ID>
+      <KeyStroke>
+        <Key>5F</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>ECHAP</ID>
+      <KeyStroke>
+        <Key>29</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>F1</ID>
+      <KeyStroke>
+        <Key>3A</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>F2</ID>
+      <KeyStroke>
+        <Key>3B</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>F3</ID>
+      <KeyStroke>
+        <Key>3C</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>F4</ID>
+      <KeyStroke>
+        <Key>3D</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>S</ID>
+      <KeyStroke>
+        <Key>16</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>D</ID>
+      <KeyStroke>
+        <Key>07</Key>
+      </KeyStroke>
+    </MacroEntry>
+  </MacroTable>
+  <ButtonActions>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_TopSolid.Cam.NC.Operator.UI.MillTurn.Commands.NCOperationsCommand</ID>
+      <Name>Opérations CN</Name>
+      <Image Type="Data">
+        <Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAQpSURBVEhL7ZN9TFNXGMavlBahlLZ82NQEGChC2DRzKvIRVFRQLJIuw2lJDYNI+RKRjzDj9seybHHZJsSZBXBsI2BYtiwOkeIWcMMJg0mZYBACdYgMhUIFisBdOTvvu9sPZMlYIsM/9see5MnNzX3O87s55z2MRQqF4gWNRpOelZWdp1arlb6+vqutH56FVCrVqdKSMigrvYALLjpb3BcUFORhj6xMebl57VmZWfh64Sk8ffoN6zM/rwAjIyN32yMrU3FRkW50WI9TkxPIzj7GGdM4XtVexejo6GcHGB8ZxAnjOLIzU8g+foSNDY3/Axb1nwOMbNok1IvFV6al0lmTTGY2eXubTevWmac2bJjv9PausscW9Y+AqKUBA66uDbcYBsZksr+XLaXis2d0I0N9OG4YfQKwjmlU2JIAc3BwO4mJIUSpJCQxkZDkZEIyMgg5cYI8EAhgZP36OHvUpvK31+omh77BwRvxODPRjTPGFuy6FICxkcyyz6CPz3/YJJUW219tqnjL4ebcrxn4sMEF5+54I3v3efy+zAEP/gUwLBJ5PBCJGoxCYa9RJOo1urktWix+YoOTk3nMza3VvsymLz/0qO+vdcYRDjDV5o49tS7YVsnDg1E2gKV8iGE6u7h914eGAj18GKhaDTQlBWhaGtDjx4GePAm0oABoYSEYAgLqrcULuvi+XKu/LEBDoyPerxdgfw0fmz93xpc5wD2xWDLIMO0DXPk5zjp///P2ZU+vqvfk2okfPXD6ZykONbrj7UtivFYmQHWs0+4ehvnKwBVbPGp7zj+FzWMMo++RSHZaARXvyrXGJnec0XmgoVmO18pX443PXDA5QbKzddWq82TLFiA7dgDZuxdIbCyQ+HggCQlAVCogR48C4baKpKYCSU8HkpkJj7g8B4E+hqmxAirPyLWmVk+c/cULTR0+WHfOAVsqhJiW6B/R7+wcSuPjf0e1GjEpCTElBTE1FTE9HTEzEzE7GzEnBzE3FzE/H7lzmP8tJGTWAuA8qXd0DGdqPvLRTjVLce7WGhxqWovXy/nYViVClVIWYv2DZeqOq+ubdgD08vmJTO3Hz2lNzRKc65Jh52VP7Kh2xvZqCb4aJ3/JvmZZ6vD01CwAunm8D5i6BUCnF96+sgavf8pH3RdS7HB1pFzoj39hyzor4C7DfMvUldoAw98J8f5PPthY4oA3q92xU+hoDa3E3EHXM18Xe31iAbRfFOBstx/+UMLDlgtSHAj0AzYwENjgYGA3bgR282Zgt24Fdvt2YCMigOUmi921C1huutiYGGD37weWmzL2wAFgFQqY37YNmnm8Uuu+JSqc/CvfcXntXo4PDr7oB4QrpFwh5UI0LAwoV0b37AG6bx/QuDigSiXQQ4eAHjliu9VJSbabfewYUG5kqUYDNDwcpr28XvkTKOAeDoVFi0gAAAAASUVORK5CYII=</Data>
+      </Image>
+      <AppCmdID xml:space="preserve">TopSolid.Cam.NC.Operator.UI.MillTurn.Commands.NCOperationsCommand</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_TopSolid.Cam.NC.Operator.UI.MillTurn.Commands.ToolsCommand</ID>
+      <Name>Outils</Name>
+      <Image Type="Data">
+        <Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAPfSURBVEhL1dVfTNNXFAfwU3S4uQKVrvxxEUV9wPiwZMkeWLYH97I97Gkx20NjwhKTmSwu26KRwQrMMaZFuhRBQZFC6MaAVkppbUXQFZBShdCOrDBbgTZULJR/K42g9Jzdtr81knaJmfKwk5yH5vdNP797z83vwnFWR8RHZGKxWHb48Mfhzs3N/RDiVOnpH8hivhPtTq0+3BXlsgUuAvnHciRV+fzl86e2+08ezb4A5dIKdN6bwDmvD91T09jd1YN1lxQyLr+hngWQHBPaPL1AM2ag2qIdnhcOlHwutK07gNAF1Fi6CcDp4xzgYSsohof/b+D8ic1eQQHMvHBAWQY2WgKix0B1RbC8ecAskPEimP4FqH8+YIIB00DWX8ENihIeLQxnEs7vpdWJTBr+eQtdrf3Ay+U31LMCa3YGMKRNCmtxgfaad4a5/IYqlpRsAPQ6Q7ifBt5+A76iSQbMAGnOgY8BEANoat6KC3xbKCHz7cFo/wOUS89FgW/ywESPgGYtQA2l4IX6YsD5oQwM+rLx0f0MHFImoKEmM+4MbvbcoqkJV0w/DchPwgh5gdZGgS4XwSyoftq+8sS/C4PrB9FjEeCAgocO/Y4Y4KqqHTvUKtK2VdJvulNkbD9DOq2OtZ4UVxoeczFo/ZHNgP05sW8R2x0fGK+k/hlczGIryEKrjo86OQ9H2lJKuDx0Nx94d9Dwnn+s/wA9sKXTgkNEvnEhOcx74gLsrZunrkdmUCeBAPT9IloMzmdh4A8h9iq3oboc0HCBL+Hy0NuWY1+eSKN1704auyUgnN1Ja9MZ5DTvjgIXq2uip44N+ZC9kwE+IJ0cuuCuOt0VnN+F033JOKJKxPYKQLUsuYDLQ7cyZzLgTidb1x4aH7XRsPFgDFBVUbWfi0NBHnwXCG2RH8jZCXYYUqeuhIB7N5JwrGMb6uWAzWf5RVw+CvRr3ieP+wEN6D+LAIORLaqva5jhouEqPArW0NvTQ6DWs7AKlpakYHApG8e6knBck4jXq3nYVMYv5PLQ3RQBAq7XydL5Ji3f3xcGHAO7sam+RK5QFAu4aLjy89gpWozcaFoZO0Vm5au4OrcPXbdT8PfWl8JAY9lrX3J5uMGAeWcaheYQGnCovXZRsK9F1MFFNhQDbPQXkH8odKPBHPQ1vIJzjixcsgtxpHkrXqtMQOWZ1I+4PGiq939qNQjuWI2Cy3d1gi/6VSmHelv4Iu5xTEm/hsUQEPrYNX7P7oOeSy+jezANn0yK0K7aiippAhuyQMzl/1ON3QRaGQdn+Me1ykTTqCHZtO4SmZzaLabaAp5JW5n8SfjhcxfA3y74Qypr2M0YAAAAAElFTkSuQmCC</Data>
+      </Image>
+      <AppCmdID xml:space="preserve">TopSolid.Cam.NC.Operator.UI.MillTurn.Commands.ToolsCommand</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_TopSolid.Cam.NC.Operator.UI.MillTurn.Commands.ScenarioCommand</ID>
+      <Name>Scénario</Name>
+      <Image Type="Data">
+        <Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAFuSURBVEhLvVbLSgMxFE3pP4j4F25GEFfuVHDhqh+g4D/5Fy7aQUVLxwf4BS7FpS4crCAFneucm3kkt0m06dADp5O5vcnh3pOkVaeHOZk8OXij4/3Xlns2dd67NSdENdj+oseM6Py5oPSFmBj3+0TZJdFtxeyCOHb29N3kgXhXingNSazNAqrETvpJ4NZIU/WI4zaKn/p7kxCoEizECBTmwk3uXwJmWffXmr1SQLYIsfGwzJu0+WCwRdKU2lxMkiajKm20bTJyzXeTVTEuuMp2t8IfD0JOKgodw1NiYQHfYpRXA4FOKgAiBKQptckbg9mcyWubZWxRk33bFALmqcU42Y3YpvzhAASS0ZSSYc0PWj+aeVrhbtHqBMyyHm7aNklye5C3zEmeu65NssHI6+Qk/xehA9gZ3B4wZEkxv2jBFvlMvrtqr2tc1ZM0bHJ9ZvAEEW92UVXMEiCxpae85uoEzHJjWuQjC0hTuv3bktMvzF0a2tk7So0AAAAASUVORK5CYII=</Data>
+      </Image>
+      <AppCmdID xml:space="preserve">TopSolid.Cam.NC.Operator.UI.MillTurn.Commands.ScenarioCommand</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_TopSolid.Kernel.UI.D3.Shapes.Analysis.AnalyzeGeometryCommand</ID>
+      <Name>Analyser géométrie</Name>
+      <Image Type="Data">
+        <Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAPUSURBVEhL5ZN9UNN1HMdXeSAyxZmgcCFKx6EM7dp5V/RAOEHCB1AasFRAxoNO2Ag2VAzvZ+uIFIuTtP4gW1lUV9cfhQmJSgHbcA+HeyDMB5bIth+wIX/QdS5603dPJd3scucf3fW+e//z/nx+n9d9f9/Pl/H/UYZYleazN3pAmpl5iPrCFLRRrFJmiJT9z5R2m/KPGlIzDqjz0ms0L/PeGg5hUDMPU3LzXNHxq+E8ypSwUaJPThbqtiRJrkd4p8zWC1TXHOrEKLP8nZtRzxWeV0bvUjsWC3S/hu8xTEdLB7FKZsba41YkNd1CcrXanCBUD0UVqyYfLbl0J2x3/+9h4h+xoOoaEnkXjQzpG2pqe53mg837NV9zpVrFU1XaK6srtHTcXt3U8gqDM+bAVaS0joCrnERq7yS4F27j2bYJrP3cjtXycbAbbQgpvYlgwQiCi6x/OqjAiiUvamyM2JIfHPGv2hBdZUOU2IYIoQ2sUiuYAitCSaPL3FYaCV0TWNdpx9YOOwra7RC2jyPrszEk1I9iHulx2dfvcogP8DgBxJDBYSS82wvucvrHNJI7xvClbhhnDRZ0GC04Z7Ji3xkb2LLRWb2+75k+QBwBxBLAIhLey5tP01j/zShK5X2obzOi4YwJR84OIP/0ENiHabC8faxdViwsJAAynLnD4gHEE0AcAYSTBn9eTJwlp7Hhq1FkN3djW3MvNjT2gnu0D5yGa1hWOYTgNN00c71qKnKT0vpErkKfIlB1bhWpWqsPX3qNsYoAVhLA0iKPQ/kWhKap74SnqxwrMpXmSL7GyfvIgpRPHXj+1Dg4zWOIracRK6MR9zqNpHIdvf+9weU17w/Oz8mZecS7iH+JU/jdzytFVkSS4S6H5I1ASn2/j6JMQa515ZT1DG8/ZYHgEwcKWuzYQrZmr0w7cPBtfVtd0+UPj528LPWO8q/Msq66RJFhFqDqUKfYXSQPiLO7Zzj5EO2uLdxB/nGq6nZty40l7vq/US15fWvy2iZiyGq6hsz9B8Cc7Fsoliia3LX7UcXBi42JogEPINc/gLWT7DpX84uk+coKd+1+JH7zxjI2/9up6JJ7A4JesiC3XCF354FIILnQwhb/5BfwdC0BpPY7iynDGnceiITk4/j8nml/l8ypsWFdkaLdnQUq6t3rEVHbjE5WvsUvIKdS3eLOApULEJmld7J2/g1Q1v2AACdMSx/LNv62yH2Cc694QtcJPAB+lSbwC3bpCHnq7Mwe8/ysQfBF58u9MaOgWlGZvkfTRzXqed4ocAkbDCyRTP1kGaWd543+62Iw/gDVK6Dw6zw5YAAAAABJRU5ErkJggg==</Data>
+      </Image>
+      <AppCmdID xml:space="preserve">TopSolid.Kernel.UI.D3.Shapes.Analysis.AnalyzeGeometryCommand</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_TopSolid.Kernel.UI.D3.Shapes.Analysis.AnalyzeFaceTypeCommand</ID>
+      <Name>Analyser type de face</Name>
+      <Image Type="Data">
+        <Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAR5SURBVEhLrZR7UFRVHMcvy67LY2FBwJZ42SATYWFiplMm5YStRqAmGwRs7AwWJLtoOzUpsgsYsTJTDUaOjFbCag0Qf4gsuC1EQkF/hAIyiCDPFSjeywrEsnt/nXv3LK/IUvme+c7ce+45n9/vdx6XuJ/kcjnjWs6p+EtRoa64a3Wl/ighslvFJculQbeU/GBP3L06KhSJ3OoVnuPkXQKMvVag+Xhj94Vduzzw50fXj6mCrw0dDJC8mwufpUthrpMBamlQi5LPd8RDHl5X3ovzq//czXAx5y1wSNIBN2UCDoZdhD/r1oImJayQ2hs89OFUJQv//kZpAHBFE+CcPUabCuL9Wh9Un9lMqo9EHsZDH1wl4nhPVcqGWe83e+fhi815dRJKJDtMaunhSKWc76iRSLwrJZLH8PT/ljpNmPXGgcIV4ZRdtg+DMcMaZrKYyCxy6KQd2ZTOM1wWRyXmbdnCwpiVlRcaaqcU75xwfWmEXvvlcI5QD8d3nAT4hADIXvAICvZ2sy8k5AdMnzsSovjXg3BZLBLortnBYM06iAo/RwOXBNg3CePHHJfAJ9NswL/TB5izdkCgxp7mwtZf1poU0ueLlPHRC3dHLicYdRlBTWQrAeQt5DYCSr7aA26hQ3Q1lKMDC5Zkrz/OgQD3ZnDUHAT7tiBgznDoIFTjjXhAcrLfAMaj7IXCwNZ8FxMFJtuRO5DvEDDa4AQxgjNg8/I03DgUOA+fOmELz/g30aeLqpQtqALON8nAubkdnq0JJM+nRiQAQVhhPEFUyvZdMlngCEx2InchdyP3EPDT2WAAhRluyGDCNp+6JftkCeT04hicTYqUY6xZJQkJ69Qy92lL1svhZB8B906zzNmfIqC7jAdfKuLgiZ09NHRxINH+zOmiiAhrjDarLHFvymyL9T/BvchatBzt1gCZCI4qGPzVDsh+AkyDBMz9QUCNJghE73wBDrvRPsXpIDtSkImxZhXEhNjXZvgM02CcLQVdbu1vttB/3YZ+NqEAxiHkEeRR5DEChu9y4HT666Zvgzc5YbRZqqOxh/TX2WYw+nOSA9jUM2UKiL4JWr0g9M4GUDa6wFg/k4YaJ5D1yPeQpwhoyPNtw9gFVaY+qaXhKCsSlUzbEgBnX9ruCLYT7sAwsoCFzjl31Btib6+H0j5XmNIxwPgXWq45AlSZW7/D2AVVZSWfqE331Wo+5Rm0GlfS0Iv2ggpmqQA5utFj/iJZGvXO1ruC26gXSG4+Dj/3c+HCHv8kjF2qHD6fXSZ93+cHwYFXKmSSVNUH/tqRes58Bbo+BuS3OMOmAR5dxeJAVKMCxVf46XODgzkYeX8VhITYqxKjkqtlXmP6Zlu6irkuKzCig9DawYbUdndw1rvMB1iDqsmNfS4WT///KhSL3crTpEevHnu6q/G8u0FXy4KZ39FFQ7+SmR4ruNLDhf0dniAs8ZotCghYg6c9uKgrTwGKY/a+UC7dnFste+p2g4I3N36VCYMaB6j4MDweD109UftWHBO2rVgo3Ii7VhBB/A0rUjyWUQyFCAAAAABJRU5ErkJggg==</Data>
+      </Image>
+      <AppCmdID xml:space="preserve">TopSolid.Kernel.UI.D3.Shapes.Analysis.AnalyzeFaceTypeCommand</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_TopSolid.Kernel.UI.D3.Shapes.Analysis.AnalyzeCurvatureCommand</ID>
+      <Name>Analyser courbure</Name>
+      <Image Type="Data">
+        <Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAT5SURBVEhLrZR9UFRVGMbPBRYWsOFDdIEgoYEAASGbFlPYDVq+BeSbGmSEldRQaBIdoWKrsWIGh1JhagEVkI/kWxA0wWicicbGGUedmsb6ownNDGfSBQN27z1v7717ZmH9Q83pmfnN3Xv23Oc557znHPI4xb3eUrD5zWEn9vr/Svthb67Tryk0rKH6Rmpqpxtr/m8yXnAe+avN+wX2apE644Sr50jJnB0NBI5XQtCxA9NPFbI44Xjm+pFVEezVouT6lpOcKRu86CpQ0NVgw78I4Uf331CrT8hZlyfT4oSs/+4p33j2KqmkpG+N6wW9QGgzvEJjIYS6QyB9BuQPgiHhi31jrNuT6UqTItQ4Lh+9rH9JxpqIpqFtkAhngdAB5EugKSthM3WAIAxxMfhB0Qf6Hazr4/X7KR9H49fy0Z8GzHXYubN/tcdwI0/oJJpPIG04iwxLiFKQg+fFdULlJ70JmoIWb0KAM/MILXxj22kaDM0WZ6F6r6GO4/dLxoSeR9qRKjBc5SwhRZRAyTV/Wt2XOSO2+bXU3k870P2+RtPjwiytJRobx2XDt0bWxwS25963p5FoWoYcQxqRcuBnOKuQ3+4Q6bfYTugU2CxMgfvE0GJ6fWfL9j39Psx6SZc7vTz4iwQSbnrCWuoIrnQNfpiF7EXywJZusApZMh+WAizwh8Ht3BZB1Xh4YlvpYDizNyunufiKGJIyL4dIagc+uHtkNALNI7AO9pCOSyOaPrhmPXprvkNaQf53NoTs2/8HsyakuLjv+U3nQ4V4IwdiSL5BDmqTDYRROc5oBZSh+QEWYKx1lp5OVLvMWNwQ4saYAsefx2marrs6N7fHntkTUvCprj2dt4F4NFEJaIQhFtBsOUuj34OcQQ4Ch+eFo8lATIfg5Ur9cWZrlngtxI6HG3PQPBmJQaIoBzE4A9Fo9kcMuURg7joB4ful5XGgYWgeCx70WaluAXhOPLrjF6MfvlLS3/24Jt8ok9Y4FlFSG4igMgjH3SIa3Z5G450uQHPdzLAAX6yRiJraQgF+twXJ/1zXxWzNSkoac4jpiTFk4J/i6KNx5EHUGVyoL7gjcVhsKWTCHmieL1D/TKBFz0ltovGrOJhK/O4oUvGLBy0s6Q9j1mZtrWoo1cw6QSJ2SGCIH/rhJWdHE3AJaiDRpJAMJbTeOINA4H+wrs3tOQ4qOpQGotPZMGuzlK2amU1oGo2oEA0i1qICycXRK2gahjSBp2kvZCy4WQyN9/CJIcJ2H+CrcFe12UNte95VZruknJpDFRtPJ0yvGwjlN0x7w0aTrVTkJCQdl6sGn9VYDxVVAhFagTzogqTZENg6J5OC/tnrBdQrGWhOGOg+qrTePctVWNjuXLxjaG3m7s/KY/TpN5Nv+FIV7qJ8DKhDziJ6wQHW48VHhEEgd4Yhw4CjZzPqLY2bv/eVYmC+eUMAs3yEcB2LtveGFui1Q9FjvnyhwEEt0o0h3yL1ePiiaDZeCxh0qxcip7OgtG53892hgLVCn0vHwvGoQOb0eGm1XYoCffHkttYw4S08iM0YMIyMIS0YlEFfA/eROl5bflqhnlTbLQwFBZlG3U/ONyn9mcWTadeuTrekrLaUd47s6377XNKfTWeChfF5e7g07QrbdLX1rBsBIBw9GLzeeM6lnTU9ncrKBlamZnUmZr3Rp9I9tDUNY5GrTH0rOuablP7/Aur+ZPoumdM3AAAAAElFTkSuQmCC</Data>
+      </Image>
+      <AppCmdID xml:space="preserve">TopSolid.Kernel.UI.D3.Shapes.Analysis.AnalyzeCurvatureCommand</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_TopSolid.Cam.NC.Operator.UI.MillTurn.Commands.ClashDetectionSettingsCommand</ID>
+      <Name>Paramètrage des collisions</Name>
+      <Image Type="Data">
+        <Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAARVSURBVEhLpZNrTJtVGMdrG6DUkY052EZkZJtxH6bJdBm7MDRqYjIb575oxBCdycLUSkAwujACIptGFGiVW0e5WAYUZNB2WNbSUkoLvNC3HZdCR9mFm7ARgywISC/n8T0dLXQrtMZ/8uT0/J/3PL9zeUpbryNHCFCrzbA6daq9fRSOH+/x8LBI8j7ExhrcPpvNfiEhIeETDicxJT4+/kxUVBRzNbWm/wOIi4u7UFLMR/ySK+CKvNz8EWeysGoSuL9Ow+cZ96Cobhrw3JmghAExMXqfgJQvUvSczzjw9VcXIC3tonNMTfkSaF1dU5Al+RuylSvu8A8wAydPkm4/Py+PvDPcC91aDQz3ETB52wAN9Q2PAMn9VuBY7O54HHDsGOEB8HZiDLhr1sNQvxFmpywwOzEIDb9RAKzyq7eAxx+B0+/2QaVoFPDcmaCEASdO9LrnG514U4BLGz3y4wBvJ/YboGwdfAJw9Gi3h+ftxH4D2tqG3aa3u15N0Qhi0uPxvQLwI68XBqhUQ07TV3d1d09QgLWr8xugUAy4ARt1l4R7eadGc8eju/Jzv3e2qU+AUmlym97u2qzThRSc2Qud2rXHN8rqwrCHY4Ssgj/HZTA3JgRZxZubA7A6O8c9ukgtbz6EC6kkcvj4PQloGytPuYrP9b4I060sWBqKhOXbB6GNT//vAHGNgO0q6Ippg3oRjxZpMMxQgHliOwxLWUAIGZ6AjaQQZEbgAjcqeIkl36Vn4d/2iQ7k+IOkYgAZRdyVR4BwmFJEwKh0N1jEAaCrCPYPYDF2hF3JSKrGRXAsD+Ugxz0ucowVI/vdSjQoynAQ1enLrnxvzasw0LgVVPxA3wAA2lM9rbXPi/LSBHix1XQOOSznkWOUQ0UiFcnogTbVgXPGa6fgr57n4IEuAlQCJmjLWb4Brl01pr+2OFgYjWySg8gufxnZNTHI3vU6svWykVmU4AQ87A6DRWMYPDTsgWYeHTorn/YNuEWqd9QLBWerkw5MLvzMQrZCBrKXMZCtlIGsPAZayWEi1ybmdaGwdDMcJtojQCMIAKIqZHOAqT4z8PeySx8SWftnrcUsNM5jIas0ADla6MjeSEf/CJkUIAgtZIci6Y9vz8xrKUD/TuiT7ABDTTDoa7ZtDLjZVLFNnJ/802hO5OJYzjNWQeJLpoKPwudvZISsLCiC0Vwz03ktOCzf7LLh0dwYDUt9YTBwPRw0ZQFA1oZ6BxDyur1NP8Q3m3n7HKLUaNM1AS9RcV18uvjTV7SZyeeLjL8wkYEfeV/bVHRYoVC8wcu++K0g/a1ZDJmSb4Hxrj2gLKZT3bT9SUBbQ2mMa2dV3MtJOkVNBGRm0klSyjKpC7YoW1pia5N2zcu475diH6+RyXhB4sIDQrxGfzUQFk3UP53PsHVUbF1wFl0v/JG4nJukV8n2k3x+wKrtVj+hfhZ/o20qPbxqufUBO2if8BLrbGfd7txz79AO0Wg0+r8k2wu4YTfs6gAAAABJRU5ErkJggg==</Data>
+      </Image>
+      <AppCmdID xml:space="preserve">TopSolid.Cam.NC.Operator.UI.MillTurn.Commands.ClashDetectionSettingsCommand</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_TopSolid.Cam.NC.Operator.UI.MillTurn.Commands.GCodeCommand</ID>
+      <Name>G-Code</Name>
+      <Image Type="Data">
+        <Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAARFSURBVEhLpZVtbFNVGMcXNSZ+X0w0gH7VT77wEhMDMzMxMWIkUoPO2XVuvGSBDTSDtkKJiWExhBgMriFTibjJiCzEbxAFRcdLRECZwiZl7W27ru3eeru7tT3nPo/Pc85t15ZJSDjJP7fn3Ob/e87/Oaet2d5vPPJ2MHZ4a1+yZ8cxUr/zrFJHuei77Y7aepM9rUfGetZ9enVdzWJjR2+89ruLpmXbNhQlWVJLkArChjwpV7BhPm/DXE7C7LyE7JyEzKyEqayE+o5jpx3LyhH4wVSAWMyGlasAlywFNIwqczKuNjctCTNsbkpIzxCgve+MY1k59juATZsBg0EbolEbGCLImM1XrAT8olubW2xOVStzqnpSmQsYnxL3DjAcAJsH9gKufR2Qq7bKIplm84yE1LSABJnH0gJeuhug74JpceVcLZuHIzacv6hBoVEdScaJhKueIPMkmV8bmYcb4TyExwXUVQHeDSQe9XjDTytALwG4Yooc84KrB2RYdxDQytlKmTmSZeNklmTamJqR6PFH8ZPDSbwyPA912xYADb7wY/TuJL8vAXQjASlrbNkI2NIKSGcLp2cXDMenJMYnJEaSEm8nhAJ4/AZ2fZnClzsGBtm8ORB53O2L9Db5DKEAfIoYUDwlJwakimokJGH4loTlK3Rsf96gvCd13hxJaKwAbEBGCrKh83qq2T/2RJPf6Kc1W8OLgPOmxeahsDY//r0+Jc0tgAcOSviLzBkSTQkYJfNb8QLcjBagyacBSv4INPmjlwgmNVhLAY4OmhafkhMnbdy9BzDLeVM0DPjscxuv35RqF7G0xDDFExoTOBzTEb2/W1dareK6AnxLAD7b09TAdIaynqasJyX+MSTxueU6ol8vizsAHV1x5NG+L15hXr6uAN/8ZloLt1Kf7fiEAIMjSQj4lyLhJlcDWqjKnQcSFbtwe42KdQU4cs60+HxzpazTZyVG2WxcR9Pg1qfoXiIqzht3cvMdwNfnMtYUxVMEvPKqjSNxgf8YQs03NC4OKI+CG1o+f492UmryV79kLI6EzZ59XkP27JN4aTivPr/5jlwUUB4Fq3pe2kHP2YzFebMZx7HtQxufIdCpwYICrP8fABvwEa3cSeVcAYJnMtZtujhFwM+/CwVo2657UA4Ypb7QPSBAoZR5ZbMjUNnkXrO2mwDDdHGKgKGwwL1d2vxuOyivtPgsXTxH9I9m1h76MWMNhTWA8/7pWg5PXc7h6nrd+NfWa8ALdRqwao28owfFJzeWd0Y3mm92Qf36MeDviEBXg8RdH4sS4ODRPK51SWzzFhbdwQeH0uD+SJlh4y5dsTZXaxNub7RVAZ56a/8by+q2dD6ptKlzGWt1pZaU60WtpWu2eus9A8cbO0PZBWPH3BfZ7AoMPawA9zNcLnyQKm/2+IykisVnpD3eyJZAAB9yvnL/g8weYAj9VKc8vuhGhuo3NTX/ARo7EBMKMTdgAAAAAElFTkSuQmCC</Data>
+      </Image>
+      <AppCmdID xml:space="preserve">TopSolid.Cam.NC.Operator.UI.MillTurn.Commands.GCodeCommand</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_TopSolid.Cam.NC.Operator.UI.Commands.SaveCommand</ID>
+      <Name>Enregistrer document</Name>
+      <Image Type="Data">
+        <Data encoding="base64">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</Data>
+      </Image>
+      <AppCmdID xml:space="preserve">TopSolid.Cam.NC.Operator.UI.Commands.SaveCommand</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_TopSolid.Kernel.UI.D3.Shapes.Analysis.AnalyzeNormalCommand</ID>
+      <Name>Analyser normale</Name>
+      <Image Type="Data">
+        <Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAVnSURBVEhLrVV7UNRVFF7JFMMaEUVNQxQTFDZQFiSQlxIY5R9Zf5CWjqE25CBqig5Em+giuDwWwViQEVoe8lLSkHzgYK4omQgqaUIjjvlEkacs7P7Otx3kF43PrOmbufPbe+fe77vnO+fclfwT1OroBWfOyF8Rp8+E/muniz3RM6rF6YtBk6eZX1vpIWxP3lyh1YaYi8tPIFke+pqwxNoghEi75HK5ibj8fFTWho3I2bmiyXDDFvqWiUjNWH9Se/7pInqVWz1FjTZSlKWxJ97lhLj8fMQlZMfpbjtDUEwyCtusjff05tj6bWRFZdMSU3HLAIqK5EOEQtlNodT3UqVcPlhcfjZKjion5h9e2Nna5Qr6bJKRVkuNLcIInO4wRXTijhRx2yMQSmSCsM+3R5w+H3JV9vZTgjce5Lhx2P2hd+92MDbSYBy4OFrI0qQtErcOQNjDAvtfQEBTpbRcWxbctpd8cdzgAYoeazSkTzXeMozCXTJFa+8gHCqQthfvzvIRjzzEXxaJ02cjIiNlQ3RPINTkh2Kajb4I+gR+pXFoo1chtAwDaYfhVIi9Ls97VU3+iqAr2euWXtYVuLULpT6XRZqnI/3MipeXZEU2fkOBiKV3kEZeAwI/kRWukiXo2ihQxXiQyhoUPwV0zBaUb4vOxTYocpt/R7k6c0tlTuwEkfJRpBTEBkQ0fEiJNA9JHIGKvAcE9pEN6skaQvNk0MlpLDIT1Pg26DZHed4dVDYDlDAZ+k9HotxF1pm8PCmzVJ0gFan7EZmSvmcvk5eQP3bTHHxHngMCuWSLarJDl+4t0HVXGO5447rBD028t03nB30zR1snA5XY8ZlxuOk+Gutd19aL1BJJ2ZHEyWkHFuvq2ZqLTH6B7TlJfENRII/scYwc2SZXtHKFXaYAHKT38AOPw3ypn/ncTb0P9LfcUZczt3eHMv2Lvv4Q6SWSzTGa+M4Hfuh94AtDuycM992g62AbRIEykkJLzjhHHqhj+8qZOIvmc57eRyrnLJ3eRSGLarv9EafaFiPS9qO2MmxE4a7ld+kPDvN39vSCG+g0e1rNXsstHwrcMEzHJZJxHjxxim0pYYEMJlfxV8ECch4xPFaVrmwu02589ElRJ6aEdtUweS0nq2oWqJxvrpkOSuVKyeCq2W8BOmvFvktxv9cD51mgnMlyeaTyzRU8vuLf4Sy4ISlHKdL2o6E8dKgmfk0DnWDiShfQj86gAkeuCC6/4NdBs80gfPQShKihLMrzmhnobvVBI3t+lC3JY7EU/vaJfH72Y0FzSOUgUvcjLTFz0Z1S7ti+W5c6gQqZPJcrJd0eFGEDklqhd7ANWq2GoEtqAiHQCqTm6M7PQluXJ37hjt/DOclgkbCijQ1PPNfZivA6OsDERUyaxaSp7Hs83z6Oh5KH4k1QENf3WBlaBzmhWWKHDtOpMMwZB8qZAv1VGa7pvXCcReIL1MUi7d9Qx6qXahRR2rKIDzrORbpRj5y7M4xvGTQBFMiWBPM3hte220H40h4GFw/cN5uGJgcTNPuYwLByJDedA3TNsxGTmL1JpH0ShzRKs4q05OmqcFVw5sJ1VXUW7oJgxn1g+QZoLic6iru4UMpknCO1A3p9puK6nQV+C5CgxXkoihd/cq0yI/TpT8TjMLKPR6Nj7bcsy0wsslzQrhs+HAZvc1A4i+Ww/1XcsTVcFLsc0eMvRZPjRCSHb1stHv934H+osXHLVOrvx8u6bs8cAwph71Wcl7681XG/1HtgvyKorWKnYox45L9Bu3Wref6ayHmJq1Jjc5etqT4Y7N99L8EJV7K9KCM6aYO47f/DkZQYi7xNWwJKlEqvPkvF5ccgkfwJsNq002OpeacAAAAASUVORK5CYII=</Data>
+      </Image>
+      <AppCmdID xml:space="preserve">TopSolid.Kernel.UI.D3.Shapes.Analysis.AnalyzeNormalCommand</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_TopSolid.Cam.NC.MillTurn.UI.Commands.ShowOrHideEnvironmentCommand</ID>
+      <Name>Montrer/Cacher l&amp;apos;environnement</Name>
+      <Image Type="Data">
+        <Data encoding="base64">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</Data>
+      </Image>
+      <AppCmdID xml:space="preserve">TopSolid.Cam.NC.MillTurn.UI.Commands.ShowOrHideEnvironmentCommand</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_TopSolid.Cam.NC.Kernel.UI.Machines.Commands.NCMachineDisplayViewCommand</ID>
+      <Name>Affichage</Name>
+      <Image Type="Data">
+        <Data encoding="base64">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</Data>
+      </Image>
+      <AppCmdID xml:space="preserve">TopSolid.Cam.NC.Kernel.UI.Machines.Commands.NCMachineDisplayViewCommand</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_TopSolid.Pdm.UI.Connections.ConnectionCommand</ID>
+      <Name>Connexion</Name>
+      <Image Type="Data">
+        <Data encoding="base64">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</Data>
+      </Image>
+      <AppCmdID xml:space="preserve">TopSolid.Pdm.UI.Connections.ConnectionCommand</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_TopSolid.Kernel.WX.Options.ApplicationOptionsCommand</ID>
+      <Name>Options</Name>
+      <Image Type="Data">
+        <Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAASKSURBVEhLnZbrTxNpFMb7F+xfo1GrfDNevhgTs0ZjxEtiogEHTPaDwYgha4wRFItSqQjZze6H3Y/71cUbirQU2un0NnR6m7Z0SoFybaFAcvZ9znQqVNhNtsmT6bxtz++c55z3ndrwcjhiP/T1RaVHj8JSd3dUevlyWnI6LcWlgYFGJVmDg7uFtd7eOGt4OG3n4HjduRPQ7XYPXb7s3yGZmpv3U4B15creOn7cSxcv+rddLgF5+DAsHTjgJp8/S8XZWSoUDJqfn6eFhQUqlUq0uLhEy8vLtLKyQqurq7S2tkblcpkqlQqtr6/TxsYGVatVVrlSpq2tLVpaWqdz5/zU2amO2zo6FOn0aS8ZRl4EL5Cu61QsFhsgi+JHAgTIyvcQqCpA+P7m5iZtCQ0NZejSJVmzdXUp0qlTXkqn0xw8k8nUr1Aul6OZmRmWYRhcIa6zolokUizO0tzcHCeEKyciKh4ezsAuTVhkAhAon5+hVCrFlVy/HqDJySTN1SoBIBQs0K1bYSoYhbpdgKjqArW2qgzZqArLahVcu6aYgJMnvZTNZhmSTCYFyKCDB9305Uu8bhc+m/DM0LFjsNMQdi2zXajE55ulpqYprsDqy9CQvhsAOwCJx+MMAeDDh2jdLqx9/pyiI0c8lBJ25gXEEJXgs/HxDNntE1xlZT+AntYZ0P9blp7/mqfWzhQ5/8zzPbJEILc7S0ePejkQN355SdhlCCsLXAGqtRr/5s0uwAR7//Vrjrr+WqOfR6p1AWBNFzIFAHZZ05XP5wXAENZNciJrZUxYhQYH0wJQazIAsACA9sAmtcS26wIAcE3T6NNogg4fdovvJhgC7VUxIABcvSoAGFMAEokEa/h3lRyuaTrzo0y//KHxPSwBZGxMZ69hFxq6X8WYsNevUxZAZgCaC8D0tMrBrCZnM9+ma2wszQBrM+5X8Uoj4MSJCbYAkGg0KiDTDBj5O1hfx9rHjxodOjTOa4BAe1WMjeZyJQWAd7IJiMVi/EMAUAkA799HeIdDe3ndOF25XG26xG52uRJiJwvAgwcmABkCEolEOGMA3r0L/+t0YcPpero2XRM85qUFMV2lRRoYaACoqsqQcDjMEADevlV47T+n61NtusS9eUiWBCBuAXwMiKpRhgCASrgHI6H/NV2AvHql7QR42HsoFApx1s3NkzQ6GqpPF+Bud1wcglOcNYLlhCWYrqkpnW7cCHCv0BdAnM4aoKPDBARDQQoGTQGCSvAedgGMe1WAAcf9zulKCAgqQSKZrHnEO50x8Tzwa7a7d01AJBzhYAiOAFZPrOmyKkHGCGY9P7KiEjQXdmGNnxXiaOnvj9GFCz6zgqYmD8kysoyQoigUjQiABVFNSExAtLhGCYAaILArm4NdCT6bcNxLkkLt7WKjPX4ctJ8/P7V99qyXnjyRqbvbTz3dMvX0QAF6+hRSWM+eQUHq7Q3Rc+h5mBwOKEJ9fRG+vngRpbY2RRx+HlFF9Cf+VwHI/fvy+M2bPq2lxa/dvu3XJOmb2trk79Uua+0Nwnprq6zdu6doDgeC22z/AJo4GYwLwzU+AAAAAElFTkSuQmCC</Data>
+      </Image>
+      <AppCmdID xml:space="preserve">TopSolid.Kernel.WX.Options.ApplicationOptionsCommand</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_TopSolid.Kernel.WX.Commands.RemoteAssistanceCommand</ID>
+      <Name>Assistance à distance</Name>
+      <Image Type="Data">
+        <Data encoding="base64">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</Data>
+      </Image>
+      <AppCmdID xml:space="preserve">TopSolid.Kernel.WX.Commands.RemoteAssistanceCommand</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_TopSolid.Kernel.WX.Protection.Commands.LicensesCommand</ID>
+      <Name>Licences</Name>
+      <Image Type="Data">
+        <Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAASdSURBVEhL5ZQLTFNXGMcPskKBwWAMhxoFXabjpcSisJZaaumT0pbSUmpBJo8WNphsw8yNxWs0TBmMyGzitqBTE2dIthjjYySLryUiTIdjIiDy0AKFtgwRmBuRc7+dWzqj0WyJW7Is+ye/nO+ec+7/f77e24v+NSUm8upWrlxdJxZLP/BMPZBCoUpcnZBYx+Ek1ahUqkDPNDLl5pUXF79RztRqtT5eoVBz3QtPUnp6hpi/TnhMo9Ft02h11uxsU4ZSpdmmy8qmBILUi5mZBq1OZ6g0GDaY1WrtPqMxJzNNqT5TVGSp0Gqzdq9fL2lSKjXJHrvHRU5u0Wr1ByRS+UFyYiotTd1NblRkaPXtOoOxMpkvrE3i8rtkcuWFrCxjukyefjVdpW0VSxS9Kk1mvlgqv2gymYI8do9LJks7nL0hhxIIRedFqdILqRLZFXLSgyTgRMIa7oBYIm8kgedThKldIpHkVEaG/jty3cqM8jRVg1SmbPFYPaoxWVIZM1qt1nCKoua9X16+wKw0+4sEwoYt+fkLmTXKaHyBslgimfrD3NxQanNe8N6tW0OtFBVeVlbmS1VUhFdVVYUx6w80IYl+fkwlqB0Vxlvt6+J22fmx1XbBqnqmHk6OOTWaHHXTycDzjG5i5uDH3nTwoq47BXFfP4zbGBDycsm4ppFXwkZHY8Kxa12sy8GLnnAkR99xcqOdLl70D5OytQXjenGeSy1IGTdI+eOFBv546Wv88S3FczB1sYF/p8CQ8gcTlZv17gCatEROs9upES0fyBOw3ZP/acXFLQkpkUdp3tFxSovly+WCiIh/rKt5BbzA7bYm/gzt0ALcy4f7YxXQf7pwKieBZfbseWp5vSUJtIJtKYAdEfwB+iIABmIApqSAnTvAzAt0fwKeSosCkHD6UiDQNkQzgA3BbJs/nr02H8PYq0DfldDOVsvsIXNE41dly5r/jCMlSw+HIvTg+4T0er33m9Jn9sNNBOdqWUND33jNwCAJuIzwbBcbg2MFYFcSpu9m09NXC2H68kaYbtsEUz+VwlTnuzDZuwMm+2th0rYH7t6uh6khK/x4JG+QhLj/lCgiQsCut6AzNw6FuMjlfEWM38dwCwG+QgJ6EAZ7AMyOrMB4jItxx0sY2hYB7ojEMLAGaLsS4zv5GGbeA0xXY0zXYIAaAGiAo28vHHIHcDgc/6ocdPLXdjFsSn5xZ2NlZAcTANcIfYQhwkgAMJ3ABA9gOg1gxgQ/X1fT9yeKAYal5JmRuWElGTXEvB5OfxT1i9ucEQlgiVawtkMnY7YK6F42DTfIT9RJOugjHdwm3dgQ/q3HD1r2h402H1hs//7Iy/aS1KAvKlTBx2AwBb79JP5WmejZL/cULW5uqom+57F+RFFnq1l26CchXYRuAgmBXgIz50BwnPJt22cJOvn560G2T81BJ8g9PoTI+pwF557zRctIzT5auuw4Y/Yk+Qb7eae37GGNQQ8xJA+c7iFvE2NOOLvLpzeEzV7i2fuwvAjec+Vfi81CLM5Grs9nJ3ayui/tRY5j233ajWt9d5K14Lktf1/MifwI5C1z40/4Xwuh3wGWHVj7BsfP3AAAAABJRU5ErkJggg==</Data>
+      </Image>
+      <AppCmdID xml:space="preserve">TopSolid.Kernel.WX.Protection.Commands.LicensesCommand</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_TopSolid.Kernel.WG.Commands.GraphicDriverCommand</ID>
+      <Name>Pilote graphique</Name>
+      <Image Type="Data">
+        <Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAATgSURBVEhLrZQPTFVVHMcvSTqNglAbUTnFloRYRGoKKo8pkJAN/z354x9UUDRUQFML/2TweGg+wPee/BNEIUlQQSSnRYbOJJhoaMoatrHVWpsuN4x/79xzf9/uuUBChqPm2T77/c65Z/dzfufcc6WMzKxOi/VQ+5Mlrz0/v+iPrKz8NumAOYdsTAHnChSFnggdHTLa2zuRnnGwTTJbchUxeO064fs6wqXLhOoLhLPnCOWnCZVVhHNfEarOKlocLOKdGUIgKhCdmoucvq4mnPmS08lyTiXHCYVHOR0vU/BPvijlJDheRgPmjwgqqzidOEX4vIRTwRFOOXmETLOICvqSncupFzFnoPwRQXEJoaCQkJWjPjAT0j5TYNz3//lbYOk5g09TOJkyCYY0Trv3cNqepGDrR1xj28fd8SEydSPm/Ht+7FgJIiKX29QKsrUK3CbItDFBweZtMm1IkCk2TkF0LNeIWdcd+yNTdKyYI2L/fNUamyaI1AQHugX2IziGO3I8N4pjpAvHeHcO/0CORWFKP8LDEgYkMmILIsK3YFlkIs5UnsHKlTFd4qJpgqEOjIY6cC3ajxBwDBkua9iPELF77MqVa2hsvDEozp//hqT0DKsmcHZhNNKVY5QrI+cXGTm9wOHgzMjBWcazI2U1F6LuBTzzPCPH0WIex4yYCPhFzYdHYDA83g3BRBXP4GB46by+lURTb5t24mM9GLlNUrdmEqNxnozGqFvk6sbI1U3GS+NlNRcSDiF3GctIaYoE3QrH/qZQXCoPhumeHpYHi5HdrscRLICdj1SgCUzpVk3who7Da7bKHI43/Tk8Z3K4T+nPK69yjH2d4zVvDshWjcyWOFhu6VHdWogTrbuRf38FDvOFsPOVCvsJpi9h5LuUw3cpI58IRtMWckwOYTQ5RMaU92Q1l/HWDHUBOkbeQYxwUw/Bhp+CkfrrKoQ2OWHX3WB8dzIQlxsXQXoosGhnoIuXofuQQ7dVjZtl+MVxzFzVn9l69csK55i1Qq3g3g6gwwTrVSNMWXuR0rIMCb/44eKpQFy4vqBX8LSoQBP472Wky2TQZdpIt5+Rv0HGnCRGc5JkBOyQMX8Do/kbOd5PZBS0/WEFHieHYU32EnxyZwU2/xyAfXeiUfR7EqTpPQLxFXXaCDOLbORTxuBTZiPfYzaaVcAQaLZRoIUhSEXEiGQOvZHRvAxGdG+nWkE63A8tR/yNpYi9GYCoJm9EmefCaDTAbkaPwGLNVdpUgajivxJmWYK3DZX4oC4aqxsCsP7mXHjXP4VZzRKGTOsR5OYdvm89mNdlPXioD6KvYu1G3Pac7AKcrqhCWWk5Zau52ZKjrC2Kx64HY2D8YRPWX9XD0JAI30uOmHJdgl3vFg2mqf+VB0VFRVRcXAwRBWJ8bXECDmA8dm7chT11W7B13XaYfozHntaJkKYOUlBTU+NUV1dH9fX16It4FmqK7BSCIH2QEndhteI1zxN+Z19WxNhjBc3NzcNaWlpcGhoa3NXVnkhLS/vTYEhtS0k2tCUnp2gYUlJbQ4whd40dE5DaaFA21a5XwhqmIub2ZEr+LfTxAgBDhKS2tna4WoFDdXW1Y0VFhVNpaalzL6Jvn2h/O63LDcaucdpW9UV6RzqqvmpwZzBgmyBFqex9BHdpnzRaWixJkv1fwiCg8R+iKOkAAAAASUVORK5CYII=</Data>
+      </Image>
+      <AppCmdID xml:space="preserve">TopSolid.Kernel.WG.Commands.GraphicDriverCommand</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_TopSolid.Kernel.WX.Commands.AboutCommand</ID>
+      <Name>A propos de TopSolid&amp;apos;Cam Operator</Name>
+      <Image Type="Data">
+        <Data encoding="base64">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</Data>
+      </Image>
+      <AppCmdID xml:space="preserve">TopSolid.Kernel.WX.Commands.AboutCommand</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_TopSolid.Kernel.WX.Commands.CheckForUpdatesCommand</ID>
+      <Name>Rechercher les mises à jour</Name>
+      <Image Type="Data">
+        <Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAcoSURBVEhLlVZ5UJN3Gk73+mtn/+hMZzrbWY+WjtJldamgCKgciijtighFTjkqyKFyCEhBUDkUEATkKEEIkEAQw004JRDOkBgSQjiSECDhBhWptdV29/fsR2TX3ZluZ/vMvDPfvPO9z/Nev9/30X4O8fHxv/oypfGQW0JdnEMMp+p4WAX/WGh514kINtsprjrKJ4VrtPXqL4NTfNXvTkc/DLIOKZ+OKeKTugEV6Z1cIv3qNdKnWkW9aJqkcYTEOaGBHAwoGXOKqzm3mcxW+M/DMbZu10F/xkjwvQ7Cl8+TqcWn6BmZQbtQid5hJTqFExgYVWNm6SkWnmygW64lX6a3kMOBZX0+aU3bt2h+GifCK6wOBpQ+T64Wkrm1DcwuPkG1UIX83gnk9U2AJZxC78Q8KpoHkcfpQZ+cElpZx/TyOvK4UmIeWLrgcbtJf4vuv/FZdPluEz/GRgidR3jjWqhXNwOfoWt0BrUiJeqHp1ApmEQRbxTS2RWUtAyjsLEfEs0KhikTU76CdhkxCyhdoFq8bYv2DTZ7fvACY8wruYZUUWQCKmD5m5fQPnuBAfUCSpr7UTM4im71EnKbH+NeFR8DVBL908tonphDE/XcOK5B/dgsIkt7iIl/MY9Gwztb9DSaVSgr3CWeQxqG1ZBRWc+uf4tXP/6I1Y0X4I8oIFDOQzQ1j3GqbR0SNVitwxiSayDVLCO9lod8kQJ5VGK32oQIK26EzdVKYn2F7aoj3+dX8FtKcfEeT064qiWwRrWonpyHihoiu0OAqyWN8L9BR0aLCLeY9chiNqNVoKDm8wzfv/4BAtUcUrqluNY3js8j7yC8bRj+zB5iGlAi1QlYhLGtbaOryM1OBcK5YwhskCGmVQaeahlZAiUutkpw1C8T5m5fwdIrAZ6xLOSyeRiZWoJm4yXkVMX8haf4elSDmMZBpPQpUCqaht3VB+RYeKUBzSyImeKaxSMXa8ZwjjUCd5YUQRVDeKR+glyxFucbxTidWg9L/3x8EcNGDkcIbr8KUTmtOBOZjuhOCe4NjkFMVaKhNqpLIEValwqOt6nVvcy6RDMNKGv1ZkqJB2MUZ76WwIEugW/lGKrlK8jplsMiKAW2N9iwj65C5kMRmgTTuJTTBQ5fgWv3OygyCW5SbeRLVdh48R34qifgyhZhHVFKTANLi2kH/Islp5Ka/nEqsQXWcc04mTUMh9wBpDHqkMGoxeHzGTjsn43rpYNoGprF5YIBHIvlIo4pghFj+09acocKp7IHYBbM5NIsgpnD99smCKO6A/vtvLHXNQV6lp6IzORQQ5bBPpaDC9md4IqoHpdLcDyxC0eu8xBXKdOR2Y/sgue4MaKmHZA1H6bzZXTN4GzeIA5fYjXRbMPKm9ncfjIxs4aQZBaMnK9B3z4WbnHl4HSP4wqdD1aXEtktCpxKH4TlbQGsUoW4XqvUkTmP68NbsQ+RM3ZIm/PX+R4p1xDDGiKWIRX3aVbBjGRbvzskKoUFTvtjJNG5cAinwyGyBJWdcjzsnUKDaA7edDGOpj+GTc4ojuePI6FFqyPzUBjAR/UpomZtcWvunM4nnl+Hx52WzS0KpJmfLziy1yWD6Jk7w/VKEe4WVYPdJkY+ZwCdj6exsv4S5b0zcM0Xw7FQjrNMNdwqtcjsXdWReav2wGfKEF9pKYF5d52vanQJZgEFxIa6fmhOTlW/NvYt0uywDCLbTL1wJIgNn4w2JFEbMjq1jNc//B1y7ToeCBbQo3oOvvoF+ma/Q//Mt/8W8Jzai9i5E7g976bzJTWKyY2irindQdvEp+fygva6pJNtFsEwDOfBMkMCO2pto6sk6BZr8EiygJTaSbCHVLAoMYNx0U4d0aZ5UQLOVJveVPBG4F+2J+ODIZ3A5nWxz5cuMnC5S4yvDeFophR2xXL8jTOBix1K1AzMIKxAhJMJfYjgtMKYbgBPgSX8lYfgMfkXOIzvpmZgg0StC3KpTYoTUsMu3D63zfHdT3QCmzDyzvvQ0CN7yegyk1hly3CmbBxfVCvg3q5GGlVBM9XXcOqUO6f24wb3AQ4U68Fe+Gc4j+njlGwXQtXWSNS44vqwF0wYHz3XO//+kS3qtzD0Ldxj4Hhz0SyqnDhUKOBVp4Zv6zRC+7Wooeag/OYVehSraH88j6SObOwv3YnPxR/DQaaPYJUloiWnYVqm9/1HF97zoOjeXtf/CUOfnO0GTgk9Rj4pxLFogAQ80iCEr0W6dBkjc2sYmlhEQrkQ51Lb4VIeiAMVO3Baog8/8SGYlX34elfE+7E0/A/yt8A7hp7p7rs/i5D91fU6OX6jgpj6pRGXxIfwuNsGmxgOMQ+tIAcCi8kJxskXFlV6xKRk5yuDpD8WHomn/WaL5P+D4dn4PTvM3SP3++bRTfzu11HfjlrqpyDvYFCZn0lgmd5+pt4fDOl/EhukftDwSfx7v98K2wKN9k/+ohrGpbIM0QAAAABJRU5ErkJggg==</Data>
+      </Image>
+      <AppCmdID xml:space="preserve">TopSolid.Kernel.WX.Commands.CheckForUpdatesCommand</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_TopSolid.Kernel.WX.Commands.QuitCommand</ID>
+      <Name>Quitter</Name>
+      <Image Type="Data">
+        <Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAGpSURBVEhLnZZNSwJRFIavJDSatHDRolUt2wQRRS2iXSBEq1q0CGnbshZB7WoZ9Bv6DUG7CMEQJATBhSAISgMuBGUMy5w8p3Oma2BzJ4/zwgMzl/eeh/GDO0oQnATLsjzoeoFIEmODk4T7miOCJWODruuK4b6GBcvE2GCv1xPDfY1c0O12xXBfIxc4jiOG+xqzIKaaawnVetW3HGy1WmK4rzEJ+tsJ1f6YUZ2aXuBgs9kUw33NqMBSziYN/1xchxo9ARd+02g0UArV/YKpadiJq3Z/Kw3v6Rtw6RpYEoRt24HQuFHB7BwcxpTztrEPg5M7gPMHxOtnxMsnABMsqNfrgfgEiSQeWKrTT50Cnt0jXjwiXmXNwxkWVKvVQHwCDktiqv21sgeD41vEuOoYP5ohlUolEBrnF/wEUvw9zC/BCw/Ri17K5TJKoXqQgAO7LKGfqa0XOFgqlcRwX2MSmP9oxWJRTCQS8aB9ZoEhWCgUxESjUQ/aJxZAPp9HKWEEmMvlxIQSZLNZMaEEmUxGTCjBX4ZD/oN6YgEf3FwOg+jQ51cPLq5OCO1RyW+I8+BtRPF+1QAAAABJRU5ErkJggg==</Data>
+      </Image>
+      <AppCmdID xml:space="preserve">TopSolid.Kernel.WX.Commands.QuitCommand</AppCmdID>
+    </ButtonAction>
+  </ButtonActions>
+  <Devices>
+    <Device>
+      <ID>ID_Standard_3D_Mouse</ID>
+      <Name>Standard 3D Mouse</Name>
+      <ButtonBank>
+        <ID>TopSolid.Cam.NC.MillTurn.DB.Documents.MillTurnDocument</ID>
+        <Name>TopSolid.Cam.NC.MillTurn.DB.Documents.MillTurnDocument</Name>
+		<InheritsFromID>Default</InheritsFromID>
+        <Button>
+          <Input>
+            <ActionID>V3DK_1</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_TopSolid.Cam.NC.Operator.UI.MillTurn.Commands.NCOperationsCommand</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_2</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_TopSolid.Cam.NC.Operator.UI.MillTurn.Commands.ToolsCommand</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_3</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_TopSolid.Cam.NC.Operator.UI.MillTurn.Commands.ScenarioCommand</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_4</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_TopSolid.Kernel.UI.D3.Shapes.Analysis.AnalyzeGeometryCommand</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_5</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_TopSolid.Kernel.UI.D3.Shapes.Analysis.AnalyzeFaceTypeCommand</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_6</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_TopSolid.Kernel.UI.D3.Shapes.Analysis.AnalyzeCurvatureCommand</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_7</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_TopSolid.Cam.NC.Operator.UI.MillTurn.Commands.ClashDetectionSettingsCommand</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_8</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_TopSolid.Cam.NC.Operator.UI.MillTurn.Commands.GCodeCommand</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_9</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_TopSolid.Cam.NC.Operator.UI.Commands.SaveCommand</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_10</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_TopSolid.Kernel.UI.D3.Shapes.Analysis.AnalyzeNormalCommand</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_11</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_TopSolid.Cam.NC.MillTurn.UI.Commands.ShowOrHideEnvironmentCommand</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_12</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_TopSolid.Cam.NC.Kernel.UI.Machines.Commands.NCMachineDisplayViewCommand</ActionID>
+          </Output>
+        </Button>
+      </ButtonBank>
+      <ButtonBank Default="true">
+        <ID>TopSolid.Kernel.WX.StartPage.StartTabPage</ID>
+        <Name>TopSolid.Kernel.WX.StartPage.StartTabPage</Name>
+		<InheritsFromID>Default</InheritsFromID>
+        <Button>
+          <Input>
+            <ActionID>V3DK_1</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_TopSolid.Pdm.UI.Connections.ConnectionCommand</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_2</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_TopSolid.Kernel.WX.Options.ApplicationOptionsCommand</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_3</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_TopSolid.Kernel.WX.Commands.RemoteAssistanceCommand</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_4</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_TopSolid.Kernel.WX.Protection.Commands.LicensesCommand</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_5</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_TopSolid.Kernel.WG.Commands.GraphicDriverCommand</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_6</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_TopSolid.Kernel.WX.Commands.AboutCommand</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_7</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Driver_Disabled</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_8</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Driver_Disabled</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_9</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_TopSolid.Kernel.WX.Commands.CheckForUpdatesCommand</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_10</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Driver_Disabled</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_11</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_TopSolid.Kernel.WX.Commands.QuitCommand</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_12</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Driver_Disabled</ActionID>
+          </Output>
+        </Button>
+      </ButtonBank>
+    </Device>
+  </Devices>
+</AppCfg>

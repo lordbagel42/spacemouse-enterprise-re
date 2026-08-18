@@ -1,0 +1,88 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+Copyright (c) 3Dconnexion. All rights reserved. 
+-->
+<AppCfg xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Default="true" CfgFormatVersion="1.3" ThisFileVersion="3.0">
+	<CfgProperties>
+		<ID>ID_ZEISS_INSPECT</ID>
+		<Name>ZEISS INSPECT</Name>
+		<InheritsFromID>ID_Default_Cfg</InheritsFromID>
+	</CfgProperties>
+	<AppInfo>
+		<Signature>
+			<Name>ZEISS INSPECT</Name>
+			<ExecutableName>ZEISS_INSPECT\.exe</ExecutableName>
+			<Transport>RawInput</Transport>
+		</Signature>
+		<Options/>
+	</AppInfo>
+	<AuthorInfo>
+		<DriverVersion>17.9.10.21980</DriverVersion>
+		<Created>
+			<Tool>3DxService.exe</Tool>
+			<Version>17.9.10.21980</Version>
+			<Date>2026:3:1:30:10:21:53:336</Date>
+			<User>879E4B96-5481-4B22-9B2A-828E57E8C6DC</User>
+		</Created>
+		<LastChange>
+			<Tool>3DxSmartUi</Tool>
+			<Version>1.2.25344.21802</Version>
+			<Date>2026:3:1:30:11:54:29:035</Date>
+			<User>879E4B96-5481-4B22-9B2A-828E57E8C6DC</User>
+		</LastChange>
+	</AuthorInfo>
+	<Settings>
+		<ResponseCurve>1.7</ResponseCurve>
+		<ScaleX>0.60</ScaleX>
+		<ScaleY>0.30</ScaleY>
+		<ScaleZ>0.60</ScaleZ>
+		<ScaleRx>0.20</ScaleRx>
+		<ScaleRy>0.20</ScaleRy>
+		<ScaleRz>0.20</ScaleRz>
+	</Settings>
+	<Devices>
+		<Device>
+			<ID>ID_Standard_3D_Mouse</ID>
+			<AxisBank>
+				<ID>Default</ID>
+				<Name>Default</Name>
+				<Axis>
+					<Enabled>true</Enabled>
+					<Input>
+						<ActionID>HIDMultiAxis_Rx</ActionID>
+						<Min>-512</Min>
+						<Max>511</Max>
+					</Input>
+					<Output>
+						<ActionID>HIDMultiAxis_Rx</ActionID>
+						<Scale>0.55</Scale>
+					</Output>
+				</Axis>
+				<Axis>
+					<Enabled>true</Enabled>
+					<Input>
+						<ActionID>HIDMultiAxis_Ry</ActionID>
+						<Min>-512</Min>
+						<Max>511</Max>
+					</Input>
+					<Output>
+						<ActionID>HIDMultiAxis_Ry</ActionID>
+						<Scale>0.55</Scale>
+					</Output>
+				</Axis>
+				<Axis>
+					<Enabled>true</Enabled>
+					<Input>
+						<ActionID>HIDMultiAxis_Rz</ActionID>
+						<Min>-512</Min>
+						<Max>511</Max>
+					</Input>
+					<Output>
+						<ActionID>HIDMultiAxis_Rz</ActionID>
+						<Scale>0.55</Scale>
+					</Output>
+				</Axis>
+			</AxisBank>
+		</Device>
+	</Devices>
+</AppCfg>

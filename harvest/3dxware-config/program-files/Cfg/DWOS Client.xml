@@ -1,0 +1,642 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<!--
+(c) Copyright 3Dconnexion. All rights reserved. 
+-->
+<AppCfg xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Default="true" CfgFormatVersion="1.3" ThisFileVersion="1.15">
+	<CfgProperties>
+		<ID>ID_DWOS Client</ID>
+		<Name>DWOS Client</Name>
+		<InheritsFromID>ID_Default_Cfg</InheritsFromID>
+		<ApplicationIcon xmlns:driver_images="./images/3DxService/">
+			<Image>
+				<Source>[driver_images:DWOS.png]</Source>
+			</Image>
+		</ApplicationIcon>
+	</CfgProperties>
+	<AppInfo>
+		<Signature>
+			<Name>DWOS Client</Name>
+			<ExecutableName>javaw.exe</ExecutableName>
+			<Transport>S80</Transport>
+			<WindowCaption SubStringLocation="Anywhere">DWOS</WindowCaption>
+			<SiOpenAppName>DWOS Client</SiOpenAppName>
+		</Signature>
+		<Options>
+			<IgnoreMouseWheelInertia>true</IgnoreMouseWheelInertia>
+			<UseSiOpenAppName>true</UseSiOpenAppName>
+		</Options>
+	</AppInfo>
+	<AuthorInfo>
+		<DriverVersion>17.8.20.20889</DriverVersion>
+		<Created>
+			<Tool>3DxService.exe</Tool>
+			<Version>17.7.0.16796</Version>
+			<Date>2019:11:3:20:13:57:35:757</Date>
+			<User>aquarta</User>
+		</Created>
+		<LastChange>
+			<Tool>3DxSmartUI.exe</Tool>
+			<Version>1.2.24106.20869</Version>
+			<Date>2024:6::13:12:05:28:65</Date>
+			<User>C9D1756B-10F7-4636-AA56-A67B62981C91</User>
+		</LastChange>
+	</AuthorInfo>
+	<Settings>
+		<ResponseCurve>1.7</ResponseCurve>
+		<ScaleX>2.00</ScaleX>
+		<ScaleY>1.00</ScaleY>
+		<ScaleZ>2.00</ScaleZ>
+		<ScaleRx>1.00</ScaleRx>
+		<ScaleRy>1.00</ScaleRy>
+		<ScaleRz>1.00</ScaleRz>
+	</Settings>
+	<ButtonActions xmlns:driver_images="./images/3DxService/">
+		<ButtonAction Type="App" xsi:type="ButtonAction_App">
+			<ID>App_ResetYourView</ID>
+			<Name>STR_APP_RESETYOURVIEW</Name>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_TOGGLE_UPPER_ARCH_VISIBILITY</ID>
+			<Name>Upper Arch</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAPVSURBVFhH7VZLTxNRGBWLpAVSQhON1lbYadKY6QPUlYAECAJ1w0MW+g+IaxdESEOMa3as3OFCiQk0ITxa2vAmVKCBADUN4b0xDUTCu9fvjJ1mXoVSIG6c5GS+O/e755z73Tt35gZjLO1f4r+Bcw3U1dVpMjMzjRkZGZb09PTnhHKNRuNUA/VVEEoo97FOpzNbLJYMNU4xEhrAYLoeGQyG8ra2tpbe3t5vCwsLiysrK7+2trZOtre3mRyrq6uRpaWl8NDQkLu9vf2T2Wx2wvhZRlQNkPsHubm5VZ2dnR3hcHhDTSwZ0Njtrq6uz+DSarX5aloSAw6H4xZdTzBjDJYTpgpwtba2NhP3s/z8fK1YU2IA6+d2u78kKvFl0d/f/x0aYk2JAWyks8Q3NjbY9PQ0GxgYYH19fWxiYoIHEfOYnJxk6+vrqmMFQEOsqTAgTt7c3GRTU1NxgcHBQZST7ezssN3dXRYMBhVtr9crMQQOMWdSBmgns5mZGTY6OqoQiEaj7OjoiMfi4qKiLc8HB7jQl5SB2dlZvqzz8/NsbGxMIYBLaNNrqWjL88Vcc3Nz5xqo9vl8v09PT3kCVAKXWOCibTEXnQ/7pFFDKeoG8P7HHCYkTLWNGNzy80BiALhuA9SU6CkM4KyndYxiEK0hQj6+bBsxvhVyPYWBrKysu+S0nvCW0BjDmxgQv47FQn9DLMYz9Knlo7+eltgk11MYyM7OvkN3vI48Dg4OnOQepUspDoVCzpOTE/5ZjFuip1oBul+ZAcSCgRi3RE9iwGg0Zl63AWhQn7oBJPj9/iqKr9wAloKO6Wp5FRQG6CR0BgIBJ/1cOCORCE+CmPr5GERCnEgUOXQUx8diIuAEd0IDBQUFlRxnHbHZHIdAUVFxsKnpnYu+ek46HeOmcBeTi2NxDsYIYyEMUzCiasDhKHxvtdqPCUyOhobGrxgIAhBhpsPDwzw57kIMIfQJOcISyqEwgJmT0HFNzSvW0+Pmv2J7e3vM4/EyPIOJ5uYPLjWyVKAwYLXavLW1dYzWmwUCP1hFRSUrLS1j4+PjvBmqACspeRFUI7sI1tbWXnZ0dFjoLLgtMcBx9v1Q6CfFjBcXSg8TuNCHPaFGmgxIuLK7u9vOcdx9+jnNwW8+0V7MALUPl5eXy0CmJiIGcpDr8Xieulyuh3l5effo115fXFycTnRxYQGKJYAwMDIyEl8CjrP5c3JyclE+rOFZwHGr1+tJ06A3mUy6lpaWm2rCAhSbEBsQ8Pn88U1otxdKfiKuEuLXMF5+MWj2H+WDrhKSgwjLgT0BIL7Omf8FS/sDEOo3MS63IxMAAAAASUVORK5CYII=</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">TOGGLE_UPPER_ARCH_VISIBILITY</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_TOGGLE_LOWER_ARCH_VISIBILITY</ID>
+			<Name>Lower Arch</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAPYSURBVFhH7VfLSltRFK2NShJjpDZGCVoyC7RK4iPVsVqDVK8TU5W29js6KCiCInQkpD/QmbOImYgmRhGlolWKzxSNL9RBDcSKotHTvW6TcF95GJVOGljcfc7ZZ6119933JHnEGMv6l/hvIKWBnp6ex6WlpZrCwkJ9fn7+U51OZ8zLyytRAtYox4Bc7HE6nSolTiESGsBmg8GQX1xcbBwcHLSMj4/b19fX6/f29pqPjo5aCZwUWNvc3Gz0+Xx1Q0NDz81mcwnMJDOiaMBkMmmNRmPx8PCwbWtrq0lJLB1sb2873G53JbjAqaQlMoByFxQUPMEdY7MSaSYAV19fn0Wv1xdKqyEygOfn8XhqaJNiie+KiYmJl9AQaooMoJEoMaH4wcEBt7i4yHm9Xm5sbIybn5/ngTg2Ro7S3higIdRUMhBPBplQAMLUE1w4HOaxsrIiG/v9/qSG0jIQCAS45eVlbnZ2ViZAedzFxQUPeitkY2k+OMCFtbQMIBnOY5tpPqlgqrGQC9wpDUxNTb2ORCI8ASpB80kFUo2FXHQ+tCQ1gHc1mpCQMNMxYnBLzwORAeChDdBYpCczgPOcrikJbztGHOUW6SlWQKVSOQndhLeEd4QuQifhffQKYB3zHYIY89J8xFh/o9FoSqV6MgPZ2dlNN/ShV4YdHx/fXF5eMnKPqYzijY0Ndn19zc8Rt0OqJzNATlE2FjXAQLK6uoqpjGMYwDXKLdITGaASPXtoA2q12kxLygYooYWO0t9UPZGBtbU1Wr6bAfqdwCYnJ89Jo5WWEhrAacXoC4cFg0F2cnLCqIP5GKZACCJ8EAuNIRbmnJ6e8nt3dnb4m1lYWGBLS0uyxxA3UFNT01xeXvHDbq9lQGdnF3O5vjD6UoFz3tTu7i5PFCOHMWEszKFTj99LFeWF0YyHh4fKBqqr7R9ttqorApOiv3+AvwMQgIi6mU1PT/PkuMZiCKLcyMEVYtgnhcwA7pyErlpb29joqIfRtxg7OztjXq+PYQ4m3O4RRbJMIDNgs1X62tudLBQKUQm/M4ejmTU0vGJzc3O8mY6OLtbd/UGR7DbY398Pu1yuz3QW1IsMWK1V54HAT4oZLx4rPUzggzX0hBJpOqCeCNEP068Wi+VNTk6OjX4pq4n2dgaoRyLUA9RnwV9KIkJAELn0+2+kt7f3U1lZWVtubm5FUVGRjujiwjHIHgGEgZmZmfgjqKiwfiP3tVS+RjzDZMBRTrl1JPpCq9WaUv05kTUhGhDw+6fiTVhVZRcdHvcJ4WsYL78QVmvlgHTTfUJ0EOFxoCcAxA9553/Bsv4A0kUfZrgL+hEAAAAASUVORK5CYII=</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">TOGGLE_LOWER_ARCH_VISIBILITY</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_TOGGLE_OVERLAY_VISIBILITY</ID>
+			<Name>Overlays</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAPkSURBVFhH7VZpSFRRFNbclxRFmzKjoikol5l5M1OZVKS2jDj1ozErMqwI0VLLEqxEpsVsn6ikkHZKKiQqrcAw2yQpKIKIyKIfEUFEiiFhZrfzWSN37twZLa3+JHz6fPcs3z3nu+c+D8aY57/EfwIuCej1eh9fX984Ly+vVILJ29s7ITAwMMpqtQ6S2f8uXBLw8fFRMotK63ZevvUVWH/o5Nu0pSsriUgyERkm8xERHh4eQpuYQIjBhmQ2UgIBAQEjkMxW9+Cb7cZDxqPkRHWraXHWYSI4Sa1W+6EqqA4h0c/Pb1xwcPAQ+juG/p8xenzsiozVRdXZW/c8DouMnCrL5UQAJcYurWdq2sXkPAr2Hnmlm5qUN3y0OjN/9+EXIIZ387MLqrKKrfVFFafe7aq522W3X1K46XpISEi4mM+JQFBQ0NDu3XPJXKH8Yv2XLeeuuSVqBwhS1fRiPicC6D36LQvSX6BiYj4nAlA8RCcL0F9AD9ANn8+BAFSbaDJvljlbz175NDkltSTWOCU/b1fFc3F9ja3yNdY1U6YXlp6+1CauA9AKtVjF53Qg4O/vPwpHT+YMXdD6yOjo6AASacqKkrJ7ZdV1HahWzjbbE7zDGk7FrAWZB2Qxiiur3tMJUfM5HQhQ/zVQssw5ODTUYj/LKCPZGqldaYD9SGItPT2dXnnNlcWAYDHc+JwOBGgXCVCrzBlBeVt3cEUAp0Y8CSKBZJRV5vyLBMyyIQZQjkTe1oEAOabuuXa/Z3jYAebkOIu3dQfowdVGeiPgsnfkmMTbugPZznA1SXsjYJZVYNPxCx8hNN7WHch24saj5z+IcVAVWlN4W1EDSTLmudv3PyX1xvK27oDbDxeQGAcTFhcVb+tAgNgZ1x049kZ0tOSuPY8bkrd1B8yCectzjotxcCFh2PG2DgSI3ViMS95p99XGrghV1EJxhLoD5kWkKiqDvw3RWk3CtGzxg8aBgEqlCsL1yusAg4kqo+Xt+gL0etWOg8/scVBZfJyIdj0EDAaDSavVNWg0ug6dYvg2Z/5Ctqx4S+sEw6TlGLG8U1+AzYyJiV+K8QsCKZbF+yIiIgaLdt0E9HrjBq1W6SQwEXFx8TbRqa8ICwsLJWFPw/Gmijh9CwAeP3audJrN81ht7VXW1tbG2tvb2c2bDQzvQEJRjGaZ80DAA2W3WNJZS0sLe/ToMZs928SSk2eypqambjIZGYuIhK5B5jwQ8NBolM/NzS/pmXUnt5ceJPCDNdjQozRAf/HvCYgtQGKgsbHx77RAFCEECNy+fefviBC/fh7DnvLzoLlQLjoNJCSDSPkM4PlP7vwHmOd3WMFy2wK4fZsAAAAASUVORK5CYII=</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">TOGGLE_OVERLAY_VISIBILITY</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_TOGGLE_ANATOMY_VISIBILITY</ID>
+			<Name>Anatomies</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAATDSURBVFhH7VddSKRVGHbz/58kssJCyEI22pn9RluywEqXxcRW2F2XoLoYu+sylRa9mAwcdruQRDDEoAsjDbvY2CQvnG38WYxgYmBVdPL/d/z/H8cZPb3PkfNxvm++Qdt16aYPHub7znnf8zzve97zMxGMsXP/Jf4XEFaAxWKJjomJeT0yMvJ9QlFUVNSbCQkJL9hstqeM7B8VYQVER0crHR0djdvb25vA4OBgd1VV1eckpICEPG/ko0daWloKBXGe8BoCMrIxFBAfH/+i3W6vPjg4CB4dHVETY4eHhywQCLCxsbE/IYQEXsrKyopFVpAdwluxsbGvJiUlPUu/L9P3u8XFxdaurq7vHQ7HD7AX48sIEYAUI0qv1zsB0mAwyInxiwdtJIz19vb+lJOTc62wsPCT4eHh36enpx+6XK7fGhsbv+rs7Pxufn5+xO/3k9uxf319vS0lJSVN8AiECEhMTHwO0cMJ0YNMBgSgHQOvrKxMbm5ueuU2IVa04RdtEEhZsOj5QgRg7kdGRnrhCOgFAEIc+kGGd0Est+v9SktLP9bzhQhAxaPoxKD6QWTABs9JdgItLS23UTeCC9AIQNVardbPMCAeo0H0OC050NfX9zNNcbrgAzQC4uLiMrH0kL5w6X8cYAXRCsmSOTUCaP5NqORwc/i4QNFic5M5NQKwnlGtp5n/RwGtmBX9StALKNjY2PA+KQEANiyZUyMA+/7+/r6f3g2dzwInCfgARnj0jgK0uzESyXw+H9vb21OBb7Sj38gPwM54koCScBnAwCDZ3d1ltE+wra0tDdC2s7PD+8MJQRFSDZhlTn0NvLe2tjajrwEMKIipkNj6+jojO7a6usqBd4Dqh/fDTgiRBYyOjj7AQSVzagRgG9YvQwyCyBAliEG4vLzMlpaWGB1YKvCNdvTDDvbwk0W0trbWY7OTOTUC6Bh+qampyQ5yZEGQIypESCnkZAsLC4xOOzY3N6cC32hHP+xgDz8hAvOfn59/Q3+h0QjAPp2dnX2NHHgdoLgEOaJbXFzkRDMzMzjd2NTUlAp8z87O8n7YwR5+yASmY2Jiwk2bULbMB6gC6GwvMpsv3jeZLvotltzD8vJPWXe3g6cTEWFQRCqIaUA2Pj6O7ZX/4lsIgR3s4Qd/1ERtbe0X6enpiTI5wAUQ4S2zWQkQmB537nzN04rIMPjk5CQn9Xg8jI5tDiou/o129MMO9vBDTQwNDf2BbV5PDkQcR64ESkqusnv3flVT5nDcZ2iDiLt3f+FpR4QgASHdghjdE1XgG+3ohx2mA1kg7JaVlVkzMjLiDQUg7dev3+Cpcrn+YleuFLGCgstsYGCAi7l580NmtZbzqJBmREqEB06n093W1tZRV1d3u7q6+suamhpbQ0PDN+3t7T/29PQ4yWaKRI1XVlZW4J5oRA5EmEyKz+P5m94ZJxephwg86MvNvcSjcrvd083Nzd/m5eV9hB0NRyuucMnJyc8AuMziBkzpfoP63yG8bXQPlHEqAYqSE6yoqLhFa/gykb6SmZkZR12GA/5bhEwBiIH+/n51Ci5cMD9ITU19+qz/lAAhRYgCBJzOHrUIFSW3xMj5LCAvQzX9MmhfsOudzhIGG5HiA/D+JCM/Bjv3D01SKoR6xt5JAAAAAElFTkSuQmCC</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">TOGGLE_ANATOMY_VISIBILITY</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_TOGGLE_WAXUP_VISIBILITY</ID>
+			<Name>Wax-up</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAARhSURBVFhH7ZZLTFRXGMdx0WUXXTSpi26adIbLdZgXU5pWTQy1gmZKbaBEW5tYo7bqxoUxLmxiuhCxIkopFa3OA0Lro5WCfVlmBB1BxEEd38PcGZ6auMCQEIxj8vl958zcDuceFDs07aIkv8ycxz3///e4Z8gBgDn/Jv8b+G8bsPi0tfM82n1C9cSO2BpjLtm+bJjWgNWbWGT3a8lPfxuF9X/chdKTQ+D0xwHNtM7UiKu5/9V8r7bF4tW2y9aJaQ2gUF/Zz8Ow7EcuvPTEEKxDI++fHAY8FCwe7cv5TQMvOf2JubjXjwTneWL1+T7NbfHEN+O4y+bTku8cG4Q3mxJg8SZKZDpSAxQ9ia5FQauXRc2g7+/9NARrfr8Li34YoLmI6tHi5Wh0ZdsIM7vw+wEoOjoIFa0jbN8HLcPwRmOC9gZlWlIDGEmzG4VILC2eCUW0GktD2SDRT34dhfnNCSg+MQgrT40wcTKRaZ6gkoha0xjQ7lPtU86l0OErMOoNf95jhmR7RLCpy0UtgwGHL6EUNMZZvWWHiDzNpIjqje8U9QwG6NVbjI1DaZQdkiWtop7BAHUyvXLvHh+UHZAtEVFPYkALUkdTNwsPzwZDop7BAL1Wz2rAbBD1ZBmYpM7Gi0Z6QLaIejIDsKn9nvRhxpEY0g/q4Sio32WAY5pn67LnOElRT5qBjZgBum6nPIwHc9E7oB66BerBm1OhuUO32fpTjMyoCW/SLVeYeblQxCnhvIYbkHfgGuR9S0RSpMYN19k6M5M2kmEAy3pM1JMYiNXT3U53gS5OkWGUXDgCSv0VUL65DEpd31/QGOeZIdzHs3J7igmrT1sl6hkM4A/Rcvqh+fiXUV2cRU0R1l/lYl9fAqX2EuTW9urQmM3jOu3jGaFs6CaS9qPRl0U9g4G3W269iL/fk5/hVez0RnVxFnVdmAvv74HcfRcgt6Yb6eKfNN5/kRuhfSwbqUxQOTyx06IWoRsoKCgosdnsQavVMWlzuB4Xlq6C4l3HedpZ5GEeLRPuAnP1eSQE5j3n+CeOmRlap4zgfpYJKgf2RL5fW5ApnIYZcDpd22w2RxIBEceaL1haWeR4uHkvCqOo6atOMO0+k6KDjZkZXKd9PBNYDuwJteF6iyicJodH7ki63aXQ1nYKxsfHYWJiAgKBINAcmbBs9fC0U+QkToK7gvB6ZbsOjWme1lkmqBysFFcfuA7feU0mTuRQ2svKymFsbAzC4T5YsqQEiooWQ3d3NzNTUbEC3ir9CBSKHtPMIq8KPDRVBk6bqtp3misDH5oq20vMVcFi8+6zq/Oqz+0w15xvyt3XE1Fqe8P5B64UyoTT5FDNo9F+/A5MPJ16MkF/tGZzFoKCjWaqDl1T9nR+rtYFX8El6YHPy8wM2J2PLDU9C9f19r6AU9KD/i6GEpAwEQqF9BLQHtnDs4GhCakBiY6OTr0JHQ6XW/bwbJD5Gurpz8RqtRv+j5tNpBcRu4zw+z8ZOQfmPAGsPO4/7ccUqQAAAABJRU5ErkJggg==</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">TOGGLE_WAXUP_VISIBILITY</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_TOGGLE_GINGIVA_VISIBILITY</ID>
+			<Name>Gingiva</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAQ6SURBVFhH7ZRvTFtVGMa3gSgCIoh0QbbwgSybsJS1Xb+QKMqUdZE/6ygISDULERaZXwSyDdlIjJotqUTHlsVPo5EOwYyNFYayln9tVg3MZEgC1hijYTFAhBBw3Nsmx/e5ts297JaOitEPa/JLzz33nOd57nvee7cwxrb+lzwKEDJAc3PztsTExKdiYmIUsbGxyRir1erH5NaGQ8gAT9Ovo6Njz+rqqm55eTlvfHxcrdPpUuPj4xMMBkMEyMjIiEpPT38c47S0tCcSEhLiERaECrtuAAgbjcadXq+3gOf5SsBxXAmFOTQwMLAXVSHD7SaTaRfW0fX2mpqaNLvdrvSHRVA5bT/rBsDTT09Pa8n0dR96osIXpHh2dvaF+fn5XN/8YTI9iLA0LiHKafyaUql8LicnJ1JOHwQNgHImJycrUHoyfJMEi2hcAGhc7JtDKAONjbj2/RtprozQY63ZbN6TkpLypJwHCBoAZ9na2rqLhI6QaKXfXBSiCPMwpvFh/xxRKF43MTGhQU/IeYCgAZKSkuLGxsZUJFhK4NwlAQDMiCNy9/zMzc29GBcX94ycBwgaAM0zMzOTTQbloUxCkBdWANqUtLi4eABlpgBCicOFXsdn5TxA0AB4pbxe7yEK8Jac6EbYUICoqKjdkZGRuREREW/U19efslgsJ6empmR7YD3cbrehra2turGx8QRplZPmq6T9PL6sYj9JAJg3l1WcWOz8an61u8d7z9L52+DFS/a648fPQai9vf1tm81WOTk5WULvf+BYlpaWChHS4XBUdHV1VTU1NTW8V1t79tZn5/vuWb78FVpLnVf/OHu0qok8MsSekgCU8gDM+VEn87i+Y/yIk/E3v2F/dvdwP142/9Df8qn1wukzn3/U0HD+nWPHPqyurv7Az5m6uhbcs5park1dNt9duXqdw15+eJR5bn/L+AEbQwhUQuwpCUClKuCu3RDMuetWxvf7BJy3GW8fYvzXtxjX18+4G30M6yT09DKut19Yw9uGmMdBe0YcgoZ4HTzEnsEDiDZBXBAeGmFCdSgQ1khwuoR7/NCo8LSc9aZUw0d4ATaRRwH+vwE0Go0uM3PvXa1ay7QaLTtapGe2cyZZkX+CbAC1ev/JrCyVh2Br+aT2XVmhcPj9iys/03fgJUkAPDkZefLzC5nV2svoq8ZWVlaY3T7IMIcQm1WJ7vdPX6QvYaYkQFbWvsHiYgNbWFhgd+58z/LydCw39xXmcrmEMKWlZcJxyAluhDlLxy+7U1P1CoUiRhJAqVTdd7t/ojETzP2lRwj8cA89ISf6sMBcn51dFR0dvYMkA+bg4QJQY8oJhwLGKDuenMx3kpzEHDxwBDAGTqczcAR4O9C9G4Ua7mWc+dqyi3mgCdGAYHh4JNCEKtX+fLnNm4H4NQyUX4xSue/jtZs2E8mHCMeBngAY/5tP/jds61+CFil0QTGongAAAABJRU5ErkJggg==</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">TOGGLE_GINGIVA_VISIBILITY</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_TOGGLE_OCCLUSION_VISIBILITY</ID>
+			<Name>Occlusion</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAPWSURBVFhH7ZfdS5NRHMez+W6ZDoXKFUEFdeNedEhEYWnaxBWhInmxrgwCIbrsbhAqedOFV170F3iT4kIdOt2yTWYLzRdkQ8YgHMyciDqdwen3feoZ59me5qxJBA4+7Ox5zvn+vud3XneCMZbxLzk2cKCB/Pz8c1lZWfrMzMy7CoWigXgA6HddcXHxGaVSWYiy+Jww0u9aalNFbc/LafIkNZCdnX3dZDJ12O1268rKytfV1dXvwWCQAbfb/ZECVRO3p6enHeJz4Pf7Q3jf0dHxAhpy2iJJDVBvGknsGy/O09fX96a3t/e13DsQCATC0JDTFpEYQMqogQGpzMnJuYxvOeHDUFRU9Cg3N/cSaRlhJi8v7wIfU2KA0nl/aWnJS+kOtre3P+/s7DTLiR6Gnp6eV21tbc98Pl9geXnZTyYa+JgSA3DJj/NRgKzyMeMzUD07O/tJrmE6mJub+0Ix7vAxJQZofFRImdhgfX2d7ezssL29PRaNRoXvSCTCNjc32draGgQFQqGQ8IyvC1A3HA7HDGDCYj7wMSUGzGbzSUwaVEZDiOCblhkbHR1lw8PDjJYko7EUgi0uLrKFhQWh7PV6mcPhYCMjI0JdtEEHRA1olpWVtdBHwceUGACYqZiIEEXjiYkJrGu2u7srADEEttlszOl0MpfLJZRhBJlAr5EFtMFzMRO/JqBk/EGCARqGi6iIhgC9Fss8MIJswKDY03j4ttCkpX01Pl6CAZCKAYChAHLvQLwBuVjHBn5rAI3TyR9nIBkHZYDn/zFAS+UKKmPNywnxpGoAWtCM3wVBggGqaMRGJO6EyUjVwMbGBuphIzLGx4sZqKysNKjVmg9qtTaq11cxk+kJs1jes+3tbcn+jt7gGTYf8SxAeWtrS3jHnxuoJ27D4lZcWFioTDBQUaF/qdHo9gkWT1dXd0zgb/F4PG46DeskBtBzCrRvND5kQ0MW4VSD8/FxG8MzmBgYGJQVTJX5+flFq9X6rr+//y0ZqJUY0Gi0tubmFiFVHs9nVl9vYDU194RDBmZaWx8LwyEnnApjY2ODFLSGLqfXcBaUlJSclhhQq3URr9dHZSYEF1MPE/jgHeaEnPhB0EFloau7QaVS5ZFULChPSga02op9Ot8ncK/DlQ3g5oS7XlNT09OZmRkXPYsiKK7kqIuLDfX8Zmlp6SmSkQ0OEoYAgcHU1FRsCMrL1U4Su4Hxw1IiGqlcjVt0QUHBWSrfwjMCf1jqURe3X1xw5ILyJExCTEAwOWmPTUKdTp+wftMFvwxj6eehfaE7vlE6kWxEGA7MCYDyUfb8JyzjB0mF6ek8fiZBAAAAAElFTkSuQmCC</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">TOGGLE_OCCLUSION_VISIBILITY</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_TOGGLE_FACESCAN_VISIBILITY</ID>
+			<Name>Face Scan</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAALrSURBVFhH7ZZPaJJhHMe31PkHjSkSBAukiHUI9HVKDdZhWJNBrghjxTx5SQiiUxC77Na9S9cuHbyUxHaQYLJCcEMWjC5jg8QgFIauiaRb8PT7ul55e/2pr9OoQ8IHHt73+X2/3/f565AQYvhv8j/Avxdg6HVZqFH30YoWLTaA+pmMy+UyjYyMXNLr9ZPEdZ1Od5OYo/YMMYV3Y2NjZq4W9BXAZDKdt9vtoXg8/jyXy21WKpXS4eGhANT+ls/nPyUSiRejo6O3jUbjBU7jxAHI3LWwsBArlUpfZNN27O/vF6PR6EMEVuucKIDT6bSNj4+HtZjLUN+vkiTdczgcp5VamgKooXm9vLq6+ooz6gRqDAaDm9NU0jUALa7pYrH4mTPpBGqoNsBpKukagFZ5qF6v/+BMuoEdwmkq0RJgjhPXQl8BsIBoCCf7DQANLGTOA7QNgINlfX39Ta1Wq3PiWtnY2HgLLc4DtA1A6UP9mgOsn05T8ccDQONEAWjYpnG8cqK9UCgUdknrGucB2gbAURqLxR7haOWEtYD74jH9uGNZpm0AgNsNw9fPOUAX00VOW6ZjAEDDF9jb28txBp3A3UG1M5ymkq4B6Dz3YDtyJp3IZrMrVCtxmkqaAXw+36zHI6Xcbu93gLbX6w/ZbDZnJBJ50Os04Eq2Wq1nlGYcjQATE/6nHo/3iBBq3G7pGX2JP5lMvuSMOH7dhFdazLjr+PjLvUeh0C2xvLwiDg4ORLVaJZGUwLPjEN47WAsI0W0kYI655/6asQEw1OHwXVEul8Xm5kcRDM6KQOCGyGQyjTDz8/cphJSCIAlPYWtubW29w/aUw2C7bW9vf1hcXHyCPu3OfjYA5ntnZxcvGuby0CMEfniHPtRsFFgslrOYEnwlthmgdpCeXTWbzeeWlpZOyX3VDCRAL8BQTUsf9RTAGKTT6d+mQF04KFoWIRYgWFt731yE2I5c8SBQbsPm8CvBNlQXDZKuB5Gy8+ARwz8BAnu76KaYdFwAAAAASUVORK5CYII=</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">TOGGLE_FACESCAN_VISIBILITY</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_TOGGLE_BONE_VISIBILITY</ID>
+			<Name>Bone</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAALESURBVFhH7ZZNiBJRHMA1v4kIRfAWwbqYZM74seChDiK1mesWaS2dgqBrl0CIIIQgCQQhBC8GEXTw5mETRdhtA0MItqPg5jUERVHTVTd6vb/LyHN8mrNNRKDww2H8f/zmvee8J0EISf8lS4GlwIRAOBw+pVAoGJlMdgOzoVQqL8E9MkYouMZFqIXx49qsw+FQkL9PCEDzeDz+vNfrHXY6nUYsFgtDATJGCDjXHI1Gn0EtqJlIJCIgQcZMCIApBA+HQwS0Wq26XC6/TsYIAXIbjcY3rh6u3YKRIGP4At7BYPCDSwDwvU0yRgiQS6m3Qcbwp4BNp9MJeHKxBLg63W73eyaTeY172MiYCQEAz5vFZDLdFVvA4/Hcpy3qKQGATBRLYFadpcD/IcBBi6VB5vyxQLVaRdlsdiERMobLE02AJkKDH39iAe4NVq/XUT6fnxL53TeXdyIB/A6/XC6XP3HJQkRqtdpPsjFQqVQ+45pXaL2oAgaD4bTZbL5FbiQcnMisb348vNadTmdQr9efofWiCgAajeZcKBR6zN9MhJJMJl+q1erztB7AWABbelnWtssw9kMArldWVh/lcrk3tMKLgEfkLd58HPMONSMBh2PtCcvajzCIj8l04V2pVPpAazAPWEM6ne6a0WhU8ZuSSI6f3H7k999E29vvUbvdhq0T7ezsIrgHEhaL9QVtPcwCDjU+n++BVqs9S2tKIoGhDgbvoGazifb3v6D1dS/eOq+iYrE4ktnauoesVqYI66Hf7w9oDUlgzUQikacqlWqV1pCPBOb74OArvkaj5tzQgwR84DeIgb08lUq9micBzeFAAwebRQ+zCwvgSymsZpfLtRkIBB7ScLvdt/GTGyF2UaamABoDhUJhPAUQQ0sWg6lFCAsQ2Nv7OF6EdvvaxElWTMi/4Xj4SRjGFuEnicncF9HffPJjkPQX2NU1unfkNKYAAAAASUVORK5CYII=</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">TOGGLE_BONE_VISIBILITY</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_TOGGLE_ARTICULATOR_VISIBILITY</ID>
+			<Name>Articulator</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAK1SURBVFhH7ZZLaxNRFMdT4qco+BlmMkkhuKkQpMwiFUNrGx/VQpcBNwFRXBQXVZSCu0IxC13pomkh0UWUxAqBgFqzCGSRgLgL+BgdCYVUOM6ZyRlP7txJp5qoCwM/ZnKe/9w5N3dCADDxN/kv4N8VoOv6gaqqgFeZPwhBangEhPIGIOlLy5BKpewr2Wy2jFUxh0Afj5XV8OR4DKzAOPD0Ew3Rsgl+8ELz6w/g3PIKLC5dhsU7uQGfLJcQ+0lnIBwOzzYaDcjn81AqlQC/o90qblCT9NqGvbQo4MLNe0zAl/1hNUR8BfR6PajX61CtVn8KEJ6xlP6M+NUQGSqg0+lAu90eSA7vGGekjS3C25/1IDU4hwpAxGRqqJw4aUPfecxhNYjfEjB79rzNHxcw+fSr25RAG48ZqwDlubkubi+08ZixCqAY3GaFQsHXP3YBGNNsNkcrIHS/CQhPJlufNYzjDag4+nisrAb1IbwC+kOVa5lw/c0HWKl98gwcQQ1kPkRWw9NPNIjDxaEik4/fwcUbt10BS1dX4fijtuuX5RJiP+kMIHiOE2Szittngb5RtI9ZEoD3aHMEOGeBXw0RXwHZbHYzk8kU8Uo2fhZM5164AhKbz+DY1kdHAHtfkNUQcQXEYjFdVSMVRdH2EbzXtKkkD0b4WSDOAD8LgmILiEanrqmqZr0+adZyDaIokVueJB8BYlwQQs4v1w6SydNQLD4B0zSh2+1CuVwBtKEIcSWo4c77b3DlVX/pf1UALvXc3DwYhgF7e29hZkaHROIU1Go1W8zCQtoSEam4CXcrMAyKC0oIn3er1bbuwW5OS48i8IM+jLFunQRJUw7FBeXIAqIPX8MwKC4onkeAjRF8jZI9Ak48Hv+OyHxB8QwhDiCyu/vSdwhHCd+G7vJzZNtwlBz5j2i0wMQPtHH0se5hMi8AAAAASUVORK5CYII=</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">TOGGLE_ARTICULATOR_VISIBILITY</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_TOGGLE_VIRTUAL_WAXUP_VISIBILITY</ID>
+			<Name>Virtual wax-up</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAARhSURBVFhH7ZZLTFRXGMdx0WUXXTSpi26adIbLdZgXU5pWTQy1gmZKbaBEW5tYo7bqxoUxLmxiuhCxIkopFa3OA0Lro5WCfVlmBB1BxEEd38PcGZ6auMCQEIxj8vl958zcDuceFDs07aIkv8ycxz3///e4Z8gBgDn/Jv8b+G8bsPi0tfM82n1C9cSO2BpjLtm+bJjWgNWbWGT3a8lPfxuF9X/chdKTQ+D0xwHNtM7UiKu5/9V8r7bF4tW2y9aJaQ2gUF/Zz8Ow7EcuvPTEEKxDI++fHAY8FCwe7cv5TQMvOf2JubjXjwTneWL1+T7NbfHEN+O4y+bTku8cG4Q3mxJg8SZKZDpSAxQ9ia5FQauXRc2g7+/9NARrfr8Li34YoLmI6tHi5Wh0ZdsIM7vw+wEoOjoIFa0jbN8HLcPwRmOC9gZlWlIDGEmzG4VILC2eCUW0GktD2SDRT34dhfnNCSg+MQgrT40wcTKRaZ6gkoha0xjQ7lPtU86l0OErMOoNf95jhmR7RLCpy0UtgwGHL6EUNMZZvWWHiDzNpIjqje8U9QwG6NVbjI1DaZQdkiWtop7BAHUyvXLvHh+UHZAtEVFPYkALUkdTNwsPzwZDop7BAL1Wz2rAbBD1ZBmYpM7Gi0Z6QLaIejIDsKn9nvRhxpEY0g/q4Sio32WAY5pn67LnOElRT5qBjZgBum6nPIwHc9E7oB66BerBm1OhuUO32fpTjMyoCW/SLVeYeblQxCnhvIYbkHfgGuR9S0RSpMYN19k6M5M2kmEAy3pM1JMYiNXT3U53gS5OkWGUXDgCSv0VUL65DEpd31/QGOeZIdzHs3J7igmrT1sl6hkM4A/Rcvqh+fiXUV2cRU0R1l/lYl9fAqX2EuTW9urQmM3jOu3jGaFs6CaS9qPRl0U9g4G3W269iL/fk5/hVez0RnVxFnVdmAvv74HcfRcgt6Yb6eKfNN5/kRuhfSwbqUxQOTyx06IWoRsoKCgosdnsQavVMWlzuB4Xlq6C4l3HedpZ5GEeLRPuAnP1eSQE5j3n+CeOmRlap4zgfpYJKgf2RL5fW5ApnIYZcDpd22w2RxIBEceaL1haWeR4uHkvCqOo6atOMO0+k6KDjZkZXKd9PBNYDuwJteF6iyicJodH7ki63aXQ1nYKxsfHYWJiAgKBINAcmbBs9fC0U+QkToK7gvB6ZbsOjWme1lkmqBysFFcfuA7feU0mTuRQ2svKymFsbAzC4T5YsqQEiooWQ3d3NzNTUbEC3ir9CBSKHtPMIq8KPDRVBk6bqtp3misDH5oq20vMVcFi8+6zq/Oqz+0w15xvyt3XE1Fqe8P5B64UyoTT5FDNo9F+/A5MPJ16MkF/tGZzFoKCjWaqDl1T9nR+rtYFX8El6YHPy8wM2J2PLDU9C9f19r6AU9KD/i6GEpAwEQqF9BLQHtnDs4GhCakBiY6OTr0JHQ6XW/bwbJD5Gurpz8RqtRv+j5tNpBcRu4zw+z8ZOQfmPAGsPO4/7ccUqQAAAABJRU5ErkJggg==</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">TOGGLE_VIRTUAL_WAXUP_VISIBILITY</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_TOGGLE_VIRTUAL_GINGIVA_VISIBILITY</ID>
+			<Name>Virtual Gingiva</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAQ6SURBVFhH7ZRvTFtVGMa3gSgCIoh0QbbwgSybsJS1Xb+QKMqUdZE/6ygISDULERaZXwSyDdlIjJotqUTHlsVPo5EOwYyNFYayln9tVg3MZEgC1hijYTFAhBBw3Nsmx/e5ts297JaOitEPa/JLzz33nOd57nvee7cwxrb+lzwKEDJAc3PztsTExKdiYmIUsbGxyRir1erH5NaGQ8gAT9Ovo6Njz+rqqm55eTlvfHxcrdPpUuPj4xMMBkMEyMjIiEpPT38c47S0tCcSEhLiERaECrtuAAgbjcadXq+3gOf5SsBxXAmFOTQwMLAXVSHD7SaTaRfW0fX2mpqaNLvdrvSHRVA5bT/rBsDTT09Pa8n0dR96osIXpHh2dvaF+fn5XN/8YTI9iLA0LiHKafyaUql8LicnJ1JOHwQNgHImJycrUHoyfJMEi2hcAGhc7JtDKAONjbj2/RtprozQY63ZbN6TkpLypJwHCBoAZ9na2rqLhI6QaKXfXBSiCPMwpvFh/xxRKF43MTGhQU/IeYCgAZKSkuLGxsZUJFhK4NwlAQDMiCNy9/zMzc29GBcX94ycBwgaAM0zMzOTTQbloUxCkBdWANqUtLi4eABlpgBCicOFXsdn5TxA0AB4pbxe7yEK8Jac6EbYUICoqKjdkZGRuREREW/U19efslgsJ6empmR7YD3cbrehra2turGx8QRplZPmq6T9PL6sYj9JAJg3l1WcWOz8an61u8d7z9L52+DFS/a648fPQai9vf1tm81WOTk5WULvf+BYlpaWChHS4XBUdHV1VTU1NTW8V1t79tZn5/vuWb78FVpLnVf/OHu0qok8MsSekgCU8gDM+VEn87i+Y/yIk/E3v2F/dvdwP142/9Df8qn1wukzn3/U0HD+nWPHPqyurv7Az5m6uhbcs5park1dNt9duXqdw15+eJR5bn/L+AEbQwhUQuwpCUClKuCu3RDMuetWxvf7BJy3GW8fYvzXtxjX18+4G30M6yT09DKut19Yw9uGmMdBe0YcgoZ4HTzEnsEDiDZBXBAeGmFCdSgQ1khwuoR7/NCo8LSc9aZUw0d4ATaRRwH+vwE0Go0uM3PvXa1ay7QaLTtapGe2cyZZkX+CbAC1ev/JrCyVh2Br+aT2XVmhcPj9iys/03fgJUkAPDkZefLzC5nV2svoq8ZWVlaY3T7IMIcQm1WJ7vdPX6QvYaYkQFbWvsHiYgNbWFhgd+58z/LydCw39xXmcrmEMKWlZcJxyAluhDlLxy+7U1P1CoUiRhJAqVTdd7t/ojETzP2lRwj8cA89ISf6sMBcn51dFR0dvYMkA+bg4QJQY8oJhwLGKDuenMx3kpzEHDxwBDAGTqczcAR4O9C9G4Ua7mWc+dqyi3mgCdGAYHh4JNCEKtX+fLnNm4H4NQyUX4xSue/jtZs2E8mHCMeBngAY/5tP/jds61+CFil0QTGongAAAABJRU5ErkJggg==</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">TOGGLE_VIRTUAL_GINGIVA_VISIBILITY</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+			<ID>RadialMenu_MenuRM_aeac8839-ebef-40e9-95f6-e1144fc8cd46</ID>
+			<Name>Left Button</Name>
+			<Image>
+				<Source>[driver_images:HIDMouse_RadialMenu.png]</Source>
+			</Image>
+			<MenuID>MenuRM_aeac8839-ebef-40e9-95f6-e1144fc8cd46</MenuID>
+		</ButtonAction>
+		<ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+			<ID>RadialMenu_MenuRM_3f152a92-e3cc-4bd0-a8e3-2fd91f16b219</ID>
+			<Name>Right Button</Name>
+			<Image>
+				<Source>[driver_images:HIDMouse_RadialMenu.png]</Source>
+			</Image>
+			<MenuID>MenuRM_3f152a92-e3cc-4bd0-a8e3-2fd91f16b219</MenuID>
+		</ButtonAction>
+		<ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+			<ID>RadialMenu_MenuRM_69ead249-644f-41b1-9c83-2d9c12d76b93</ID>
+			<Name>Visibility Menu</Name>
+			<Image>
+				<Source>[driver_images:HIDMouse_RadialMenu.png]</Source>
+			</Image>
+			<MenuID>MenuRM_69ead249-644f-41b1-9c83-2d9c12d76b93</MenuID>
+		</ButtonAction>
+	</ButtonActions>
+	<Menus>
+		<Executable>3DxPieMenus.exe</Executable>
+		<Menu Type="Radial">
+			<ID>MenuRM_aeac8839-ebef-40e9-95f6-e1144fc8cd46</ID>
+			<Name>Left Button</Name>
+			<GesturesEnabled>true</GesturesEnabled>
+			<Style>FourButton</Style>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_1</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_TOGGLE_UPPER_ARCH_VISIBILITY</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_2</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_TOGGLE_LOWER_ARCH_VISIBILITY</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_3</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_TOGGLE_OVERLAY_VISIBILITY</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_4</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_TOGGLE_ANATOMY_VISIBILITY</ActionID>
+				</Output>
+			</Button>
+		</Menu>
+		<Menu Type="Radial">
+			<ID>MenuRM_3f152a92-e3cc-4bd0-a8e3-2fd91f16b219</ID>
+			<Name>Right Button</Name>
+			<GesturesEnabled>true</GesturesEnabled>
+			<Style>FourButton</Style>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_1</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_TOGGLE_OCCLUSION_VISIBILITY</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_2</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_TOGGLE_GINGIVA_VISIBILITY</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_3</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_TOGGLE_WAXUP_VISIBILITY</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_4</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_TOGGLE_FACESCAN_VISIBILITY</ActionID>
+				</Output>
+			</Button>
+		</Menu>
+		<Menu Type="Radial">
+			<ID>MenuRM_69ead249-644f-41b1-9c83-2d9c12d76b93</ID>
+			<Name>Visibility Menu</Name>
+			<GesturesEnabled>true</GesturesEnabled>
+			<Style>EightButton</Style>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_1</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_TOGGLE_UPPER_ARCH_VISIBILITY</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_2</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_TOGGLE_LOWER_ARCH_VISIBILITY</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_3</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_TOGGLE_OVERLAY_VISIBILITY</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_4</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_TOGGLE_ANATOMY_VISIBILITY</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_5</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_TOGGLE_OCCLUSION_VISIBILITY</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_6</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_TOGGLE_GINGIVA_VISIBILITY</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_7</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_TOGGLE_WAXUP_VISIBILITY</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_8</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_TOGGLE_FACESCAN_VISIBILITY</ActionID>
+				</Output>
+			</Button>
+		</Menu>
+	</Menus>
+	<Devices>
+		<Device>
+			<ID>ID_Standard_3D_Mouse</ID>
+			<Name>Standard 3D Mouse</Name>
+			<AxisFilter>None</AxisFilter>
+			<CurrentButtonBank>DESIGN_STATION</CurrentButtonBank>
+			<ButtonBank Default="true">
+				<ID>Default</ID>
+				<Name>STR_DEFAULT_BUTTONBANK</Name>
+				<InheritsFromID/>
+				<Button>
+					<Input>
+						<ActionID>V3DK_2</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Driver_Start_FileManager</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_3</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Driver_Start_Browser</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_4</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Macro_Copy</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_5</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Macro_Cut</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_6</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Macro_Paste</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_7</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Macro_AlignWindowLeft</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_8</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Macro_AlignWindowRight</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_9</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Macro_TabApplication</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_10</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Macro_Undo</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_11</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Macro_Redo</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_12</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Macro_SelectAll</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_MENU_1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Base_RadialMenu_CommonTools</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_MENU_2</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Base_RadialMenu_Views_V3DK</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+			<ButtonBank>
+				<ID>DESIGN_STATION</ID>
+				<Name>Design CAD Station</Name>
+				<InheritsFromID>Default</InheritsFromID>
+				<Button>
+					<Input>
+						<ActionID>V3DK_1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_TOGGLE_UPPER_ARCH_VISIBILITY</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_2</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_TOGGLE_LOWER_ARCH_VISIBILITY</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_3</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_TOGGLE_OVERLAY_VISIBILITY</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_4</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_TOGGLE_ANATOMY_VISIBILITY</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_5</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_TOGGLE_WAXUP_VISIBILITY</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_6</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_TOGGLE_GINGIVA_VISIBILITY</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_7</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_TOGGLE_OCCLUSION_VISIBILITY</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_8</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_TOGGLE_FACESCAN_VISIBILITY</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_9</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_TOGGLE_BONE_VISIBILITY</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_10</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_TOGGLE_ARTICULATOR_VISIBILITY</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_11</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_TOGGLE_VIRTUAL_WAXUP_VISIBILITY</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_12</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_TOGGLE_VIRTUAL_GINGIVA_VISIBILITY</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_MENU_1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>RadialMenu_MenuRM_aeac8839-ebef-40e9-95f6-e1144fc8cd46</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_MENU_2</ActionID>
+					</Input>
+					<Output>
+						<ActionID>RadialMenu_MenuRM_3f152a92-e3cc-4bd0-a8e3-2fd91f16b219</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+		</Device>
+	</Devices>
+	<UI>
+		<ButtonFlyouts>
+			<Category Sort="false">
+				<ID>UI_3Dx</ID>
+				<Name>STR_UI_3DX</Name>
+				<Category Sort="false">
+					<ID>UI_3Dx_QuickZoom</ID>
+					<Name>STR_UI_3DX_QUICKZOOM</Name>
+					<ButtonAction>
+						<ID>MotionMacro_Wheel_5_In</ID>
+					</ButtonAction>
+					<ButtonAction>
+						<ID>MotionMacro_Wheel_5_Out</ID>
+					</ButtonAction>
+					<ButtonAction>
+						<ID>MotionMacro_Wheel_In</ID>
+					</ButtonAction>
+					<ButtonAction>
+						<ID>MotionMacro_Wheel_Out</ID>
+					</ButtonAction>
+					<ButtonAction>
+						<ID>MotionMacro_Wheel_25_In</ID>
+					</ButtonAction>
+					<ButtonAction>
+						<ID>MotionMacro_Wheel_25_Out</ID>
+					</ButtonAction>
+				</Category>
+				<ButtonAction>
+					<ID>App_ResetYourView</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>Driver_Start_FileManager</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>Driver_Start_Browser</ID>
+				</ButtonAction>
+			</Category>
+			<Category Sort="false">
+				<ID>UI_Views</ID>
+				<Name>STR_UI_VIEWS</Name>
+				<ButtonAction>
+					<ID>V3DK_TOP</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DK_LEFT</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DK_RIGHT</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DK_FRONT</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DK_BOTTOM</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DK_BACK</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DK_ROLL_CW</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DK_ROLL_CCW</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DK_ISO1</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DK_ISO2</ID>
+				</ButtonAction>
+			</Category>
+			<Category>
+				<ID>UI_RadialMenus</ID>
+				<Name>STR_UI_RADIALMENUS</Name>
+				<ButtonAction>
+					<ID>Base_RadialMenu_Views_V3DK</ID>
+				</ButtonAction>
+			</Category>
+		</ButtonFlyouts>
+	</UI>
+</AppCfg>

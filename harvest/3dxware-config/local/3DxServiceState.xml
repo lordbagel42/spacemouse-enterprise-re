@@ -1,0 +1,232 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<DriverState xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" FormatVersion="1.3">
+<_3DxWareInfo>
+	<Dir>3Dconnexion 3DxWare 10 InstallLocation missing from reg</Dir>
+	<Version>10.9.13.740</Version>
+</_3DxWareInfo>
+<_3DxWinCoreInfo>
+	<Dir>C:\Program Files\3Dconnexion\3DxWare\3DxWinCore\</Dir>
+	<Version>17.9.13.2949</Version>
+</_3DxWinCoreInfo>
+<SoftwareUpdateInfo>
+	<Status>Status_UpdateAvailable</Status>
+	<AvailableVersion>10.9.14</AvailableVersion>
+	<UpdateURL>http://www.3dconnexion.com/service/drivers.html&amp;source=AboutPanel&amp;driver=10.9.14</UpdateURL>
+	<CheckForUpdatesMessage>CheckForUpdates</CheckForUpdatesMessage>
+</SoftwareUpdateInfo>
+<Global>
+	<Settings>
+		<Culture>en-US</Culture>
+	</Settings>
+</Global>
+<LastInput>
+	<DeviceID>ID_ProductID_C633</DeviceID>
+</LastInput>
+<DeviceTypeList>
+	<Device>
+		<ID>ID_ProductID_C633</ID>
+		<Name>SpaceMouse Enterprise</Name>
+		<Connections>
+			<Connection><DevConnection>SI_CONNECTION_USB</DevConnection><ActiveState>SI_ACTIVESTATE_USBCONNECTED</ActiveState></Connection>
+		</Connections>
+		<CfgProperties>
+			<ID>ID_Default_KMJ_Cfg</ID>
+			<Name>STR_DEFAULT_KMJ</Name>
+			<FileName>C:\Program Files\3Dconnexion\3DxWare\3DxWinCore\Cfg\AppDefCfg_KMJ.xml</FileName>
+			<InheritsFromID>ID_Default_Cfg</InheritsFromID>
+		</CfgProperties>
+		<AppInfo>
+			<Name>claude</Name>
+			<ExecutableName>claude.exe</ExecutableName>
+			<ProcessID>26176</ProcessID>
+			<HashCode>2234</HashCode>
+			<SyncID>0</SyncID>
+			<ApplicationName>claude</ApplicationName>
+			<CurrentButtonBank>Default</CurrentButtonBank>
+			<CurrentButtonBankInfo><ID>Default</ID><Name>STR_DEFAULT_BUTTONBANK</Name></CurrentButtonBankInfo>
+			<CurrentAxisBank></CurrentAxisBank>
+			<CreateCfgInfo Type="User">
+				<Filename>C:\Users\ender\AppData\Roaming\3Dconnexion\3DxWare\Cfg\claude-KMJ.xml</Filename>
+				<AppInfo>
+					<Signature>
+						<Name>claude</Name>
+						<ExecutableName>claude.exe</ExecutableName>
+					</Signature>
+					<Options>
+					</Options>
+				</AppInfo>
+				<CfgProperties>
+					<ID>ID_claude</ID>
+					<Name>claude</Name>
+					<InheritsFromID>ID_Default_KMJ_Cfg</InheritsFromID>
+				</CfgProperties>
+			</CreateCfgInfo>
+		</AppInfo>
+	</Device>
+</DeviceTypeList>
+<DeviceInfoList>
+	<Device>
+		<ID>ID_ProductID_C633</ID>
+		<Name>SpaceMouse Enterprise</Name>
+		<VendorID>256f</VendorID>
+		<ProductID>c633</ProductID>
+		<FirmwareVersion>4.42</FirmwareVersion>
+		<SerialNumber>K4424471237</SerialNumber>
+		<DevType>SI_SPACEMOUSE_ENTERPRISE</DevType>
+		<DevClass>SI_CLASS_3DMOUSE</DevClass>
+		<DevConnection>SI_CONNECTION_USB</DevConnection>
+		<Location>
+			<USB>\\?\HID#VID_256F&amp;PID_C633&amp;MI_01#7&amp;4A60334&amp;0&amp;0000#{4D1E55B2-F16F-11CF-88CB-001111000030}</USB>
+		</Location>
+		<PairingCode>4b000107b812c50000000000</PairingCode>
+		<LastSeen>2026:8:2:18:9:59:31:640</LastSeen>
+		<ActiveState>SI_ACTIVESTATE_USBCONNECTED</ActiveState>
+		<ShowInGUI>true</ShowInGUI>
+	</Device>
+</DeviceInfoList>
+<AppStatusList>
+	<AppStatus>
+		<LastSeen>2026:8:2:18:10:0:52:540</LastSeen>
+		<CfgProperties>
+			<ID>ID_Default_KMJ_Cfg</ID>
+			<Name>STR_DEFAULT_KMJ</Name>
+			<FileName>C:\Program Files\3Dconnexion\3DxWare\3DxWinCore\Cfg\AppDefCfg_KMJ.xml</FileName>
+			<InheritsFromID>ID_Default_Cfg</InheritsFromID>
+		</CfgProperties>
+		<AppInfo>
+			<Name>claude</Name>
+			<ExecutableName>claude.exe</ExecutableName>
+			<ProcessID>26176</ProcessID>
+			<HashCode>2234</HashCode>
+			<SyncID>0</SyncID>
+			<ApplicationName>claude</ApplicationName>
+			<CurrentButtonBank>Default</CurrentButtonBank>
+			<CurrentButtonBankInfo><ID>Default</ID><Name>STR_DEFAULT_BUTTONBANK</Name></CurrentButtonBankInfo>
+			<CurrentAxisBank></CurrentAxisBank>
+			<CreateCfgInfo Type="User">
+				<Filename>C:\Users\ender\AppData\Roaming\3Dconnexion\3DxWare\Cfg\claude-KMJ.xml</Filename>
+				<AppInfo>
+					<Signature>
+						<Name>claude</Name>
+						<ExecutableName>claude.exe</ExecutableName>
+					</Signature>
+					<Options>
+					</Options>
+				</AppInfo>
+				<CfgProperties>
+					<ID>ID_claude</ID>
+					<Name>claude</Name>
+					<InheritsFromID>ID_Default_KMJ_Cfg</InheritsFromID>
+				</CfgProperties>
+			</CreateCfgInfo>
+		</AppInfo>
+	</AppStatus>
+	<AppStatus>
+		<LastSeen>2026:8:2:18:10:0:34:199</LastSeen>
+		<CfgProperties>
+			<ID>ID_Default_KMJ_Cfg</ID>
+			<Name>STR_DEFAULT_KMJ</Name>
+			<FileName>C:\Program Files\3Dconnexion\3DxWare\3DxWinCore\Cfg\AppDefCfg_KMJ.xml</FileName>
+			<InheritsFromID>ID_Default_Cfg</InheritsFromID>
+		</CfgProperties>
+		<AppInfo>
+			<Name>SearchHost</Name>
+			<ExecutableName>SearchHost.exe</ExecutableName>
+			<ProcessID>18736</ProcessID>
+			<HashCode>1828</HashCode>
+			<SyncID>0</SyncID>
+			<ApplicationName>SearchHost</ApplicationName>
+			<CurrentButtonBank>Default</CurrentButtonBank>
+			<CurrentButtonBankInfo><ID>Default</ID><Name>STR_DEFAULT_BUTTONBANK</Name></CurrentButtonBankInfo>
+			<CurrentAxisBank></CurrentAxisBank>
+			<CreateCfgInfo Type="User">
+				<Filename>C:\Users\ender\AppData\Roaming\3Dconnexion\3DxWare\Cfg\SearchHost-KMJ.xml</Filename>
+				<AppInfo>
+					<Signature>
+						<Name>SearchHost</Name>
+						<ExecutableName>SearchHost.exe</ExecutableName>
+					</Signature>
+					<Options>
+					</Options>
+				</AppInfo>
+				<CfgProperties>
+					<ID>ID_SearchHost</ID>
+					<Name>SearchHost</Name>
+					<InheritsFromID>ID_Default_KMJ_Cfg</InheritsFromID>
+				</CfgProperties>
+			</CreateCfgInfo>
+		</AppInfo>
+	</AppStatus>
+	<AppStatus>
+		<LastSeen>2026:8:2:18:10:0:52:347</LastSeen>
+		<CfgProperties>
+			<ID>ID_STR_EXPLORER_BACKGROUND</ID>
+			<Name>STR_EXPLORER_BACKGROUND</Name>
+			<FileName>C:\Program Files\3Dconnexion\3DxWare\3DxWinCore\Cfg\Explorer_Background.xml</FileName>
+			<InheritsFromID>ID_Default_Cfg</InheritsFromID>
+		</CfgProperties>
+		<AppInfo>
+			<Name>STR_EXPLORER_BACKGROUND</Name>
+			<ExecutableName>explorer.exe</ExecutableName>
+			<ProcessID>16184</ProcessID>
+			<HashCode>1449</HashCode>
+			<SyncID>0</SyncID>
+			<ApplicationName>Desktop</ApplicationName>
+			<CurrentButtonBank>Default</CurrentButtonBank>
+			<CurrentButtonBankInfo><ID>Default</ID><Name>STR_DEFAULT_BUTTONBANK</Name></CurrentButtonBankInfo>
+			<CurrentAxisBank></CurrentAxisBank>
+			<CreateCfgInfo Type="User">
+				<Filename>C:\Users\ender\AppData\Roaming\3Dconnexion\3DxWare\Cfg\Explorer_Background.xml</Filename>
+				<AppInfo>
+					<Signature>
+						<Name>STR_EXPLORER_BACKGROUND</Name>
+					</Signature>
+					<Options>
+					</Options>
+				</AppInfo>
+				<CfgProperties>
+					<ID>ID_STR_EXPLORER_BACKGROUND</ID>
+					<Name>STR_EXPLORER_BACKGROUND</Name>
+					<InheritsFromID>ID_STR_EXPLORER_BACKGROUND</InheritsFromID>
+				</CfgProperties>
+			</CreateCfgInfo>
+		</AppInfo>
+	</AppStatus>
+	<AppStatus>
+		<LastSeen>2026:8:2:18:10:0:48:515</LastSeen>
+		<CfgProperties>
+			<ID>ID_Default_KMJ_Cfg</ID>
+			<Name>STR_DEFAULT_KMJ</Name>
+			<FileName>C:\Program Files\3Dconnexion\3DxWare\3DxWinCore\Cfg\AppDefCfg_KMJ.xml</FileName>
+			<InheritsFromID>ID_Default_Cfg</InheritsFromID>
+		</CfgProperties>
+		<AppInfo>
+			<Name>msedgewebview2</Name>
+			<ExecutableName>msedgewebview2.exe</ExecutableName>
+			<ProcessID>22856</ProcessID>
+			<HashCode>3818</HashCode>
+			<SyncID>0</SyncID>
+			<ApplicationName>msedgewebview2</ApplicationName>
+			<CurrentButtonBank>Default</CurrentButtonBank>
+			<CurrentButtonBankInfo><ID>Default</ID><Name>STR_DEFAULT_BUTTONBANK</Name></CurrentButtonBankInfo>
+			<CurrentAxisBank></CurrentAxisBank>
+			<CreateCfgInfo Type="User">
+				<Filename>C:\Users\ender\AppData\Roaming\3Dconnexion\3DxWare\Cfg\msedgewebview2-KMJ.xml</Filename>
+				<AppInfo>
+					<Signature>
+						<Name>msedgewebview2</Name>
+						<ExecutableName>msedgewebview2.exe</ExecutableName>
+					</Signature>
+					<Options>
+					</Options>
+				</AppInfo>
+				<CfgProperties>
+					<ID>ID_msedgewebview2</ID>
+					<Name>msedgewebview2</Name>
+					<InheritsFromID>ID_Default_KMJ_Cfg</InheritsFromID>
+				</CfgProperties>
+			</CreateCfgInfo>
+		</AppInfo>
+	</AppStatus>
+</AppStatusList>
+</DriverState>

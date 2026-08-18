@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+(c) Copyright 3Dconnexion. All rights reserved. 
+-->
+<AppCfg  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Default="true" CfgFormatVersion="1.3" ThisFileVersion="1.1">
+  <CfgProperties>
+    <ID>ID_MSPHOTOS</ID>
+    <Name>Photos</Name>
+    <InheritsFromID>ID_Default_KMJ_Cfg</InheritsFromID>
+  </CfgProperties>
+  <AppInfo>
+    <Signature>
+      <Name>Photos</Name>
+      <ExecutableName>Photos\.exe</ExecutableName>
+      <Transport>KMJ</Transport>
+    </Signature>
+  </AppInfo>
+  <AuthorInfo>
+    <DriverVersion>17.8.21</DriverVersion>
+    <Created>
+      <Tool>3DxService.exe</Tool>
+      <Version>17.8.20</Version>
+      <Date>2017:11:2:28:10:58:11:745</Date>
+      <User>3DxCfgAdmin</User>
+    </Created>
+    <LastChange>
+      <Tool>XMLCfgEditor.exe</Tool>
+      <Version>17.6.1</Version>
+      <Date>6/27/2019 10:04:35 AM UTC</Date>
+      <User>3dconnexion</User>
+    </LastChange>
+  </AuthorInfo>
+</AppCfg>

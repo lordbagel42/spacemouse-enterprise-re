@@ -1,0 +1,461 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+(c) Copyright 3Dconnexion. All rights reserved. 
+-->
+<AppCfg xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Default="true" CfgFormatVersion="1.3" ThisFileVersion="1.11">
+  <CfgProperties>
+    <ID>ID_K-Display View 4.0</ID>
+    <Name>K-Display View 4.0</Name>
+    <InheritsFromID>ID_Default_S80_Navlib_Cfg</InheritsFromID>
+    <Grab>None</Grab>
+  </CfgProperties>
+  <AppInfo>
+    <Signature>
+      <Name>K-Display View 4.0</Name>
+      <ExecutableName>KDisplayView.exe</ExecutableName>
+      <Transport>S80</Transport>
+    </Signature>
+  </AppInfo>
+  <AuthorInfo>
+    <DriverVersion>17.8.0.18691</DriverVersion>
+    <Created>
+      <Tool>3DxSmartUI.exe</Tool>
+      <Version>1.2.21249.18646</Version>
+      <Date>9/9/2021 7:35:10 AM UTC</Date>
+      <User>aquarta</User>
+    </Created>
+    <LastChange>
+      <Tool>XMLCfgEditor.exe</Tool>
+      <Version>17.6.1</Version>
+      <Date>5/26/2023 10:24:25 AM UTC</Date>
+      <User>jwick</User>
+    </LastChange>
+  </AuthorInfo>
+  <ButtonActions xmlns:driver_images="./images/3DxService/">
+    <ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+      <ID>RadialMenu_MenuRM_7e1688b0-5854-4c2f-82fa-818ec1adb19a</ID>
+      <Name>K-Display View</Name>
+	  <Image>
+        <Source>[driver_images:HIDMouse_RadialMenu.png]</Source>
+      </Image>
+      <MenuID>MenuRM_7e1688b0-5854-4c2f-82fa-818ec1adb19a</MenuID>
+    </ButtonAction>
+    <ButtonAction Type="MotionMacro" xsi:type="ButtonAction_MotionMacro">
+      <ID>MotionMacro_Wheel_20_In</ID>
+      <Name>Quick Wheel 20 In</Name>
+      <Event>WM_MOUSEWHEEL</Event>
+      <Increment>1</Increment>
+      <Count>20</Count>
+      <Sleep>10</Sleep>
+    </ButtonAction>
+    <ButtonAction Type="MotionMacro" xsi:type="ButtonAction_MotionMacro">
+      <ID>MotionMacro_Wheel_20_Out</ID>
+      <Name>Quick Wheel 20 Out</Name>
+      <Event>WM_MOUSEWHEEL</Event>
+      <Increment>-1</Increment>
+      <Count>20</Count>
+      <Sleep>10</Sleep>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_Cutting Plane</ID>
+      <Name>Cutting Plane</Name>
+      <AppCmdID xml:space="preserve">Cutting Plane</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_Move</ID>
+      <Name>Move</Name>
+      <AppCmdID xml:space="preserve">Move</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_Discover Assemblies</ID>
+      <Name>Discover Assemblies</Name>
+      <AppCmdID xml:space="preserve">Discover Assemblies</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_Shaded</ID>
+      <Name>Shaded</Name>
+      <AppCmdID xml:space="preserve">Shaded</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_50% transparent</ID>
+      <Name>50% transparent</Name>
+      <AppCmdID xml:space="preserve">50% transparent</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_Wireframe</ID>
+      <Name>Wireframe</Name>
+      <AppCmdID xml:space="preserve">Wireframe</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_Print</ID>
+      <Name>Print</Name>
+      <AppCmdID xml:space="preserve">Print</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_Length</ID>
+      <Name>Length</Name>
+      <AppCmdID xml:space="preserve">Length</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_Location</ID>
+      <Name>Location</Name>
+      <AppCmdID xml:space="preserve">Location</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_Angle</ID>
+      <Name>Angle</Name>
+      <AppCmdID xml:space="preserve">Angle</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_Options</ID>
+      <Name>Options</Name>
+      <AppCmdID xml:space="preserve">Options</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_Best View</ID>
+      <Name>Best View</Name>
+      <AppCmdID xml:space="preserve">Best View</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_Hide</ID>
+      <Name>Hide</Name>
+      <AppCmdID xml:space="preserve">Hide</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_Unhide All</ID>
+      <Name>Unhide All</Name>
+      <AppCmdID xml:space="preserve">Unhide All</AppCmdID>
+    </ButtonAction>
+  </ButtonActions>
+  <Menus>
+    <Executable>3DxPieMenus.exe</Executable>
+    <Menu Type="Radial">
+      <ID>MenuRM_7e1688b0-5854-4c2f-82fa-818ec1adb19a</ID>
+      <Name>K-Display View</Name>
+      <GesturesEnabled>true</GesturesEnabled>
+      <Style>FourButton</Style>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_1</ActionID>
+        </Input>
+        <Output>
+          <ActionID>AppCommand_Hide</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_2</ActionID>
+        </Input>
+        <Output>
+          <ActionID>AppCommand_Shaded</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_3</ActionID>
+        </Input>
+        <Output>
+          <ActionID>AppCommand_Unhide All</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_4</ActionID>
+        </Input>
+        <Output>
+          <ActionID>AppCommand_Wireframe</ActionID>
+        </Output>
+      </Button>
+    </Menu>
+  </Menus>
+  <Devices>
+    <Device>
+      <ID>ID_Standard_3D_Mouse</ID>
+      <Name>Standard 3D Mouse</Name>
+       
+      <ButtonBank Default="true">
+        <ID>Default</ID>
+        <Name>STR_DEFAULT_BUTTONBANK</Name>
+        <InheritsFromID />
+        <Button>
+          <Input>
+            <ActionID>V3DK_MENU_2</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Base_RadialMenu_Views_V3DCMD</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_1</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_Cutting Plane</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_2</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_Move</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_3</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_Discover Assemblies</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_4</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_Shaded</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_5</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_50% transparent</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_6</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_Wireframe</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_7</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_Print</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_8</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_Length</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_9</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_Location</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_10</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_Angle</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_11</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_Options</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_12</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_Best View</ActionID>
+          </Output>
+        </Button>
+      </ButtonBank>
+    </Device>
+    <Device>
+      <ID>ID_Standard_2D_Mouse</ID>
+      <Name>Standard 2D Mouse</Name>
+      <AlternateButtonBank>ID_SharedButtonBank</AlternateButtonBank>
+      <UseAlternateButtonBank>false</UseAlternateButtonBank>
+      <ButtonBank Default="true">
+        <ID>Default</ID>
+        <Name>STR_DEFAULT_BUTTONBANK</Name>
+        <InheritsFromID />
+        <Button>
+          <Input>
+            <ActionID>V2DK_RADIALMENU</ActionID>
+          </Input>
+          <Output>
+            <ActionID>RadialMenu_MenuRM_7e1688b0-5854-4c2f-82fa-818ec1adb19a</ActionID>
+          </Output>
+        </Button>
+      </ButtonBank>
+    </Device>
+  </Devices>
+  <UI>
+    <ButtonFlyouts>
+      <Category Sort="false">
+        <ID>UI_3Dx</ID>
+        <Name>STR_UI_3DX</Name>
+        <Category Sort="false">
+          <ID>UI_3Dx_QuickZoom</ID>
+          <Name>STR_UI_3DX_QUICKZOOM</Name>
+          <ButtonAction>
+            <ID>V3DCMD_VIEW_QZ_IN</ID>
+          </ButtonAction>
+          <ButtonAction>
+            <ID>V3DCMD_VIEW_QZ_OUT</ID>
+          </ButtonAction>
+        </Category>
+        <ButtonAction>
+          <ID>V3DCMD_VIEW_FIT</ID>
+        </ButtonAction>
+        <ButtonAction>
+          <ID>V3DCMD_MENU_OPTIONS</ID>
+        </ButtonAction>
+        <ButtonAction>
+          <ID>Driver_Start_FileManager</ID>
+        </ButtonAction>
+        <ButtonAction>
+          <ID>Driver_Start_Browser</ID>
+        </ButtonAction>
+      </Category>
+      <Category Sort="false">
+        <ID>UI_Views</ID>
+        <Name>STR_UI_VIEWS</Name>
+        <ButtonAction>
+          <ID>V3DCMD_VIEW_FIT</ID>
+        </ButtonAction>
+        <ButtonAction>
+          <ID>V3DCMD_VIEW_1</ID>
+        </ButtonAction>
+        <ButtonAction>
+          <ID>V3DCMD_VIEW_2</ID>
+        </ButtonAction>
+        <ButtonAction>
+          <ID>V3DCMD_VIEW_3</ID>
+        </ButtonAction>
+        <ButtonAction>
+          <ID>V3DCMD_SAVE_VIEW_1</ID>
+        </ButtonAction>
+        <ButtonAction>
+          <ID>V3DCMD_SAVE_VIEW_2</ID>
+        </ButtonAction>
+        <ButtonAction>
+          <ID>V3DCMD_SAVE_VIEW_3</ID>
+        </ButtonAction>
+        <ButtonAction>
+          <ID>V3DCMD_VIEW_TOP</ID>
+        </ButtonAction>
+        <ButtonAction>
+          <ID>V3DCMD_VIEW_LEFT</ID>
+        </ButtonAction>
+        <ButtonAction>
+          <ID>V3DCMD_VIEW_RIGHT</ID>
+        </ButtonAction>
+        <ButtonAction>
+          <ID>V3DCMD_VIEW_FRONT</ID>
+        </ButtonAction>
+        <ButtonAction>
+          <ID>V3DCMD_VIEW_BOTTOM</ID>
+        </ButtonAction>
+        <ButtonAction>
+          <ID>V3DCMD_VIEW_BACK</ID>
+        </ButtonAction>
+        <ButtonAction>
+          <ID>V3DCMD_VIEW_ROLLCW</ID>
+        </ButtonAction>
+        <ButtonAction>
+          <ID>V3DCMD_VIEW_ROLLCCW</ID>
+        </ButtonAction>
+        <ButtonAction>
+          <ID>V3DCMD_VIEW_ISO1</ID>
+        </ButtonAction>
+        <ButtonAction>
+          <ID>V3DCMD_VIEW_ISO2</ID>
+        </ButtonAction>
+      </Category>
+      <Category Operation="replace" Sort="false">
+        <ID>UI_RadialMenus</ID>
+        <Name>STR_UI_RADIALMENUS</Name>
+        <ButtonAction>
+          <ID>Base_RadialMenu_CommonTools</ID>
+        </ButtonAction>
+        <ButtonAction>
+          <ID>Base_RadialMenu_Views_V3DCMD</ID>
+        </ButtonAction>
+        <ButtonAction>
+          <ID>Base_RadialMenu_CommonMacros</ID>
+        </ButtonAction>
+      </Category>
+    </ButtonFlyouts>
+    <AdvancedSettings>
+      <Tabs>
+        <Tab>
+          <Section>
+            <Name>STR_NAVIGATION_MODES</Name>
+            <RadioGroup ID="MotionModel">
+              <RadioButton ID="Examine">
+                <Name>STR_OBJECT_MODE</Name>
+              </RadioButton>
+              <RadioButton ID="FreeCamera">
+                <Name>STR_CAMERA_MODE</Name>
+              </RadioButton>
+              <RadioButton ID="TargetCamera">
+                <Name>STR_TARGET_CAMERA_MODE</Name>
+              </RadioButton>
+              <DefaultValue>Examine</DefaultValue>
+            </RadioGroup>
+            <CheckBox ID="LockHorizon">
+              <Name>STR_LOCK_HORIZON</Name>
+              <DefaultValue>false</DefaultValue>
+            </CheckBox>
+          </Section>
+        </Tab>
+        <Tab>
+          <Section>
+            <Name>STR_ROTATION_CENTER</Name>
+            <CheckBox ID="AutoPivot">
+              <Name>STR_AUTO_PIVOT</Name>
+              <DefaultValue>true</DefaultValue>
+            </CheckBox>
+            <CheckBox ID="SelectionFollower">
+              <Name>STR_USE_SELECTED_ITEM</Name>
+              <DefaultValue>false</DefaultValue>
+            </CheckBox>
+            <RadioGroup ID="PivotVisibility">
+              <RadioButton ID="ShowPivot">
+                <Name>STR_ALWAYS_SHOW</Name>
+              </RadioButton>
+              <RadioButton ID="ShowMovingPivot">
+                <Name>STR_SHOW_ON_MOTION</Name>
+              </RadioButton>
+              <RadioButton ID="HidePivot">
+                <Name>STR_HIDE</Name>
+              </RadioButton>
+              <DefaultValue>ShowMovingPivot</DefaultValue>
+            </RadioGroup>
+          </Section>
+          <Section>
+            <Name>STR_OTHER_OPTIONS</Name>
+            <CheckBox ID="SuspendInput">
+              <Name>STR_PAUSE_MOTION</Name>
+              <DefaultValue>false</DefaultValue>
+            </CheckBox>
+          </Section>
+        </Tab>
+      </Tabs>
+    </AdvancedSettings>
+  </UI>
+</AppCfg>

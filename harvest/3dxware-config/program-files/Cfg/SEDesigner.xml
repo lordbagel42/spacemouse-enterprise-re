@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<!--
+(c) Copyright 3Dconnexion. All rights reserved. 
+-->
+<AppCfg xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Default="true" CfgFormatVersion="1.3" ThisFileVersion="3.0">
+	<CfgProperties>
+		<ID>ID_SEDesigner</ID>
+		<Name>Secret Ear Designer</Name>
+		<InheritsFromID>ID_Default_Cfg</InheritsFromID>
+	</CfgProperties>
+	<AppInfo>
+		<Signature>
+			<Name>Secret Ear Designer</Name>
+			<ExecutableName>SEDesigner\.exe</ExecutableName>
+			<Transport>S80</Transport>
+		</Signature>
+		<Options>
+			<IgnoreMouseWheelInertia>true</IgnoreMouseWheelInertia>
+			<SendDeviceChangeEvent>true</SendDeviceChangeEvent>
+		</Options>
+	</AppInfo>
+	<AuthorInfo>
+		<DriverVersion>17.9.0.21038</DriverVersion>
+		<Created>
+			<Tool>3DxSmartUI.exe</Tool>
+			<Version>1.2.24207.21031</Version>
+			<Date>2024:9:5:27:6:24:21:135</Date>
+			<User>mfornal</User>
+		</Created>
+		<LastChange>
+			<Tool>3DxSmartUI.exe</Tool>
+			<Version>1.2.24106.20869</Version>
+			<Date>2024:9:4:26:18:10:54:198</Date>
+			<User>ngomes</User>
+		</LastChange>
+	</AuthorInfo>
+	<Settings>
+		<ScaleX>4.00</ScaleX>
+		<ScaleY>2.70</ScaleY>
+		<ScaleZ>4.00</ScaleZ>
+		<ScaleRx>2.80</ScaleRx>
+		<ScaleRy>2.80</ScaleRy>
+		<ScaleRz>2.80</ScaleRz>
+	</Settings>
+	<Devices>
+		<Device>
+			<ID>ID_Standard_2D_Mouse</ID>
+			<Name>Standard 2D Mouse</Name>
+			<AlternateButtonBank>ID_SharedButtonBank</AlternateButtonBank>
+			<UseAlternateButtonBank>false</UseAlternateButtonBank>
+		</Device>
+	</Devices>
+</AppCfg>

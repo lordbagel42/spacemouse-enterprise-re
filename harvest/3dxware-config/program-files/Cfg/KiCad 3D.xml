@@ -1,0 +1,702 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<AppCfg xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Default="true" CfgFormatVersion="1.3" ThisFileVersion="1.12" xml:space="preserve">
+	<CfgProperties>
+		<ID>ID_KiCad 3D</ID>
+		<Name>KiCad</Name>
+		<InheritsFromID>ID_Default_S80_Navlib_Cfg</InheritsFromID>
+	</CfgProperties>
+	<AppInfo>
+		<Signature>
+			<Name>KiCad</Name>
+			<ExecutableName>kicad\.exe</ExecutableName>
+			<ExecutableName>pcbnew\.exe</ExecutableName>
+			<SiOpenAppName>KiCAD 3D</SiOpenAppName>
+		</Signature>
+		<Options>
+			<UseSiOpenAppName>true</UseSiOpenAppName>
+		</Options>
+	</AppInfo>
+	<AuthorInfo>
+		<DriverVersion>17.8.19.20805</DriverVersion>
+		<Created>
+			<Tool>3DxService.exe</Tool>
+			<Version>17.8.11.19837</Version>
+			<Date>2023:1:4:19:9:12:1:454</Date>
+			<User>OSeyding</User>
+		</Created>
+		<LastChange>
+			<Tool>3DxSmartUI.exe</Tool>
+			<Version>1.2.24072.20738</Version>
+			<Date>2024:8:1:19:18:8:3:1:454</Date>
+			<User>ngomes</User>
+		</LastChange>
+	</AuthorInfo>
+	<MacroTable>
+		<MacroEntry>
+			<ID>C</ID>
+			<KeyStroke>
+				<Key>06</Key>
+			</KeyStroke>
+		</MacroEntry>
+	</MacroTable>
+	<ButtonActions>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_3DViewer.Control.toggleOrtho</ID>
+			<Name>Toggle orthographic projection</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAL0SURBVEhLpZVLTxpRFMfZNF20Sbd+ga669xN04RoBwVdQEggkgOIrJpqQ0OCCmEgQKxDeD3kEExcIRm0ToxSN8TO4Mf0ATEmEYW7PuZ1rR2fUIZ7kH8idub//nXPuuVejNnQ63fDU1NQdCv+Lw28PvV4/NDExURwfH+cCgYCAApMOjJXxmfja4GG1Wt+NjY15DAYDt7Gxcd9qtcjZ2RnV5eUl2dzc7JpMpg48/zYyMvJenKYutFrtV6PReOt2u7nj42Nyc3OjqNPTU7KystKGr/sNadOL058PAH+GVf2cmZnhyuWyDHh+fk4uLi5k4/v7+8RisaBRa3R09IuI+x+Qy48A9sOque3t7d7V1ZUMwkAopWfX19ckFovxwPkD+g7MTyKervzebDbzmF+lyUwvGTAhA1nIFPF0CxIoVh+K2s9kMooTUa8ZpNNpggwUMkX8P4NCoUCWlpYE+DRhdnaWPzo6kgFOTk5oYZXG7XY7D3PJ4uKiUK/XicygWCxS4RfAFu3jy/Pz80Kz2ZQBmbBWq6urdLUwh69WqwQXhnrWgCkYDBJoJlyVsLW1RYG4/9kGCIfDmFYB34HiPoBVGzB5vV4Kmpyc5EOhENnZ2SHT09PU2O/3y8BMqg1QuVyOOBwOmgoUNGC/VqspgpkGMkDt7u7SmkARSSKRUIRK9aLB3t4ehWBK4vH4w/j6+vqjtOB7mLJSqUQajYZ6AywwFhH3tXT8qQEKd040GqWLkY7LDCKRCMlmsxSEPSEFMykZMB0eHtLfg4MDkkqlHhvAGdR1Op29ZDKpCGZ6yYAJO31ubq4HzJ6I12hgC36A9vaDOmtra3w+nx/YALsXLiMewB3ZYccCj2t44QfcWBw2l1oD3BBwwLVh7i/F4/pp4IUDzXVrs9k4LOBzBpVKhXg8njasWN2FIw12ZcKncsvLy/fYbMwAm8zn83UxHfDcN/CVKQ0ADAGoCOJcLpewsLCA508Hbq+3XfpPA1IwDMA7FP4Xh18JjeYvnpBt9CTNVLcAAAAASUVORK5CYII=</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">3DViewer.Control.toggleOrtho</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_common.Interactive.paste</ID>
+			<Name>Lotpaste</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAACaSURBVEhL7ZVNCsMgEIW9oz9bPV4WvYCXioK70sRm4BUa6USbEJKFH3wbnXlPyCLiNkgpR6VUhgHHx7HWDsaY51f4x9k598DYfpagKYSQU0orY4xZa/3CWDvLa1Px0mZpFzE8NOi93yXtIobnsgI6/1dErqELrqD80Fv2gqq9oGovqNoLqrIFWz+cX0GcNI/INsqyFrF6JkK8AVbOcoPNkBGBAAAAAElFTkSuQmCC</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">common.Interactive.paste</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_common.InteractiveEdit.measureTool</ID>
+			<Name>Messwerkzeug</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAHSSURBVEhLrZXLK0RhGMbHJXKJLaUsWbC2nO0sJsxVmUlRCAuXsNMsXMrCQomNP4ClKYWdvT9AdhaIpZTc/d7T85UpnGOcp97OeZ/vfX/vd745MxMJQ4lEoi2TyVQpDVfpdHqReCeOGFInOxwBXAD84SKVSp2ENgTYvKBvxBJxE9oQILPatR3NuHlAO/Cv5J+SN3rFfxWNcwYBZjsfke0pmUx2snatIceFQqFSS8H0HZx803ZO9FjOdVc1j/l8vsG8QKJpxhqJdwZNyDbgtoAPPMG+7p+o6VWJv36Cm6LRaLXbteDPRJ+W/fUb3Im1VcHfuGZk+wvgtIEVk7JLhO/gzxxRv2x/0TQucAmcn4XWXC7XZPdAV8qCs/Ox7+DxeLye/B7gJcCtf8NpnpLtyd5r/FMDhw53wl8X/CObzQ7L9hcNowHgy4K/ch2S7S+KJx3c7s0Dskcc8FTNyh3c3vOkeYEEoIUGe3+teU22Ac/lnVGz4eCceUolwaQP7tAAxC2vYZf5gNrJL+RbvDAo7TX9VTTWACgaiF3ekXebz723c8K+xYNecbmKxWK1gLwnsSFcdwR/Ic+q7H/6OiR0uJOGFAE/ciwDskNXBfDy/vJKFIl8AiepPzfN4bamAAAAAElFTkSuQmCC</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">common.InteractiveEdit.measureTool</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_common.Control.open</ID>
+			<Name>Öffnen...</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAENSURBVEhL7ZM/CsIwFIezuTmIg6ODBxAdvELFqf8osZdQ7+AN3HT3Ggp1EfeOBas3EBdF/aWmJYRAbUOd+uAjxPf4fk9tSV255bruxLbtq+M4bxXoRZ7ndfl48YIklqUyWiEqoYrSISqZJjGWGXN9JQHs2565vpoABtf/P+AFlnh0O7ytX1LAyjTNAX7DE3hKvcLAsRMDHti8hzP3vShAmAUgbYuAqdDUBs65GDDCeUjvusB3x8KtNCDApS8O6IKAdfYnW5aFu72Rh3TAwsMkAOKIUtrGeVMNliRI5KxwmSFtIQ1ogWUp1xPi+34TH4byUFkgvxiG0eD6b6GxlweLAjF7MY/sYeHaun4pQj6khqjDouGgawAAAABJRU5ErkJggg==</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">common.Control.open</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_3DViewer.Control.flipView</ID>
+			<Name>Flip Board</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAHMSURBVEhLxZXNSwJBGIc9VBR0CYLcjfQURtGpD4ICC4JArMAPSIMsBCPybB+Hxt0O1UXyKPQHRIcuHevkTLeOFUV4LQK7BR2SpneG0cgdmy0qf/AwL6vv87rjfjjqHg2Re80gJ1o6v6YhPNaLLpvER99PIBB4CoVClBEMBq/ZMd0g9BOIPAME6l3dwNOuHdzGm+0ExG+irMQyoBpESrBe6WmS6zTxQoeJ+0SrNT8aIEG0WgPbcivKSmQCFaLVXmQCFaJVHdiyfplAhWj/OiA3gUeZQIVQWAPCKFvD4fAi1AW4bN0ygQoukwWk/CoC8Q3UM6yWCVSwPmnYAPj1rTCgBHULOyYTqOAyWdgAr9fbAANeYrFYMzsmE6jgMlnKWwTrOfD7WwQ3WoStcAY+4C4SibSzBvfWGXUB1aJacJkqcAYZGPIwmMzSkZU9/gD0zy3RifgGHV7N0J7UoVTOEAp1YMDUeHyT+qNxPoDhm0/QoeQ+PyuZnCHa7YU1eFJHdHR5m3avH0uF1YhWa/78YQdb8LeP6/8YUCz/mTVfmR+8AgWnQU71NM5qJk7oCE92IaJzmd04Ub4o3sEH8PJPAbO6STwDuYtG8ZV6xuF4B2Ierfgh+2WKAAAAAElFTkSuQmCC</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">3DViewer.Control.flipView</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_common.Control.toggleUnits</ID>
+			<Name>Einheiten umschalten</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAFuSURBVEhL7ZK/SsNQFMaLDuoUB/8ggk+gk4OL4OASBSlpGkinTHZUF4lT20VFfAJfQQUXF/EdHHS1unQUEbTgIvr7womRQumgjUs/+Lj3d8655yQ3KQw00N/I9/2lcrkcep43z74RBMEunsULxjWxalmHicWsc6yb+BCvwWNi+hyXSqWNpHEqHcAv+J6Cc9xm/4Af8Rl+xbeqdV13hPwn3GK9UlyM7/A1vhETX02aS0CsIE+xYnzws4h4zfJOOgBfKMdbT1ntpdU67D9wQ5wISAc4xlvGk2LWqphmM+kAYjXlJDUktm8ofsNHhtmAKIpGjZMBxWJxXNxlwJ5ykgbg7ydmn/MAircJPOuwcVXMml5ZJA7DcFo12jNkRzmJ/VPHwBbOvkHuqtfrQ/zL64Y9pVqdMewuXYmui1du6p4t3FOq1RmuJa5UKhMWzkTTRZInFLWt+Dd+x6f0XLb2OQxIRbA/V9Spvn3kgf5BhcIXOVEyTKsSftYAAAAASUVORK5CYII=</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">common.Control.toggleUnits</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_common.Control.zoomRedraw</ID>
+			<Name>Refresh</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAJFSURBVEhL7ZU5aFRRGIUHl5hCUaJWEZEQUcHCQrBQMinHwtknwyAyIHFEUgmKYMAhtiliI1aSSsEFFxI3LBTRSrARjLiERBBBQSOioibR77x3ohkweSMIQfDA4d77/+f8/5373twXm1Pk8/nmXC63n/E644tsNvsJfmX+DF4g3plMJpdYXj8wNlHoOPzC/HsE38HuSqWy0Hb5D7KBPi9rQWKLdiszDcYZz7PuYN6SSCQWFQqFBmLrYCe8JZ35IJPJrFIjtJ/hRLlcbnTZEATb4Acb7haLxQ1OzQiat+N5Ko82RpOE/U8sCaHuCN9Y2B+Pxxc4FYlUKrUM3x15qTHqBmedDkFgQAmKD1ar1XkOzwqOaz6evXi6GHfCEdUwuy0LhNsUpPsY40qHI4G+bVrBGpLbYVlwjv1OHHWoLugY8R7AdwJegvco/JpxlE0vtSzYiR7SJGx16O+CwnGa5Lz8j38c/tMd4S1a7VAIgqfhVViF+3joaV7BzU7XDTzH8OsP2+NQULxZwd8RYYdlkeDuWoPnI5zk6tnocNB1+1RBdv6K5Elil1lfYb3WslmhWxbtbdXAe8rhEAQOu/hbN7qBYbHTkdC1TI1zLv6yVCqtcCoEiTNOHtIv8PwR862WzAg2sgn9fXnQj2nt1C+QeCyBksxbmD/U2rxJs93E1+vzqKMg1gp3ER8kPiEd43DNuU8HwmuIhqa+AfpyEevB9F7mCOqh9v7Jkf6E3mka7aHARfichrrOv2m3jAPkutLp9HLL5wKx2A/rAVf/agPxPQAAAABJRU5ErkJggg==</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">common.Control.zoomRedraw</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_3DViewer.Control.showAxis</ID>
+			<Name>Show 3D Axis</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAALXSURBVEhLrVZtSFNRGL5R1g+jDyLWvhLFmRrYh7rs1344YlBjm9tQthHRj1EQCQV9/GmfSRIJE39kQkZQiFJSSSBaVtuukavoQyODHGXoqn+NUTa8PUfP1tx256Y+8HDOee97nuee95577mWyhcFgkNfV1X0mJH0aXj6MRuM2vV7fCeFJtL2EtN9JrtG03GG1WvNwp40Q+4HWYzabN+h0ul2EFoslHwZ2xH+SVqVSraPTsgNEleAoBAbq6+vLaDgFuF4MdiP3E1ojDfMDiTLcUR/4ERMO0nAcMCshOXQYB/Jrkf8OHER/Jw3/B2q5niwVCSG0Z/mWTHMu0OECKBSKNdCx4gamkONBfyO9xDAl5+9Gao43D6kbGgQ0lBYwcPAZxKBWqwXIGYJRlIYYRuTwcQWXnodFbt9bodNbScMpWMwA16sgzCLnBcjR8LzB/r7vXMWN8VmRczgicbE9W21DKVsQAgcgoKTDOLRa7RYIesAQ2IjyrE5rQFhzf5rbcW1sRujwRsROn6vY85B3CyZv5cS68xrEWH1nkitsefVL6GK/iWzPDpE8k8m0WaPRbCJ9shKIvAcHwHISS8SiBjHuuR3ktl8cDqNsbO2R022Y2AJ2g+Mo2ZxxOmRtMMcHIa68YywqtT+dVRw9F0UpmsC1dHpa5GZAWdbxgas42T6C8lynU3mxZAM8fDudRkROgC/Bw8krWhEDYBWEVGA/nscEGc+HV84gjtjuwmm7F2atCwyktsEZWevrv/LeqbTCMWYyiAHPpwjlCsDgNw0xjOByf77I5WsiL1fp1dFoDXZNrgaZXro4xM4nMrxYj6XY97tvTWRtgJJkPq6TIbJ5lWI3Gyy8MhKu6vnKawDB3D44iahsD+Th4Z8SO/xhWdubP/vuTccNlv3JTAQ5VcVuf5fE6Q8XtQS40jNd5JgIQvgm6rz0j34yJDZWXmB79KX6WHMQBln+tjDMP7/9UaDM6BIDAAAAAElFTkSuQmCC</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">3DViewer.Control.showAxis</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_3DViewer.Control.rotateXclockwise</ID>
+			<Name>Rotate X Clockwise</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAIvSURBVEhL1ZM/aFNRFMZTxEoRsaIVF3WwFQQXQWnpYrqFQvPn5R8JcVAwi7gUQTp269QuHdvFpQhCJidbHRwUoUMVKdJBOtgORdFBJETR33dzbm1oTN9ru/jB4d7vnO9857737otFQRAELxVGDx+5XO63wmg0ZDKZIU73GYOEeDabvUN8KhaL550AHGiAQPM8Q9YYdpZ1Ez5hJYcDDyiXy6cw2ODkH1lXqtXqUSs5dBpAvse2ncHJF8yo5fTCvwZwoBnyDXrfExeV49VeccWdQBiXkNCr+pbP5y9YyaHdAHoCy6vnC/w58Yj9ukmaSCQSxxCtErMYH2FdJhYpdTUV7QfAZfihUChcZf/Ga4jXJmmChPA0lUr1ivOhb8Cf0TzsBADeMoCDdHPSH+Sm0Ok1eXPFE5OFh282qtczKM6QtPFJryGmnSgKfLNR8VvifNBLltKQh6Ybt1R4WOPOJ7gnnk6nT1vKgfwD8nmj4aCfzw94cXnERa1Wc7zRaGznfCwNxOtLAyOj1t4ZZv5OZqUgu23iB9Tr9RZzF/03ww3AoI+P+FZGxCo355yVVLutPHX3c0VGJ3OB2qhqutKWCo+9zAXdHtWpVS0VDmHMPdCtEwtGdYPm4GNGdyOKuWCGX5PJ5An219XHetfKrYhqLmB2jZ6f6B8Tr9hv0XfSyn+hnwWBu4padTWttCfQj2P8i/U7a/vXQ/H+fsw9dMBKpXLc6G7osTSkVCqdsdT/gFjsD2EoXHapayXMAAAAAElFTkSuQmCC</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">3DViewer.Control.rotateXclockwise</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_3DViewer.Control.rotateXcounterclockwise</ID>
+			<Name>Rotate X Counterclockwise</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAI2SURBVEhL1ZU9aNNRFMUj4segVFGLS3XQCg4uoiIubbegmO8YEpBAwSzipCKu3RzEpWOL4KCLkKmTBgdBUHDwAwo6CAV18QMXJQStv/N6/glJk7RpXDxwef97z3nn3v/LSxIbBJlM5qnC6b9HLpdbVjgdDOl0+jTTfcUgrjybzU4THwuFwlgQgKEaCGyep8l7mo2yfia/aSpg6AalUmk3Bp+Y/APrq0qlssVUQL8GxWJxbz6f3+G0N5j8gY3aphd6NWCga9T/sPcna8Ll1UA4iaBB6Kh+MNEBUwEyVzgN4DiPo/2twYhn8F/YN2K6hXg8vg1ykZhFsJn1JfEYatOKonsD8nnieyKR2MmAJ8SzXjLdAoSwkEwmdylnspPkjxCfCQJAvqoB/BK1+06Vz/Em550Ohs4GXOFDynnjikvDobMBz+eU621dGg6dDTiOaeWdl2FD0JcvavDkyFSIarUa8nq93qw14/BEvTY+ddbb+8Pmb2RWzGSbJlGDRqPRbk7UxifX1wCDfdyK1zIiFjmO/aZ0RJdVT6VSe1wKoHYd7oLT3uhnLlC7KE63ySU1vWH9VZe6A0Ffc4H6KfNp5zPO9WW7E0TdgGBNc4H6VnS/MLslw8jc8dCydkCsyzwCxjV074hjxAvvW8bjuSUtQAxkLqBPSU+juzx/U0PiHrFkyQp0ExCGq6hVV9PUmsDsNnv0K/yWJgdV44M/GsgIkFc2Yh6hXC5v92N3cBwjaqJ/Jpf+B8RifwGnQ1y7VHMRPwAAAABJRU5ErkJggg==</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">3DViewer.Control.rotateXcounterclockwise</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_3DViewer.Control.rotateYclockwise</ID>
+			<Name>Rotate Y Clockwise</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAJHSURBVEhLxVRPSBRhFJ+iLnXwYIkUWvknpIzsliYMQwaWC+3u7LoTLCwZLCZ4WYQCB/bUJQuCCPQSnoQCD2EIm2wDiohQLdQhOkgioS6Jh9Zs3HC+fm96K7JtMTMr9IMf3/fe+77f771vl5HcIBgMzhA53HuEQiFB5HDvUWyA/TlMtA2qFKuq2oN9PhKJ1NsH3KLUBIjHIZqRZfkADD6BI1xyj1IGgUCgmaZAfhQ00X0Nl9yjlAEBuTHKo/tHnPKGvxlgAoXy4XC4hVPe8A+DS5THBGc55Q3/zcAR0MUJXB5CFw/Aq8lkcj+XdlCuQQaXv2HNsdA7GLVx2Ua5BnlcvhePxw9i1cBF0ILJ42w2W/99aaWfxJ0SelvgNZa3DeZReMuh5PP5DkH8IR3WB/UfG7mceP5kWPR2+UsKFvMPAyRvcvEUpyQhRO3LiYnPWne3lUgkBJlsLq8Octk19qHjC7y3sfbKuGh+Xc9nZucEmei6LkzTXLQs6zAf8Y7phvaj6Qbl/XxnTJhr6z/TqdQCprNisdgLPuIdBXHjtCKwfsxOGu14rpP4FNylZ8SkQT7qHsXixhm5mksSfZLxw72ByXI0GnX/TLvFx5s7FnquqwPoOg7BPnR9h3mDpgBv8TVnmGq6XJluVD7YnWN9dr7rOESmWazw19vWNO0YTJYQj/JVZzAalf6CeKruShXl0H01RL/sNsA6i3UTJvfti04xVddR8dtEPsIpGxBsheAWm0yCrxE/9fv9lXykfED0NnVPz8Mph5CkX+LZa97Bht9iAAAAAElFTkSuQmCC</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">3DViewer.Control.rotateYclockwise</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_3DViewer.Control.rotateYcounterclockwise</ID>
+			<Name>Rotate Y Counterclockwise</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAJjSURBVEhLxVVNSFRRGJ2wRSES/ZkFSpmKaWHtgoTHQ00JmunNT28aBgbczEpMGEJwM9SmVVi7Vv2BRBFEiwEVeVBGzaaBXIRCESKaqbMac37y3c53/QZMnznvKXTg8O49373n3HvffTMuO/B6ve+I3N19+P1+QeTu7mNjANrnsKNV0Ed9n8/XjXZe1/XTcoBdWO0A/VcwTSmKshcBk+BDLtmHVYCmaWdpF9Afg1msvppL9mEVQIA2RDpWP8iSM2wVgB2opAcCgfMsOcM/Ai6Rjh00s+QMOwoIh8PlGNiIgftZ2oStArYF3nwDJs7TZISsgE+sboPjAEy6DdMctngD7ftoZ4h4af1gGQ9zHgDjPkw0PR5PNYyv0eqhvWTDN8lksnl5eq7nRUuHGLpwWYZsR1oweEUGQDiFzm+YTqD9VYoA2lGwcLO3N59eWhJT8UHxvKXd0nAj/wpwu90VMJ/kwmokEtlHuhCi5uP4+FRI181YLCaWMxnxa/bHgJxUKoLB4AmYptanI0xet8UR42J2IZ1Pvf8g9MB1EY/HRS6X+26aZrmcXApCodBBmN5FyMq6EO1tXevRsTr1c7IrIrKL6cJIIvENuhmNRh/wVHvAbanByp9Kk6vaHTI3GlSB55f5hNGK4zqJ+iPUCzv6SbjV6elMnGmbKZobTUoVl+ilH8JOf+L5miV7KB6LlXkRMKfjzNOXz1JpGG1sOzxWr05IczyHazsquUTHVwXjZzgi+l7ugQL/A8e5XBqMerXHypxA7wemn0CTzEH7RzRa235gLUQ5wtIm4Eof4yu8Z03573C5/gD9cnLZdBl1NQAAAABJRU5ErkJggg==</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">3DViewer.Control.rotateYcounterclockwise</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_3DViewer.Control.rotateZclockwise</ID>
+			<Name>Rotate Z Clockwise</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAHgSURBVEhLxZQ7SEJhFMddgojAoAdtFURBQxAVBE02OIThO7HFTWoIoqmpLYKgxxwRNBQYgbgXDg01NSTY0BBRtFRDQ4UW3H5HjiDqvSpd6g9/zvedx/98r3sdjeCs33Uu1Kn9SA+4DKFO7YctDUKh0BB8gJfwJBgM7mCXsbNng1P27ADBBDRKGQ6HV6rtIBAIzBCLQ6e6rBGJRHoRTJc1WJVYtQbsbE9zXqSZus1BQZbEVwqutHBLQ6Z3wOpHybuA74xb1V0Jj8fTQtIXDfZpNAy3NVSARQMndcfUfft8vnZ1VweimyQbJN8y3oABjm0AX2c+nzdyuZzEevx+/wS+BZhg/ibijJdUxhqIekk+pegDW3oXFST3DruLHdby+hGPx5soHENgDjufTCaNVColojGaT+Pv01R7YHYHtoAz7yo2KB6PFdlhTnap5dYQcYoyRyNuQ1guVo11NyC5k8RrLbzhSXZr6Pf4N3HmT+ovHse9huoDRZYrlzePbxTrJk++lTUN1UYt8VLQ4BBmY7FYs7qs0aC4h5wvXti4uqwhPykKMiqekaepoQp4vd42FvJIk3V11Qaii/WICxA/gM9wUu9iREPmIFF+uYvRaLRDXaZAWP6cspgCmX9q6K/hcPwAvc5WlFhR4nYAAAAASUVORK5CYII=</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">3DViewer.Control.rotateZclockwise</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_3DViewer.Control.rotateZcounterclockwise</ID>
+			<Name>Rotate Z Counterclockwise</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAHpSURBVEhLxZXNK0RhFIcHRbGw8JEoIh9lJxYUaTaaNGk+ayYTipSFr7XFrOxk5R+wUTamZmXhI2SrGCFrlKWkxhTXc8YZ3czMnSsTv3qaec/5nXPe9947dxw/0X6780TQZfF12Ok0BF0WX38y4KDLaQQCAS8swTpsw6nP57sLBoODarVWJBKpomjC7/eHNZRW5gTEJ2n4hkeGZThUm7UwDsODFsU1nJb5EpGbhnf1CWfQnTbmE0csw/QI5+xySMNfMg8Q4VsEg9Pc8PlAzT09yjWdLUlifIHdcDhcq+EvfR8gwrvCACfN12RYKBRq1FRuMWSKglcZRNEOLPB9gFhbMpk0UqmUIcNZdxAfg1W4BDnJpraxFuYu2IBbKbRCN3PMRuSBKPns8ANR3AQumIjH40YsFpPGczDu9Xr7XS5XhVp/r1z3oGhit/WZAey+IHLpYFTLrSXNKUps9YwYwvdmubA9AHMdxgstvOYpa9DU7/Uvzd1ud6XGzNh7D2VEQd6dR6PRUta9gjz75OV9NKPpwrJqbpYMIn8Meyzt/cDsNhex+2W8T3iaNWQtj8dTQ9OENk/Io6mpLJFvpfkzzWc1VFgUzdtprpfmiBNcQZ/cC9bW/wMijNUyJNdr2ix23qIbMXOp6b+Ww/EBAGddI6X8aCUAAAAASUVORK5CYII=</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">3DViewer.Control.rotateZcounterclockwise</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_common.SuiteControl.openPreferences</ID>
+			<Name>Preferences...</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAJaSURBVEhLpVbLahRBFC11oR+gIG4Up7tn8E10IRip7omP4E4liuLORcBAFEFdjiZG3Kmg5h+C2bpwMt2ZgSCCk1mb+AWuYh4+MkJ5bs2dSXV3TTJ0Dhxoqs49VXWr6laLrTAlhnZFnvwSeYGK0ZVzJVHaybLsKBcGvJR5m3l5iGXZUfGCotVcU/azrDd8yl84wJ8dhJ7/xG4OusEjlmlEB+WesBCcVkLs4KYNIGCCgjDjBkzvYnaF0PXDmKGds5Ejz0I7htgf1Ib4cbZtoeIEOYj+JgIzEwP9LrsDh9lez/5DUrR9ymltjuWcswvirB6/rBp3Hqj5W6OqemLQqkkydHxJA4zbOk0uPH2t/q2uqTboe/HFO6vWZJj374ua078vcoIZm4D4rfSKbdP4/nLSGkPEpk9+dAZ36zTRjaQjh81eN0XVY5dUc3mV7dKgvtqpKzFj5P4PUnNdGyeBziVTXL8xwlbdUR+6Z5jrAdbYLo3UAAjeCvO3Rw3zTQaouME1nN9fprh69KJq/lxhqzRos2sn4ycKaW5SujuFkDYCG/LeFJmkE9QNixNvrTFETLaM1eylY/rQJjC5MPZGrS8tsy02dwXH9Hl38w7d4Jmgy2DtTJAu19erw6p+c6T3i4ZLrNOEpUzbBNsh0j6lzQlUmKhA2YSZiMJJBZTtW2iXDCq5VHrxWp1pbZTFwKSuAijtKPHQN6iNvNh2A/RIzOSKffRocJPGZocAfY9Z1kF0RO7nz94w6xbP28w189JnWXbQw241J+akw7LsaBVCOZc0R74/0y8Ny7pAiP+FWr6tdjcSPgAAAABJRU5ErkJggg==</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">common.SuiteControl.openPreferences</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_common.SuiteControl.listHotKeys</ID>
+			<Name>List Hotkeys...</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAEBSURBVEhL7ZHNCoJAFIVHCnoGW2evEARh7oLapfQKQS+hRJvoedq0kH7eyH02x+7IzGBcIZUWHfgWc49nDt4RXcgJwzCvgnwxjG/ZMHnkBnJGNpvnC+SFtocZ2f+CLgq+fGTI+YAhN7nHgI66qrKgnqIo6gE3viZAncnmdfGCLB0HuQ5mZJcrmOxOBfYKmBUKgQtVSIEZ2XyBvFDNFJiR/UMF0+3BXIOGngWYUb5+gQ35/B8wjyxk4FkF2fwjK6VeEAM6Nq+2CsodH2fLAnWGmfp+v2qFHEVGZtmC82gxQGCzfs/qgG+RQbbbgv18ZfymTiMFNjAb/QMbmE08cosS4gV0c90usYu3zgAAAABJRU5ErkJggg==</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">common.SuiteControl.listHotKeys</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_common.SuiteControl.help</ID>
+			<Name>Help</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAQUSURBVEhLxZV7bNNVFMfHP+ofvjDxge8/2q0oBPEVNZO2G4kTRme7V9NFpyY+Ek1IJESaJQJGJxKjWaLgf5pgFJegEDDiWFe2yURkDJzDIKiLONQ5KS9Z0bXXz/futmkZGv3Lk3xzHvec7/ndc29vS/5XaWpquri2tra5rq5uQyQSGUKnBWdvAA+FQqGLXPq/l/r6+vPAMgjGwEYI3wO/Ye8QsI+i39UaUM5S1bjyf5ZoNHo1BXv58i1oD4VXoY+gbyO2QgiHw3egR9BX0MzL+kegH3+Gozm3kHwDicMg7kIl2Gshe0l2roGzXyb/DdkS8lqIfd/Y2HidCxVLVVXV+STtAs+4kEZ1CSTHtAv5hQ20U63pnORLqF0Kdp5zXCwsp/hjzGmTERuLQrLduUUNJKx34zc4VzJNHMRbnD8pNTU1lxJMga9IWA9WYz+N/gC85eY/l1ibIF/nQPN38HXQi8GroJ3YEDiq3Tt6+2WPKZGiu9CN+M+CNSTq5uxB7wYDKsQfk4/+DGikukVqvISaBvTd6E3gUUdvt6o7HXVuXiAaIvFm504ZER80SznOzQtcMdDuXBv4lkSfc/NCbJTDvNK5+QbdvntndJUGWjtLg/s7fBXZpMd/KlEa3NPlDTzf4ym/HL6bqD3oyizRMYI6ZI0mD+ITxHX9rI+9bWWgerCzLJBOlgZNf8NT5tDqN82hVWvNFw88bhTrLPOnW8ur3ic35ejtDn6H4DX0qkKoAfFXcv4Kf/WBLkhENLxmnZFkJyZAxmQzWXPwhdftmnKWVYbSjt5u/QA/kJnOzQsNfsr9BjSWTm/gjAh6b10Ic9Yc37vf9MxdaD69s8acHj5sMuNps33mfNukwxfIaFyWiK/TVYtZp0Bo8CUHOUc2RS+qUOiefZ/ZHX7C9M1rsL7w88YOu6Md99TmYzoTSwT5I+BDdnEjpPOwHwQt4DBIgvZNsypP5grPhnZwZnTMnP7hiEmWVeTjHPyAbRCLxaZDcoJRjaC7wTrsVvRWoN3Vd3F4haQ5aDepXfvseAaaFhevc7tsAwkkcfAJZuFTEWZHfbITnuCvRcUOv2xJ2AMefLJlyho7GLdEkubm5gsg7FcjF9JjdyF+Cn297vnZBPp6kac+HyiK5+Hx73NUkwLZNUBzX+5CumG6vm1JbzA+hcBXYXZWxjjYSHHcgUMufvQk3JprIdQbs5Xx+NCXoX9cMn9RZJu7pjn0zLnfjKzfbL5Z2VZEPAn/8d7Z5dMdbbG4ccUhHkVvBm9jn3ousOC73A9N0O2RjCX6CoiZvSf4J+OpdnR/L3rGmf/DNNBj+DVNTsYrF413+IIZS8aV7L09ZHpuWVBIfoLzKvyP+O+iX7XORPecUaQh/SPhDQ7qAdSaS0NKSv4CIoDWIiKQjAwAAAAASUVORK5CYII=</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">common.SuiteControl.help</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+			<ID>RadialMenu_MenuRM_29aba9f8-d7bb-48b9-be9d-80e9d100f2bb</ID>
+			<Name>Tools</Name>
+			<MenuID>MenuRM_29aba9f8-d7bb-48b9-be9d-80e9d100f2bb</MenuID>
+		</ButtonAction>
+		<ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+			<ID>RadialMenu_MenuRM_6f832ded-d516-4e8b-939f-724585ddb7e4</ID>
+			<Name>3D CM</Name>
+			<Image>
+				<Source>[driver_images:HIDMouse_RadialMenu.png]</Source>
+			</Image>
+			<MenuID>MenuRM_6f832ded-d516-4e8b-939f-724585ddb7e4</MenuID>
+		</ButtonAction>
+		<ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+			<ID>RadialMenu_MenuRM_682bae43-f811-48de-97ef-3f484fe30688</ID>
+			<Name>3D SMC</Name>
+			<Image>
+				<Source>[driver_images:HIDMouse_RadialMenu.png]</Source>
+			</Image>
+			<MenuID>MenuRM_682bae43-f811-48de-97ef-3f484fe30688</MenuID>
+		</ButtonAction>
+		<ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+			<ID>RadialMenu_MenuRM_f9a0147f-7b27-48fc-be2d-0da016bf7dd7</ID>
+			<Name>New Views</Name>
+			<Image>
+				<Source>[driver_images:HIDMouse_RadialMenu.png]</Source>
+			</Image>
+			<MenuID>MenuRM_f9a0147f-7b27-48fc-be2d-0da016bf7dd7</MenuID>
+		</ButtonAction>
+	</ButtonActions>
+	<Menus>
+		<Executable>3DxPieMenus.exe</Executable>
+		<Menu Type="Radial">
+			<ID>MenuRM_29aba9f8-d7bb-48b9-be9d-80e9d100f2bb</ID>
+			<Name>Tools</Name>
+			<GesturesEnabled>true</GesturesEnabled>
+			<Style>FourButton</Style>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_1</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_common.Control.open</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_2</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_common.InteractiveEdit.measureTool</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_3</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_common.Interactive.paste</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_4</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_common.Control.toggleUnits</ActionID>
+				</Output>
+			</Button>
+		</Menu>
+		<Menu Type="Radial">
+			<ID>MenuRM_6f832ded-d516-4e8b-939f-724585ddb7e4</ID>
+			<Name>3D CM</Name>
+			<GesturesEnabled>true</GesturesEnabled>
+			<Style>FourButton</Style>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_1</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_3DViewer.Control.showAxis</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_2</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_common.Control.zoomRedraw</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_3</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_3DViewer.Control.flipView</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_4</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_3DViewer.Control.toggleOrtho</ActionID>
+				</Output>
+			</Button>
+		</Menu>
+		<Menu Type="Radial">
+			<ID>MenuRM_682bae43-f811-48de-97ef-3f484fe30688</ID>
+			<Name>3D SMC</Name>
+			<GesturesEnabled>true</GesturesEnabled>
+			<Style>EightButton</Style>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_1</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_common.SuiteControl.openPreferences</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_2</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_common.SuiteControl.listHotKeys</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_3</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_common.SuiteControl.help</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_4</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_3DViewer.Control.flipView</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_5</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_3DViewer.Control.showAxis</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_6</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_common.Control.zoomRedraw</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_7</ActionID>
+				</Input>
+				<Output>
+					<ActionID>KB_Esc</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_8</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_3DViewer.Control.toggleOrtho</ActionID>
+				</Output>
+			</Button>
+		</Menu>
+		<Menu Type="Radial">
+			<ID>MenuRM_f9a0147f-7b27-48fc-be2d-0da016bf7dd7</ID>
+			<Name>New Views</Name>
+			<GesturesEnabled>true</GesturesEnabled>
+			<Style>EightButton</Style>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_1</ActionID>
+				</Input>
+				<Output>
+					<ActionID>V3DCMD_VIEW_TOP</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_2</ActionID>
+				</Input>
+				<Output>
+					<ActionID>V3DCMD_VIEW_FRONT</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_3</ActionID>
+				</Input>
+				<Output>
+					<ActionID>V3DCMD_VIEW_RIGHT</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_4</ActionID>
+				</Input>
+				<Output>
+					<ActionID>V3DCMD_VIEW_ISO1</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_5</ActionID>
+				</Input>
+				<Output>
+					<ActionID>V3DCMD_VIEW_BOTTOM</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_6</ActionID>
+				</Input>
+				<Output>
+					<ActionID>V3DCMD_VIEW_ISO2</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_7</ActionID>
+				</Input>
+				<Output>
+					<ActionID>V3DCMD_VIEW_LEFT</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_8</ActionID>
+				</Input>
+				<Output>
+					<ActionID>V3DCMD_VIEW_BACK</ActionID>
+				</Output>
+			</Button>
+		</Menu>
+	</Menus>
+	<Devices>
+		<Device>
+			<ID>ID_Standard_3D_Mouse</ID>
+			<ButtonBank Default="true">
+				<ID>EDA_3D_CANVAS</ID>
+				<Name>EDA_3D_CANVAS</Name>
+				<InheritsFromID>Default</InheritsFromID>
+				<Button>
+					<Input>
+						<ActionID>V3DK_1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_3DViewer.Control.showAxis</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_2</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_common.Control.zoomRedraw</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_3</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_3DViewer.Control.flipView</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_4</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_3DViewer.Control.toggleOrtho</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_5</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_3DViewer.Control.rotateXclockwise</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_6</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_3DViewer.Control.rotateXcounterclockwise</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_7</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_3DViewer.Control.rotateYclockwise</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_8</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_3DViewer.Control.rotateYcounterclockwise</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_9</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_3DViewer.Control.rotateZclockwise</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_10</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_3DViewer.Control.rotateZcounterclockwise</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_11</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_common.SuiteControl.openPreferences</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_12</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_common.SuiteControl.listHotKeys</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_MENU_1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>RadialMenu_MenuRM_682bae43-f811-48de-97ef-3f484fe30688</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_MENU_2</ActionID>
+					</Input>
+					<Output>
+						<ActionID>RadialMenu_MenuRM_f9a0147f-7b27-48fc-be2d-0da016bf7dd7</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+		</Device>
+		<Device>
+			<ID>ID_Standard_Keyboard</ID>
+			<ButtonBank Default="true">
+				<ID>EDA_3D_CANVAS</ID>
+				<Name>EDA_3D_CANVAS</Name>
+				<InheritsFromID>Default</InheritsFromID>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_3DViewer.Control.showAxis</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F2</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_common.Control.zoomRedraw</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F3</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_3DViewer.Control.flipView</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F4</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_3DViewer.Control.toggleOrtho</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F5</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_3DViewer.Control.rotateXclockwise</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F6</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_3DViewer.Control.rotateXcounterclockwise</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F7</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_3DViewer.Control.rotateYclockwise</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F8</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_3DViewer.Control.rotateYcounterclockwise</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F9</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_3DViewer.Control.rotateZclockwise</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F10</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_3DViewer.Control.rotateZcounterclockwise</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F11</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_common.SuiteControl.openPreferences</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F12</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_common.SuiteControl.listHotKeys</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_NP_F1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>V3DCMD_SAVE_VIEW_1</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_NP_F2</ActionID>
+					</Input>
+					<Output>
+						<ActionID>V3DCMD_VIEW_1</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_NP_F3</ActionID>
+					</Input>
+					<Output>
+						<ActionID>V3DCMD_VIEW_FRONT</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_NP_F4</ActionID>
+					</Input>
+					<Output>
+						<ActionID>V3DCMD_VIEW_FIT</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+		</Device>
+		<Device>
+			<ID>ID_Standard_2D_Mouse</ID>
+			<ButtonBank Default="true">
+				<ID>EDA_3D_CANVAS</ID>
+				<Name>EDA_3D_CANVAS</Name>
+				<InheritsFromID>Default</InheritsFromID>
+				<Button>
+					<Input>
+						<ActionID>V2DK_RADIALMENU</ActionID>
+					</Input>
+					<Output>
+						<ActionID>RadialMenu_MenuRM_6f832ded-d516-4e8b-939f-724585ddb7e4</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+		</Device>
+	</Devices>
+</AppCfg>

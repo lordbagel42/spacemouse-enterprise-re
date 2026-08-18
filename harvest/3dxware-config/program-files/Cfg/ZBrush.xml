@@ -1,0 +1,806 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+(c) Copyright 3Dconnexion. All rights reserved. 
+-->
+<AppCfg xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Default="true" CfgFormatVersion="1.3" ThisFileVersion="2.3">
+	<CfgProperties>
+		<ID>ID_ZBrush</ID>
+		<Name>ZBrush</Name>
+		<InheritsFromID>ID_Default_S80_Navlib_Cfg</InheritsFromID>
+	</CfgProperties>
+	<AppInfo>
+		<Signature>
+			<Name>ZBrush</Name>
+			<ExecutableName>ZBrush.exe</ExecutableName>
+			<Transport>S80</Transport>
+			<SiOpenAppName>ZBrush</SiOpenAppName>
+		</Signature>
+		<Options>
+			<UseSiOpenAppName>true</UseSiOpenAppName>
+		</Options>
+	</AppInfo>
+	<AuthorInfo>
+		<DriverVersion>17.8.18.20741</DriverVersion>
+		<Created>
+			<Tool>3DxService.exe</Tool>
+			<Version>17.7.0.17687</Version>
+			<Date>2020:10:3:28:17:33:29:612</Date>
+			<User>softw</User>
+		</Created>
+		<LastChange>
+			<Tool>3DxSmartUI.exe</Tool>
+			<Version>1.2.24031.20738</Version>
+			<Date>2/15/2024 10:28:00 AM UTC</Date>
+			<User>FB8E5B3E-398A-4C44-8C2A-DAF1087A4014</User>
+		</LastChange>
+	</AuthorInfo>
+	<MacroTable>
+		<MacroEntry>
+			<ID>Symmetry</ID>
+			<KeyStroke>
+				<Key>1B</Key>
+			</KeyStroke>
+		</MacroEntry>
+		<MacroEntry>
+			<ID>Fit to Mesh</ID>
+			<KeyStroke>
+				<Key>09</Key>
+			</KeyStroke>
+		</MacroEntry>
+		<MacroEntry>
+			<ID>Ctrl+Shift+Z</ID>
+			<KeyStroke>
+				<Modifiers>
+					<Modifier>Control</Modifier>
+					<Modifier>Shift</Modifier>
+				</Modifiers>
+				<Key>1D</Key>
+			</KeyStroke>
+		</MacroEntry>
+	</MacroTable>
+	<ButtonActions xmlns:driver_images="./images/3DxService/">
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_Draw:Floor</ID>
+			<Name>Floor</Name>
+			<AppCmdID xml:space="preserve">Draw:Floor</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_Transform: Pf</ID>
+			<Name> Pf</Name>
+			<AppCmdID xml:space="preserve">Transform: Pf</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_Draw:Perspective</ID>
+			<Name>Perspective</Name>
+			<AppCmdID xml:space="preserve">Draw:Perspective</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_Tool:Geometry:Lower Res</ID>
+			<Name>Lower Res</Name>
+			<AppCmdID xml:space="preserve">Tool:Geometry:Lower Res</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_Draw:Draw Size</ID>
+			<Name>Draw Size</Name>
+			<AppCmdID xml:space="preserve">Draw:Draw Size</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_Draw:  Z Intensity</ID>
+			<Name>  Z Intensity</Name>
+			<AppCmdID xml:space="preserve">Draw:  Z Intensity</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_Transform:LSym</ID>
+			<Name>LSym</Name>
+			<AppCmdID xml:space="preserve">Transform:LSym</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_Tool:SubTool:List All</ID>
+			<Name>List All</Name>
+			<AppCmdID xml:space="preserve">Tool:SubTool:List All</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_Tool:Geometry:Higher Res</ID>
+			<Name>Higher Res</Name>
+			<AppCmdID xml:space="preserve">Tool:Geometry:Higher Res</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_Stroke:SculptrisPro</ID>
+			<Name>Sculptris Pro</Name>
+			<AppCmdID xml:space="preserve">Stroke:SculptrisPro</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+			<ID>RadialMenu_MenuRM_c752ccb9-921e-407f-ac68-ec531c902563</ID>
+			<Name>SMP</Name>
+			<Image>
+				<Source>[driver_images:HIDMouse_RadialMenu.png]</Source>
+			</Image>
+			<MenuID>MenuRM_c752ccb9-921e-407f-ac68-ec531c902563</MenuID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_Transform: Pd</ID>
+			<Name> Pd</Name>
+			<AppCmdID xml:space="preserve">Transform: Pd</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+			<ID>RadialMenu_MenuRM_44da56aa-c249-4cd4-8813-7e5f751068db</ID>
+			<Name>Compact</Name>
+			<Image>
+				<Source>[driver_images:HIDMouse_RadialMenu.png]</Source>
+			</Image>
+			<MenuID>MenuRM_44da56aa-c249-4cd4-8813-7e5f751068db</MenuID>
+		</ButtonAction>
+		<ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+			<ID>Macro_c1468ca4-7ad7-4d92-a0f0-5d44f2d56f00</ID>
+			<Name>Redo</Name>
+			<Image Type="Glyph">
+				<FontFamily>Segoe Fluent Icons</FontFamily>
+				<Glyphs></Glyphs>
+			</Image>
+			<Sequence Pause="120">
+				<ActionID Pause="40">Ctrl+Shift+Z</ActionID>
+			</Sequence>
+		</ButtonAction>
+		<ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+			<ID>RadialMenu_MenuRM_414279c5-1e53-4049-ac00-6c36d6739640</ID>
+			<Name>Views</Name>
+			<MenuID>MenuRM_414279c5-1e53-4049-ac00-6c36d6739640</MenuID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_Brush:More Items</ID>
+			<Name>More Brushes</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAAE8AAABPCAYAAACqNJiGAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAABsiSURBVHhe7dtlkxy5EoXhZWZm3vUyMzMzMzMzMzMzMzMzM8bi39G9jzZOr6ZcMx6v7fvpOiKjq1UqVearkylVTXuy//4rk9qmnHLKMvPMM5dFFlmkrLbaamWbbbYpBx98cDnttNPKJZdcUq655ppyyy23lLvvvrvcf//91e67775y77331rbbb7+9XH/99eXKK68sF1xwQTn55JPLAQccULbccsuyyiqrlAUXXLDMNNNMZaqppuq9/yS03sYJNoHMOOOMZd555y3LLbdc2WyzzcohhxxSzj333HLjjTeWhx56qDz77LPl5ZdfLq+99lp58803y1tvvVXNMXv99dfLG2+8Uc2xfvo//fTT5YEHHqhAzzrrrLLffvuVjTfeuCy77LJlnnnmqfc1YX1+TWTrbfzXNsUUU5TZZ5+9rLDCClUZFHLGGWeUG264oTz88MPlxRdfrDDeeeed8t5775UPPvigmmNt7777bv3+0UcfVfv444/LJ598Uj799NPy2WefVfP9ww8/rH1feeWV8sgjj9QJOf3008vee+9dQY4ZM6b6MYnV2Ns43pbUXGqppWpannLKKRXYgw8+WJ577rmqGnDef//9GnjA+NQWkCB98cUX5auvvipff/11+fLLL6tpY59//nn9bNtdY4yXXnqppvvll19ejjnmmOrHMsssU1PapPb5PYHW2zhqm3zyycuss85aoUnNI488stawRx99tKaY9GvVRDUMOBBjvnehAaWv61wPUOCn/3fffVd++OGH8u2339b+JuGFF16o9fLSSy+tpYIS+cfPiQyxt3FUxpE555yzbLjhhhWagk5pzz///CA1BRtoFMIED6hAtUdJwEVJ+rjeOKl1lOVTqmoHFLzffvut/Prrr+X777+v4wDr/JNPPlluvfXWusgcfvjhZYMNNqg1eCKmcm/jOG3aaactCy+8cK1r55xzTl0hpeerr77aqzZAfAYcE6RgozR9XPP222/XcdTHZ555pkJ4/PHHy2OPPVY/fbfYgGj8n376qfzxxx8DgCbBWMZxPd+s5mrv9ttvX5ZYYoky3XTT9cY1ntbbOKxRG/mvvPLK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</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">Brush:More Items</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_Tool:Masking:Clear</ID>
+			<Name>Clear</Name>
+			<AppCmdID xml:space="preserve">Tool:Masking:Clear</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_Tool:Masking:Inverse</ID>
+			<Name>Inverse</Name>
+			<AppCmdID xml:space="preserve">Tool:Masking:Inverse</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_Brush:Auto Masking:BackfaceMask</ID>
+			<Name>BackfaceMask</Name>
+			<AppCmdID xml:space="preserve">Brush:Auto Masking:BackfaceMask</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_Transform:Solo</ID>
+			<Name>Solo</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAIFSURBVEhLxZRBsgExEIbfghVXwEFUcQL2rHECbuAKlmzYcQh7qriCA6jiAKqfP6ZNT/xJvM28rvrK6KT/P+nJ5OcZ8k/QZBnQZBnQZBnQZBnQJKVWq0mv15PlcimXy8WxWq2k3++7MVYTgSY/aDQaslgsJBQYwxxWG4AmC2A3MVMNzPnDzmmyAFr5beBVMA1CMVGpVKTVakmn05HhcOjY7/eZbDoOh4MMBgPpdrvSbDalWq0W9A35n3q9Lu12W8bj8ZvJZCK32y2TTcf9fi/UQy/Q/tcDdqqmMLPFEPs2sEi/HrrQN6a5MdqCSX4ROJ1OmWw6zufzW8dqQd+Y5sZ4JzrJguLNZpPJpmO9XlMd6BvT3BiHyK7Qrng6nbpDkwrMmc1m73rVAjhwxjQ3xoBvbH/n83nQ/PF4yPF4dHO03gcbM6a5sd9qtgjsBm3H54Xr8nq9uveP9upOQwRbjW+XFTD0oOiBBH6H8GuBvnplvB5in5MFc/RSsDXAGvk1wc8JsAsEQGg0Grkx/zII1YBQTUYxgZWhLXgnemXi+kRbyarfNRjHPBxS1KA+VvOEJsuAJsuAJh273c6x3W7puII5LJ+AJj/EYuKphQWgyaSRHbfGeP5yITTpUBFfWJ/VXHOheQFo8oOYeGwsAk1+tFqFWItjYxFo0gEhCPgi+G9NfMO06Y/8Ag3u3oxC5WTEAAAAAElFTkSuQmCC</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">Transform:Solo</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+			<ID>RadialMenu_MenuRM_41c39cc1-b52c-43d0-a7e2-9b031f18f244</ID>
+			<Name>Draw</Name>
+			<MenuID>MenuRM_41c39cc1-b52c-43d0-a7e2-9b031f18f244</MenuID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_Texture:More Items</ID>
+			<Name>More Textures</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAAE8AAABPCAYAAACqNJiGAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADPSURBVHhe7cjBCQAwDIDA7L902gGESt8K93Fum2844+CMgzMOzjg44+CMgzMOzjg44+CMgzMOzjg44+CMgzMOzjg44+CMgzMOzjg44+CMgzMOzjg44+CMgzMOzjg44+CMgzMOzjg44+CMgzMOzjg44+CMgzMOzjg44+CMgzMOzjg44+CMgzMOzjg44+CMgzMOzjg44+CMgzMOzjg44+CMgzMOzjg44+CMgzMOzjg44+CMgzMOzjg44+CMgzMOzjg44+CMgzMOzjg44+DM0+wBnFZKCFx5QmcAAAAASUVORK5CYII=</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">Texture:More Items</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_Stroke:More Items</ID>
+			<Name>More Strokes</Name>
+			<Image Type="Data">
+				<Data encoding="base64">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</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">Stroke:More Items</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+			<ID>RadialMenu_MenuRM_b74a1617-e025-477a-860b-20ea018f1fef</ID>
+			<Name>Most Common</Name>
+			<MenuID>MenuRM_b74a1617-e025-477a-860b-20ea018f1fef</MenuID>
+		</ButtonAction>
+	</ButtonActions>
+	<Menus>
+		<Executable>3DxPieMenus.exe</Executable>
+		<Menu Type="Radial">
+			<ID>MenuRM_c752ccb9-921e-407f-ac68-ec531c902563</ID>
+			<Name>SMP</Name>
+			<GesturesEnabled>true</GesturesEnabled>
+			<Style>FourButton</Style>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_1</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_Draw:Floor</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_2</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_Transform: Pf</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_3</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_Draw:Perspective</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_4</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_Transform: Pd</ActionID>
+				</Output>
+			</Button>
+		</Menu>
+		<Menu Type="Radial">
+			<ID>MenuRM_44da56aa-c249-4cd4-8813-7e5f751068db</ID>
+			<Name>Compact</Name>
+			<GesturesEnabled>true</GesturesEnabled>
+			<Style>FourButton</Style>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_1</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_Draw:Floor</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_2</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_Transform: Pf</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_3</ActionID>
+				</Input>
+				<Output>
+					<ActionID>Fit to Mesh</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_4</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_Transform: Pd</ActionID>
+				</Output>
+			</Button>
+		</Menu>
+		<Menu Type="Radial">
+			<ID>MenuRM_414279c5-1e53-4049-ac00-6c36d6739640</ID>
+			<Name>Views</Name>
+			<GesturesEnabled>true</GesturesEnabled>
+			<Style>FourButton</Style>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_1</ActionID>
+				</Input>
+				<Output>
+					<ActionID>V3DCMD_VIEW_TOP</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_2</ActionID>
+				</Input>
+				<Output>
+					<ActionID>V3DCMD_VIEW_RIGHT</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_3</ActionID>
+				</Input>
+				<Output>
+					<ActionID>Fit to Mesh</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_4</ActionID>
+				</Input>
+				<Output>
+					<ActionID>V3DCMD_VIEW_FRONT</ActionID>
+				</Output>
+			</Button>
+		</Menu>
+		<Menu Type="Radial">
+			<ID>MenuRM_41c39cc1-b52c-43d0-a7e2-9b031f18f244</ID>
+			<Name>Draw</Name>
+			<GesturesEnabled>true</GesturesEnabled>
+			<Style>EightButton</Style>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_1</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_Tool:Masking:Inverse</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_2</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_Brush:Auto Masking:BackfaceMask</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_3</ActionID>
+				</Input>
+				<Output>
+					<ActionID>Macro_c1468ca4-7ad7-4d92-a0f0-5d44f2d56f00</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_4</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_Stroke:More Items</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_5</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_Brush:More Items</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_6</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_Texture:More Items</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_7</ActionID>
+				</Input>
+				<Output>
+					<ActionID>Macro_Undo</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_8</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_Tool:Masking:Clear</ActionID>
+				</Output>
+			</Button>
+		</Menu>
+		<Menu Type="Radial">
+			<ID>MenuRM_b74a1617-e025-477a-860b-20ea018f1fef</ID>
+			<Name>Most Common</Name>
+			<GesturesEnabled>true</GesturesEnabled>
+			<Style>EightButton</Style>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_1</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_Brush:More Items</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_2</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_Texture:More Items</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_3</ActionID>
+				</Input>
+				<Output>
+					<ActionID>Macro_c1468ca4-7ad7-4d92-a0f0-5d44f2d56f00</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_4</ActionID>
+				</Input>
+				<Output>
+					<ActionID>Symmetry</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_5</ActionID>
+				</Input>
+				<Output>
+					<ActionID>Fit to Mesh</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_6</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_Transform:Solo</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_7</ActionID>
+				</Input>
+				<Output>
+					<ActionID>Macro_Undo</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_8</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_Stroke:More Items</ActionID>
+				</Output>
+			</Button>
+		</Menu>
+	</Menus>
+	<Devices>
+		<Device>
+			<ID>ID_Standard_3D_Mouse</ID>
+			<Name>Standard 3D Mouse</Name>
+			<CurrentAxisBank>Default</CurrentAxisBank>
+			<ButtonBank Default="true">
+				<ID>Default</ID>
+				<Name>STR_DEFAULT_BUTTONBANK</Name>
+				<InheritsFromID/>
+				<Button>
+					<Input>
+						<ActionID>V3DK_FIT</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Fit to Mesh</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Symmetry</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_2</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_Transform:LSym</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_5</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_Transform: Pf</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_6</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_Draw:Perspective</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_7</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_Brush:More Items</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_8</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_Draw:Draw Size</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_9</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_Draw:  Z Intensity</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_10</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_Tool:Geometry:Lower Res</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_11</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_Tool:Geometry:Higher Res</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_12</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_Stroke:SculptrisPro</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_3</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Macro_Undo</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_4</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Macro_c1468ca4-7ad7-4d92-a0f0-5d44f2d56f00</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_MENU_2</ActionID>
+					</Input>
+					<Output>
+						<ActionID>RadialMenu_MenuRM_414279c5-1e53-4049-ac00-6c36d6739640</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_MENU_1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>RadialMenu_MenuRM_41c39cc1-b52c-43d0-a7e2-9b031f18f244</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+		</Device>
+		<Device>
+			<ID>ID_Standard_Keyboard</ID>
+			<ButtonBank Default="true">
+				<ID>Default</ID>
+				<Name>STR_DEFAULT_BUTTONBANK</Name>
+				<InheritsFromID/>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Symmetry</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F2</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_Transform:LSym</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F3</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_Tool:SubTool:List All</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F4</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_Draw:Floor</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F5</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_Transform: Pf</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F6</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_Draw:Perspective</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F7</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_Brush:More Items</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F8</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_Draw:Draw Size</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F9</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_Draw:  Z Intensity</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F10</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_Tool:Geometry:Lower Res</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F11</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_Tool:Geometry:Higher Res</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F12</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_Stroke:SculptrisPro</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+		</Device>
+		<Device>
+			<ID>ID_Standard_2D_Mouse</ID>
+			<Name>Standard 2D Mouse</Name>
+			<AlternateButtonBank>ID_SharedButtonBank</AlternateButtonBank>
+			<UseAlternateButtonBank>false</UseAlternateButtonBank>
+			<ButtonBank Default="true">
+				<ID>Default</ID>
+				<Name>STR_DEFAULT_BUTTONBANK</Name>
+				<Button>
+					<Input>
+						<ActionID>V2DK_RADIALMENU</ActionID>
+					</Input>
+					<Output>
+						<ActionID>RadialMenu_MenuRM_b74a1617-e025-477a-860b-20ea018f1fef</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+		</Device>
+	</Devices>
+	<UI>
+		<ButtonFlyouts>
+			<Category Sort="false">
+				<ID>UI_NavModes</ID>
+				<Name>STR_UI_NAVMODES</Name>
+				<ButtonAction Operation="delete">
+					<ID>V3DCMD_TOGGLE_MOVEOBJECT</ID>
+				</ButtonAction>
+			</Category>
+			<Category Sort="false">
+				<ID>UI_NavModes</ID>
+				<Name>STR_UI_NAVMODES</Name>
+				<ButtonAction>
+					<ID>V3DCMD_NAVMODE_OBJECT</ID>
+				</ButtonAction>
+				<ButtonAction Operation="delete">
+					<ID>V3DCMD_NAVMODE_FLY</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DCMD_NAVMODE_TARGETCAMERA</ID>
+				</ButtonAction>
+				<ButtonAction Operation="delete">
+					<ID>V3DCMD_NAVMODE_HELICOPTER</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DCMD_TOGGLE_LOCKHORIZON</ID>
+				</ButtonAction>
+				<ButtonAction Operation="delete">
+					<ID>V3DCMD_TOGGLE_MOVEOBJECT</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DCMD_TOGGLE_PAUSEMOTION</ID>
+				</ButtonAction>
+			</Category>
+		</ButtonFlyouts>
+		<AdvancedSettings>
+			<Tabs>
+				<Tab>
+					<Section>
+						<Name>STR_NAVIGATION_MODES</Name>
+						<RadioGroup ID="MotionModel">
+							<RadioButton ID="Examine">
+								<Name>STR_OBJECT_MODE</Name>
+							</RadioButton>
+							<RadioButton ID="TargetCamera">
+								<Name>STR_TARGET_CAMERA_MODE</Name>
+							</RadioButton>
+							<DefaultValue>Examine</DefaultValue>
+						</RadioGroup>
+						<CheckBox ID="LockHorizon">
+							<Name>STR_LOCK_HORIZON</Name>
+							<DefaultValue>false</DefaultValue>
+						</CheckBox>
+					</Section>
+				</Tab>
+				<Tab>
+					<Section>
+						<Name>STR_ROTATION_CENTER</Name>
+						<CheckBox ID="AutoPivot">
+							<Name>STR_AUTO_PIVOT</Name>
+							<DefaultValue>true</DefaultValue>
+						</CheckBox>
+						<RadioGroup ID="PivotVisibility">
+							<RadioButton ID="ShowPivot">
+								<Name>STR_ALWAYS_SHOW</Name>
+							</RadioButton>
+							<RadioButton ID="ShowMovingPivot">
+								<Name>STR_SHOW_ON_MOTION</Name>
+							</RadioButton>
+							<RadioButton ID="HidePivot">
+								<Name>STR_HIDE</Name>
+							</RadioButton>
+							<DefaultValue>ShowMovingPivot</DefaultValue>
+						</RadioGroup>
+					</Section>
+				</Tab>
+				<Tab>
+					<Section>
+						<Name>STR_OTHER</Name>
+						<CheckBox ID="SuspendInput">
+							<Name>STR_PAUSE_MOTION</Name>
+							<DefaultValue>false</DefaultValue>
+						</CheckBox>
+					</Section>
+				</Tab>
+			</Tabs>
+		</AdvancedSettings>
+	</UI>
+</AppCfg>

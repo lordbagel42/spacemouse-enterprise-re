@@ -1,0 +1,122 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+(c) Copyright 3Dconnexion. All rights reserved. 
+$Revision: 20493 $
+-->
+<AppCfg xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Default="true" CfgFormatVersion="1.3" ThisFileVersion="1.0">
+  <CfgProperties>
+    <ID>ID_VectorworksViewer</ID>
+    <Name>Vectorworks Viewer</Name>
+    <InheritsFromID>ID_Default_Cfg</InheritsFromID>
+  </CfgProperties>
+  <AppInfo>
+    <Signature>
+      <Name>Vectorworks Viewer</Name>
+      <ExecutableName>Vectorworks[0-9]*Viewer\.exe</ExecutableName>
+      <Transport>S80</Transport>
+    </Signature>
+    <Options>
+      <IgnoreMouseWheelInertia>true</IgnoreMouseWheelInertia>
+    </Options>
+  </AppInfo>
+  <AuthorInfo>
+    <DriverVersion>17.8.18.20768</DriverVersion>
+    <Created>
+      <Tool>3DxSmartUI.exe</Tool>
+      <Version>1.2.24045.20738</Version>
+      <Date>3/20/2024 10:57:37 AM UTC</Date>
+      <User>FB8E5B3E-398A-4C44-8C2A-DAF1087A4014</User>
+    </Created>
+    <LastChange>
+      <Tool>3DxSmartUI.exe</Tool>
+      <Version>1.2.24045.20738</Version>
+      <Date>3/20/2024 10:57:37 AM UTC</Date>
+      <User>FB8E5B3E-398A-4C44-8C2A-DAF1087A4014</User>
+    </LastChange>
+  </AuthorInfo>
+  <Settings>
+    <ResponseCurve>1.7</ResponseCurve>
+    <ScaleRx>0.3</ScaleRx>
+    <ScaleRy>0.3</ScaleRy>
+    <ScaleRz>0.3</ScaleRz>
+  </Settings>
+  <Devices>
+    <Device>
+      <ID>ID_Standard_3D_Mouse</ID>
+      <Name>Standard 3D Mouse</Name>
+      <ButtonBank Default="true">
+        <ID>Default</ID>
+        <Name>STR_DEFAULT_BUTTONBANK</Name>
+        <Button>
+          <Input>
+            <ActionID>V3DK_MENU_2</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Base_RadialMenu_Views_V3DK</ActionID>
+          </Output>
+        </Button>
+      </ButtonBank>
+    </Device>
+    <Device>
+      <ID>ID_Standard_2D_Mouse</ID>
+      <ButtonBank Default="true">
+        <ID>Default</ID>
+        <Name>STR_DEFAULT_BUTTONBANK</Name>
+        <Button>
+          <Input>
+            <ActionID>V2DK_FORWARD</ActionID>
+          </Input>
+          <Output>
+            <ActionID>MotionMacro_Wheel_In</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V2DK_BACKWARD</ActionID>
+          </Input>
+          <Output>
+            <ActionID>MotionMacro_Wheel_Out</ActionID>
+          </Output>
+        </Button>
+      </ButtonBank>
+    </Device>
+  </Devices>
+  <UI>
+    <ButtonFlyouts>
+      <Category Sort="false">
+        <ID>UI_3Dx</ID>
+        <Name>STR_UI_3DX</Name>
+        <Category Sort="false">
+          <ID>UI_3Dx_QuickZoom</ID>
+          <Name>STR_UI_3DX_QUICKZOOM</Name>
+          <ButtonAction><ID>MotionMacro_Wheel_5_In</ID></ButtonAction>
+          <ButtonAction><ID>MotionMacro_Wheel_5_Out</ID></ButtonAction>
+          <ButtonAction><ID>MotionMacro_Wheel_In</ID></ButtonAction>
+	        <ButtonAction><ID>MotionMacro_Wheel_Out</ID></ButtonAction>
+          <ButtonAction><ID>MotionMacro_Wheel_25_In</ID></ButtonAction>
+          <ButtonAction><ID>MotionMacro_Wheel_25_Out</ID></ButtonAction>
+        </Category>
+        <ButtonAction><ID>App_ResetYourView</ID></ButtonAction>
+      </Category>
+      <Category Sort="false">
+        <ID>UI_Views</ID>
+        <Name>STR_UI_VIEWS</Name>
+        <ButtonAction><ID>V3DK_TOP</ID></ButtonAction>
+        <ButtonAction><ID>V3DK_LEFT</ID></ButtonAction>
+        <ButtonAction><ID>V3DK_RIGHT</ID></ButtonAction>
+        <ButtonAction><ID>V3DK_FRONT</ID></ButtonAction>
+		<ButtonAction><ID>V3DK_BOTTOM</ID></ButtonAction>
+        <ButtonAction><ID>V3DK_BACK</ID></ButtonAction>
+        <ButtonAction><ID>V3DK_ROLL_CW</ID></ButtonAction>
+        <ButtonAction><ID>V3DK_ROLL_CCW</ID></ButtonAction>
+		<ButtonAction><ID>V3DK_ISO1</ID></ButtonAction>
+        <ButtonAction><ID>V3DK_ISO2</ID></ButtonAction>
+      </Category>
+      <Category>
+        <ID>UI_RadialMenus</ID>
+        <Name>STR_UI_RADIALMENUS</Name>
+        <ButtonAction><ID>Base_RadialMenu_Views_V3DK</ID></ButtonAction>
+      </Category>
+    </ButtonFlyouts>
+  </UI>
+</AppCfg>

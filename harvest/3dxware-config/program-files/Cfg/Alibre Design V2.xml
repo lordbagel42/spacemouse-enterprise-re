@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<AppCfg xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Default="true" CfgFormatVersion="1.3" ThisFileVersion="1.1">
+	<CfgProperties>
+		<ID>ID_AlibreDesign</ID>
+		<Name>Alibre Design</Name>
+		<InheritsFromID>ID_Default_S80_V3DCMD_Cfg</InheritsFromID>
+	</CfgProperties>
+	<AppInfo>
+		<Signature>
+			<Name>Alibre Design</Name>
+			<ExecutableName>Alibre Design\.exe</ExecutableName>
+			<SiOpenAppName>Alibre Design 3DXware V2</SiOpenAppName>
+		</Signature>
+		<Options>
+			<UseSiOpenAppName>true</UseSiOpenAppName>
+		</Options>
+	</AppInfo>
+	<AuthorInfo>
+		<DriverVersion>17.8.11.19837</DriverVersion>
+		<Created>
+			<Tool>3DxSmartUI.exe</Tool>
+			<Version>1.2.22333.19801</Version>
+			<Date>2023:3:4:30:3:38:31:364</Date>
+			<User>hlamo</User>
+		</Created>
+		<LastChange>
+			<Tool>3DxSmartUI.exe</Tool>
+			<Version>1.2.22333.19801</Version>
+			<Date>2023:3:4:30:3:38:31:364</Date>
+			<User>hlamo</User>
+		</LastChange>
+	</AuthorInfo>
+	<Settings>
+		<ScaleX>1.5</ScaleX>
+		<ScaleY>0.8</ScaleY>
+		<ScaleZ>1.5</ScaleZ>
+		<ScaleRx>0.9</ScaleRx>
+		<ScaleRy>0.9</ScaleRy>
+		<ScaleRz>0.9</ScaleRz>
+	</Settings>
+	<UI>
+		<ButtonFlyouts>
+			<Category Operation="delete" Sort="false">
+				<ID>UI_NavModes</ID>
+				<Name>STR_UI_NAVMODES</Name>
+			</Category>
+		</ButtonFlyouts>
+	</UI>
+</AppCfg>

@@ -1,0 +1,722 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<AppCfg xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Default="true" CfgFormatVersion="1.3" ThisFileVersion="1.12" xml:space="preserve">
+	<CfgProperties>
+		<ID>ID_KiCad PCB</ID>
+		<Name>KiCad</Name>
+		<InheritsFromID>ID_Default_S80_Navlib_Cfg</InheritsFromID>
+	</CfgProperties>
+	<AppInfo>
+		<Signature>
+			<Name>KiCad</Name>
+			<ExecutableName>kicad\.exe</ExecutableName>
+			<ExecutableName>pcbnew\.exe</ExecutableName>
+			<SiOpenAppName>KiCAD PCB</SiOpenAppName>
+		</Signature>
+		<Options>
+			<UseSiOpenAppName>true</UseSiOpenAppName>
+		</Options>
+	</AppInfo>
+	<AuthorInfo>
+		<DriverVersion>17.8.19.20805</DriverVersion>
+		<Created>
+			<Tool>3DxService.exe</Tool>
+			<Version>17.8.11.19837</Version>
+			<Date>2022:12:2:20:8:13:32:990</Date>
+			<User>nrichter</User>
+		</Created>
+		<LastChange>
+			<Tool>3DxSmartUI.exe</Tool>
+			<Version>1.2.24072.20738</Version>
+			<Date>2024:8:1:19:17:24:14:63</Date>
+			<User>ngomes</User>
+		</LastChange>
+	</AuthorInfo>
+	<MacroTable>
+		<MacroEntry>
+			<ID>ALT+3</ID>
+			<KeyStroke>
+				<Modifiers>
+					<Modifier>Alt</Modifier>
+				</Modifiers>
+				<Key>20</Key>
+			</KeyStroke>
+		</MacroEntry>
+	</MacroTable>
+	<ButtonActions>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_pcbnew.EditorControl.showEeschema</ID>
+			<Name>Switch to Schematic Editor</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAHRSURBVEhLzZZPSwJBGIcHIj9KnYpI26RMNMu8dOtDdOjSH8pOXYKkIoKCWIqIspLRgroEGWnt2qEW3chLHSIi+hYx7Tuwy7b7zq4VQcIDi+/P36MzrLMEXpomN9eUwlhVoQ/VSuHZSak9+WEHy1gYHdClyXKzVa6r9EmvFJiIUkv8C1jGSbWSf4RuYlxMYQE7PxEA9+rRONGVwhs2tPNTga7QF4IOEILBIAebefE/BOr5niW4uciiGRG+gkoxywYTcUuQSiZcEm1nzbVPJr6ClcysVS5ipENCywF/wcIfC2CJhoxlMcuGBvv5e/bMr5YIgEJT4Cz3Qyi4OtvhwPVJbt0SOHN+CAXxWJQzPzfBJKmLl0ciPWjWC6HA/MZAKBRi6clRdlfOoVkvfAUDiRg73F5GM41A4MbBMAXf3VQnxCwSAX8T2AcbhRRPtxiGKYj29bKl+Wl2u7nK7gywEi8a2uRUZxc7b42zi55hNOsFqan0HRuEuyXOrpxhB+39/K68NKgV911ZEVU1/wq/IO0cAHtbixwoLIeH2XFbgm2Ek3BKubIi4Dgm9ToNwNGGBeyYy4XNMOAJo05pgD9ZgKR2nZ/xOp8bFhgdcNgzSpsIIeQT19Z4NNEmvHgAAAAASUVORK5CYII=</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">pcbnew.EditorControl.showEeschema</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_pcbnew.InteractiveRouter.SelectLayerPair</ID>
+			<Name>Set Layer Pair...</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAKOSURBVEhLtZU/TBNRHMdrNGwkDiQ6MdkiLASR2GIqV4rGaDAuolJDTGTThAUXYhRHlwYkMRijg3+CqVHaXrHttdyZlqFd2qSt/TN1EEiubeJEUAZ+/t7x7nn9XwG/ySe9vvv9Pu/eXftO12qGJDhm5OV5o0d+2eOANjp8OOl3b3SgXDR5CqDAF9YGPPJJevpgOc/LvSjMMzlDXje5iwO0bH855y7cRNlWtXwPI1/YxpVN0PJ/CMAREy/PIru1xJWQZ3PDAUdpd+MMOovteGXOWqKG8AXv0PLP41RTP3hvXTUFLSG7qKZ+/vsKSAI9I53T0282B3m5tqyCB48+lnx9o6doe+N80w+bJQMnSwYLPB+bgQtf1mtKCeblDbCPPwFSK+m5kmjgrFRTP6KesysNlCXuLlx5+71Kfvl9Bt5ZJ1kdgfRSTeOIXZxN7LL8Uhs9fdfANicx+a2FMPD91/+KDZYdvPp7tL15/H7/HeHF69/i2VEmCXZfhKmZDwrkmMnPXAVh4dWOIAiTtL1xfD6fHScABcdnEC/ZmKwS0Xob/Euf9moR0ks19eP1es1YKLNJVr7C6sRUlXx1/D74+RWtvISraP6QSQKBQGcwGNxkkyCBx89A6h4B6fQwBB8+ZeMErC1KktTazzSTybQjTgTC4XCZSJhbVNCOhUIhSKfTgPXefD7f/I+WzWZdCKhEo1HApZdJVSKRCBGzWqT5VqGuQNME8Xgc8LYxMZkwFotpxa2vgARwu8aGWWRXFaRSKRBFUSGZTJbJkXnsaW271gYbx5AtVUTuNUH9jhewncvl9vHC0QQFvSjLq1KN/Ad+HuyVqQZFHYioka8lEokT9PThBJ9BG8oXCeSYDjeJTvcHTjJBPeuq6uQAAAAASUVORK5CYII=</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">pcbnew.InteractiveRouter.SelectLayerPair</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_pcbnew.InteractiveRouter.SingleTrack</ID>
+			<Name>Route Single Track</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAFLSURBVEhL1ZWxSgQxEIZXRAutRHAvOTwQOxEbEXwAsRV8DLEXqySsp4WN2FmI/WIvV95NVhGuEWyuFjutFFQQ15m9v9TFYizugzQfycwwmZBk9MjzcePp2oZIMLo0HG1z8NKEOIDSxQQqJIENvR0oPRqhWBtWT8/pcWcaWg/r6bJK4GMGpUeadResj58c/L110DXQethAp6j+HEqP1hHNcPAXSdB0vRVoPXju9yU4rysoPVbP+hM8NQ9VAkcb0PXwI9niQx+o6k+Lz9wlZTmGEDXwJtn8U5DflhQjRSFCPcbFTRx6XHL3k9B68Lh1qgSe9qD0SF2xzK/xix/Mqz28nYXWg6u+QF9PoPSYa9+kfFFv8tzns7gIrQe3pj283JhD6WFcf4rb8yQJmo7WofXgkdxF7//nm+O2DCSBfHdQukjl8lHLhw01KiTJN5nNzBKvgKBfAAAAAElFTkSuQmCC</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">pcbnew.InteractiveRouter.SingleTrack</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_common.Control.show3DViewer</ID>
+			<Name>3D Viewer</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAADaSURBVEhL3ZSxDcIwFEQ9BxUlfRZgh6SJF3DWYBejVAyQKhQMwibGlo4U1s/liKDhSU8iiu8FgRRX07btueu69KllhwQnH57rseiMBKdpmrRXJDjWUBUJjjVURYJjDVWR4FhDVSQ41lAVCY41VEWCYw1VkeBYQ1UkONZQFQlOCOE6DEPaYUSCkx9w7Pt+9t7fVcv5skOCk9+Ko/EiU7whwbF+W1UkONZQFQlOPnh6G2Msw+W6tr6PhM40TfRbbd1fOFwe6Rci/w8PWONr/8EaOfDER5Ot+8459wJMN26jNI8BfwAAAABJRU5ErkJggg==</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">common.Control.show3DViewer</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_common.Interactive.search</ID>
+			<Name>Suchfeld anzeigen</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAJySURBVEhLzZXLaxNRGMUTRUTcCD43FSwIrkTFhRWVurBkI0kmCUkkGzf5N7J2KVIUF1qounItiOCzFUTBgqigKEi1tDTQKi0RxMfvXE6CdWZKpRY8cLj5znfuuXfmzkwy/w0qlcpAqVS6Ap/DDpwtl8uvGYfhoG1/D4J3E/QA/hQJ+8Q4xvgIfuzq8HYURf2etjIQcBxqpz8Yr7PYAbd6kKaeFmGch4fdWh7sZp8mMHGRMbKcqVarfYQ2zT2WtVARXwd/m7l7Lacii3HcO89bC6A+p92a5y0HaBHNgbcsJYOQIQeMWgpotVrr6H1An2R8D6cJXe92AL0bmstVnLQUB4YRmQjYbymASSesX4LD/j3kdkCxWDxk/YKlODC8gZMue1CwJrPrnOigq253ods7hf7KdRwYvmK47zKg2WxuQG/DL7lcbqOI57PIYptsC8Cjx3jWZRw09TTccxnA7TmNph0vwGfmgjQWKNsWgDZOb95lHBhit4g6HB6cgu9EQvTSSbtpm5BFn0abcB0HzSWH3Gg0Nmu38Du73RVMoFAobMX3Db2Tz+e3SOseMrwYTEkg5JQXuKaaseH6cTD8BvSHDjzrOlwpGceCIQ2YwouGsaqdcgb9/N7udg/1en2beh5LCod33E4Hn4SjuiVQi5yxnAp8EdTDMaMFLSejVqvtxPzSu9GrL46iLXnxBLSD9HRb5JnjDI64lQwMOzC+gAqf82WPudY56MnR51v3Xk9U0OFdfQgdk4w/wwnrfnqzPvgRtLeMi+rDCXiZ3oB96VgmfPVY03CBwCcOb3O5sX+tVYPgp3BmTcIF/ZHo6+jyHyKT+QWYkXMFjc0UHAAAAABJRU5ErkJggg==</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">common.Interactive.search</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_pcbnew.PadTool.ApplyPadSettings</ID>
+			<Name>Paste Default Pad Properties to Selected</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAANmSURBVEhLnVRtSFNhFH77kZFEGhRKUZS42QdS/ugDkbyzBJWJug9DVj9MkDD7UYEmIkTOGJW5aSVmBTIjqCDob7pRrH5EGmZiFplQgcXKbc75AXp7zt27Tbc7lz7wcO77vuc857zn3HtZONRqdbxWq9XodDoT2I5no0ajKdTr9XHcZfWASAUE70GwwGAwbOR7CVgXY78bCfWS42qA4CaIlEJsN2wXOA5+QIJqcAP5YH0SPCwFrAS8chKnSn1INnzWkFviMbMGj4VZwS63hd2FfYi96xMtbCcPjQ3ec2oLVU7itiHjpny3mT3xtrADvhtsO54LXK2sbLKNpU+1sa1Yd7os7ByXWB4Q1YD5ILVl5KMpQQcB01Q724aqn4LzqFxcxD6XmR2ETzluU8NlogOi12iQqPxX9ak8PVXuM7MdCB4NEw4SPtM4z4I1TlhYBpeSBxLcgVkDO4TgemoLqn7MheZga9HzRLGZrac2Yf2HzsBvk50sCfaBXykKIGwsKipKxA0uwtnqvcWSIbzARWq5WxCTrSyHn4m4hRbFtIsWto4fRwLDLaS3h5JQAgSVBASocu62BIH2oRATbJ2rmaXyo0hUVlauxS266RmB9z0trDiQ4GcHi5ecwuBsihsdLksRHRmZv+1pwpxdKfhsSlW/TSFceZWatYW7hYAho0O6clz3ERLsCSSgnnOXIPpz06te7jsq2pWqKBTctlRBy91DQJtUEL1J7znsWymJmTmp59yF9R3LuICKF+SFQ8RtFmSTUC/R1076oHAbX+Am1HPn1bjR5SsPp+CWbRcSnAfL0Z5DgWESP6Hn8kIhOo6UiOPPe8TBqgZpTTPhsksBwXokMXo62GZYNdjo2I+BhgkuJol7R76KBEpCezR4LhkJ6Qb+n1wHbJ09LXuWggbP1IveL2PiwOkaWXE6e52p8SdQqDxcLjroI6I3C8P9S0GfL5slofmZWXGgojaquESF4OUysWFXqN5JQWk54g/rM0mQkvjGvkvPEeIgWvSeh8eGTSnUBIMXJSHIiXNe4uGxYd+bnYxXzxUMRpKx21bRaXsjK47qJ16kHE/g4f+HXqWqlD6icLFwYrj4fWTn8bCVAa06QR+RnLCfgqtXodJw99WB2iXNBIPHjaYhOkMDxV5jz66cJO4GMPYPiubPx1WtHfYAAAAASUVORK5CYII=</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">pcbnew.PadTool.ApplyPadSettings</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_pcbnew.InteractiveRouter.DiffPair</ID>
+			<Name>Route Differential Pair</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAADgSURBVEhLYxgFQwto1V9hk2w4fEyq8ch/grjh8CGoNuIBUFMtVsOwYMnGw0eh2ogD0k0HVCUbj3wHWvJPuv6oE1SYegBo+G6oy+ZBhagHpJsOx4ENbzj8RqL1kChUmDpApv6YkFTj4ZcgC0AWQYWpByQbjswFR1zDkQMM//8zQoUJpyhiUhEw3G1BkQq05Idk/VENqDAYEEpRKKkIKHAYXQEaroMqBQOSUxTQAJwWAA06rjJxGztUKRiMpiicAFeKogrAl6IIAqCrCKUiZIySoogCQE1EWYAtRY2CwQ4YGAC5hRrw54oZmAAAAABJRU5ErkJggg==</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">pcbnew.InteractiveRouter.DiffPair</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_pcbnew.InteractiveDrawing.line</ID>
+			<Name>Draw Line</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAABoSURBVEhL7dUxCoAwDIXhXELxWgnNibuVTnbwOPoKGRziZByEfJAlhZ9spXTHzKuIdEy1VZwZL6UMzIlpto6B4IKrd4sfqrrZ03sZd2XclXFXxl0Zf4Ros/iYn4et4+D6iumfxH+M6AJViZIbPGPK1AAAAABJRU5ErkJggg==</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">pcbnew.InteractiveDrawing.line</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_pcbnew.DRCTool.runDRC</ID>
+			<Name>Design Rules Checker</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAGUSURBVEhLYxg+IDw8/HNISMh/GAbxoVLUASBDkQGID5WiDsBnQXBw8DUQHx8GqYEqxw5AipABiA+Vog6geRwMfTCokulOJVex/WqOLXvVHM/vV7H/AsJA9rl9ag7NIDmoMlSAzwLkZFrh6vd/p4bTf6AFWPFeFcdP+9XtQ6BaEQCfBTBwQN0pFOjSf9gMRsZgNeiWEIoDkNfBrsNiIHZs//GQio0oVDthANTUgmkIKj5iEfj/xaY9/y9n1YL5+1QdmqDaCQOgiy6gG4iMQYZ/uXkXHLwgS0BioIiHaiccRMDg+QzSdDmj+v+X2w/+X0wqw2o4SO6oVRDEAmCQQrUTjmRY+N9qmACW//vj5/+LyeU4DYdg+49Q7YST6Wp9V4gmdaf/TxavB6sBWfLtwWMwG9NwtCAi5ANQJoJrRrIEBLAZDsaqjo1Q7WQkU6AlD6Yu/v9m3zHshqvZfwBiEah24gAo8xCb0faqOgZBtZEGQJaAIg+bwRBs/4Fsw2EAlENBmQho2FlQ8oUkYfuzoDBHDRYGBgDR8W8bhp88YQAAAABJRU5ErkJggg==</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">pcbnew.DRCTool.runDRC</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_pcbnew.Control.showRatsnest</ID>
+			<Name>Show Ratsnest</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAKwSURBVEhL7ZRLiFJRGMelKCKo6AHVplY11aKgtkOLdgPm+H6b2YCoCGPCiChlgotgsAwSFy5aCjm2iEAsLDcubCGFSdEicqQpWkSERagzp/9355O4OSPVuGjRD/7ce77nOefecxT/+W0MBsMhvV5fcDqdbZ1O9wDvJ9i1cVB8s81mewEE0Wq1xMzMzBJsOzlkXbRa7RFIBx1j0zAajeZUKpWSig/I5XICK4lYLJZ9HDYEVjkbDoeX8/m8iMfjK4i/xi45NItEIsGlV8lms9SgAd8n6COKPYZuw+bB+KzJZDoaDAa7/X6fM4TUBDETXFYOEu/RTNrttiiVSgIFugg+Rz6r1bob2zgJuWG7BT2ixplMhkuvQvmoc0kq+CtI3orEIHQXuorAaegD5OQQGYjf5fV6vwGpeK/XE9iuFTTuIOcd9BC6yeFrg2D6gK9o1rFYbBObJWhVKPDa4/H00um0CAQC3zH2kA85h/E+hbw5KXgUCNoDPYEWlErldrKZzeb9GD+HrqtUqh1YzRlqKCX8DbR9mNEdFHxGxTDDJt5j7B4fKBqHemhwg03jA4UnsIpFPDNo8B5PDbs2Dn7Z4yjYxvZcpDEancT4LZ5rH6w/Aaf8NIotQXo2ScB+EKan0AJUwC/7xW63v8T76JXx7OagC2q1epK2A1KzWwYuxm1YVbtarUpnodPpiGg02qerh0PkoJAuFAotVyoVUSgUBGbUQ8Npdg9Bfxeui593BajVanSar3CIHIfD8YZmMaBYLAqsZJbdQ9Dhw637mU7xAM4JcIgcv9/f5TiJRqNBsxl53OG/PD8/L5rNpiiXy8Llci1ia/eyWw4636/X61JxuiWTyaTAtp1n97qgyRTi0rQ1o6532tMDRqOxHIlEhM/n+4pxmF3jhe4Xt9u9hYf/MgrFD9SCr2u0ukjEAAAAAElFTkSuQmCC</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">pcbnew.Control.showRatsnest</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_pcbnew.Control.showPadNumbers</ID>
+			<Name>Show pad numbers</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAOLSURBVEhLxVVZS1VRFF4PZfMcBUHzD4gGgiLSeqjnyqKCKMGUHho0uSUEmfUSqfeec80GwoaHaCDMTLSSJgKLBntKsxxu5oR2x+wh0933bc+Ro95bFkELNns431rfWmuvvY78Vwm4ZXLYkD1Bt9wOGfIJc2vILU04qwkaUhTySFKwQKZY8OFLb66MgcEsGGyGsbyIWxJaT8k467N0GjIR5/EYnrBbGsMeOawuymjr868Fni2El2+gaNIQz/wemRM0ZRsMHgJxesQjWzFmajwiIBYkL7q8MotnMSVgynyAP8JQIvfhywtWRa4uq4zcSOj9cneXaqvIVE1PDdX28rIKekf0AFsWMGSxxpqyEXofYpL0GjIKnr+FZ5u5h0cuf8mWnqIbV9SJ49kqLS1NJSUlqcTERFVRfEmF8+MUDCpE3I2xV+v0kTyPmi6Eno2PXq5pXCuXbFUul0sbdQ4ngT36SfrS5eK6X4K5MpVV4j8nk5Dr5fSKSqFrK1X9s0L1/nFhV131q9bk5GRNUHbneiBsjmwcRND91ZRF1p3UswIt82A1JAWsbmt9f4AiSrQ9X8b7fL5jqampmqC0tNSnHqRMwvdiJxajVNvwiIES3sm1FhzciRiy5luOzIbBXodCLY0TM4RAqTjmGpgGGw/dH5ECmUFbILiljVMQUmPHSZkQ9Mh2G8wB0H4LEpWA50jtAacOi4ROgaxaK1KQvzbOAGQ6wbwPDYDEIoBzq506cCqN57DZwlkLNh2cAfhjApT2CqcOIsrgOYg7OWvhrfPVDkkRwrcgsQngsVMH+d8S8so0rBu0IgUbVkN8lEtuYF8iJhpB8zkZS+dsPDLRw5eMed3AS0bHZGlZ6wFlilHMahlMEHi0k502apki8tNYp3CthQ+MbZiPBOxLWW6DFBtaKi+U2wTlxTf9Ye/I/vLkgF43+xLLFPrNdqPsF7BmIVxTrz1y0KnM0X4vXdkE0VpFyJR9lu5Z9KQjXA8Q3ewMqUKqNnFPEmcksQiA+Q6sfi/Q34Gz1zH/DbxkAOpskkCeLMG+nBfvL9qgap5cVO8enlctVbeGtGvLeC160DzuYwpJdCTorPbvkJXBnwzOM0DuYinafZ85Z1qo48+XuTz7rTBdMHQUJD7eS8SUtXZPooRzZDqiWg+jZ3C5n4mljvV5+KL/vaakwkiRTp0hATzGdtY+CG5j3v1XP/1/JyI/AVieRKZyL0qsAAAAAElFTkSuQmCC</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">pcbnew.Control.showPadNumbers</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_pcbnew.PadTool.PushPadSettings</ID>
+			<Name>Push Pad Properties to Other Pads...</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAPfSURBVEhLxVVZaFNBFL1/Ku6CKy6IbVxxpSLYNokobl/utmjdQC3FHapFRBEURW3yogiC4qcIblVEEbukgm0VG/elahtrba1btqatNcl47mReeI2pij8euLx59905586dO/Pov8Jjo15+jbK9Nrri06gWzwafjd7D99Kr0WWfndZ4T1JvFf73iByjLiDcB8IPIMsP2MjScIS6qs/0RaMe8Jthdr+N3H477RJnqbP6/HsgsxHIshITHUzEvm92Gup1UAYId0J4e8BOy2H9ZTxWwLEQqQgep0Hs6xAeBw1H8BsQLeZ3kE4F4W2sJAKfMBoSCSP2hkejSRzrd9BC+F93KBLRqBMyf4jMlvA7MsoFcSieON4g9AO2Sc6JipQnLBcy3Y+Px3nM5EaSv7GYSLRcuTyOwXuM+nCXfDtFPbksnFUcQRU6ZovXTimIm4bxNvhqjDE8p8lBE9SeVHMHKnqoarQeqjY1vtVuIlq08QR1k4EGcKfhe4ExFnadv4FLQxKrZCADjqsBjazNR2lI3IZWJSLXwbVGTGwlvGeBk9SPuSBwUYXJurk/H6buKEGmHszGZVEh7eAclTawyGQ5WJhkfYxnm3NMuiifniJeZg4XDXnd1nFSEHuhwmXvf+QnSPOMArwfMsCA4mRrBoj9xSarSGTO0WktRUmWReCsV1OkwGd+/kkAxJmFJmtEJyuzLBOeCpf46qwQr/bahHP8HOnnGHdOP7+aJktUzaf2lxJptFWFyLJAIKCT61aZuVmEgs2CEXzjFndTF0u/c2xauDQpta+cDDLuBnOCTa7hbuEYTDpgJDaaa8VWEW77IUW+3rkf8xclW/brAtncWmrcrk1hBdwtxSbzU570MGs7spvVTqB04jwRCYWkAKPMmiH9KJVLCvAB42uYDwn2Ywq3W5xITfFI83eeVHvmvMyydMLcmIBr5TZFHcWjdTuj35LMTVKAgXrv42Mux3baEScg7oxPlZOe7zggSXyuZ+LJxt2i9vR5EayulT4d9+av1VfQIskZ8rLTyIVSLeJ3FjGuhPucJ3Hm3z99UVSJ0Xi9SJSMnskreCTJdfAmg+ytLuLJp8l4v8kbX5U1LLps2IOlOSLU3KroEoNFnONm75HERrCIXAluVv13yHd8XW6v7JJR6a26SMXc1aLxWqFoqWsQTa/dsVbV0eYLROrOXTJJ0nhwubCKvRB5x/sScNAMPv7xB81olRk4D01BSR4Jh0X9hRuHFF3HkP9eB21AZ12WpdPIU71+gK9kTHq4I5Hm+kZkXpCvKP4NfKpxJ+Vxn+N8tGJlbYXJ1id8AZabFwxWYQDRTzAvtyNEbWp8AAAAAElFTkSuQmCC</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">pcbnew.PadTool.PushPadSettings</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_common.InteractiveEdit.measureTool</ID>
+			<Name>Measure Tool</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAHYSURBVEhLrZXLK0RhGMbHJXKJLaUsWbC2nO0sJsxVmUlRCAuXsNMsXMrCQomNP4ClKYWdvT9AdhaIpZTc/Z7T+5Wp0TnGeerpO99z3u/3Xc7XTCQMJRKJjkwmU2PdcJVOp5fxJz7BDRaHI4BL+Ms5lUqdhTYJsEVBk8nkB88rtHehTQJkXjCso5lURttFfmP5Od+k2Sv+qxi8IIitfMxiT2TdvLu1SU4LhUK1vQqmcnD621o57lOfdt9qnvP5fJOyQGLQnAZiHcuUxQLuGvCJ63pozy+0/VbiL4rLwqVoNFrrVi0Df6U/YK/9xaBf4U7k66rR0dFmLPYXxbNYYHna4hKRO/grHrTYXwyaNHAJnHNuz+VyLXrmKNYqgnOHJ8rB4/F4I/1HYNd4599wVjhjsSfda/JzgUOHO5FvCk77lc1mRy32FwPGA8BXBWfV77QjFvuL4mkH17MyYAf4iF21Wt/Bdc+TygIJQBuDdH+17Q2L9btyacAL2i0HxykrCSb7cMcC4HuuYY9yQJ30ryyX33DaG/RXsYs6xhYFAvxA26ucHXkrxzq6Ya+4UsVisXog3k5skj094zcmylrZ//RzktDhTjZJkV080w5ZHLqq+C6V/eWVKBL5BtV8Prw/JOeKAAAAAElFTkSuQmCC</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">common.InteractiveEdit.measureTool</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_pcbnew.InteractiveDrawing.circle</ID>
+			<Name>Draw Circle</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAGUSURBVEhL3VRLboMwEEWV2us1AsMRyDGybrIJkFyggnZHDgBIySmaqukhKrp351njmkqDS9Rmkyc9YXlm3sPjT3DdiOP4LoqiRCn1FIbhkfjJPGIOMeRw+nkgkYhE3onaRzI5EUMu+x2LxeKGCldWYD6f6zzP9W63013XGdZ1beYQGxgtUcsy47DiSZLo7Xar9/u9PhwOIhHbbDYml00eWEYGt8UUVFUlikosy/LbhDRmLPcT2CxKMD3HX0lCPhZFYQ3e0jS9ZVkHnAgkoK++towRNYM9USzrQM7PCGLzJIEpXK/XdhUlyzrQCl4RxGmRiqcQp4sNjizrQJM9gm3bisVT2DSNNehZ1uGfDT5Y1uHiLSKDCsG/bHKWZcaAtB5Z1uHix5RfzhMScGkkER+xctRSe+SLBpBBiCRce1x/SUji8KkgjXuWk0EJS2uClfjahRj+fCDuf+wAPLnWBERfcUNxQnCEQYwxN+i5EZ/0XFtQL2fopxUYI3KQy2XnAZtFIooESvq80LcHeYw5NbqhV4Ig+AJpDIscKDFHcQAAAABJRU5ErkJggg==</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">pcbnew.InteractiveDrawing.circle</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_common.Control.updatePcbFromSchematic</ID>
+			<Name>Update PCB from Schematic…</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAARwSURBVEhLlZZbTNtlGMYrmE2dF/NiW+LFvHBBILvjMMcCMpBSCuFgijCYHBVBxABC1QEjQUgW2CrNOGyQTQQCFRglOwQxQCktUOgYpRYKLWc5lBUcsgldZHvs/yvtKC1JbfJLmu/N+zxf3+dt/6VRr4TKT7+62ZSv6+upg6yvBVIhDy4uLibOnHEn59ZQDN3D3OwMIiIiUFNTA04XZ5tRwWhjljOdTOJiQa1Z00Phr0TUzc2NcM7jrFl9L2uaGRQWFiI2NhaqRRWCbgRBbwBGGWODfpPuSKNubq1xWNSEuLg4JCYkWNSMTMo6IZFIwGKx0N7ejtz7uQbxXfwr/Pk041j2Y4vBk/VlpKWlIT09HZIZiZk4Bb2C/jfNWiNF94PbCAwMREhwMPo76y3qc5MS8Pl8cvvhkWH4cf1A+5xmyf5GCmH7L/D29jSFzKD7QtLVYKrLB/jQPl5BTEwMiouLUSWqsi5OsVfYyJWCbLMtoggJCSEjo2htbUV5eTkiIyOhUCtw9JujROxEsh3i2W8iMusNHEl67WCDkqLvLAyC9aOixDMyMqBUKhEeHo76+nok1SYRoZMp9hi9egLT144Ruq8cw1uUiTUD8e918PfzMYkHMemQdBtGtL46h7y8PCQmJkKxoACzkkkCreKexjT3JP7dmMfWfC8xYek/yYEh93bUkluHhYaaxNVyAUQiEQlWIBCA3cY2bcwtrjOmy97HC90GnmuVxOBC9j6Dznu3yPZQ75tqf4KHhwc+8vLard/Rr6UGKSkpYLPZEKqF8OR44nDKYTIi569fx+S145jivoep0nchLTmOd760e2XwSNQML89z+NjXG/k/pMHV1ZWMh+HvR+oLail4PB6Z/ahiFKxqFg4lHzIEuYuT3iQn5218e+kICZycU83zqiFo9V/5oqIiuLu7E2HKgDIa7m2CXNIGzcoSoqOjweVy0fCwwUL8QBanR6DTaDGRexWau53IzMwke99SV7o7mhasLk6Aw+EgKioKqnkVwqrDTAKn8k7BId/BXHQvGo0GsrgsCBzOQ3iajoKCAhIqdesZZR/mVINQjo+T0TQ3N6O4s5iEahQwhnwQtE35BBE38qPeYKCbh+fbz4CXLwljCgVSU1MhVosRUBFgaLTVYL6qwcxAfue+Pqgc7PyzjdGEbMjis6BbeYw1rRY+lT6vGm01UBeWmRn0e4ZD3SXC2sIShgLjydnA+QvYmv0TvEeNCKj8n59g9nqNmQHB0QcjF9MxVXIDg4wYcib+MBRPx1T4bazd0GirwbpUZmlwEI6+2PxjEpcfXLbdYGVpEgu3m9Dj5GtddA89zn54Oq5GQGkAEadW1JqoEfLAqeYX6nRbm9heXMFcZT3kyZfI2lIos4rQ7x1BxPvOhpERVQoqbBKnoJfTW2mfcJif9fbUYnFGhs2NVbzY2cHy8jKe/bVhEXKN+GfYfWFnk7j+efxEzwfkn8XF68HxpY3fb0mld9HR0UF+MvavKW+wEfZJ9jaNhbq5QZxG+w+du4sxQbTWYwAAAABJRU5ErkJggg==</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">common.Control.updatePcbFromSchematic</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_pcbnew.ReannotateTool.ShowReannotateDialog</ID>
+			<Name>Geographical Reannotate...</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAANwSURBVEhLtVLtS1NxFF7/RB96hUwNhIL6UoTYrKgP1Zd8+eIExRciCVILTQVtZRmFb2tJGCTKMiokzCymtyVKWs4Zw8pRaK5irTbTbW1t5tM9x3tvzlla0YGH/c7zO+d5ds/5qSiSkpKwHCQnJyMjI4N/5/PEpaamhnEEFqeQiZKSEsgRCARgs9lQXl7Od0ajEcFgkO+mpqZQUVGB5uZm+Hw+5qher9cvz6Curo6FrVYrvF4v/7vKykoUFxcjNzcXAwMDGB0d5Xqqy8nJQXt7O9cuy6CoqIjz+vp6zjMzM5UmGo/FYoHZbFY4QkdHBxwORxgnyUcatLS0oKGhAXa7HSMjI0pDSkoKenp64HQ6kZeXp/Ctra08qrKyMoUjSPKRBi6XixvIQKPRKA01NTVwu93IyspSuMLCQoRCIRQUFCicDEl+8RGVlpZidnYWWq1WaaDF6nQ6JSfk5+fzsudzMiT5X+9AEAQeR1paGue00MbGRkWAQAYGg+HPnqlsQMv1eDzo7Ozk3GQyYXp6WhEg0L5mZmaQnZ0dxhMk+Z8GS4GWPH8nMtLT0yM4giT/+3i4Ye9KY/TuDV1RibWPYtQg0Jk4upPK/j4exSYkmWLUfmFjglc2oDNxdCeV/Vt0x6gtsriM7mi1VZzBCqnk36I7Sh0nxKi//jTY5RMNtkjXS8eqil4shcvxmRBixfHEJvJ54X3s+SdYf6YvjJPk5wzWafv4iVJ4v83ghcOLY202pXhT8UPc3XwAD7YeQtA1iSO3XzGffuMFxlx+7vOHvqP68cTvDXS9dhxusuLm8Ed8nwUSLpuVhhOaKlhrmyDSioHWOMaiiVeGUCW8ZQ21fujXBqfuv+HLeJ2Zc41hhPPVIoRXTlQLY8zLBvNx8NpzvtvTYOFckg83MAw5cPTOKLpsbji9QcRd6Ofik/dew/Leg01V/Vy3mEGb1YmXH31Ye3puF5J8uIHLF8RnETTPnfVz49lRN8gcjSv63BOuW2hwyTSBya8hHpXMSfKRI9pycQBT/hDOdo1z4fVnH9hw3O3HxGSA6z6JX5dza86E6tyi+L6rw4o4QZJffAcl4m9AFKVd7BcbSYxAL4viav97bK8d5CWHxNdw/K6N6wjbqp8ubbDmdC8s7zwYtE/zmTjCwhF9Eb90Yej73kUa/A+oVCrVD7ouypxA6HKbAAAAAElFTkSuQmCC</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">pcbnew.ReannotateTool.ShowReannotateDialog</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_common.Control.updateSchematicFromPCB</ID>
+			<Name>Update Schematic from PCB...</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAT1SURBVEhLjZZ7TFNnGMbPEs3+0ZgouBEE/cMoI7tGM2AiBdlaQC5CspiZua0EhXGdUmbHJjZRGDpq2g2huilkA6EUhpKIlxooUCrosIADQcAKDOi4tFwsl8Tw7HwfnmM7dPMkv3zne0/e5/nO+73nwpAjQh4UvyHNZX5F7AqsPbQWQXlBFHLOxDAULsbNNx/dTOd7C/ZiyjaF5ORkGI1GyGQyGBs0mnt1lW68+Mq4lXziyxpskG6g86sdV1FVVYWsrCwMDAzA29sbrY3luNtYbmnTq7cyZOVcEuGFBmeWYu5Sdz4WmhsK66QV0dHRGBoaQlJSErZt20YNKHrN7wwpC5dAsDdwPeLKx92OuC2ZsGz8ZiON6bp1UKlUKCwshF6vp+IOBg3lUwwnwLEqcRWEZ4TUgIzOqc78NXuThIsJMJlMiImJweTkJKKiopYbsCwzIDgddoIw96kJO65PXc9fIyUKPxsO87QZGRkZ0Gq1KCtTw8fHmxLg7/f/BoT/Msm5kQODwQCJRIKF+Vnca76Mffv2UezFX2jw6oFX6EjKY18uUj5XiSusM1bEx8ejo6MDg70tVOilDDwSVuBGthP65M64xo5b2TnZaGJAIA1Q1FQEjUYDuVyO2ceTaDNU4GbVLxAKhRCJRKi9UuBowCUTDIpNMJ17B9bbP+Kh6m1cZ03su0qkFGF8fBxisRijo6Po/bMOuuoC+Pn58hvsL9gJbdV5NNWUUHiDsDwhXbm1WQlyWJsV6GXnrz81CM4PRkt/C5RKJUpLS2EdH6Qr/OHE17w4R0hICF8yxve0LzgaTrvDdJa9A9bkoeotXP3+2R3Ia+To7u5GbGws5mZt6PyjmhooT327zGBPRDiixZ9T6B7sP78fBY0FyCj5EtdPvkbvhIhvYfdg3aF1iPw5EmMzY5BKpaivr4d58D5f46aai9gTHvxMPDyExrjrTEJxAubNY+j6LgfmqpuIyI3gu2hNyhoIFAKo76pRW1uL9PR0ti1taG+6xAsQ7uhKERoairCwMNypUztcY/on+tH6hQS1WwJQ96YQ4gIxmAMMPGWeOHblGLK12Zh6PIWDBw+ip6cH/Q9u08TqChWFnJdcyIGXlxf7oPk4iBOY6fYuKs5xoDAGgtMCmKdGgMVFyiD7lszPz4dteoJP3Om7gyJNjcP27dtpeUKChQ7iBKb/3EUHg5bqShy/dhxPbHNoi05Dq1iC+ZFRtjTz6Gmv5RO5mhO8vN5HpuwwjHqNgziB6TmR62Bg2Pkx+poaMT42gtu7xTR2K+ATzJoGYfn7EZtUQRM58bDdIlwuzXUQtYcx/VToYEDx2AXjp1+hL+csmoM+ozG99x7MdDzApcpKh9WTDX6eMAfT11C/3OBFeARi+l43UlJSeAMt+5p4njAHo9KpMHChDLo3Ap8vaofO8yPMdPagr/PZx8Wb7Z6j0kTkKWQ4n5f5L4MyK/Oe7N35rpEuzP01gkf5RWiPS6dtS7gvyYTBfy8Vb/SJpCUaH+6lyZwB10GEwF0CRwO9ppj58KRg/+rE1UguSYa2Uwvbgg0WiwVzk9PLNnnCbGITlzZ5xwc+lIoiJfuh9+JNGrVFnMHonboKF/pnESwPELulucz6nfLD8PAwFArFsja1jA4uGA3lFvK3QFD/ppgmGG4UWyPCgp6QZyJIJFw06tXDbLv+arxVuYlhGOYf98l+jkSz2dEAAAAASUVORK5CYII=</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">common.Control.updateSchematicFromPCB</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_common.Control.showFootprintEditor</ID>
+			<Name>Footprint Editor</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAJFSURBVEhLY4ABmd5jnFKNR/6j4PojfyiRQwGS9We4MBQ2HvpLiRwY+Pj4cEVFRQm6ZHdKYVNIiZyHhwc7Q1BQ0GcgfhcYGv4eXaF04+H/lMgB8UeQBRQFAx45RqDZf4aRBWDw/z8jCkYGpMtBLAgJCfkRGBhoBBWkJoBb4AdkvAJid6gEVUB9fT0T0OzfYA6QYQ/E78EcIsBOJVex/WqOLXvVHM/vV7H/AsJA9rl9ag7NIDmQGhQL7O3tWYA++AnmEAAH1J1C96o4fgJa8B8bBsup24eg+0CIGAvAhqs5/sNm8AEt1/8vNu3+/+XWvf/HXGP/HdByCgVbEBERIQVkXATibqg5WAHI67hcDjL81c5D/2Hg/ckLQHH7j7EBQb9ByfR2aGhoBdQcnABoUAu6wSCMbjgI3OmcDpbrsvb4i5oP8ACgiy5gGK7p/P/l5r1QYyHg/qQFcPmV+q7/iLYAGDyf0Q1/sWkP1FgIeDhrGVwehHdqOP2HW0CoUtmm7YGi+emyjVBjIeD+lIUo8iC8U8MRYQGh8maBeRRcI8ilJ93j/v989QZs+MPZy1EMhmF4EBFTqeQHN8A1gg0FWnLKK+H/3Z5ZKIYi4y5rT3Bh9xCICVYqGpU7/8OCCQbQwxwZ79B0+hfrH3gPFAJgQEyRHJAy4/8+dSesBiLjfWpO//eqOgaBDYYBYiwAYZAl6BGOjLfpeP73T57xD2woMiDWAhAGBVdeUD2wyLA/C0q+27Xc/8+3iPqfF9z0X71qF1wfAwMDAwAvOKAVb/CBDgAAAABJRU5ErkJggg==</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">common.Control.showFootprintEditor</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_pcbnew.PadTool.placePad</ID>
+			<Name>Add Pad</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAM/SURBVEhLlVZJa1RBEP4UcUMFj+4bggsuxyhI/AMjRFHxHIPiLgreIjkqZt7rl0QdL2EQ/QMa9SxGL7nnoJEkEk3MNmuMl4zf13kv9sybRQuKqe6u+qq6qrreoB4VDbbmDO6R+7IevmUM5igXMh4Gcz7e5A2uSidU/3eae4RtBHhJsOmsQQ85MethZ+k+ViwYrJKsvayPFJ39pPys2IXNoXl9yns4z0gnCd4+0Y114TYItjcX4ATBjltnJSzT/uQDrJdu6ChhlWsRQW5TeSTv47DWAsp5CGTM/ZLLBBvlLb0o8kKAI9wfyvi4pnWMMgEuEGy42Iktio7O7hD4VyVwjD0UeePrwrCpNfgcu8lMN3bQ84Qit+AGT2JAjdkXVsHDUTocLySxyYKLeJgmt0tW5I7RX/aQJX9iIO8VdTWdKD3E6CCnJGPGx3YaTKmg9iYe5isMc8x1a6kXq60BSZ3Egl/i2XSZLh2rJsISptJtI2ZKemRIIFNmQPB8EgctahXKd+GQgMpsWHid2TT7uAIqvOUjOsUeX67cVSi3WqQ6RPs210bdpTrStoX8Wp5G1Y6ZJHa7ijTMummpRQxsJXXzrq3SHqZ7EHr+Vsmg2VWiUX+I0ZCoP+DaMiPHxlJYSzknB78VKV/wSVeJHfEhtG9I1P/o2urF2xfOoiuHw/Y6BnvKlHiobgkxapLtKHWaYzsbYBed7KM8Iu/vWIeEClOlyJdDnJpEvYuuDfP+w+77OMP1KxX5bvQoGHXgKpOn1Yo6q0Y8P0CedfSX2pRyWth2fmhMTBlssN20OPPLnNBxmxrBopLCtCjyMnDZWrzH2Eh5cmlc8PAFORoVmqiug4iV5wE66w/lmE42wA2L5+Mh12nJlvSkNZI1crWmk+5K44bMKWBtDZoUfexLx8/fOSoO6YpaU/GWOikGVMEa6VHkemBcj7GDTmsdI0Z+k6BfNHK1VvuqaIzoewxYe4zaCahJ4PpOa12TdBMaj9NZR/TJtC28OEr02pvVDFaZpIIq57Lh9+RsuF2fNHIJ9Fy5pKOnBGjRbRY6sSYcxfuVBuqkKU/xvDe6yX+Rim+7in9RCPSVKZjn7wx5mOB9OqsPDPwBMQNOv3Fx5GgAAAAASUVORK5CYII=</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">pcbnew.PadTool.placePad</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_pcbnew.InteractiveDrawing.via</ID>
+			<Name>Add Vias</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAEOSURBVEhL7ZNLDoIwEIZn5QnEgxk8kI9ETEwAY7yUoh7CxxYKLtyAM2U0pYKlLA1fMoG08/9tZ1ro6YF0B6MkgEUSwkmEkFEkPhxxbE5znNaNNIAJGgqMoiFozuV0O8g89iHXDL+Cc+wWoaOj6NfOq+FDgl+H5Wao5hWD7aB4HlZFnt0wrvjvyTE1B3s0Y7kZbOJZFZOhjlxEyaHGs9wMHjlVxbRznfxxryyAIVhuhpJVMZVFJ08vqrnsA8vN8J3/iGtLtF9WFrAqET0iVVw22ZMnaWxyAFOWm7G+pgHEYg1DlrcDhW7rh7aBMcvsQAOXH1Gtudx5V/M3aOTQI8JvJK9veYUjqrl1WXr+EYAX2ybFDog9VKwAAAAASUVORK5CYII=</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">pcbnew.InteractiveDrawing.via</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_pcbnew.InteractiveDrawing.ruleArea</ID>
+			<Name>Add Rule Area</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAGESURBVEhL3ZPJSgNBFEXbCRREUIyzqF+Sb8hEpkXv+jey9wME94LgWnAruFQXcTa60C/Re8IrSDVdJp240QuPV+9U17vdVdXR/1e1Wv0aJ2z5cLkF5XL5U/kA1mq1llXfwCuVylOtVttIc+qRZE3eyYqPer2+Dw+ZNJvN1dwGarqbxyS3ARkTNXujtrwNzzIZywCVSqUdZ6LoKTJNBtcMlS06tDLiDV0TRa/RaGzBbe+7xvMZEGp6pHIKhone+NH4qzOZ+BYpH3c6nWm4mq47E+UXbd8mfOJbpGYn+oIZ5jARe0ibZBoAQ8F86hadFovFWbiarond27PPwVsE5PMYh+536hadJUkyZ9wzIcM9AQebhUzI4u6Az+M4noebSX+7CJgnN6HoDvuSwQMWv1BegCsXxO/g1J6AWc1+MhFzB3wpvghXXYAx9gQMNRvR5Krdbi/BqcmeHMxrkjrga8UKY+Y8AdVgj/E4JuL9vVfckuGebLKnh/s/y4QmQYNfC2v75xVF30vd56tInD06AAAAAElFTkSuQmCC</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">pcbnew.InteractiveDrawing.ruleArea</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_pcbnew.InteractiveDrawing.alignedDimension</ID>
+			<Name>Add Aligned Dimension</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAGsSURBVEhLvZW/S8NAFMdbcBIHUYQkWBx0qCAI4qZSRRDEISVt/gIREYc4VHS7hCI6FF3UdnBR6t8hJKeLuosiOAi24g8E9/o9fQ219UdoTj/wetf3yuddjtw10izpdPo0lUqN0Vf5GIYxggYljBOUkgvEccSy9Ca6rrdjezYgvUsmk50YpT1JFOJ5iB4xViBdpLy/Xf2Zw5zC3FuN8VfV5vtd7KiNfhIMiA+EHMKLRCLRQul3hpbylmZ7Fc3hfogmVP4drNCAvIzIYz5JaR/IdmrlH+G+UPlnqnKMw5RqAKtfa2jA3Bsqf08QuSDGuIb9f6htgKeao/LXBJVXUbLHPZrN11WHb6uMT1G6gaj4gHgG4lJQeWAgXjBNs/gncnGI8Ao+oUkFsUtpeWDFWyS/xHya0uGA7FycREQcc/GeW/WHKBTY71Gx3xhXIe+gtFyqTRDjlJLPvzYZtAor4qJSHW8zluW9VJbDQKb46U5RHP7czU76qBwexXGvahuIwNHPUTk8uGLL9Q0Qe1QOj7io6hsojifn0AlUdtaKJgX87d1Dfq3a3iyVmiASeQPxG/YZ2ctIygAAAABJRU5ErkJggg==</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">pcbnew.InteractiveDrawing.alignedDimension</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_pcbnew.InteractiveDrawing.zone</ID>
+			<Name>Add Filled Zone</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAD9SURBVEhL3ZJLCsIwFEW7AQUVtR9xPYoTaSvoamIFEVcl9KMuwZlQ3UftK0/Swa2JxokeOGSQd++DEOv/caO0+ESOq0FhHTmuBoV15LgaFNaR42pQWEeOq0Fh0hZpbkdp0NunrcH2NHQ32dKNkuvznuNq6qVPqXwkjl0eMQMt8EQW0l0YhjPf9+/leQuCYFoF3gUtoGehOyouLZBVWIevLUBFTToinlOGnqUso+fJy3NSFTWBipq0RXwZ75IOR/VARa+kn+RFyaIrzu2+ONjOOl69/Kb18DfkWgkaMpFrJWjIRK6VoCETuVaChkzkWgkaMpFrJWjIRK79eSzrAa1B0819TP4eAAAAAElFTkSuQmCC</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">pcbnew.InteractiveDrawing.zone</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_pcbnew.InteractiveDrawing.text</ID>
+			<Name>Add Text</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAABDSURBVEhL7c3BCQAwCENRh3T/VeolRyWEtlBKHng0P/6TmWvnMDPrnpTDzKx7Ug4zumNDEwcoBygHKAcoB6jrgUdFFBKa5b0HF+PeAAAAAElFTkSuQmCC</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">pcbnew.InteractiveDrawing.text</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_pcbnew.EditorControl.placeFootprint</ID>
+			<Name>Add Footprint</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAEBSURBVEhLY4ABmd5jnFKNR/6j4PojfyiRQwGS9We4MBQ2HvpLiRwY+Pj4cEVFRQm6ZHdKYVNIiZyHhwc7Q1BQ0GcgfhcYGv4eXaF04+H/lMgB8UeQBRQFAx45RqDZf4aRBWDw/z8jCkYGpMtBLAgJCfkRGBhoBBWkJoBb4AdkvAJid6gEVUB9fT0T0OzfYA6QYQ/E78EcKgEUC+zt7VmAPvgJ5lAJoPtAiGYWRERESAEZF4G4GypHFQC3AOjy26GhoRVQcaoBoJnMQLN/oeYDKgL6W0DtCgeeMmEWULssQrGAFhUOMAWJwix4CMS0qnBug3wJBtQOIpAcChiiFjAwAAD1Lr1KWExtEwAAAABJRU5ErkJggg==</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">pcbnew.EditorControl.placeFootprint</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+			<ID>RadialMenu_MenuRM_f29996b4-8f2d-48b7-a7d8-e238dbdc2419</ID>
+			<Name>Tools</Name>
+			<MenuID>MenuRM_f29996b4-8f2d-48b7-a7d8-e238dbdc2419</MenuID>
+		</ButtonAction>
+		<ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+			<ID>RadialMenu_MenuRM_161a82c6-046d-4693-8182-3fecfc8fecda</ID>
+			<Name>PCB CM</Name>
+			<Image>
+				<Source>[driver_images:HIDMouse_RadialMenu.png]</Source>
+			</Image>
+			<MenuID>MenuRM_161a82c6-046d-4693-8182-3fecfc8fecda</MenuID>
+		</ButtonAction>
+		<ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+			<ID>RadialMenu_MenuRM_09f9ecfe-d2e8-4c8f-91ba-fc92b98c0acd</ID>
+			<Name>PCB SMC</Name>
+			<Image>
+				<Source>[driver_images:HIDMouse_RadialMenu.png]</Source>
+			</Image>
+			<MenuID>MenuRM_09f9ecfe-d2e8-4c8f-91ba-fc92b98c0acd</MenuID>
+		</ButtonAction>	</ButtonActions>
+	<Menus>
+		<Executable>3DxPieMenus.exe</Executable>
+		<Menu Type="Radial">
+			<ID>MenuRM_f29996b4-8f2d-48b7-a7d8-e238dbdc2419</ID>
+			<Name>Tools</Name>
+			<GesturesEnabled>true</GesturesEnabled>
+			<Style>FourButton</Style>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_1</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_common.Control.show3DViewer</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_2</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_pcbnew.InteractiveDrawing.via</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_3</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_pcbnew.InteractiveRouter.SelectLayerPair</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_4</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_pcbnew.InteractiveRouter.SingleTrack</ActionID>
+				</Output>
+			</Button>
+		</Menu>
+		<Menu Type="Radial">
+			<ID>MenuRM_161a82c6-046d-4693-8182-3fecfc8fecda</ID>
+			<Name>PCB CM</Name>
+			<GesturesEnabled>true</GesturesEnabled>
+			<Style>EightButton</Style>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_1</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_pcbnew.InteractiveDrawing.line</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_2</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_pcbnew.InteractiveDrawing.circle</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_3</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_common.Control.updatePcbFromSchematic</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_4</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_pcbnew.EditorControl.showEeschema</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_5</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_common.InteractiveEdit.measureTool</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_6</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_pcbnew.ReannotateTool.ShowReannotateDialog</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_7</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_common.Control.updateSchematicFromPCB</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_8</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_common.Control.showFootprintEditor</ActionID>
+				</Output>
+			</Button>
+		</Menu>
+		<Menu Type="Radial">
+			<ID>MenuRM_09f9ecfe-d2e8-4c8f-91ba-fc92b98c0acd</ID>
+			<Name>PCB SMC</Name>
+			<GesturesEnabled>true</GesturesEnabled>
+			<Style>EightButton</Style>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_1</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_pcbnew.EditorControl.placeFootprint</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_2</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_pcbnew.PadTool.placePad</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_3</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_pcbnew.InteractiveDrawing.via</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_4</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_pcbnew.InteractiveDrawing.ruleArea</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_5</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_pcbnew.InteractiveDrawing.alignedDimension</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_6</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_pcbnew.InteractiveDrawing.zone</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_7</ActionID>
+				</Input>
+				<Output>
+					<ActionID>KB_Esc</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_8</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_pcbnew.InteractiveDrawing.text</ActionID>
+				</Output>
+			</Button>
+		</Menu>
+	</Menus>
+	<Devices>
+		<Device>
+			<ID>ID_Standard_3D_Mouse</ID>
+			<ButtonBank Default="true">
+				<ID>PCB_DRAW_PANEL_GAL</ID>
+				<Name>PCB_DRAW_PANEL_GAL</Name>
+				<InheritsFromID>Default</InheritsFromID>
+				<Button>
+					<Input>
+						<ActionID>V3DK_1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_pcbnew.InteractiveRouter.SingleTrack</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_2</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_pcbnew.InteractiveDrawing.via</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_3</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_common.Interactive.search</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_4</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_common.Control.show3DViewer</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_5</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_common.Control.updatePcbFromSchematic</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_6</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_pcbnew.InteractiveRouter.DiffPair</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_7</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_pcbnew.DRCTool.runDRC</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_8</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_pcbnew.EditorControl.showEeschema</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_9</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_pcbnew.Control.showRatsnest</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_10</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_pcbnew.PadTool.placePad</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_11</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_pcbnew.PadTool.ApplyPadSettings</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_12</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_pcbnew.Control.showPadNumbers</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_MENU_1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>RadialMenu_MenuRM_09f9ecfe-d2e8-4c8f-91ba-fc92b98c0acd</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_MENU_2</ActionID>
+					</Input>
+					<Output>
+						<ActionID>RadialMenu_MenuRM_161a82c6-046d-4693-8182-3fecfc8fecda</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+		</Device>
+		<Device>
+			<ID>ID_Standard_Keyboard</ID>
+			<ButtonBank Default="true">
+				<ID>PCB_DRAW_PANEL_GAL</ID>
+				<Name>PCB_DRAW_PANEL_GAL</Name>
+				<InheritsFromID>Default</InheritsFromID>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_pcbnew.InteractiveRouter.SingleTrack</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F2</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_pcbnew.InteractiveRouter.DiffPair</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F3</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_pcbnew.InteractiveDrawing.via</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F4</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_pcbnew.PadTool.placePad</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F5</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_pcbnew.InteractiveRouter.SelectLayerPair</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F6</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_common.Control.updatePcbFromSchematic</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F7</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_common.Control.updateSchematicFromPCB</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F8</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_pcbnew.EditorControl.showEeschema</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F9</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_pcbnew.Control.showRatsnest</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F10</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_pcbnew.PadTool.ApplyPadSettings</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F11</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_pcbnew.PadTool.PushPadSettings</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F12</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_pcbnew.Control.showPadNumbers</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_NP_F1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>V3DCMD_SAVE_VIEW_1</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_NP_F2</ActionID>
+					</Input>
+					<Output>
+						<ActionID>V3DCMD_VIEW_1</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_NP_F3</ActionID>
+					</Input>
+					<Output>
+						<ActionID>V3DCMD_VIEW_FRONT</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_NP_F4</ActionID>
+					</Input>
+					<Output>
+						<ActionID>V3DCMD_VIEW_FIT</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+		</Device>
+		<Device>
+			<ID>ID_Standard_2D_Mouse</ID>
+			<ButtonBank Default="true">
+				<ID>PCB_DRAW_PANEL_GAL</ID>
+				<Name>PCB_DRAW_PANEL_GAL</Name>
+				<InheritsFromID>Default</InheritsFromID>
+				<Button>
+					<Input>
+						<ActionID>V2DK_RADIALMENU</ActionID>
+					</Input>
+					<Output>
+						<ActionID>RadialMenu_MenuRM_161a82c6-046d-4693-8182-3fecfc8fecda</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+		</Device>
+	</Devices>
+</AppCfg>

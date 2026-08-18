@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<_3DxUploadControl xmlns="" _3DxUploadControlFormatVersion="1.0" ThisFileVersion="1.1">
+	<!-- 3DxUpload control file.  Controls what is collected and sent to the cloud -->
+	<Analytics>
+		<DataCollection>
+			<Version>1.2.3</Version>
+			<Record>
+				<UserID>true</UserID>
+				<UserName>false</UserName>
+				<Date>true</Date>
+				<_3DxWareVersion>true</_3DxWareVersion>
+				<_3DxWinCoreVersion>true</_3DxWinCoreVersion>
+				<Windows>true</Windows>
+				<HW>
+					<PC>true</PC>
+					<Connections>true</Connections>
+					<Video>
+						<GPUs>true</GPUs>
+						<Monitors>true</Monitors>
+					</Video>
+					<Mice>true</Mice>
+					<Keyboards>true</Keyboards>
+					<_3DxDevices>true</_3DxDevices>
+				</HW>
+				<SW>true</SW>
+				<AppUsageStats>true</AppUsageStats>
+				<UserCfgFiles>false</UserCfgFiles>
+				<UserNavlibFiles>true</UserNavlibFiles>
+				<Run3DxDiag>true</Run3DxDiag>
+				<Upload3DxDiagFiles>false</Upload3DxDiagFiles>
+			</Record>
+		</DataCollection>
+	</Analytics>
+	<HWFaults>
+		<DataCollection>
+			<Version>1.2.3</Version>
+			<Record>
+				<UserID>true</UserID>
+				<Date>true</Date>
+				<_3DxWareVersion>true</_3DxWareVersion>
+				<_3DxWinCoreVersion>true</_3DxWinCoreVersion>
+				<HW>
+					<PC>true</PC>
+					<Connections>true</Connections>
+					<_3DxDevices>true</_3DxDevices>
+				</HW>
+			</Record>
+		</DataCollection>
+	</HWFaults>
+</_3DxUploadControl>
