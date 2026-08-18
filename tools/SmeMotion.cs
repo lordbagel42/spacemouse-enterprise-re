@@ -40,6 +40,8 @@ static class MotionProbe
     static extern bool GetOverlappedResult(IntPtr h, byte[] ov, out int transferred, bool wait);
     [DllImport("kernel32.dll", SetLastError = true)]
     static extern bool CancelIo(IntPtr h);
+    [DllImport("kernel32.dll", SetLastError = true)]
+    static extern bool ResetEvent(IntPtr h);
 
     const uint WAIT_OBJECT_0 = 0, WAIT_TIMEOUT = 0x102;
     const int ERROR_IO_PENDING = 997;
@@ -53,6 +55,10 @@ static class MotionProbe
         public double AtMs;      // since start
         public int Mag;          // max |axis|, to separate real motion from centring
         public bool Zero;        // the all-zero report that ends a gesture
+        // Kept per-axis as well as in aggregate so the CSV can answer whether the
+        // rotation axes are still transmitted while the rotation lock is engaged. They
+        // are, which is what makes the lock host-side rather than a device mode.
+        public int X, Y, Z, Rx, Ry, Rz;
     }
 
     static int Main(string[] args)
@@ -105,23 +111,42 @@ static class MotionProbe
         GCHandle pinBuf = GCHandle.Alloc(buf, GCHandleType.Pinned);
         IntPtr pOv = pinOv.AddrOfPinnedObject();
 
-        while (sw.Elapsed.TotalSeconds < seconds)
+        bool pending = false;
+        while (true)
         {
-            int n;
-            Array.Clear(ov, 0, 24);
-            if (!ReadFile(h, buf, buf.Length, out n, pOv))
+            int n = 0;
+            bool got = false;
+
+            if (!pending)
             {
-                if (Marshal.GetLastWin32Error() != ERROR_IO_PENDING) break;
-                // Wake up regularly so the window can expire even on a completely idle
-                // device, and so Ctrl+C stays responsive.
+                if (sw.Elapsed.TotalSeconds >= seconds) break;
+                Array.Clear(ov, 0, 24);
+                ResetEvent(hEvent);
+                if (ReadFile(h, buf, buf.Length, out n, pOv)) got = true;
+                else if (Marshal.GetLastWin32Error() == ERROR_IO_PENDING) pending = true;
+                else break;
+            }
+
+            if (pending)
+            {
+                // Wait in slices so the window can expire on an idle device, but never
+                // cancel and re-issue to do it: a cancelled read discards a report the
+                // device has already queued, which shows up in the results as a single
+                // enormous gap. The same operation is waited on until it completes.
                 double leftMs = (seconds - sw.Elapsed.TotalSeconds) * 1000.0;
-                if (leftMs < 1) { CancelIo(h); break; }
-                uint waited = WaitForSingleObject(hEvent, (uint)Math.Min(leftMs, 250.0));
-                if (waited == WAIT_TIMEOUT) { CancelIo(h); continue; }
+                uint waited = WaitForSingleObject(hEvent, (uint)Math.Max(1.0, Math.Min(leftMs, 250.0)));
+                if (waited == WAIT_TIMEOUT)
+                {
+                    if (sw.Elapsed.TotalSeconds >= seconds) { CancelIo(h); break; }
+                    continue;
+                }
                 if (waited != WAIT_OBJECT_0) { CancelIo(h); break; }
                 if (!GetOverlappedResult(h, ov, out n, false)) break;
+                pending = false;
+                got = true;
             }
-            if (n < 13 || buf[0] != 0x01) continue;
+
+            if (!got || n < 13 || buf[0] != 0x01) continue;
 
             double now = sw.Elapsed.TotalMilliseconds;
             int mag = 0;
@@ -138,6 +163,8 @@ static class MotionProbe
             {
                 var s = new Sample();
                 s.Ms = now - last; s.AtMs = now; s.Mag = mag; s.Zero = zero;
+                s.X = S16(buf, 1); s.Y = S16(buf, 3); s.Z = S16(buf, 5);
+                s.Rx = S16(buf, 7); s.Ry = S16(buf, 9); s.Rz = S16(buf, 11);
                 samples.Add(s);
             }
             last = now;
@@ -164,22 +191,41 @@ static class MotionProbe
         }
 
         live.Sort();
+        double median = live[live.Count / 2];
+        double q1 = live[live.Count / 4], q3 = live[3 * live.Count / 4];
+
+        // A single dropped or paused report is enough to make the mean and standard
+        // deviation useless here - one 785 ms gap in 1561 samples took the standard
+        // deviation to 118% of the mean while 97% of arrivals were within half a
+        // millisecond of each other. Everything below is therefore quoted against the
+        // median, with the stragglers counted separately rather than averaged in.
+        var core = new List<double>();
+        double outlierCut = Math.Max(median * 1.5, median + 4.0);
+        int outliers = 0;
+        for (int i = 0; i < live.Count; i++)
+        {
+            if (live[i] <= outlierCut) core.Add(live[i]);
+            else outliers++;
+        }
+
         double sum = 0;
-        for (int i = 0; i < live.Count; i++) sum += live[i];
-        double mean = sum / live.Count;
+        for (int i = 0; i < core.Count; i++) sum += core[i];
+        double mean = core.Count > 0 ? sum / core.Count : 0;
         double var2 = 0;
-        for (int i = 0; i < live.Count; i++) { double d = live[i] - mean; var2 += d * d; }
-        double sd = Math.Sqrt(var2 / live.Count);
+        for (int i = 0; i < core.Count; i++) { double d = core[i] - mean; var2 += d * d; }
+        double sd = core.Count > 0 ? Math.Sqrt(var2 / core.Count) : 0;
 
         Console.WriteLine("usable intervals: {0}  (consecutive live reports only)", live.Count);
         Console.WriteLine();
-        Console.WriteLine("  mean   {0,7:F2} ms   ->  {1,6:F1} Hz", mean, 1000.0 / mean);
-        Console.WriteLine("  stddev {0,7:F2} ms", sd);
-        Console.WriteLine("  min    {0,7:F2} ms", live[0]);
-        Console.WriteLine("  p50    {0,7:F2} ms", live[live.Count / 2]);
-        Console.WriteLine("  p95    {0,7:F2} ms", live[(int)(live.Count * 0.95)]);
-        Console.WriteLine("  p99    {0,7:F2} ms", live[(int)(live.Count * 0.99)]);
-        Console.WriteLine("  max    {0,7:F2} ms", live[live.Count - 1]);
+        Console.WriteLine("  median {0,7:F3} ms   ->  {1,6:F2} Hz", median, 1000.0 / median);
+        Console.WriteLine("  IQR    {0,7:F3} .. {1:F3} ms   (spread {2:F3} ms)", q1, q3, q3 - q1);
+        Console.WriteLine("  min    {0,7:F3} ms", live[0]);
+        Console.WriteLine("  p95    {0,7:F3} ms", live[(int)(live.Count * 0.95)]);
+        Console.WriteLine("  p99    {0,7:F3} ms", live[(int)(live.Count * 0.99)]);
+        Console.WriteLine("  max    {0,7:F3} ms", live[live.Count - 1]);
+        Console.WriteLine();
+        Console.WriteLine("  excluding {0} straggler(s) over {1:F1} ms: mean {2:F3} ms -> {3:F2} Hz, stddev {4:F3} ms",
+            outliers, outlierCut, mean, mean > 0 ? 1000.0 / mean : 0, sd);
         Console.WriteLine();
 
         // 2 ms buckets: fine enough to show whether arrivals cluster on one period or
@@ -200,26 +246,36 @@ static class MotionProbe
         }
 
         Console.WriteLine();
-        double jitterPct = 100.0 * sd / mean;
-        Console.WriteLine("relative jitter: {0:F1}% of the mean interval", jitterPct);
-        if (jitterPct < 15)
-            Console.WriteLine("Tight. The device's cadence is steady, so a client that jitters is");
+        // Judged on the interquartile spread, which one straggler cannot move, rather
+        // than on the standard deviation, which it can.
+        double jitterPct = 100.0 * (q3 - q1) / median;
+        Console.WriteLine("relative jitter: {0:F2}% of the median interval (interquartile spread)", jitterPct);
+        if (jitterPct < 5)
+        {
+            Console.WriteLine("Tight. The device's cadence is steady, so a client that jitters is doing");
+            Console.WriteLine("so in its own integration and not inheriting it from the device.");
+        }
         else
-            Console.WriteLine("Loose. Some of the unevenness is already present at this layer, so");
-        Console.WriteLine(jitterPct < 15
-            ? "doing so in its own integration, not inheriting it from the device."
-            : "a client cannot fix it by integration alone - check USB scheduling too.");
+        {
+            Console.WriteLine("Loose. Some unevenness is already present at this layer, so a client");
+            Console.WriteLine("cannot fix it by integration alone - check USB scheduling too.");
+        }
+        if (outliers > 0)
+            Console.WriteLine("({0} straggler(s) ignored above. A pause mid-gesture does this, and so does\n" +
+                              "the device going quiet at centre without its zero report being seen.)", outliers);
 
         if (csv != null)
         {
             using (var w = new StreamWriter(csv))
             {
-                w.WriteLine("at_ms,interval_ms,max_axis,is_zero");
+                w.WriteLine("at_ms,interval_ms,max_axis,is_zero,x,y,z,rx,ry,rz");
                 for (int i = 0; i < samples.Count; i++)
-                    w.WriteLine("{0},{1},{2},{3}",
+                    w.WriteLine("{0},{1},{2},{3},{4},{5},{6},{7},{8},{9}",
                         samples[i].AtMs.ToString("F3", CultureInfo.InvariantCulture),
                         samples[i].Ms.ToString("F3", CultureInfo.InvariantCulture),
-                        samples[i].Mag, samples[i].Zero ? 1 : 0);
+                        samples[i].Mag, samples[i].Zero ? 1 : 0,
+                        samples[i].X, samples[i].Y, samples[i].Z,
+                        samples[i].Rx, samples[i].Ry, samples[i].Rz);
             }
             Console.WriteLine();
             Console.WriteLine("wrote {0} ({1} rows)", csv, samples.Count);

@@ -252,7 +252,7 @@ Note what is **not** there: no global speed. Speed is per application, always.
 
 ---
 
-## 6. Why Windows is smooth and Linux jitters ⚠️
+## 6. Why Windows is smooth and Linux jitters ✅⚠️
 
 The device sends absolute displacement at ~62 Hz and stops when centred. A renderer draws
 at 60 Hz, or 144, or whatever vsync gives it. Those two clocks are unrelated, and the whole
@@ -290,16 +290,42 @@ argued about:
 cd tools && ./SmeMotion.exe 30 --csv motion.csv
 ```
 
-Push the puck continuously for the whole window. It prints mean, stddev, percentiles and a
-histogram of inter-report intervals, and says whether the cadence is tight. If Windows
-shows a tight distribution — which is the expectation, given how steady it feels — then the
-device is not the source and the fix is entirely in the client's integration. Run the
-equivalent on Linux and compare: if Linux is also tight, it is definitely (1) above.
+Push the puck continuously for the whole window.
 
-> Not yet measured. The probe is written and working — it exits cleanly on an idle
-> device — but no sustained-motion capture has been taken, so the actual Windows
-> distribution is still unknown. Everything in this section about *why* is reasoning from
-> the architecture, not from a measurement.
+### Measured on Windows ✅
+
+30 s of sustained motion, 1598 motion reports, 1561 usable intervals:
+
+| | |
+|---|---|
+| median | **16.000 ms → 62.50 Hz** |
+| interquartile range | 15.946 – 16.049 ms (**spread 0.103 ms**) |
+| relative jitter | **0.64 %** of the median |
+| p95 / p99 | 16.168 / 16.329 ms |
+| within ±0.5 ms of 16 ms | **96.6 %** of arrivals (1508 / 1561) |
+| stragglers over 24 ms | **1** |
+
+**The device's cadence is essentially perfect** — a 16.000 ms period held to a tenth of a
+millisecond across half a minute. Nothing at the device or USB layer can account for
+jitter in a client, which settles the question: on Linux it is being introduced by the
+client's own integration, and failure mode (1) above is the place to look.
+
+The single straggler was a 784.7 ms gap while the puck was still displaced. It is most
+likely the probe's own fault rather than the device's: the version used for this capture
+cancelled and re-issued its pending read every 250 ms in order to stay interruptible, and
+a cancelled read discards a report the device has already queued. That has since been
+fixed — the read is now waited on rather than cancelled — so a re-run should show no
+stragglers at all. Either way it does not affect the conclusion, since the median and the
+interquartile spread are unmoved by one sample.
+
+Worth noting that this is also why the tool reports the median and IQR rather than the
+mean and standard deviation: that one gap alone took the standard deviation to 118 % of
+the mean while 97 % of arrivals were within half a millisecond of each other. A naive
+summary of this data would have concluded the opposite of the truth.
+
+Run the same measurement on Linux and compare. If Linux is also tight — and it should be,
+since 16 ms is the device's own pacing — then the unevenness is entirely in what the client
+does with the reports, not in when they arrive.
 
 ---
 
@@ -326,7 +352,10 @@ reimplementation of the driver.
 
 ## 8. Honest gaps
 
-- **No motion timing measurement yet** (§6). The reasoning is architectural.
+- **The Windows report cadence is now measured** (§6) and is effectively perfect, which
+  rules the device out. What remains architectural is the claim about *how* 3DxWare
+  consumes that cadence — the frame-clock integration — which is read from the navlib
+  property vocabulary and the first-party client, not from the driver's own code.
 - **The response-curve arithmetic is inferred** (§5.1), from the distribution of shipped
   values, not recovered from the binary.
 - **`3DxProfileServer` was not investigated** beyond noting that it runs twice and appears
