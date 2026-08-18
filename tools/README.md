@@ -434,9 +434,30 @@ annoying; a desynced panel needs the user to physically unplug the device.
 | `HidInfo.exe` | HID enumeration, live report capture, feature/output reports |
 | `HubDesc.exe` | unfiltered USB descriptors from the parent hub; `reset` attempts a device reset |
 | `SmeBench.exe` | offline encoder benchmark, no USB |
+| `SmeMotion.exe` | motion-report cadence: mean, spread and histogram of inter-report intervals |
 | `SmeShim.exe --learn-keys` | print report `0x1C` codes as keys are pressed, to name the extended keys |
+| `cfg_extract.py`, `lcd_bindings.py` | read the driver's XML config into key maps and per-application binding tables (run under WSL) |
 | `mo.py` | Mach-O + Objective-C class-dump and disassembler (run under WSL) |
 | `odc_extract.py` | extracts ODC-format cpio from macOS `.pkg` payloads |
+
+### `SmeMotion.exe` — is the jitter the device or the client?
+
+Opens HID input report `0x01` read-only and shared, so it runs alongside 3DxService without
+disturbing it, and reports the *timing* of arrivals rather than the axis values.
+
+```powershell
+.\SmeMotion.exe 30 --csv motion.csv
+```
+
+Push the puck continuously for the whole window — it needs sustained displacement, because
+the device sends nothing at all when centred, and intervals spanning a pause describe your
+hand rather than the device. With no motion it exits cleanly after the window and says so.
+
+Nominal cadence is 16 ms (~62 Hz). A tight distribution means the device and USB stack are
+steady and a client that jitters is doing it in its own integration — see
+[3DxWare-Architecture.md](../3DxWare-Architecture.md) §6, which explains why applying
+reports as they arrive beats against vsync, and what to do instead. Run the same measurement
+on Linux to compare the two platforms directly.
 
 ### Browser-integration tools
 

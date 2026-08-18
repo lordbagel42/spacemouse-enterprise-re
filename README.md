@@ -50,6 +50,7 @@ missing.
 | [Onshape-3DxWare-Protocol.md](Onshape-3DxWare-Protocol.md) | How a browser CAD app reaches the device: the local TLS WebSocket link, and how to reimplement it on Linux |
 | [RUNBOOK.md](RUNBOOK.md) | Install, build, run and verify the shim on a real machine, step by step |
 | [PLAN-display-shim.md](PLAN-display-shim.md) | Design for restyling the native 3Dconnexion LCD content (dark mode), and what was built |
+| [3DxWare-Architecture.md](3DxWare-Architecture.md) | How 3Dconnexion's own software is built — processes, config layers, the four motion-delivery paths, the speed model, and why a naive Linux client jitters |
 | [tools/README.md](tools/README.md) | The Windows tools: build, usage, measured performance |
 | [harvest/3dxware-config/README.md](harvest/3dxware-config/README.md) | A verbatim copy of every 3DxWare config file on this machine, and how the driver layers them |
 | [harvest/derived/keymap-spacemouse-enterprise.md](harvest/derived/keymap-spacemouse-enterprise.md) | Every key the Enterprise can report — all 40, not just the 12 programmable ones |

@@ -54,6 +54,10 @@ Build 'HidInfo.exe' @('HidInfo.cs') @()
 # unfiltered USB descriptors straight from the parent hub
 Build 'HubDesc.exe' @('HubDesc.cs') @()
 
+# motion report cadence - the baseline for "is the jitter the device or the client"
+Build 'SmeMotion.exe' @('SmeMotion.cs','SmeToolLib.cs','SmeDisplay.cs','DeflateFixed.cs') `
+      @('/main:MotionProbe','/r:System.Drawing.dll')
+
 # offline encoder benchmark (no USB) - payload size is what limits frame rate
 Build 'SmeBench.exe' @('SmeBench.cs','SmeWidget.cs','SmeDisplay.cs','SmeToolLib.cs','DeflateFixed.cs') `
       @('/main:BenchMain','/r:System.Drawing.dll')
