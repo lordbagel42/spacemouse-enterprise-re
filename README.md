@@ -84,7 +84,8 @@ missing.
   Pressing **Rot** (`V3DK_ROTATE`) toggles `<PanZoom>` in `LCDCfg.xml` — *not* `<Rotation>`,
   which stays `true` forever. The driver consumes the press itself, sends nothing to the
   device, and simply stops passing the rotation axes to the application, so a Linux client
-  has to implement the lock on its own.
+  has to implement the lock on its own — and must re-read the flag on every focus change,
+  because it tracks the focused application rather than being one global boolean.
 - **The frame stream is stateful.** Killing a writer mid-payload desyncs the device
   permanently; only re-enumeration recovers it. Pipe resets and port-cycling do not.
 - **It is a full-speed device**, and saturating it can starve other USB devices sharing the

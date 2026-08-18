@@ -761,11 +761,36 @@ before; the driver zeroes the three rotation components on the way to the applic
 Linux client must implement the lock itself — there is no report to send, nothing to read
 back, and no way to ask the device what state it is in.
 
-**Whether the lock is global or per-application is not yet established.** In one capture
-`<PanZoom>` changed as focus moved between Desktop, SearchHost and Bambu Studio, but key
-presses were happening at the same time, so the two causes are confounded. The clean test
-is to engage the lock and then alt-tab between two applications without touching the key.
-Worth settling before a Linux client decides where to store the flag.
+**The reported state follows the focused application** — it is not one global flag that a
+reader can cache. This came from a capture with no user present at all: the machine was
+locking itself, focus bounced between the desktop and Windows' `LockApp`, and `<PanZoom>`
+flipped with it inside one second, with nothing touching the device.
+
+```
+04:29:29  app=LockApp       PanZoom=false
+04:29:33  app=Desktop       PanZoom=true
+04:29:34  app=LockApp       PanZoom=false
+```
+
+Everything seen this session:
+
+| Application | `<PanZoom>` |
+|---|---|
+| Chrome, Desktop, Bambu Studio | `true` |
+| SearchHost, LockApp | `false` |
+
+**Why it follows focus is still open**, and two readings fit every observation equally well:
+the lock may be remembered per application, or it may be a single global flag that the
+driver reports as inactive for applications it is not navigating — `SearchHost` and
+`LockApp` are both system shells, while Desktop, Chrome and Bambu Studio all have real
+profiles. The session cannot separate them, because presses and focus changes overlapped
+everywhere except the LockApp bounce. The test that would separate them is to engage the
+lock in one profiled 3D application, then switch to a second profiled 3D application
+without pressing anything: a global flag shows locked there too, a per-application one does
+not.
+
+Either way a client must re-read the flag on every focus change rather than track it as one
+global boolean.
 
 The driver defines four sibling toggles that work the same way, none of which the
 Enterprise gives a dedicated key: `Driver_ToggleTranslations` ("Pan Zoom On/Off"),
@@ -825,9 +850,10 @@ client that reads just report `0x03` will silently miss a third of the Enterpris
   harvested resources DLL; `3DxSmartUi.exe` is the likely owner.
 - What `<Rotation>` in `LCDCfg.xml` means (§5.3). The rotation lock turned out to live in
   `<PanZoom>`; `<Rotation>` has never been observed as anything but `true`.
-- Whether the rotation lock is global or per-application (§5.3). One capture had it moving
-  with focus, but presses were happening at the same time. Engage the lock, then alt-tab
-  between two applications without touching the key.
+- Why the rotation lock follows focus (§5.3). That it does is settled — it moved with no
+  user present. Whether that is per-application memory, or one global flag reported as
+  inactive for applications the driver is not navigating, is not. Engage the lock in one
+  profiled 3D application, then switch to a second one without pressing anything.
 - What `<Rotation>` in `LCDCfg.xml` actually means, and whether the rotation lock is global
   or per-application (§5.3). The lock itself turned out to live in
   `<PanZoom>` (§5.3); `<Rotation>` has never been observed as anything but `true`.
