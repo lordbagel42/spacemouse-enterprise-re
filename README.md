@@ -80,6 +80,11 @@ missing.
   with the key above: Bottom, Left, Back, Roll−, ISO2 and the three Save-View keys have no
   switch of their own. The driver assigns long press to report `0x1D`, which never fires in
   practice, so the timing appears to be decided host-side.
+- **The rotation lock is host-side, and it is reported in the field nobody expected.**
+  Pressing **Rot** (`V3DK_ROTATE`) toggles `<PanZoom>` in `LCDCfg.xml` — *not* `<Rotation>`,
+  which stays `true` forever. The driver consumes the press itself, sends nothing to the
+  device, and simply stops passing the rotation axes to the application, so a Linux client
+  has to implement the lock on its own.
 - **The frame stream is stateful.** Killing a writer mid-payload desyncs the device
   permanently; only re-enumeration recovers it. Pipe resets and port-cycling do not.
 - **It is a full-speed device**, and saturating it can starve other USB devices sharing the

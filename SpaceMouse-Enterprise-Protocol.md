@@ -727,7 +727,54 @@ MENU FIT TOP LEFT RIGHT FRONT BOTTOM BACK ROLL_CW ROLL_CCW ISO1 ISO2
 SAVE_VIEW_1 SAVE_VIEW_2 SAVE_VIEW_3 ENTER DELETE VIEW_1 VIEW_2 VIEW_3
 ```
 
-### 5.3 Where the LCD colours are not ⚠️
+### 5.3 The rotation lock ✅
+
+The key labelled **Rot** — `V3DK_ROTATE`, report `0x1C` code 27 — is what locks the view so
+the puck pans and zooms but will not rotate. It is bound to `Driver_ToggleRotations`
+("Rotation On/Off") in **759 of the 777 application banks**, so it is effectively universal;
+the handful of exceptions are applications that repurpose it (Chrome's own `Default` bank
+sends `KB_Tab`, for instance, though its shared bank keeps the toggle).
+
+`Driver_ToggleRotations` is `Type="Driver"`. That matters: **3DxService consumes the press
+itself**. It never reaches the focused application, so an application cannot observe the
+lock changing or refuse it.
+
+**The state is published in `LCDCfg.xml` as `<PanZoom>`, not `<Rotation>`.** Confirmed by
+watching the file across repeated presses:
+
+| | `Rotation` | `PanZoom` | `Dominant` |
+|---|---|---|---|
+| unlocked | `true` | `false` | `false` |
+| **locked** | `true` | **`true`** | `false` |
+
+`<Rotation>` held `true` through every toggle and has never been seen `false`; its meaning
+is still unknown, and it is **not** the lock flag. `<Dominant>` belongs to the separate
+dominant-axis filter and stayed `false`.
+
+Nothing is sent to the device. There is no LED for this key on the Enterprise, no feature
+report changes, and the state is absent from `3DxServiceState.xml` — its per-application
+`<CurrentAxisBank>` stays empty even while the lock is engaged. The flag lives in
+3DxService's memory and surfaces only through `LCDCfg.xml`.
+
+**So the filtering is host-side.** The device goes on reporting all six axes exactly as
+before; the driver zeroes the three rotation components on the way to the application. A
+Linux client must implement the lock itself — there is no report to send, nothing to read
+back, and no way to ask the device what state it is in.
+
+**Whether the lock is global or per-application is not yet established.** In one capture
+`<PanZoom>` changed as focus moved between Desktop, SearchHost and Bambu Studio, but key
+presses were happening at the same time, so the two causes are confounded. The clean test
+is to engage the lock and then alt-tab between two applications without touching the key.
+Worth settling before a Linux client decides where to store the flag.
+
+The driver defines four sibling toggles that work the same way, none of which the
+Enterprise gives a dedicated key: `Driver_ToggleTranslations` ("Pan Zoom On/Off"),
+`Driver_ToggleDominantFilter` ("Dominant On/Off"), `Driver_TogglePanOnly` and
+`Driver_ToggleZoomOnly`. Underneath sits a family of 19 named `AxisFilter_*` modes
+(`RotationOnly`, `TranslationOnly`, `XOnly`, `DominantSetOfSix`, …) selected per device by
+`<AxisFilter>` in `Base.xml`, which is `None` for the Enterprise by default.
+
+### 5.4 Where the LCD colours are not ⚠️
 
 `3DxService.en-US.resources.dll` was harvested on the assumption that it held the `STR_*`
 label table. It does not: its resource directory has four `RT_STRING` blocks holding 13
@@ -774,8 +821,13 @@ client that reads just report `0x03` will silently miss a third of the Enterpris
   (error 31). Everything in §2 comes from the parsed `HidP_*` capability data instead.
   On Linux it can simply be read from
   `/sys/class/hidraw/hidraw*/device/report_descriptor`.
-- Where the `STR_*` label table and the LCD colours are actually stored (§5.3). Not in the
+- Where the `STR_*` label table and the LCD colours are actually stored (§5.4). Not in the
   harvested resources DLL; `3DxSmartUi.exe` is the likely owner.
-- The semantics of `<Filters>` in `LCDCfg.xml` — whether `Rotation=true` means rotations are
-  enabled or filtered out. One sample on a default-configured machine reads
-  `Rotation=true, PanZoom=false, Dominant=false`, which fits either reading.
+- What `<Rotation>` in `LCDCfg.xml` means (§5.3). The rotation lock turned out to live in
+  `<PanZoom>`; `<Rotation>` has never been observed as anything but `true`.
+- Whether the rotation lock is global or per-application (§5.3). One capture had it moving
+  with focus, but presses were happening at the same time. Engage the lock, then alt-tab
+  between two applications without touching the key.
+- What `<Rotation>` in `LCDCfg.xml` actually means, and whether the rotation lock is global
+  or per-application (§5.3). The lock itself turned out to live in
+  `<PanZoom>` (§5.3); `<Rotation>` has never been observed as anything but `true`.

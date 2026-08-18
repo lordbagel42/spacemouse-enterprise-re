@@ -469,14 +469,45 @@ belongs in §2.5 of the protocol reference.
 filename match. Compare against the native panel; the mapping is in `Names.Glyphs` in
 `SmeShim.cs`.
 
-### 10.7 What `<Filters>` means
+### 10.7 What `<Filters>` means, and how the lock key works ✅
 
-`LCDCfg.xml` carries `<Rotation>`, `<PanZoom>` and `<Dominant>` booleans, drawn as ROT /
-PAN / DOM chips that light when `true`. Whether `true` means "enabled" or "filtered out" is
-genuinely unclear: the one sample, from a default-configured machine, reads
-`Rotation=true, PanZoom=false, Dominant=false`, which fits either reading. Toggle rotations
-with the Rotate key, watch which way the chip moves, and confirm against whether rotation
-actually still works.
+`LCDCfg.xml` carries `<Rotation>`, `<PanZoom>` and `<Dominant>` booleans, drawn by the shim
+as ROT / PAN / DOM chips that light when `true`.
+
+**`<PanZoom>` is the rotation lock.** Settled by watching the file while pressing the key:
+
+```
+Rotation=true  PanZoom=false  Dominant=false   <- unlocked
+Rotation=true  PanZoom=true   Dominant=false   <- press: LOCKED, pan/zoom only
+Rotation=true  PanZoom=false  Dominant=false   <- press: unlocked
+Rotation=true  PanZoom=true   Dominant=false   <- press: LOCKED
+```
+
+So `PanZoom=true` means "pan/zoom only, rotations suppressed" — the state where the puck
+still pans and zooms but will not rotate the view.
+
+**`<Rotation>` is not the lock flag**, which is the thing the earlier guess got wrong. It
+read `true` before, during and after every toggle. Its actual meaning is still unknown; it
+has never been observed as `false`. `<Dominant>` likewise stayed `false` throughout and
+belongs to the separate dominant-axis filter.
+
+The practical consequence for the shim: **the ROT chip is not a lock indicator.** It is lit
+permanently because `<Rotation>` is permanently `true`. The chip that actually moves is
+PAN. `SmeShim.cs` renders all three from `Cfg.FilterRotation` / `FilterPanZoom` /
+`FilterDominant`, so the rendering is faithful to the file — but a reader looking at ROT to
+tell whether rotation is locked will be misled every time.
+
+The key itself is `V3DK_ROTATE` (report `0x1C` code 27, labelled `Rot`), bound to
+`Driver_ToggleRotations` in 759 of the 777 application banks. That action is
+`Type="Driver"`, meaning 3DxService consumes it internally: the press is never forwarded to
+the focused application, so an app cannot see or veto it. Nothing is written to the device —
+there is no LED for this key on the Enterprise, and the state is not recorded in
+`3DxServiceState.xml` either (`<CurrentAxisBank>` stays empty). It lives in 3DxService's
+memory and is published only through `LCDCfg.xml`.
+
+**Filtering is therefore host-side.** The device keeps sending all six axes regardless; the
+driver zeroes the rotation components before they reach the application. A Linux client has
+to implement the lock itself — there is no report to send and nothing to read back.
 
 ---
 
