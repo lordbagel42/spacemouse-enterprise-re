@@ -509,13 +509,18 @@ memory and is published only through `LCDCfg.xml`.
 driver zeroes the rotation components before they reach the application. A Linux client has
 to implement the lock itself — there is no report to send and nothing to read back.
 
-**Re-read the flag on every focus change.** It is not one global boolean: `<PanZoom>` tracks
-the focused application. That was caught with nobody at the machine — it was locking itself,
-focus bounced between the desktop and Windows' `LockApp`, and the flag flipped with it
-inside a second. Chrome, Desktop and Bambu Studio all read `true` while `SearchHost` and
-`LockApp` read `false`. Whether that is per-application memory or a global flag suppressed
-for applications the driver is not navigating is still open — see §5.3 of the protocol
-reference.
+**The lock is global**, and confirmed so: engaged once, `<PanZoom>` stayed `true` across a
+dozen focus changes through a terminal, Bambu Studio, the desktop and an Onshape assembly
+without the key being touched again. Where it reads `false` — `LockApp`, `SearchHost` — the
+reason is that there is no navigable application in focus, not per-application memory.
+
+**`<Rotation>` is the application's rotatability, not your setting.** It flips on its own
+inside a navlib application as context changes (observed in an Onshape assembly, with
+`<PanZoom>` steady), matching navlib's `view.rotatable`. Do not read it as the lock.
+
+Also worth knowing: `LCDCfg.xml` and `3DxServiceState.xml` are **not updated atomically**,
+so polling both can yield an impossible pairing such as `app=Bambu Studio` with
+`bank=Assembly`. Re-read until they agree. See §5.3 of the protocol reference.
 
 ---
 

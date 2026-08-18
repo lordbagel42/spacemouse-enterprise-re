@@ -761,36 +761,54 @@ before; the driver zeroes the three rotation components on the way to the applic
 Linux client must implement the lock itself — there is no report to send, nothing to read
 back, and no way to ask the device what state it is in.
 
-**The reported state follows the focused application** — it is not one global flag that a
-reader can cache. This came from a capture with no user present at all: the machine was
-locking itself, focus bounced between the desktop and Windows' `LockApp`, and `<PanZoom>`
-flipped with it inside one second, with nothing touching the device.
+**The lock is global, not per-application.** ✅ Engaged once, `<PanZoom>` then stayed `true`
+across a dozen focus changes — a terminal, Bambu Studio, the desktop and an Onshape assembly
+— with the key never touched again:
 
 ```
-04:29:29  app=LockApp       PanZoom=false
-04:29:33  app=Desktop       PanZoom=true
-04:29:34  app=LockApp       PanZoom=false
+04:13:33  app=Bambu Studio  bank=Default   PanZoom=true
+04:13:43  app=Onshape       bank=Assembly  PanZoom=true
+04:13:51  app=Desktop       bank=Default   PanZoom=true
+04:13:57  app=Onshape       bank=Assembly  PanZoom=true
 ```
 
-Everything seen this session:
+That also explains the earlier readings where the flag appeared to follow focus. `LockApp`
+and `SearchHost` reported `false` not because they remembered their own state but because
+**the driver reports the filter inactive when there is no navigable application** — those two
+are the lock screen and the search overlay. The desktop, which has a real profile, reports
+`true` like everything else.
 
-| Application | `<PanZoom>` |
-|---|---|
-| Chrome, Desktop, Bambu Studio | `true` |
-| SearchHost, LockApp | `false` |
+### `<Rotation>` is the application's rotatability, not the user's setting ⚠️
 
-**Why it follows focus is still open**, and two readings fit every observation equally well:
-the lock may be remembered per application, or it may be a single global flag that the
-driver reports as inactive for applications it is not navigating — `SearchHost` and
-`LockApp` are both system shells, while Desktop, Chrome and Bambu Studio all have real
-profiles. The session cannot separate them, because presses and focus changes overlapped
-everywhere except the LockApp bounce. The test that would separate them is to engage the
-lock in one profiled 3D application, then switch to a second profiled 3D application
-without pressing anything: a global flag shows locked there too, a per-application one does
-not.
+`<Rotation>` finally moved, and it was nothing to do with the lock key. Inside an Onshape
+assembly it flipped by itself while the model was being worked on, with `<PanZoom>` held
+steady:
 
-Either way a client must re-read the flag on every focus change rather than track it as one
-global boolean.
+```
+04:14:11  app=Onshape  bank=Assembly  Rotation=false  PanZoom=true
+04:14:12  app=Onshape  bank=Assembly  Rotation=true   PanZoom=true
+04:14:21  app=Onshape  bank=Assembly  Rotation=false  PanZoom=true
+04:14:28  app=Onshape  bank=Assembly  Rotation=true   PanZoom=true
+```
+
+This matches navlib's `view.rotatable` — "whether rotation is currently allowed" — which the
+*application* reports to the driver (§4 of the Onshape reference lists it among the
+`self:read` properties). Onshape drives it from sketch context, and this machine's navlib
+profile has `LockSketchPlane=true`, so entering a sketch plane withdraws rotation and the
+flag drops. It had read `true` in every earlier capture simply because no navlib application
+had been in focus.
+
+So the two fields answer different questions: **`<PanZoom>` is what the user asked for,
+`<Rotation>` is what the application will currently accept.** The inference from
+`view.rotatable` is consistent with everything observed but has not been confirmed by
+driving Onshape's sketch mode deliberately.
+
+### Reading the two state files together ⚠️
+
+`LCDCfg.xml` and `3DxServiceState.xml` are **not updated atomically**. Polling both produced
+combinations that cannot be real — `app=Bambu Studio` with `bank=Assembly`, an Onshape-only
+bank — because the two files were read either side of an update. A client that joins them
+must tolerate a stale pairing for a frame or two, or re-read until they agree.
 
 The driver defines four sibling toggles that work the same way, none of which the
 Enterprise gives a dedicated key: `Driver_ToggleTranslations` ("Pan Zoom On/Off"),
@@ -848,12 +866,9 @@ client that reads just report `0x03` will silently miss a third of the Enterpris
   `/sys/class/hidraw/hidraw*/device/report_descriptor`.
 - Where the `STR_*` label table and the LCD colours are actually stored (§5.4). Not in the
   harvested resources DLL; `3DxSmartUi.exe` is the likely owner.
-- What `<Rotation>` in `LCDCfg.xml` means (§5.3). The rotation lock turned out to live in
-  `<PanZoom>`; `<Rotation>` has never been observed as anything but `true`.
-- Why the rotation lock follows focus (§5.3). That it does is settled — it moved with no
-  user present. Whether that is per-application memory, or one global flag reported as
-  inactive for applications the driver is not navigating, is not. Engage the lock in one
-  profiled 3D application, then switch to a second one without pressing anything.
+- Whether `<Rotation>` really is navlib's `view.rotatable` (§5.3). The correlation is good
+  — it only ever moved inside a navlib application — but it was not confirmed by driving
+  Onshape's sketch mode deliberately.
 - What `<Rotation>` in `LCDCfg.xml` actually means, and whether the rotation lock is global
   or per-application (§5.3). The lock itself turned out to live in
   `<PanZoom>` (§5.3); `<Rotation>` has never been observed as anything but `true`.
