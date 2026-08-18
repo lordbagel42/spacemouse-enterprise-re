@@ -770,7 +770,13 @@ across a dozen focus changes — a terminal, Bambu Studio, the desktop and an On
 04:13:43  app=Onshape       bank=Assembly  PanZoom=true
 04:13:51  app=Desktop       bank=Default   PanZoom=true
 04:13:57  app=Onshape       bank=Assembly  PanZoom=true
+04:26:48  app=Chrome        bank=Default   PanZoom=true
 ```
+
+That last line is thirteen minutes later, in a fourth application, still set — so the flag
+is genuinely held by the driver rather than re-derived per profile. It also shows the
+Onshape/Chrome distinction: the profile reads `Onshape` only while the Onshape client holds
+the navigation focus, and plain `Chrome` otherwise.
 
 That also explains the earlier readings where the flag appeared to follow focus. `LockApp`
 and `SearchHost` reported `false` not because they remembered their own state but because
