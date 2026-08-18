@@ -1313,11 +1313,28 @@ class ShimRenderer
         int rightW = 0;
         if (rightText.Length > 0) rightW = (int)Math.Ceiling(g.MeasureString(rightText, f).Width) + 8;
 
-        // filter indicators, if there is room for them
+        // Filter indicators, if there is room for them.
+        //
+        // Two chips, not three. The rotation lock - the Rot key, V3DK_ROTATE, bound to
+        // Driver_ToggleRotations - toggles <PanZoom>, not <Rotation>: across repeated
+        // presses on hardware <Rotation> stayed true throughout and <PanZoom> flipped in
+        // lockstep with the lock, false while rotations worked. So <PanZoom> is the lock
+        // indicator and is labelled LOCK, lit when rotations are locked.
+        //
+        // <Rotation> has been true in every sample seen and nothing is known to move it,
+        // which made its chip a light that never goes out - worse than no chip, because it
+        // sits where someone checking the lock will read it. It is still parsed and still
+        // printed by --dump-labels, and it gets a chip back if something is ever found to
+        // change it. See RUNBOOK.md 10.7.
+        string[] chipLabel = null;
+        bool[] chipOn = null;
         int chipsW = 0;
         if (Cfg != null && r.Height >= 16)
         {
-            chipsW = 3 * 26 + 8;
+            chipLabel = new string[] { "LOCK", "DOM" };
+            chipOn = new bool[] { Cfg.FilterPanZoom, Cfg.FilterDominant };
+            chipsW = 8;
+            for (int i = 0; i < chipLabel.Length; i++) chipsW += ChipW(g, chipLabel[i]) + 2;
             if (r.Width - x - rightW < chipsW + 40) chipsW = 0;
         }
 
@@ -1346,9 +1363,7 @@ class ShimRenderer
         if (chipsW > 0)
         {
             cx += 4;
-            cx = Chip(g, cx, r, "ROT", Cfg.FilterRotation);
-            cx = Chip(g, cx, r, "PAN", Cfg.FilterPanZoom);
-            cx = Chip(g, cx, r, "DOM", Cfg.FilterDominant);
+            for (int i = 0; i < chipLabel.Length; i++) cx = Chip(g, cx, r, chipLabel[i], chipOn[i]);
         }
         if (rightText.Length > 0)
             g.DrawString(rightText, f, B(T.Dim), r.Right - rightW + 4, textY);
@@ -1402,12 +1417,24 @@ class ShimRenderer
         return "'" + m + "'" + (ModeMissing ? "  (placeholder)" : "");
     }
 
+    /// The chip font. Shared by Chip and ChipW so the width reserved is the width drawn.
+    Font ChipFont() { return F(6.5 * T.TextScale, FontStyle.Regular); }
+
+    /// Width of one chip: wide enough for its label, never below the 24px that three-letter
+    /// labels have always used. A fixed 24 was fine for ROT/PAN/DOM at the base text size
+    /// and nowhere else - LOCK fills it exactly with no inset, and TextSize=medium/large
+    /// pushes even DOM past the edge of the box.
+    int ChipW(Graphics g, string label)
+    {
+        return Math.Max(24, (int)Math.Ceiling(g.MeasureString(label, ChipFont()).Width) + 6);
+    }
+
     int Chip(Graphics g, int x, Rectangle r, string label, bool on)
     {
-        int h = Math.Min(14, r.Height - 4), w = 24;
+        int h = Math.Min(14, r.Height - 4), w = ChipW(g, label);
         int y = r.Y + (r.Height - h) / 2;
         g.FillRectangle(B(on ? T.Accent : Col.Mix(CBack, CFore, 0.10)), x, y, w, h);
-        Font f = F(6.5 * T.TextScale, FontStyle.Regular);
+        Font f = ChipFont();
         var sz = g.MeasureString(label, f);
         g.DrawString(label, f, B(on ? CBack : T.Dim),
                      x + (w - sz.Width) / 2, y + (h - sz.Height) / 2 + 1);
@@ -2231,7 +2258,10 @@ class ShimMain
         Console.WriteLine("native cols : back={0} fore={1} tile={2} tilefore={3} press={4}",
             Hex(cfg.HasBack, cfg.Back), Hex(cfg.HasFore, cfg.Fore), Hex(cfg.HasTileBack, cfg.TileBack),
             Hex(cfg.HasTileFore, cfg.TileFore), Hex(cfg.HasPress, cfg.Press));
-        Console.WriteLine("filters     : rotation={0} panzoom={1} dominant={2}",
+        // All three are still reported here even though the panel draws two: <PanZoom> is
+        // the rotation lock, so the panel labels it LOCK, and <Rotation> has never been seen
+        // to change. RUNBOOK 10.7.
+        Console.WriteLine("filters     : rotation={0} panzoom={1} dominant={2}  (LOCK chip = panzoom)",
             cfg.FilterRotation, cfg.FilterPanZoom, cfg.FilterDominant);
         Console.WriteLine("slots in file: {0}", cfg.Slots.Count);
         if (state != null)

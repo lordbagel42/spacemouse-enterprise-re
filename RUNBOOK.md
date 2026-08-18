@@ -353,9 +353,9 @@ This shim was written in a cloud container with no SpaceMouse attached. Everythi
 was verified; the list below was not, and these are the procedures to close it out. They
 are ordered by how much rests on them.
 
-> **Status, 2026-08-16, on a SpaceMouse Enterprise with 3DxWare 10.8.x (driver 17.9.13.2949):**
-> 10.1 and 10.2 are now **verified on hardware** — see the notes in each section. 10.3–10.7
-> remain open, and 10.4 in particular needs eyes on the physical panel.
+> **Status, 2026-08-18, on a SpaceMouse Enterprise with 3DxWare 10.8.x (driver 17.9.13.2949):**
+> 10.1, 10.2 and 10.7 are now **verified on hardware** — see the notes in each section.
+> 10.3–10.6 remain open, and 10.4 in particular needs eyes on the physical panel.
 
 ### 10.1 Does `LCDCfg.xml` keep updating while the shim owns the LCD?
 
@@ -471,12 +471,35 @@ filename match. Compare against the native panel; the mapping is in `Names.Glyph
 
 ### 10.7 What `<Filters>` means
 
-`LCDCfg.xml` carries `<Rotation>`, `<PanZoom>` and `<Dominant>` booleans, drawn as ROT /
-PAN / DOM chips that light when `true`. Whether `true` means "enabled" or "filtered out" is
-genuinely unclear: the one sample, from a default-configured machine, reads
-`Rotation=true, PanZoom=false, Dominant=false`, which fits either reading. Toggle rotations
-with the Rotate key, watch which way the chip moves, and confirm against whether rotation
-actually still works.
+`LCDCfg.xml` carries `<Rotation>`, `<PanZoom>` and `<Dominant>` booleans. They used to be
+drawn as ROT / PAN / DOM chips that light when `true`, on the assumption that `<Rotation>`
+was the rotation lock.
+
+> **Verified: the rotation lock is `<PanZoom>`, not `<Rotation>`.** Pressing the Rot key
+> (`V3DK_ROTATE`, bound to `Driver_ToggleRotations`) repeatedly left `<Rotation>` reading
+> `true` throughout while `<PanZoom>` flipped false/true in lockstep with the lock — `false`
+> while rotations work, matching the default-configured sample, `true` while they are locked.
+>
+> So the ROT chip was lit permanently and told you nothing, while the chip that actually
+> tracked the lock was the one labelled PAN. Anyone glancing at the panel to see whether
+> rotation was locked read the wrong chip. The panel now draws a single **LOCK** chip from
+> `<PanZoom>` plus **DOM** from `<Dominant>`, and no chip for `<Rotation>`.
+>
+> `<Rotation>` is still parsed and still printed by `--dump-labels` — the parsing is faithful
+> to the file — it just has no chip until something is found that moves it.
+
+Still open, and both need the same kind of pass:
+
+- **What moves `<Rotation>`.** It has been `true` in every sample and in both states of the
+  lock. If some other control (a driver-GUI setting, a per-application profile option) turns
+  it off, `--dump-labels` will show it and it earns its chip back.
+- **What `<Dominant>` means and which way round it reads.** Only ever seen `false`. Dominant-
+  axis filtering is a 3DxWare setting, so find it in the driver GUI, toggle it, and watch the
+  DOM chip; that also settles whether `true` means "filtering on" or "axis free".
+
+While you are there, confirm the LOCK polarity end to end — engage the lock, check the chip
+lights, and check rotation really has stopped. The false/true direction above follows from
+the default-configured sample reading `false` with rotations working.
 
 ---
 

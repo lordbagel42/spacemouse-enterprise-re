@@ -651,7 +651,7 @@ Both are rewritten as focus and the button map change, which makes them a usable
 a client that wants to reproduce the native LCD content without touching 3Dconnexion's USB
 traffic — this is what `tools/SmeShim.cs` does.
 
-Two practical notes:
+Three practical notes:
 
 - **`LCDCfg.xml` is output only.** Editing it achieves nothing: 3DxService deletes the file
   and regenerates it from internal state (observed ~80 s later), dropping any added keys.
@@ -659,6 +659,12 @@ Two practical notes:
   `BackColor ButtonBackColor ButtonForeColor ButtonPressBackColor ButtonStyle ForeColor
   LCDIntensity TextSize`, and `ButtonBackColor` is **absent from the file as written** —
   which is very likely why the button tiles render light with black text.
+- **The rotation lock lives in `<PanZoom>`, not `<Rotation>`.** Pressing the Rot key
+  (`V3DK_ROTATE`, bound to `Driver_ToggleRotations`) flips `<PanZoom>` in lockstep with the
+  lock, `true` while rotations are locked; the default-configured sample reads `false`, with
+  rotations working. `<Rotation>` read `true` throughout repeated presses and has been `true`
+  in every sample seen, so it is *not* the lock and nothing is yet known to move it. What
+  `<Rotation>` and `<Dominant>` mean remains open — see RUNBOOK §10.7.
 - `<Image><Source>` is either a literal path (icon extracted from the binary) or a
   `[namespace:file]` token resolved against the `xmlns:` declarations on the root element,
   which hold plain directory paths rather than URIs:
@@ -729,6 +735,7 @@ client that reads just report `0x03` will silently miss a third of the Enterpris
   `/sys/class/hidraw/hidraw*/device/report_descriptor`.
 - Where the `STR_*` label table and the LCD colours are actually stored (§5.3). Not in the
   harvested resources DLL; `3DxSmartUi.exe` is the likely owner.
-- The semantics of `<Filters>` in `LCDCfg.xml` — whether `Rotation=true` means rotations are
-  enabled or filtered out. One sample on a default-configured machine reads
-  `Rotation=true, PanZoom=false, Dominant=false`, which fits either reading.
+- What `<Rotation>` and `<Dominant>` mean in `LCDCfg.xml`'s `<Filters>` (§5.2). The rotation
+  lock is settled — it is `<PanZoom>` — but `<Rotation>` has been `true` in every sample and
+  in every state of the lock, so nothing is known to change it, and `<Dominant>` has only
+  ever been seen `false`. Finding the control that moves either one is the open part.
