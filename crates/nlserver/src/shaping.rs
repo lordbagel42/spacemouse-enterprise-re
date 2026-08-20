@@ -6,7 +6,7 @@
 
 use crate::error::{Error, Result};
 use crate::nav::examine::Axes;
-use crate::nav::shape::{DEADZONE, RESPONSE_EXP};
+use crate::nav::shape::{shape_axis, DEADZONE, RESPONSE_EXP};
 
 /// One of the six degrees of freedom.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -236,6 +236,159 @@ impl DriverAction {
     }
 }
 
+/// How much bigger a challenger must be than the incumbent to take the dominant-axis latch.
+///
+/// Without a margin, two axes within a percent of each other swap the selection at report
+/// rate and the result is unusable — the axis the user is holding flickers between two.
+pub const DOMINANT_HYSTERESIS: f64 = 1.2;
+
+/// Turns six raw device counts into normalised [`Axes`].
+///
+/// The step order below is load-bearing; each step's comment says why it sits where it does.
+/// The only mutable state is the dominant-axis latch, which is why [`Self::shape`] takes
+/// `&mut self`.
+#[derive(Debug, Clone)]
+pub struct Shaper {
+    settings: ShapingSettings,
+    state: DriverState,
+    dominant: Option<Axis>,
+}
+
+impl Shaper {
+    pub fn new(settings: ShapingSettings, state: DriverState) -> Shaper {
+        Shaper { settings, state, dominant: None }
+    }
+
+    /// A shaper that reproduces the behaviour from before any of this was configurable.
+    pub fn with_defaults() -> Shaper {
+        Shaper::new(ShapingSettings::default(), DriverState::default())
+    }
+
+    pub fn set_settings(&mut self, settings: ShapingSettings) {
+        self.settings = settings;
+    }
+
+    pub fn set_state(&mut self, state: DriverState) {
+        self.state = state;
+    }
+
+    pub fn state(&self) -> DriverState {
+        self.state
+    }
+
+    pub fn shape(&mut self, x: i16, y: i16, z: i16, rx: i16, ry: i16, rz: i16) -> Axes {
+        let dz = self.settings.deadzone;
+        let curve = self.settings.curve;
+
+        // 1 + 2. Normalise, clamp, deadzone, curve. This must come first: the cap does not
+        // return to exactly zero, so nothing may read a magnitude before the deadzone has
+        // been applied.
+        let mut axes = Axes {
+            tx: shape_axis(x, dz, curve),
+            ty: shape_axis(y, dz, curve),
+            tz: shape_axis(z, dz, curve),
+            rx: shape_axis(rx, dz, curve),
+            ry: shape_axis(ry, dz, curve),
+            rz: shape_axis(rz, dz, curve),
+        };
+
+        // 3. Disabled axes. BEFORE dominant selection: a disabled axis that still held its
+        // magnitude could win the contest and zero the five the user actually wanted.
+        for ax in AXIS_ORDER {
+            if self.settings.disabled.has(ax) {
+                ax.set(&mut axes, 0.0);
+            }
+        }
+
+        // 4. Rotation lock — pan and zoom only. Also before dominant, for the same reason
+        // as step 3.
+        if self.state.rotation_lock {
+            for ax in AXIS_ORDER {
+                if ax.is_rotation() {
+                    ax.set(&mut axes, 0.0);
+                }
+            }
+        }
+
+        // 5. Dominant axis. Every axis is normalised deflection by now, so comparing a
+        // translation against a rotation is apples-to-apples in the only unit the user feels.
+        if self.state.dominant {
+            self.apply_dominant(&mut axes);
+        } else {
+            // Not in dominant mode: hold no latch, so enabling the mode mid-session starts
+            // from a clean contest rather than whatever was latched last time it was on.
+            self.dominant = None;
+        }
+
+        // 6. Invert. A pure sign flip; it cannot disturb the magnitude contest above it.
+        for ax in AXIS_ORDER {
+            if self.settings.invert.has(ax) {
+                // Read into a local first: passing `ax.get(&axes)` inline would borrow
+                // `axes` immutably while `set` holds it mutably.
+                let v = ax.get(&axes);
+                ax.set(&mut axes, -v);
+            }
+        }
+
+        // 7. Speed, LAST. Anywhere earlier and it would change which axis dominant picked,
+        // and change the deadzone's effective width.
+        let gain = self.settings.speed * self.state.speed_trim;
+        if gain != 1.0 {
+            for ax in AXIS_ORDER {
+                let v = ax.get(&axes);
+                ax.set(&mut axes, v * gain);
+            }
+        }
+
+        axes
+    }
+
+    /// Keeps the latched axis and zeroes the other five, moving the latch only when a
+    /// challenger beats the incumbent by [`DOMINANT_HYSTERESIS`].
+    ///
+    /// The latch clears on an all-zero sample, so each gesture picks freshly instead of
+    /// inheriting the previous one's axis.
+    fn apply_dominant(&mut self, axes: &mut Axes) {
+        let mut challenger = None;
+        let mut best = 0.0;
+        for ax in AXIS_ORDER {
+            let mag = ax.get(axes).abs();
+            // Strictly greater, so an exact tie leaves the earlier axis in AXIS_ORDER
+            // holding the slot — deterministic rather than comparison-order dependent.
+            if mag > best {
+                best = mag;
+                challenger = Some(ax);
+            }
+        }
+
+        let Some(challenger) = challenger else {
+            // Gesture over. Clear the latch so the next one starts fresh.
+            self.dominant = None;
+            return;
+        };
+
+        let winner = match self.dominant {
+            Some(incumbent) if incumbent != challenger => {
+                let held = incumbent.get(axes).abs();
+                if best > held * DOMINANT_HYSTERESIS {
+                    challenger
+                } else {
+                    incumbent
+                }
+            }
+            Some(incumbent) => incumbent,
+            None => challenger,
+        };
+
+        self.dominant = Some(winner);
+        for ax in AXIS_ORDER {
+            if ax != winner {
+                ax.set(axes, 0.0);
+            }
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -325,5 +478,155 @@ mod tests {
             assert_eq!(DriverAction::from_toml_str(a.as_toml_str()), Some(a));
         }
         assert_eq!(DriverAction::from_toml_str("nope"), None);
+    }
+    fn with(settings: ShapingSettings, state: DriverState) -> Shaper {
+        Shaper::new(settings, state)
+    }
+
+    #[test]
+    fn defaults_match_axes_from_raw_exactly() {
+        // The whole "this feature is invisible unless you configure it" guarantee.
+        let mut sh = Shaper::with_defaults();
+        let got = sh.shape(200, -120, 40, 300, -350, 15);
+        let want = Axes::from_raw(200, -120, 40, 300, -350, 15);
+        assert_eq!(got, want);
+    }
+
+    #[test]
+    fn rotation_lock_zeroes_rotation_and_leaves_translation() {
+        let state = DriverState { rotation_lock: true, ..DriverState::default() };
+        let mut sh = with(ShapingSettings::default(), state);
+        let a = sh.shape(350, 350, 350, 350, 350, 350);
+        assert!(a.tx > 0.0 && a.ty > 0.0 && a.tz > 0.0, "translation must survive: {a:?}");
+        assert_eq!((a.rx, a.ry, a.rz), (0.0, 0.0, 0.0));
+    }
+
+    #[test]
+    fn a_disabled_axis_never_wins_the_dominant_contest() {
+        // tx is the largest deflection but is disabled; ty must win, not "nothing".
+        let mut disabled = AxisSet::default();
+        disabled.insert(Axis::Tx);
+        let settings = ShapingSettings { disabled, ..ShapingSettings::default() };
+        let state = DriverState { dominant: true, ..DriverState::default() };
+        let mut sh = with(settings, state);
+
+        let a = sh.shape(350, 200, 0, 0, 0, 0);
+        assert_eq!(a.tx, 0.0, "disabled axis must be zero");
+        assert!(a.ty > 0.0, "ty should have won the contest: {a:?}");
+    }
+
+    #[test]
+    fn a_locked_rotation_axis_never_wins_the_dominant_contest() {
+        let state = DriverState { dominant: true, rotation_lock: true, ..DriverState::default() };
+        let mut sh = with(ShapingSettings::default(), state);
+        // rx is the biggest deflection, but the lock zeroes it before the contest.
+        let a = sh.shape(200, 0, 0, 350, 0, 0);
+        assert_eq!(a.rx, 0.0);
+        assert!(a.tx > 0.0, "tx should have won: {a:?}");
+    }
+
+    #[test]
+    fn dominant_keeps_exactly_one_axis() {
+        let state = DriverState { dominant: true, ..DriverState::default() };
+        let mut sh = with(ShapingSettings::default(), state);
+        let a = sh.shape(350, 300, 250, 200, 150, 100);
+        let live = AXIS_ORDER.into_iter().filter(|ax| ax.get(&a) != 0.0).count();
+        assert_eq!(live, 1, "exactly one axis should survive: {a:?}");
+        assert!(a.tx > 0.0);
+    }
+
+    #[test]
+    fn dominant_holds_its_latch_until_beaten_by_the_hysteresis_margin() {
+        let state = DriverState { dominant: true, ..DriverState::default() };
+        let mut sh = with(ShapingSettings::default(), state);
+
+        // tx takes the latch.
+        let a = sh.shape(200, 0, 0, 0, 0, 0);
+        assert!(a.tx > 0.0);
+
+        // ty now equal-ish: not enough to steal it, so tx must still be the live axis.
+        let a = sh.shape(200, 200, 0, 0, 0, 0);
+        assert!(a.tx > 0.0 && a.ty == 0.0, "latch should have held: {a:?}");
+
+        // ty far bigger: it takes over.
+        let a = sh.shape(100, 350, 0, 0, 0, 0);
+        assert!(a.ty > 0.0 && a.tx == 0.0, "latch should have moved: {a:?}");
+    }
+
+    #[test]
+    fn the_dominant_latch_clears_on_zero_motion() {
+        let state = DriverState { dominant: true, ..DriverState::default() };
+        let mut sh = with(ShapingSettings::default(), state);
+
+        sh.shape(350, 0, 0, 0, 0, 0); // tx latched
+        let z = sh.shape(0, 0, 0, 0, 0, 0);
+        assert!(z.is_zero());
+
+        // A fresh gesture on a different axis must not inherit tx's latch.
+        let a = sh.shape(200, 210, 0, 0, 0, 0);
+        assert!(a.ty > 0.0 && a.tx == 0.0, "new gesture should pick ty freshly: {a:?}");
+    }
+
+    #[test]
+    fn an_exact_tie_resolves_in_axis_order() {
+        let state = DriverState { dominant: true, ..DriverState::default() };
+        let mut sh = with(ShapingSettings::default(), state);
+        let a = sh.shape(0, 250, 0, 250, 0, 0);
+        assert!(a.ty > 0.0 && a.rx == 0.0, "ty precedes rx in AXIS_ORDER: {a:?}");
+    }
+
+    #[test]
+    fn invert_flips_only_the_named_axes() {
+        let mut invert = AxisSet::default();
+        invert.insert(Axis::Ty);
+        let settings = ShapingSettings { invert, ..ShapingSettings::default() };
+        let mut sh = with(settings, DriverState::default());
+
+        let plain = Shaper::with_defaults().shape(350, 350, 0, 0, 0, 0);
+        let a = sh.shape(350, 350, 0, 0, 0, 0);
+        assert_eq!(a.tx, plain.tx);
+        assert_eq!(a.ty, -plain.ty);
+    }
+
+    #[test]
+    fn speed_scales_every_axis_and_is_applied_last() {
+        let settings = ShapingSettings { speed: 2.0, ..ShapingSettings::default() };
+        let mut sh = with(settings, DriverState::default());
+        let plain = Shaper::with_defaults().shape(300, -200, 0, 0, 0, 0);
+        let a = sh.shape(300, -200, 0, 0, 0, 0);
+        assert!((a.tx - plain.tx * 2.0).abs() < 1e-12);
+        assert!((a.ty - plain.ty * 2.0).abs() < 1e-12);
+    }
+
+    #[test]
+    fn a_huge_speed_does_not_change_which_axis_dominant_picked() {
+        // The reason speed is step 7 and not step 4. tx wins on deflection either way.
+        let state = DriverState { dominant: true, ..DriverState::default() };
+        let mut slow = with(ShapingSettings { speed: 0.1, ..ShapingSettings::default() }, state);
+        let mut fast = with(ShapingSettings { speed: 4.0, ..ShapingSettings::default() }, state);
+
+        let a = slow.shape(350, 300, 0, 0, 0, 0);
+        let b = fast.shape(350, 300, 0, 0, 0, 0);
+        let live = |x: &Axes| AXIS_ORDER.into_iter().find(|ax| ax.get(x) != 0.0);
+        assert_eq!(live(&a), live(&b), "speed must not move the dominant axis");
+        assert_eq!(live(&a), Some(Axis::Tx));
+    }
+
+    #[test]
+    fn speed_trim_multiplies_the_configured_speed() {
+        let settings = ShapingSettings { speed: 2.0, ..ShapingSettings::default() };
+        let state = DriverState { speed_trim: 0.5, ..DriverState::default() };
+        let mut sh = with(settings, state);
+        let plain = Shaper::with_defaults().shape(350, 0, 0, 0, 0, 0);
+        let a = sh.shape(350, 0, 0, 0, 0, 0);
+        assert!((a.tx - plain.tx).abs() < 1e-12, "2.0 x 0.5 should be unity: {a:?}");
+    }
+
+    #[test]
+    fn a_curve_of_one_reaches_the_shaper() {
+        let settings = ShapingSettings { curve: 1.0, deadzone: 0.0, ..ShapingSettings::default() };
+        let mut sh = with(settings, DriverState::default());
+        let a = sh.shape(175, 0, 0, 0, 0, 0);
+        assert!((a.tx - 0.5).abs() < 1e-3, "expected linear half, got {}", a.tx);
     }
 }

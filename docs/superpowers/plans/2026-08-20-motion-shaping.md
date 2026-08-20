@@ -815,7 +815,10 @@ impl Shaper {
         // 6. Invert. A pure sign flip; it cannot disturb the magnitude contest above it.
         for ax in AXIS_ORDER {
             if self.settings.invert.has(ax) {
-                ax.set(&mut axes, -ax.get(&axes));
+                // Read into a local first: passing `ax.get(&axes)` inline would borrow
+                // `axes` immutably while `set` holds it mutably.
+                let v = ax.get(&axes);
+                ax.set(&mut axes, -v);
             }
         }
 
@@ -824,7 +827,8 @@ impl Shaper {
         let gain = self.settings.speed * self.state.speed_trim;
         if gain != 1.0 {
             for ax in AXIS_ORDER {
-                ax.set(&mut axes, ax.get(&axes) * gain);
+                let v = ax.get(&axes);
+                ax.set(&mut axes, v * gain);
             }
         }
 
