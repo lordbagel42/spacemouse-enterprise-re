@@ -45,12 +45,18 @@ Add to `crates/nlserver/src/nav/shape.rs`'s `mod tests`:
 fn a_curve_of_one_is_linear_in_the_post_deadzone_range() {
     // Half of the travel that remains *after* the deadzone must give exactly half
     // output when the curve is 1.0 — that is what "linear" has to mean here, since
-    // the deadzone has already eaten the first 8% of the stick.
-    let full = 350.0;
-    let dz = 0.5;
-    let half_raw = (dz * full + (full - dz * full) / 2.0).round() as i16;
+    // the deadzone has already eaten the first slice of the stick.
+    //
+    // 0.2 is chosen so the midpoint lands on an exact count: the deadzone ends at 70 and
+    // half the remaining travel is 140, so half_raw is exactly 210. A deadzone whose
+    // midpoint falls between counts (0.5 gives 262.5) fails this on rounding alone, which
+    // says nothing about the curve.
+    let full: f64 = 350.0;
+    let dz: f64 = 0.2;
+    let half_raw = (dz * full + (full - dz * full) / 2.0) as i16;
+    assert_eq!(half_raw, 210, "the midpoint must be an exact count");
     let v = shape_axis(half_raw, dz, 1.0);
-    assert!((v - 0.5).abs() < 1e-3, "expected 0.5, got {v}");
+    assert!((v - 0.5).abs() < 1e-12, "expected exactly 0.5, got {v}");
 }
 
 #[test]

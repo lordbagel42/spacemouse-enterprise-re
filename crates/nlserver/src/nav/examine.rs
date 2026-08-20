@@ -13,15 +13,19 @@ pub struct Axes {
 }
 
 impl Axes {
-    /// Shape six raw device counts into normalised axes.
+    /// Shape six raw device counts into normalised axes with the default deadzone and
+    /// curve. Configurable shaping lives in `crate::shaping::Shaper`; this constructor is
+    /// the fixed-default path, and it is what keeps this module's behaviour and its tests
+    /// independent of driver policy.
     pub fn from_raw(x: i16, y: i16, z: i16, rx: i16, ry: i16, rz: i16) -> Self {
+        use crate::nav::shape::{DEADZONE, RESPONSE_EXP};
         Self {
-            tx: shape_axis(x),
-            ty: shape_axis(y),
-            tz: shape_axis(z),
-            rx: shape_axis(rx),
-            ry: shape_axis(ry),
-            rz: shape_axis(rz),
+            tx: shape_axis(x, DEADZONE, RESPONSE_EXP),
+            ty: shape_axis(y, DEADZONE, RESPONSE_EXP),
+            tz: shape_axis(z, DEADZONE, RESPONSE_EXP),
+            rx: shape_axis(rx, DEADZONE, RESPONSE_EXP),
+            ry: shape_axis(ry, DEADZONE, RESPONSE_EXP),
+            rz: shape_axis(rz, DEADZONE, RESPONSE_EXP),
         }
     }
 
