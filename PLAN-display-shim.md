@@ -360,7 +360,9 @@ Each of these has a step-by-step procedure in [RUNBOOK.md](RUNBOOK.md) §10.
 4. **The two inferred glyphs**, `V3DK_MENU` -> `Driver_ShowDriverGUI.png` and `V3DK_ROTATE`
    -> `Driver_ToggleRotations.png`. Guessed from what the keys do, not from a filename
    match.
-5. **`<Filters>` semantics.** Rendered as ROT / PAN / DOM chips, lit when `true`. Whether
-   `true` means "enabled" or "filtered out" is unclear from one sample
-   (`Rotation=true, PanZoom=false, Dominant=false` on a machine with default settings).
+5. **`<Filters>` semantics.** Partly settled: the rotation lock is `<PanZoom>`, not
+   `<Rotation>`, so the panel draws a LOCK chip from `<PanZoom>` and a DOM chip from
+   `<Dominant>`. What `<Rotation>` means is still unknown — it reads `true` in every sample
+   and in both states of the lock, so it gets no chip until something is found to move it.
+   `<Dominant>` has only ever been seen `false`. See RUNBOOK §10.7.
 6. **Extended key codes**, via `--learn-keys`.
