@@ -69,15 +69,15 @@ to route them; they simply have no `ButtonAction` that means "change driver stat
                                           └────────► LCD: LOCK / DOM chips
 ```
 
-### New module: `motion`
+### New module: `shaping`
 
-`crates/nlserver/src/motion.rs`. Three types, no I/O, no async, no device access:
+`crates/nlserver/src/shaping.rs`. Three types, no I/O, no async, no device access:
 
-- **`MotionSettings`** — `speed: f64`, `curve: f64`, `deadzone: f64`, `invert: AxisSet`,
+- **`ShapingSettings`** — `speed: f64`, `curve: f64`, `deadzone: f64`, `invert: AxisSet`,
   `disabled: AxisSet`. What the config file resolves to for one (app, sink) pair.
 - **`DriverState`** — `rotation_lock: bool`, `dominant: bool`, `speed_trim: f64`. The runtime
   toggles the hardware keys move.
-- **`Shaper`** — holds a `MotionSettings`, a `DriverState` and the dominant-axis latch;
+- **`Shaper`** — holds a `ShapingSettings`, a `DriverState` and the dominant-axis latch;
   `fn shape(&mut self, x, y, z, rx, ry, rz) -> Axes`.
 
 `AxisSet` is a six-bool set over the axis names `tx ty tz rx ry rz`, not a `Vec<String>`, so an
@@ -190,7 +190,7 @@ added alongside the three `RouterContext` already carries (`app`, `profiles`, `s
 - **Onshape** — each `drive()` connection shapes with its own `Shaper`, replacing the
   `Axes::from_raw` call at `session.rs:782`. Concretely that `Shaper` **lives inside that
   connection's `Session`**, which `drive()` keeps current via
-  `Session::set_motion_shaping(settings, state)` whenever the app, profiles or driver-state
+  `Session::set_shaping(settings, state)` whenever the app, profiles or driver-state
   watch fires. Two reasons: `Session::on_motion` keeps its existing signature, so all forty of
   its existing call sites — and the 264 nlserver tests behind them — keep compiling and
   passing unchanged, which is exactly the regression proof correctness rule #8 asks for; and
