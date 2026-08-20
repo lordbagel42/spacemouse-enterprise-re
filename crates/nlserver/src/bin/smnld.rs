@@ -984,6 +984,27 @@ fn render_focus_panel(
     });
 }
 
+/// One-line description of the driver toggles, for the log line a driver key emits. A key
+/// that changes state the user cannot see anywhere but the LCD is very hard to diagnose over
+/// a report, so every toggle says what it did and what the state now is.
+fn driver_state_label(state: DriverState) -> String {
+    let mut parts = Vec::new();
+    if state.rotation_lock {
+        parts.push("rotation locked".to_string());
+    }
+    if state.dominant {
+        parts.push("dominant axis".to_string());
+    }
+    if (state.speed_trim - 1.0).abs() >= 1e-9 {
+        parts.push(format!("speed ×{:.2}", state.speed_trim));
+    }
+    if parts.is_empty() {
+        "all off".to_string()
+    } else {
+        parts.join(", ")
+    }
+}
+
 fn motion_sink_label(sink: MotionSink) -> &'static str {
     match sink {
         MotionSink::Onshape => "Onshape",
@@ -1036,6 +1057,11 @@ fn route_button(
         if pressed {
             driver.state.apply(action);
             let _ = driver.tx.send(*driver.state);
+            eprintln!(
+                "smnld: {slot} -> driver:{} — now {}",
+                action.as_toml_str(),
+                driver_state_label(*driver.state)
+            );
         }
         // A driver key's release carries no meaning, but it must not fall through to the
         // `Key` handling below either.
@@ -3001,12 +3027,14 @@ mod router_tests {
 
     #[test]
     fn a_driver_key_still_resolves_when_the_app_has_its_own_table() {
-        // The for_app replace-not-merge trap: Slack has a table, and Rot must still work.
+        // The for_app replace-not-merge trap: Slack has its own table — including button
+        // bindings — and the Rotation Toggle must still work while it holds focus.
         let profiles = Profiles::starter();
         let slack = FocusedApp { class: "Slack".into(), title: String::new() };
+        assert!(!profiles.for_app(&slack).buttons.is_empty(), "sanity: Slack has its own table");
         assert_eq!(
-            resolve_driver_action(&slack, &profiles, "V3DK_DOM_AXIS"),
-            Some(DriverAction::Dominant)
+            resolve_driver_action(&slack, &profiles, "V3DK_ROTATE"),
+            Some(DriverAction::RotationLock)
         );
     }
 

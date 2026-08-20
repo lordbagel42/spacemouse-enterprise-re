@@ -121,10 +121,11 @@ Navigation and the panel both work today. Bind the twelve function keys with `sm
 physical LCD shows, since both call the same [`crates/lcd`](crates/lcd/README.md) renderer.
 
 How the cap *feels* is configurable too — speed, response curve, deadzone, per-axis enable
-and invert — and the four hardware keys that 3Dconnexion's driver uses for this work as they
-do on Windows: **Rot** locks rotation to pan and zoom, **Dom** restricts motion to one axis,
-and **+**/**−** trim the speed, with `LOCK` and `DOM` chips on the LCD showing the state. See
-the shaping section of [crates/nlserver/README.md](crates/nlserver/README.md).
+and invert — and the **Rot** key works as it does on Windows, locking rotation to pan and
+zoom, with a `LOCK` chip on the LCD. Dominant-axis mode and a speed trim are there as
+bindable actions and as config, but get no default key: a hardware sweep confirmed this
+device has no Dom or `+`/`−` button, which is why 3Dconnexion put both in their settings
+panel. See the shaping section of [crates/nlserver/README.md](crates/nlserver/README.md).
 
 ### Linux (C, reference implementation)
 

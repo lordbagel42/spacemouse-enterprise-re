@@ -183,7 +183,7 @@ followed by a non-zero `0x1C`. Track button state from `0x03` for codes 1–31 a
 `0x1C` for codes above 31.
 
 Codes observed for extended keys on this unit (each a distinct physical key, verified by
-repeat-pressing): **36, 37, 77, 78, 103, 104, 175, 176**. Their canonical names are not
+repeat-pressing): **36, 37, 77, 78, 103, 104, 105, 175, 176**. Their canonical names are not
 yet established — see §2.5.
 
 ### 2.4 Report `0x1D` — vendor-defined ⚠️
@@ -218,21 +218,36 @@ and Esc/Alt/Shift/Ctrl→#23–26 — all consistent.
 | 11 | 24 | `V3DK_ISO1` | 27 | 40 | `V3DK_ROTATE` (rotations on/off) |
 | 12 | 25 | `V3DK_ISO2` | 28 | 41 | pan/zoom on/off |
 | 13 | 26 | `V3DK_1` ✅ | 29 | 42 | dominant-axis on/off |
-
-**Driven on Linux.** `smnld` implements V3DK 40 (`V3DK_ROTATE`), 42 (dominant axis), 43
-(`V3DK_PLUS`) and 44 (`V3DK_MINUS`) as driver-state toggles — rotation lock, dominant-axis
-mode, and a speed trim — bound by default so they need no configuration, and shown on the
-LCD as `LOCK`/`DOM` chips. V3DK **41** (`V3DK_PAN_ZOOM`) is **deliberately left unbound**:
-its physical behaviour on this unit has never been established, and a guessed binding would
-be worse than a key the user can bind themselves. See `crates/nlserver/README.md`.
 | 14 | 27 | `V3DK_2` ✅ | 30 | 43 | `V3DK_PLUS` |
 | 15 | 28 | `V3DK_3` ✅ | 31 | 44 | `V3DK_MINUS` |
 | 16 | 29 | `V3DK_4` ✅ | | | |
 
+**Usages 28–31 are namespace, not keys on this unit.** ✅ A sweep of every non-function
+button on real hardware — all five QuickView, all three CustomView, all eight Keyboard
+Modifiers, Menu and Fit — reported usages 1, 2, 3, 5, 6, 9, 23, 24, 25, 26 and 27, and
+**never 28, 29, 30 or 31**. The official manual agrees: it lists the Rotation Toggle as a
+physical key ("in the center between the QuickView Buttons"), but puts **Dominant** in the
+Advanced Settings panel and **Speed** on a slider, with no key for either. So
+`V3DK_PAN_ZOOM`, `V3DK_DOM_AXIS`, `V3DK_PLUS` and `V3DK_MINUS` are names in 3Dconnexion's
+generic V3DK namespace that this device has no button for. The `+13` offset still holds —
+this says nothing about the mapping, only about which keys exist.
+
+**Driven on Linux.** `smnld` implements V3DK 40 (`V3DK_ROTATE`) ✅ as a rotation lock, bound
+by default because it is a real dedicated key, and shown on the LCD as a `LOCK` chip.
+Dominant-axis mode and a speed trim exist as `driver:dominant` / `driver:speed-up` /
+`driver:speed-down`, bindable to any slot, but have **no default binding** — there is no key
+to put them on, and a default on a key that cannot fire makes a feature look broken rather
+than unbound. `[shaping] dominant` and `[shaping] speed` are the equivalents of Windows'
+checkbox and slider. See `crates/nlserver/README.md`.
+
+**The Rotation Toggle has a status LED.** The manual: "The status LED will light up to
+indicate that rotation toggle is now active." The LED is output report `0x04` (§5.1), so this
+is drivable; `smnld` does not drive it yet.
+
 Higher V3DK indices exist in the table — 60 Enter, 61 Delete, 62–63 keys 11–12,
 64–69 View 1/2/3 and their save variants, 70 Tab, 71 Space. These keys are delivered
 via report `0x1C` only (§2.3), and **the `+13` offset does not extend to them**: the
-observed `0x1C` codes (36, 37, 77, 78, 103, 104, 175, 176) do not correspond to those
+observed `0x1C` codes (36, 37, 77, 78, 103, 104, 105, 175, 176) do not correspond to those
 V3DK indices under any constant offset, and code 36 collides with `V3DK_ESC`'s own
 index while `V3DK_ESC` itself reports as `0x1C = 23`. The extended keys therefore use a
 separate code space that is **not yet mapped to names**.
@@ -811,7 +826,7 @@ client that reads just report `0x03` will silently miss a third of the Enterpris
 
 ### Still open
 
-- Names for the extended-key codes in report `0x1C` (36, 37, 77, 78, 103, 104, 175, 176).
+- Names for the extended-key codes in report `0x1C` (36, 37, 77, 78, 103, 104, 105, 175, 176).
   The delivery mechanism is settled; only the code→name mapping is missing, and it needs a
   controlled one-key-at-a-time pass to establish. `SmeShim.exe --learn-keys` exists to do
   exactly that pass — it prints each code as its key is pressed.

@@ -332,30 +332,43 @@ fn validate_button_action(s: &str, context: &str, key: &str) -> Result<()> {
     Ok(())
 }
 
-/// The four hardware keys that move driver state, and what each one does.
+/// The hardware keys that move driver state by default. **One entry, and that is not an
+/// oversight** — see below.
 ///
-/// These are **built-in**, deliberately not written into `profiles.toml`. [`Profiles::for_app`]
-/// returns an `[app.<class>]` table *instead of* `[default]`, not merged with it, so a driver
-/// key placed in `[default]` would work on the desktop and then silently stop working the
-/// moment an app with its own table took focus — and the starter config ships `[app.Slack]`.
-/// A key that works in some applications and not others, for reasons nothing in the file
-/// explains, is worse than one that does nothing.
+/// The Rotation Toggle is a real, dedicated key on the Enterprise: the manual places it "in
+/// the center between the QuickView Buttons" and says "pressing it once locks the rotation
+/// around all axes". It reports HID usage 27 / V3DK 40, confirmed on hardware.
 ///
-/// This is the same shape as `defaults::FIXED_KEY_DEFAULTS`: slots outside
+/// `V3DK_DOM_AXIS` (29), `V3DK_PLUS` (30) and `V3DK_MINUS` (31) are **deliberately absent**.
+/// They are names in 3Dconnexion's generic V3DK namespace, not keys this device has: the
+/// manual puts *Dominant* in the Advanced Settings panel and *Speed* on a slider, with no key
+/// for either, and a full sweep of every non-function button on a real unit — all five
+/// QuickView, all three CustomView, all eight Keyboard Modifiers, Menu and Fit — never once
+/// reported usage 28, 29, 30 or 31. Binding an action to a key that cannot fire is a default
+/// that silently does nothing, which is worse than no default: it makes the feature look
+/// broken rather than unbound. [`DriverAction`] still carries all four, and any of them can
+/// be bound to any slot in `profiles.toml`; `[shaping] dominant = true` is the equivalent of
+/// Windows' checkbox, and `[shaping] speed` of its slider.
+///
+/// This entry is **built-in**, deliberately not written into `profiles.toml`.
+/// [`Profiles::for_app`] returns an `[app.<class>]` table *instead of* `[default]`, not merged
+/// with it, so a driver key placed in `[default]` would work on the desktop and then silently
+/// stop working the moment an app with its own table took focus — and the starter config ships
+/// `[app.Slack]`. A key that works in some applications and not others, for reasons nothing in
+/// the file explains, is worse than one that does nothing.
+///
+/// This is the same shape as `defaults::FIXED_KEY_DEFAULTS`: a slot outside
 /// `lcd::SLOTS_KEYS12`, given a built-in value, applied only where nothing else has spoken.
 /// An explicit profile entry — including `"none"` — always wins, because that is an existing
 /// entry and `resolve_button_action` stops there.
-pub const DRIVER_KEY_DEFAULTS: [(&str, DriverAction); 4] = [
-    ("V3DK_ROTATE", DriverAction::RotationLock),
-    ("V3DK_DOM_AXIS", DriverAction::Dominant),
-    ("V3DK_PLUS", DriverAction::SpeedUp),
-    ("V3DK_MINUS", DriverAction::SpeedDown),
-];
+pub const DRIVER_KEY_DEFAULTS: [(&str, DriverAction); 1] =
+    [("V3DK_ROTATE", DriverAction::RotationLock)];
 
 /// `slot`'s built-in driver action, if it has one.
 ///
-/// `V3DK_PAN_ZOOM` is absent on purpose: nothing has been verified about what that key does
-/// on this unit, and a guessed binding would be worse than a key the user can bind themselves.
+/// `V3DK_PAN_ZOOM` is absent for the same reason as the three in [`DRIVER_KEY_DEFAULTS`]'s
+/// doc comment: it never fired on real hardware, so nothing is known about what — if
+/// anything — sends it.
 pub fn builtin_driver_action(slot: &str) -> Option<DriverAction> {
     DRIVER_KEY_DEFAULTS.iter().find(|(s, _)| *s == slot).map(|(_, a)| *a)
 }
@@ -383,13 +396,17 @@ pub const STARTER_HEADER: &str = "\
 #   disabled  list of tx ty tz rx ry rz  -- axes to zero
 #   rotation_lock / dominant  startup state of the two toggles below
 #
-# Four keys are bound by the driver itself and do NOT appear below:
-#   Rot (V3DK_ROTATE)     driver:rotation-lock   pan and zoom only
-#   Dom (V3DK_DOM_AXIS)   driver:dominant        one axis at a time
-#   +   (V3DK_PLUS)       driver:speed-up        speed trim x1.25, up to 4.0
-#   -   (V3DK_MINUS)      driver:speed-down      speed trim /1.25, down to 0.1
-# The trim is not persisted; it resets to 1.0 on restart. To change or disable one, give it
-# an entry in a profile below -- e.g. `V3DK_ROTATE = \"none\"` under [app.Blender].
+# The Rot key is bound by the driver itself and does NOT appear below:
+#   Rot (V3DK_ROTATE)   driver:rotation-lock   pan and zoom only
+# Disable or repurpose it with an entry in a profile -- `V3DK_ROTATE = \"none\"`.
+#
+# Three more driver actions exist but have NO default key, because this device has no button
+# that sends one (verified on hardware; 3Dconnexion put both in their settings panel):
+#   driver:dominant     one axis at a time      -- or [shaping] dominant = true
+#   driver:speed-up     speed trim x1.25 to 4.0 -- or [shaping] speed
+#   driver:speed-down   speed trim /1.25 to 0.1
+# Bind them to any slot you like, e.g. `V3DK_5 = \"driver:dominant\"`. The trim is not
+# persisted; it resets to 1.0 on restart.
 ";
 
 /// One application's (or the default's) configuration: where motion goes, and what each
@@ -1064,18 +1081,40 @@ speed = 0.7
     }
 
     #[test]
-    fn the_four_hardware_keys_have_built_in_actions() {
+    fn the_rotation_toggle_is_bound_by_default() {
+        // The one dedicated hardware key for this: usage 27 / V3DK 40, confirmed firing on a
+        // real unit.
         assert_eq!(builtin_driver_action("V3DK_ROTATE"), Some(DriverAction::RotationLock));
-        assert_eq!(builtin_driver_action("V3DK_DOM_AXIS"), Some(DriverAction::Dominant));
-        assert_eq!(builtin_driver_action("V3DK_PLUS"), Some(DriverAction::SpeedUp));
-        assert_eq!(builtin_driver_action("V3DK_MINUS"), Some(DriverAction::SpeedDown));
     }
 
     #[test]
-    fn pan_zoom_is_deliberately_not_bound() {
-        // Nothing has been verified about what this key does on this unit.
-        assert_eq!(builtin_driver_action("V3DK_PAN_ZOOM"), None);
+    fn slots_this_device_has_no_key_for_are_not_bound_by_default() {
+        // A sweep of every non-function button on real hardware — five QuickView, three
+        // CustomView, eight Keyboard Modifiers, Menu and Fit — never reported usage 28, 29,
+        // 30 or 31. The manual agrees: Dominant is an Advanced Settings checkbox and Speed is
+        // a slider, neither has a key. A default bound to a key that cannot fire looks like a
+        // broken feature rather than an unbound one, so there is none.
+        for slot in ["V3DK_DOM_AXIS", "V3DK_PLUS", "V3DK_MINUS", "V3DK_PAN_ZOOM"] {
+            assert_eq!(builtin_driver_action(slot), None, "{slot} must have no default");
+        }
+        // ...and an ordinary function key obviously has none either.
         assert_eq!(builtin_driver_action("V3DK_1"), None);
+    }
+
+    #[test]
+    fn every_driver_action_is_still_bindable_by_hand() {
+        // Dropping the dead defaults must not drop the actions: dominant and the speed trim
+        // are still reachable, just on a key the user picks.
+        for a in DriverAction::ALL {
+            let toml = format!("[app.Blender]\nV3DK_5 = \"driver:{}\"\n", a.as_toml_str());
+            let p = Profiles::parse(&toml).unwrap();
+            assert_eq!(
+                p.for_app(&app("Blender")).buttons.get("V3DK_5"),
+                Some(&ButtonAction::Driver(a)),
+                "{} must still be bindable",
+                a.as_toml_str()
+            );
+        }
     }
 
     #[test]

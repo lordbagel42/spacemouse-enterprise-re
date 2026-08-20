@@ -464,14 +464,35 @@ near-equal axes swap at report rate and the axis under your hand flickers.
 
 ### The driver keys
 
-Four keys are bound by the driver itself and work with no configuration:
+Four actions change driver state. **One of them has a default binding, and the other three
+deliberately do not** — the reason is worth reading before you go looking for the keys.
 
-| Key | V3DK | Does |
+| Action | Default key | Does |
 |---|---|---|
-| Rot | 40 | Locks rotation — pan and zoom only |
-| Dom | 42 | Restricts motion to one axis at a time |
-| `+` | 43 | Speed trim ×1.25, up to 4.0 |
-| `-` | 44 | Speed trim ÷1.25, down to 0.1 |
+| `driver:rotation-lock` | **Rot** (V3DK 40) | Locks rotation — pan and zoom only |
+| `driver:dominant` | *none* | Restricts motion to one axis at a time |
+| `driver:speed-up` | *none* | Speed trim ×1.25, up to 4.0 |
+| `driver:speed-down` | *none* | Speed trim ÷1.25, down to 0.1 |
+
+The **Rotation Toggle** is a real dedicated key — the manual puts it "in the center between
+the QuickView Buttons" — and it reports HID usage 27 / V3DK 40, confirmed on hardware.
+
+There is **no Dom key and no `+`/`-` key on this device.** A sweep of every non-function
+button on a real unit (all five QuickView, all three CustomView, all eight Keyboard
+Modifiers, Menu and Fit) never reported usages 28–31; the manual agrees, putting *Dominant*
+in the Advanced Settings panel and *Speed* on a slider. Those V3DK names are 3Dconnexion's
+generic namespace, not this device's inventory. A default bound to a key that cannot fire
+makes a feature look broken rather than unbound, so there isn't one — bind them yourself:
+
+```toml
+[app.Blender]
+V3DK_5 = "driver:dominant"
+V3DK_6 = "driver:speed-up"
+V3DK_7 = "driver:speed-down"
+```
+
+`[shaping] dominant = true` and `[shaping] speed` are the direct equivalents of Windows'
+checkbox and slider, and need no key at all.
 
 This state is **global to the daemon and not persisted**: there is one Rot key and one LCD
 chip showing one state, so a per-application flag would make the same key report different
@@ -481,13 +502,12 @@ trim to 1.0.
 The LCD shows it: a **LOCK** chip while rotations are locked, a **DOM** chip in dominant
 mode, and the trim appended to the mode text (`spnav ×1.3`) whenever it is not 1.0.
 
-These four bindings are built in rather than written into `profiles.toml`, deliberately: an
+The Rot binding is built in rather than written into `profiles.toml`, deliberately: an
 `[app.*]` table *replaces* `[default]` rather than merging with it, so a driver key placed in
 `[default]` would work on the desktop and then silently stop working the moment an app with
-its own table took focus. To change or disable one, give it an entry in that application's
-profile — `V3DK_ROTATE = "none"` turns it off, `V3DK_ROTATE = "driver:dominant"` moves it,
-and `V3DK_ROTATE = "key:ctrl+z"` makes it an ordinary keystroke. `V3DK_PAN_ZOOM` (41) is
-left unbound: nothing has been verified about what that key does on this unit.
+its own table took focus. To change or disable it, give it an entry in that application's
+profile — `V3DK_ROTATE = "none"` turns it off, `V3DK_ROTATE = "driver:dominant"` repurposes
+it, and `V3DK_ROTATE = "key:ctrl+z"` makes it an ordinary keystroke.
 
 ## The protocol log
 
