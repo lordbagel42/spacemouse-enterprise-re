@@ -36,7 +36,7 @@ Deadzone and curve become arguments. The consts stay and become the documented d
 - Consumes: nothing
 - Produces: `pub fn shape_axis(raw: i16, deadzone: f64, curve: f64) -> f64`; `pub const DEADZONE: f64`, `pub const RESPONSE_EXP: f64`, `pub const AXIS_FULL_SCALE: f64` (unchanged names and values)
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 Add to `crates/nlserver/src/nav/shape.rs`'s `mod tests`:
 
@@ -72,12 +72,12 @@ fn the_defaults_are_the_documented_constants() {
 }
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- [x] **Step 2: Run test to verify it fails**
 
 Run: `cargo test -p nlserver --lib nav::shape 2>&1 | tail -20`
 Expected: FAIL — `this function takes 1 argument but 3 arguments were supplied`
 
-- [ ] **Step 3: Change the signature**
+- [x] **Step 3: Change the signature**
 
 Replace the function in `crates/nlserver/src/nav/shape.rs`:
 
@@ -103,7 +103,7 @@ pub fn shape_axis(raw: i16, deadzone: f64, curve: f64) -> f64 {
 }
 ```
 
-- [ ] **Step 4: Update the existing call sites and tests**
+- [x] **Step 4: Update the existing call sites and tests**
 
 In `crates/nlserver/src/nav/examine.rs`, `Axes::from_raw` passes the defaults explicitly:
 
@@ -127,12 +127,12 @@ In `crates/nlserver/src/nav/examine.rs`, `Axes::from_raw` passes the defaults ex
 
 In `shape.rs`'s existing tests, every bare `shape_axis(N)` becomes `shape_axis(N, DEADZONE, RESPONSE_EXP)`. There are calls in `centre_is_dead`, `inside_the_deadzone_is_dead`, `full_deflection_is_unity`, `beyond_full_scale_clamps`, `response_is_monotonic_and_sign_preserving` and `the_curve_is_gentler_than_linear_near_centre`. Change only the call, never an assertion — an assertion that has to move means behaviour changed, which this task forbids.
 
-- [ ] **Step 5: Run the tests**
+- [x] **Step 5: Run the tests**
 
 Run: `cargo test --workspace 2>&1 | grep -E "^test result|FAILED"`
 Expected: all PASS, total 395 passed (392 + 3 new), 0 failed
 
-- [ ] **Step 6: Clippy and commit**
+- [x] **Step 6: Clippy and commit**
 
 ```bash
 cargo clippy --workspace --all-targets -- -D warnings
@@ -164,7 +164,7 @@ The value types, with no pipeline yet. Split from Task 3 so the pipeline's tests
   - `pub struct DriverState { pub rotation_lock: bool, pub dominant: bool, pub speed_trim: f64 }` + `impl Default`, `pub const TRIM_STEP/TRIM_MIN/TRIM_MAX`, `pub fn apply(&mut self, action: DriverAction)`
   - `pub enum DriverAction { RotationLock, Dominant, SpeedUp, SpeedDown }` with `pub fn as_toml_str(self) -> &'static str`, `pub fn from_toml_str(s: &str) -> Option<DriverAction>`
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 Create `crates/nlserver/src/shaping.rs` containing only this test module for now (the code above it comes in Step 3):
 
@@ -277,12 +277,12 @@ position is the alphabetical one and matches its neighbours):
 pub mod shaping;
 ```
 
-- [ ] **Step 2: Run tests to verify they fail**
+- [x] **Step 2: Run tests to verify they fail**
 
 Run: `cargo test -p nlserver --lib shaping 2>&1 | tail -20`
 Expected: FAIL to compile — `cannot find type Axis in this scope`
 
-- [ ] **Step 3: Write the implementation**
+- [x] **Step 3: Write the implementation**
 
 Put this above the `mod tests` in `crates/nlserver/src/shaping.rs`:
 
@@ -528,12 +528,12 @@ impl DriverAction {
 
 Note: import only `{DEADZONE, RESPONSE_EXP}` from `nav::shape` at this step. `shape_axis` is Task 3's, and importing it early makes this task's commit fail `clippy -D warnings` on an unused import.
 
-- [ ] **Step 4: Run tests to verify they pass**
+- [x] **Step 4: Run tests to verify they pass**
 
 Run: `cargo test -p nlserver --lib shaping 2>&1 | grep -E "^test result|FAILED"`
 Expected: PASS, 8 tests
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 cargo clippy --workspace --all-targets -- -D warnings
@@ -561,7 +561,7 @@ must invoke it on press only."
 - Consumes: Task 2's `Axis`, `AXIS_ORDER`, `AxisSet`, `ShapingSettings`, `DriverState`; `nav::shape::shape_axis`
 - Produces: `pub struct Shaper` with `pub fn new(settings: ShapingSettings, state: DriverState) -> Shaper`, `pub fn with_defaults() -> Shaper`, `pub fn set_settings(&mut self, s: ShapingSettings)`, `pub fn set_state(&mut self, s: DriverState)`, `pub fn state(&self) -> DriverState`, `pub fn shape(&mut self, x: i16, y: i16, z: i16, rx: i16, ry: i16, rz: i16) -> Axes`; `pub const DOMINANT_HYSTERESIS: f64`
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 Add to `crates/nlserver/src/shaping.rs`'s `mod tests`:
 
@@ -718,12 +718,12 @@ Add to `crates/nlserver/src/shaping.rs`'s `mod tests`:
     }
 ```
 
-- [ ] **Step 2: Run tests to verify they fail**
+- [x] **Step 2: Run tests to verify they fail**
 
 Run: `cargo test -p nlserver --lib shaping 2>&1 | tail -20`
 Expected: FAIL to compile — `cannot find struct Shaper in this scope`
 
-- [ ] **Step 3: Write the implementation**
+- [x] **Step 3: Write the implementation**
 
 Append to `crates/nlserver/src/shaping.rs`, above `mod tests`:
 
@@ -882,17 +882,17 @@ impl Shaper {
 }
 ```
 
-- [ ] **Step 4: Run tests to verify they pass**
+- [x] **Step 4: Run tests to verify they pass**
 
 Run: `cargo test -p nlserver --lib shaping 2>&1 | grep -E "^test result|FAILED"`
 Expected: PASS, 21 tests
 
-- [ ] **Step 5: Confirm nothing else regressed**
+- [x] **Step 5: Confirm nothing else regressed**
 
 Run: `cargo test --workspace 2>&1 | grep -E "^test result|FAILED"`
 Expected: all PASS, 0 failed
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 cargo clippy --workspace --all-targets -- -D warnings
@@ -927,7 +927,7 @@ gesture inherits the last one's axis."
   - `Profiles::shaping_for(&self, app: &FocusedApp, sink: MotionSink) -> ShapingSettings`
   - `Profiles::driver_defaults(&self) -> DriverState`
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 Add to `crates/nlserver/src/profiles.rs`'s `mod tests`:
 
@@ -1072,12 +1072,12 @@ Ensure the test module has the needed imports at its top:
     use crate::shaping::{Axis, DriverState, ShapingSettings};
 ```
 
-- [ ] **Step 2: Run tests to verify they fail**
+- [x] **Step 2: Run tests to verify they fail**
 
 Run: `cargo test -p nlserver --lib profiles 2>&1 | tail -20`
 Expected: FAIL to compile — `no method named shaping_for found`
 
-- [ ] **Step 3: Add `ShapingOverride` and widen `as_toml_str`**
+- [x] **Step 3: Add `ShapingOverride` and widen `as_toml_str`**
 
 In `crates/nlserver/src/profiles.rs`, change `MotionSink::as_toml_str` from `fn` to `pub fn` (keep its doc comment), and add:
 
@@ -1209,7 +1209,7 @@ Add to the file's imports:
 use crate::shaping::{AxisSet, DriverState, ShapingSettings};
 ```
 
-- [ ] **Step 4: Thread it through `Profile` and `Profiles`**
+- [x] **Step 4: Thread it through `Profile` and `Profiles`**
 
 Reserved key name, next to the existing constants:
 
@@ -1373,7 +1373,7 @@ Finally the resolvers:
     }
 ```
 
-- [ ] **Step 5: Fix every `Profile { .. }` literal**
+- [x] **Step 5: Fix every `Profile { .. }` literal**
 
 `Profile` gained a field, so every struct literal needs `shaping: ShapingOverride::default()`. They are in `Profiles::parse`'s missing-`[default]` arm, `Profiles::starter` (six of them), and any in `mod tests`. Compile to find them all:
 
@@ -1405,7 +1405,7 @@ In `Profiles::starter`, additionally pin spnav's linear curve, replacing the fin
         }
 ```
 
-- [ ] **Step 6: Run tests to verify they pass**
+- [x] **Step 6: Run tests to verify they pass**
 
 Run: `cargo test -p nlserver --lib profiles 2>&1 | grep -E "^test result|FAILED"`
 Expected: PASS
@@ -1413,7 +1413,7 @@ Expected: PASS
 Run: `cargo test --workspace 2>&1 | grep -E "^test result|FAILED"`
 Expected: all PASS, 0 failed
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ```bash
 cargo clippy --workspace --all-targets -- -D warnings
@@ -1451,7 +1451,7 @@ with the reason next to it, not a built-in special case that would make
 - Consumes: Task 2's `DriverAction`
 - Produces: `ButtonAction::Driver(DriverAction)` variant; `pub const DRIVER_KEY_DEFAULTS: [(&str, DriverAction); 4]`; `pub fn builtin_driver_action(slot: &str) -> Option<DriverAction>`
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 Add to `crates/nlserver/src/profiles.rs`'s `mod tests`:
 
@@ -1514,12 +1514,12 @@ Add to `crates/nlserver/src/profiles.rs`'s `mod tests`:
 
 Add `use crate::shaping::DriverAction;` to the test module's imports.
 
-- [ ] **Step 2: Run tests to verify they fail**
+- [x] **Step 2: Run tests to verify they fail**
 
 Run: `cargo test -p nlserver --lib profiles 2>&1 | tail -20`
 Expected: FAIL to compile — `no variant named Driver found for enum ButtonAction`
 
-- [ ] **Step 3: Add the variant, the parser and the built-ins**
+- [x] **Step 3: Add the variant, the parser and the built-ins**
 
 Add the variant to `ButtonAction`:
 
@@ -1615,7 +1615,7 @@ pub fn builtin_driver_action(slot: &str) -> Option<DriverAction> {
 }
 ```
 
-- [ ] **Step 4: Make the built-ins discoverable in the starter file**
+- [x] **Step 4: Make the built-ins discoverable in the starter file**
 
 The spec asks the starter file to *document* the four built-in bindings. It cannot do that
 through `to_toml`: `smnld.rs:1163` writes `Profiles::starter().to_toml()`, and
@@ -1692,7 +1692,7 @@ And add the tests that keep the header honest, in `profiles.rs`'s `mod tests`:
     }
 ```
 
-- [ ] **Step 5: Handle the new variant at all three match sites**
+- [x] **Step 5: Handle the new variant at all three match sites**
 
 Adding a variant makes three matches non-exhaustive. `smconf` does **not** match on
 `ButtonAction` at all, so nothing there needs touching.
@@ -1724,12 +1724,12 @@ changing this code will read it:
                                     Some(ButtonAction::Driver(_)) => Vec::new(),
 ```
 
-- [ ] **Step 6: Run tests to verify they pass**
+- [x] **Step 6: Run tests to verify they pass**
 
 Run: `cargo test --workspace 2>&1 | grep -E "^test result|FAILED"`
 Expected: all PASS, 0 failed
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ```bash
 cargo clippy --workspace --all-targets -- -D warnings
@@ -1772,7 +1772,7 @@ verified about what it does on this unit."
 - Consumes: Tasks 2–5
 - Produces: `RouterContext.driver: watch::Receiver<DriverState>`; `fn axes_to_counts(axes: &Axes) -> [i32; 6]`; `fn resolve_driver_action(app, profiles, slot) -> Option<DriverAction>`
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 Add to `crates/nlserver/src/bin/smnld.rs`'s `mod tests`:
 
@@ -1843,12 +1843,12 @@ Add to `crates/nlserver/src/bin/smnld.rs`'s `mod tests`:
     }
 ```
 
-- [ ] **Step 2: Run tests to verify they fail**
+- [x] **Step 2: Run tests to verify they fail**
 
 Run: `cargo test -p nlserver --bin smnld 2>&1 | tail -20`
 Expected: FAIL to compile — `cannot find function axes_to_counts`
 
-- [ ] **Step 3: Add the two helpers**
+- [x] **Step 3: Add the two helpers**
 
 Near `route_motion` in `crates/nlserver/src/bin/smnld.rs`:
 
@@ -1895,7 +1895,7 @@ use nlserver::nav::examine::Axes;
 use nlserver::shaping::{DriverAction, DriverState, Shaper};
 ```
 
-- [ ] **Step 4: Add the watch channel and shape the spnav path**
+- [x] **Step 4: Add the watch channel and shape the spnav path**
 
 Extend `RouterContext`, keeping its doc comment accurate by changing "three pieces" to "four pieces" and adding the field:
 
@@ -1938,7 +1938,7 @@ Keep the shaper's settings current in the focus-change and profiles-change branc
                     shaper.set_settings(profiles.shaping_for(&app, sink));
 ```
 
-- [ ] **Step 5: Dispatch driver actions in `route_button`**
+- [x] **Step 5: Dispatch driver actions in `route_button`**
 
 `route_button` needs the driver state to mutate and the channel to publish on. Add two parameters (`state: &mut DriverState`, `driver_tx: &watch::Sender<DriverState>`) and handle the action **before** the existing profile-action logic:
 
@@ -1979,7 +1979,7 @@ Update both `route_button` call sites in the `select!` (the `Button` arm and the
 
 Also watch the driver channel is not needed in the router (it owns it), but `drive()` needs it: add `driver: driver_rx.clone()` wherever `RouterContext` is constructed.
 
-- [ ] **Step 6: Verify `drive()` still ignores driver actions**
+- [x] **Step 6: Verify `drive()` still ignores driver actions**
 
 Task 5 already added the explicit `Some(ButtonAction::Driver(_)) => Vec::new(),` arm to both
 of `drive()`'s button arms. Confirm neither has since been folded into a catch-all, because
@@ -1992,12 +1992,12 @@ grep -n "ButtonAction::Driver" crates/nlserver/src/bin/smnld.rs
 Expected: three hits — the panel label in `render_focus_panel`, and one arm in each of
 `drive()`'s two button arms. If either `drive()` arm is missing, restore it before continuing.
 
-- [ ] **Step 7: Run tests to verify they pass**
+- [x] **Step 7: Run tests to verify they pass**
 
 Run: `cargo test --workspace 2>&1 | grep -E "^test result|FAILED"`
 Expected: all PASS, 0 failed
 
-- [ ] **Step 8: Commit**
+- [x] **Step 8: Commit**
 
 ```bash
 cargo clippy --workspace --all-targets -- -D warnings
@@ -2033,7 +2033,7 @@ ever writes these four slots to."
 - Consumes: Tasks 2–6
 - Produces: `Session::set_shaping(&mut self, settings: ShapingSettings, state: DriverState)`
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 Add to `crates/nlserver/src/session.rs`'s `mod tests`. These follow
 `coalesced_samples_still_move_the_camera_by_the_full_amount` (`session.rs:1410`) exactly —
@@ -2127,12 +2127,12 @@ Add to the test module's imports:
     use crate::shaping::{DriverState, ShapingSettings};
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- [x] **Step 2: Run test to verify it fails**
 
 Run: `cargo test -p nlserver --lib session::tests::shaping 2>&1 | tail -20`
 Expected: FAIL to compile — `no method named set_shaping`
 
-- [ ] **Step 3: Give `Session` a shaper**
+- [x] **Step 3: Give `Session` a shaper**
 
 Add the field to the `Session` struct:
 
@@ -2169,7 +2169,7 @@ Replace the shaping call in `on_motion`:
 
 Add `use crate::shaping::{DriverState, Shaper, ShapingSettings};` to the file's imports.
 
-- [ ] **Step 4: Keep it current from `drive()`**
+- [x] **Step 4: Keep it current from `drive()`**
 
 In `drive()`, add a `driver.changed()` branch to the `select!` alongside the existing `sink.changed()` one, and push settings on every relevant change:
 
@@ -2190,12 +2190,12 @@ In `drive()`, add a `driver.changed()` branch to the `select!` alongside the exi
 
 Do the same push in the existing `router.app.changed()` and `router.profiles.changed()` branches (add them if `drive()` only watches `sink` today), so a profile edit or a focus change is picked up without waiting for a driver key.
 
-- [ ] **Step 5: Run tests to verify they pass**
+- [x] **Step 5: Run tests to verify they pass**
 
 Run: `cargo test --workspace 2>&1 | grep -E "^test result|FAILED"`
 Expected: all PASS, 0 failed — **and the pre-existing session tests must be untouched**. If any of them had to change, stop: defaults are no longer reproducing today's behaviour, which violates a global constraint.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 cargo clippy --workspace --all-targets -- -D warnings
@@ -2227,7 +2227,7 @@ key, so none of the three needs the others to take effect."
 - Consumes: Tasks 2–7
 - Produces: `InfoLine { app, mode, lock: bool, dominant: bool }`; `render_focus_panel(handle, app, profiles, sink, driver: DriverState, pressed)`
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 Add to `crates/lcd/src/render.rs`'s existing `mod tests` (it starts at `render.rs:427`):
 
@@ -2288,12 +2288,12 @@ fn model_chips(lock: bool, dominant: bool) -> PanelModel {
 
 Register three new cases in the same list the existing goldens are driven from, named `chips_lock`, `chips_dom` and `chips_both`.
 
-- [ ] **Step 2: Run tests to verify they fail**
+- [x] **Step 2: Run tests to verify they fail**
 
 Run: `cargo test -p lcd 2>&1 | tail -20`
 Expected: FAIL to compile — `cannot find function chip_width`, and `InfoLine has no field named lock`
 
-- [ ] **Step 3: Extend `InfoLine`**
+- [x] **Step 3: Extend `InfoLine`**
 
 In `crates/lcd/src/model.rs`:
 
@@ -2311,7 +2311,7 @@ pub struct InfoLine {
 }
 ```
 
-- [ ] **Step 4: Draw the chips**
+- [x] **Step 4: Draw the chips**
 
 In `crates/lcd/src/render.rs`, add the constants beside `INFO_PAD`:
 
@@ -2401,7 +2401,7 @@ Rewrite the right-hand half of `draw_info_line` so the chips take their space fi
     }
 ```
 
-- [ ] **Step 5: Update the four `InfoLine` construction sites**
+- [x] **Step 5: Update the four `InfoLine` construction sites**
 
 `crates/nlserver/src/panel.rs:63`, `crates/smconf/src/state.rs:450` and `crates/lcd/tests/golden.rs:65` gain `..Default::default()` — none of them knows about driver state:
 
@@ -2432,7 +2432,7 @@ Rewrite the right-hand half of `draw_info_line` so the chips take their space fi
 
 Pass `driver_state` at every `render_focus_panel` call site in `spawn_router`.
 
-- [ ] **Step 6: Run the unit tests, then regenerate the goldens**
+- [x] **Step 6: Run the unit tests, then regenerate the goldens**
 
 Run: `cargo test --workspace 2>&1 | grep -E "^test result|FAILED"`
 Expected: the two new render tests PASS; the three new golden cases FAIL with the "golden file is missing" instructions — that harness never self-creates a golden.
@@ -2443,7 +2443,7 @@ Confirm the font matches what the committed goldens were rendered against (it do
 cargo test -p lcd --test golden -- --ignored generate_goldens --nocapture
 ```
 
-- [ ] **Step 7: Look at every new PNG before committing**
+- [x] **Step 7: Look at every new PNG before committing**
 
 ```bash
 ls -la crates/lcd/tests/golden/chips_*.png
@@ -2451,7 +2451,7 @@ ls -la crates/lcd/tests/golden/chips_*.png
 
 Open `chips_lock.png`, `chips_dom.png` and `chips_both.png` and check, by eye: both chips sit inside their boxes with visible inset; the row does not collide with the app name on the left; `spnav ×1.3` is fully legible and not ellipsized away. Also confirm the six pre-existing goldens are **unchanged** — `git status` should show three new files and no modifications. A modified existing golden means the info line moved for panels that have no chips at all, which is a bug in Step 4, not a golden to re-bless.
 
-- [ ] **Step 8: Commit**
+- [x] **Step 8: Commit**
 
 ```bash
 cargo clippy --workspace --all-targets -- -D warnings
@@ -2486,11 +2486,11 @@ exactly as it did."
 - Consumes: Tasks 1–8
 - Produces: no code
 
-- [ ] **Step 1: Document the shaping tables in the nlserver README**
+- [x] **Step 1: Document the shaping tables in the nlserver README**
 
 Add a `## Shaping — how the cap feels` section documenting: the full `[shaping]` / `[shaping.<sink>]` / `[app.<class>.shaping]` surface with every field and its accepted range; that resolution is per field; the seven pipeline steps in order; and the four built-in driver keys with the note that `V3DK_ROTATE = "none"` disables one. Copy the accepted ranges verbatim from the Global Constraints above so the README and the validator cannot disagree.
 
-- [ ] **Step 2: State plainly what the driver keys do**
+- [x] **Step 2: State plainly what the driver keys do**
 
 In the same README, a short table:
 
@@ -2502,15 +2502,15 @@ In the same README, a short table:
 
 Note that the state is global to the daemon and not persisted, and that the LCD's LOCK and DOM chips show it.
 
-- [ ] **Step 3: Remove what is no longer missing**
+- [x] **Step 3: Remove what is no longer missing**
 
 The "What is not here yet" list should lose nothing (none of its entries were this feature) but gain, under a short "Shaping" note, the two things the spec put out of scope and a reader would otherwise look for: per-axis *speed* (axes get enable and invert only), and motion to the uinput sink.
 
-- [ ] **Step 4: Note the keys in the protocol reference**
+- [x] **Step 4: Note the keys in the protocol reference**
 
 In `SpaceMouse-Enterprise-Protocol.md` near the §2.2 button table, add one line recording that V3DK 40, 42, 43 and 44 are now driven on Linux as driver-state toggles, and that 41 (`V3DK_PAN_ZOOM`) remains unbound because nothing has been verified about what it does on this unit. This is the file that already tracks what is confirmed against hardware, so an unverified key must stay marked unverified.
 
-- [ ] **Step 5: Verify the documented ranges match the code**
+- [x] **Step 5: Verify the documented ranges match the code**
 
 ```bash
 grep -nE "speed|curve|deadzone" crates/nlserver/src/profiles.rs | grep -E "0\.0|10\.0|0\.1|5\.0|1\.0"
@@ -2519,7 +2519,7 @@ grep -nE "0\.0|10\.0|0\.1|5\.0" crates/nlserver/README.md
 
 Expected: the README's ranges are the validator's ranges. Fix the README, never the validator, if they differ.
 
-- [ ] **Step 6: Final full verification and commit**
+- [x] **Step 6: Final full verification and commit**
 
 ```bash
 cargo test --workspace 2>&1 | grep -E "^test result|FAILED"
