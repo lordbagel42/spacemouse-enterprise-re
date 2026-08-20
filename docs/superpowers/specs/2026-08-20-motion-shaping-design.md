@@ -119,11 +119,11 @@ This is the only mutable state in `Shaper`, which is why `shape` takes `&mut sel
 
 ## Configuration
 
-`profiles.toml` gains motion tables. No new file: it is already the per-application config, it
+`profiles.toml` gains shaping tables. No new file: it is already the per-application config, it
 already has a loader, and it already hot-reloads through `profiles_rx`.
 
 ```toml
-[motion]                  # global defaults
+[shaping]                 # global defaults
 speed = 1.0
 curve = 1.5
 deadzone = 0.08
@@ -132,30 +132,37 @@ disabled = []
 rotation_lock = false     # seeds the runtime toggle at startup
 dominant = false
 
-[motion.spnav]            # per-sink override
+[shaping.spnav]           # per-sink override
 curve = 1.0               # spacenavd is linear and Blender scales on top of it
 
-[app.Blender.motion]      # per-application override
+[app.Blender.shaping]     # per-application override
 speed = 0.7
 ```
+
+**Why `shaping` and not `motion`.** A profile table already has a `motion` *key* holding the
+sink name (`motion = "spnav"`). Reusing that name for a shaping *table* would put a string and
+a table under one key in the same position — `[app.Blender.motion]` against
+`motion = "spnav"` — which TOML cannot express and a reader could not disambiguate. Keeping
+them separate also names them honestly: `motion` is *where* samples go, `shaping` is *how* they
+are shaped on the way.
 
 ### Resolution
 
 For one (app, sink) pair, **each field resolves independently**:
 
 ```
-[app.<class>.motion].<field>  →  [motion.<sink>].<field>  →  [motion].<field>  →  built-in
+[app.<class>.shaping].<field>  →  [shaping.<sink>].<field>  →  [shaping].<field>  →  built-in
 ```
 
-Per-field, not per-table, so `[app.Blender.motion] speed = 0.7` does not silently discard the
-`[motion.spnav] curve = 1.0` that also applies to Blender. This is the single most likely thing
+Per-field, not per-table, so `[app.Blender.shaping] speed = 0.7` does not silently discard the
+`[shaping.spnav] curve = 1.0` that also applies to Blender. This is the single most likely thing
 to be implemented as a whole-table override by accident, and it has its own test.
 
 Built-in defaults are the bottom of the chain and nothing else: `speed 1.0`, `curve 1.5`,
 `deadzone 0.08`, empty sets, both toggles false. **spnav's linear curve is not a built-in
-special case** — `Profiles::starter()` writes `[motion.spnav] curve = 1.0` into the file with
+special case** — `Profiles::starter()` writes `[shaping.spnav] curve = 1.0` into the file with
 the comment explaining why. One rule, visible in the file, editable like anything else. A
-built-in per-sink default would mean `[motion] curve = 2.0` mysteriously not applying to
+built-in per-sink default would mean `[shaping] curve = 2.0` mysteriously not applying to
 Blender.
 
 ### Validation
@@ -181,7 +188,13 @@ added alongside the three `RouterContext` already carries (`app`, `profiles`, `s
 - **spnav** — the router shapes the sample and multiplies back by `AXIS_FULL_SCALE` to hand
   `SpnavServer::send_motion` the counts it expects.
 - **Onshape** — each `drive()` connection shapes with its own `Shaper`, replacing the
-  `Axes::from_raw` call at `session.rs:782`.
+  `Axes::from_raw` call at `session.rs:782`. Concretely that `Shaper` **lives inside that
+  connection's `Session`**, which `drive()` keeps current via
+  `Session::set_motion_shaping(settings, state)` whenever the app, profiles or driver-state
+  watch fires. Two reasons: `Session::on_motion` keeps its existing signature, so all forty of
+  its existing call sites — and the 264 nlserver tests behind them — keep compiling and
+  passing unchanged, which is exactly the regression proof correctness rule #8 asks for; and
+  the shaper stays owned by the same object that owns the gesture it belongs to.
 
 **Two `Shaper`s exist; exactly one is ever active,** because exactly one motion sink is ever
 active. When the sink changes, `gesture_end_for_switch` already ends the gesture on the old
@@ -233,10 +246,19 @@ Instead the four driver bindings are **built-in, at the bottom of the button res
 chain**:
 
 ```
-profile entry for the slot   →   bindings.toml   →   built-in driver default
+profile entry for the slot   →   built-in driver default
    (explicit "none" stops here,
     per resolve_button_action)
 ```
+
+**`bindings.toml` is deliberately not in that chain**, unlike the chain `drive()` uses for the
+twelve function keys. The router is the only actor allowed to move driver state (see the
+doubling trap above) and it owns `profiles`, not `bindings` — giving it a second watch just to
+consult four slots would be real complexity. And it would buy nothing: all four slots sit
+outside `lcd::SLOTS_KEYS12`, `defaults::populate_defaults` only ever writes that set plus
+`FIXED_KEY_DEFAULTS`, and `smconf` only edits those same slots, so nothing in this system ever
+writes `V3DK_ROTATE` to `bindings.toml`. A profile entry is the supported way to override or
+disable a driver key.
 
 This is the pattern `defaults::FIXED_KEY_DEFAULTS` already established for `V3DK_FIT` and
 `V3DK_MENU`: slots outside `SLOTS_KEYS12`, given a built-in value, only ever applied when that
@@ -299,12 +321,12 @@ Everything below is pure and needs no hardware, no browser and no compositor.
 | pipeline order | A `disabled` axis never wins dominant selection; `rotation_lock` zeroes rotation and leaves translation untouched; speed applied at 4.0 does not change which axis dominant picked |
 | curve/deadzone | Existing `shape_axis` tests, re-parameterised; `curve = 1.0` is linear in the post-deadzone range (half of the *remaining* travel gives exactly half output); `deadzone = 0` passes a single count through; defaults reproduce today's values exactly |
 | hysteresis | A challenger at 1.0× does not steal the latch; at 1.3× it does; zero motion clears it; an exact tie picks `tx` deterministically |
-| resolution | Per-field, not per-table: `[app.Blender.motion] speed` leaves `[motion.spnav] curve` in force; sink override beats global; built-in is last |
+| resolution | Per-field, not per-table: `[app.Blender.shaping] speed` leaves `[shaping.spnav] curve` in force; sink override beats global; built-in is last |
 | validation | Unknown axis name, negative deadzone and non-numeric speed each error naming the value; a malformed file keeps the previous good config |
 | actions | `driver:*` round-trips through `parse_button_action` and `to_toml_str`; an unknown `driver:` name errors rather than becoming a command id |
 | the two traps | A press-and-release toggles once, not twice; `drive()` ignores `ButtonAction::Driver` |
 | spnav units | `Axes × AXIS_FULL_SCALE` round-trips to the counts a shaped sample should produce |
-| driver-key defaults | The four keys resolve to their driver action with an **empty** config; they still resolve when the focused app has its own `[app.*]` table (the `for_app` replace-not-merge trap); an explicit `"none"` in a profile disables one; a `bindings.toml` entry overrides one; `populate_defaults` never binds any of the four; `V3DK_PAN_ZOOM` resolves to nothing |
+| driver-key defaults | The four keys resolve to their driver action with an **empty** config; they still resolve when the focused app has its own `[app.*]` table (the `for_app` replace-not-merge trap); an explicit `"none"` in a profile disables one; `populate_defaults` never binds any of the four, so `bindings.toml` cannot shadow one; `V3DK_PAN_ZOOM` resolves to nothing |
 | LCD | Golden renders for lock-only, dom-only, both, neither; chip row width equals the summed drawn width at all three text sizes |
 
 ## Out of scope
