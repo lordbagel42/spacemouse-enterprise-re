@@ -1757,6 +1757,14 @@ verified about what it does on this unit."
 
 ### Task 6: Wire the router — `DriverState`, spnav shaping, driver dispatch
 
+> **Deviation found while executing.** Two clippy findings reshaped this task:
+> `RouterContext.driver` has no reader until Task 7, so adding it here fails
+> `dead_code` under `-D warnings` — the field moves to Task 7 and Task 6 binds the
+> receiver as `_driver_rx` purely to keep the sender's channel open. And
+> `route_button` would have reached eight arguments, one over clippy's limit, so
+> the state and its sender are bundled into a `DriverCtl<'_>` borrow struct — the
+> same reasoning `RouterContext` and `PanelState` already carry.
+
 **Files:**
 - Modify: `crates/nlserver/src/bin/smnld.rs` (`RouterContext` ~line 890, `spawn_router`, `route_button`, `render_focus_panel` ~line 903, the motion arm ~line 1042)
 

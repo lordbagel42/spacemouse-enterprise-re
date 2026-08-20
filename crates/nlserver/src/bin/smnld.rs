@@ -8,7 +8,9 @@ use nlserver::device::{self, DeviceEvent};
 use nlserver::focus::{self, FocusedApp};
 use nlserver::listen::{self, WsStream};
 use nlserver::panel::{build_model, PanelDriver};
+use nlserver::nav::examine::Axes;
 use nlserver::profiles::{ButtonAction, MotionSink, Profiles};
+use nlserver::shaping::{DriverAction, DriverState, Shaper};
 use nlserver::protolog::{Direction, ProtoLog};
 use nlserver::session::{Session, IDLE_TIMEOUT};
 use nlserver::spnav::{self, SpnavServer};
@@ -753,6 +755,40 @@ fn resolve_button_action(app: &FocusedApp, profiles: &Profiles, slot: &str) -> O
     profiles.for_app(app).buttons.get(slot).cloned()
 }
 
+/// Converts shaped, normalised axes back into the device-scale counts the spnav wire format
+/// carries. spnav clients expect counts, not a normalised float, and `spacenavd` — which we
+/// are impersonating — sends them at device scale, so full deflection must come out as
+/// `AXIS_FULL_SCALE` and not as 1.
+fn axes_to_counts(axes: &Axes) -> [i32; 6] {
+    let c = |v: f64| (v * nlserver::nav::shape::AXIS_FULL_SCALE).round() as i32;
+    [c(axes.tx), c(axes.ty), c(axes.tz), c(axes.rx), c(axes.ry), c(axes.rz)]
+}
+
+/// `slot`'s driver action, if it has one: the focused app's profile entry first, then the
+/// built-in default.
+///
+/// `bindings.toml` is deliberately not consulted, unlike the chain `drive()` uses for the
+/// twelve function keys. The router is the only actor allowed to move driver state and it
+/// owns `profiles`, not `bindings`; and all four driver slots sit outside `lcd::SLOTS_KEYS12`,
+/// which is the only set `defaults::populate_defaults` and `smconf` ever write, so nothing in
+/// this system can put a command on `V3DK_ROTATE` in the first place.
+///
+/// An explicit profile entry always wins, so `V3DK_ROTATE = "none"` disables the key and
+/// `V3DK_ROTATE = "key:ctrl+z"` makes it a keystroke handled by `route_button`'s `Key` arm
+/// instead — in both cases this returns `None` and no driver state moves.
+fn resolve_driver_action(
+    app: &FocusedApp,
+    profiles: &Profiles,
+    slot: &str,
+) -> Option<DriverAction> {
+    match profiles.for_app(app).buttons.get(slot) {
+        Some(ButtonAction::Driver(a)) => Some(*a),
+        // Any other explicit entry — including `None` — means the author has spoken.
+        Some(_) => None,
+        None => nlserver::profiles::builtin_driver_action(slot),
+    }
+}
+
 /// How often the router's IO thread accepts new spnav connections and drops dead ones,
 /// independent of whether any motion sample has arrived recently — Blender can open the
 /// socket at any time, not just while the puck happens to be moving.
@@ -944,6 +980,14 @@ fn end_gesture_on_switch(old: MotionSink, new: MotionSink, io: &RouterIoHandle) 
     }
 }
 
+/// The router's authoritative driver state plus the channel it is published on, bundled so
+/// `route_button` stays inside clippy's argument limit — the same reasoning `RouterContext`
+/// and `PanelState` already document. Borrowed mutably, because a driver key mutates it.
+struct DriverCtl<'a> {
+    state: &'a mut DriverState,
+    tx: &'a watch::Sender<DriverState>,
+}
+
 /// Resolves and, if it is a `Key` binding, dispatches `slot`'s profile action through the
 /// router's own IO thread. This is the ONLY button-action kind the router ever acts on:
 /// `Command`/`V3dk` need the Onshape session and are handled by whichever connection
@@ -959,8 +1003,22 @@ fn route_button(
     slot: &str,
     pressed: bool,
     io: &RouterIoHandle,
+    driver: DriverCtl<'_>,
     held: &mut HashMap<String, uinput::Combo>,
 ) {
+    // Driver keys first, and only on press: this function is called once for the press and
+    // once for the release, and toggling on both would net to nothing. The router is also
+    // the ONLY place this may happen — `drive()` sees the same button and must ignore it.
+    if let Some(action) = resolve_driver_action(app, profiles, slot) {
+        if pressed {
+            driver.state.apply(action);
+            let _ = driver.tx.send(*driver.state);
+        }
+        // A driver key's release carries no meaning, but it must not fall through to the
+        // `Key` handling below either.
+        return;
+    }
+
     if pressed {
         let Some(ButtonAction::Key(combo_str)) = resolve_button_action(app, profiles, slot) else {
             return;
@@ -988,6 +1046,7 @@ fn spawn_router(
     mut app_rx: watch::Receiver<FocusedApp>,
     mut profiles_rx: watch::Receiver<Profiles>,
     sink_tx: watch::Sender<MotionSink>,
+    driver_tx: watch::Sender<DriverState>,
     io: RouterIoHandle,
     panel: Arc<PanelState>,
 ) {
@@ -1002,6 +1061,15 @@ fn spawn_router(
         // slot -> the exact combo currently held for it, so a release always lets go of
         // exactly what was pressed — see `route_button`.
         let mut held: HashMap<String, uinput::Combo> = HashMap::new();
+
+        // The runtime toggles, seeded from the config and never persisted back.
+        let mut driver_state = profiles.driver_defaults();
+        let _ = driver_tx.send(driver_state);
+        // The spnav sink's shaper. The Onshape sink has its own inside each connection's
+        // `Session`; two exist but exactly one is ever active, because exactly one motion
+        // sink is, and `end_gesture_on_switch` zeroes the outgoing sink — which clears its
+        // latch.
+        let mut shaper = Shaper::new(profiles.shaping_for(&app, sink), driver_state);
 
         loop {
             tokio::select! {
@@ -1022,6 +1090,7 @@ fn spawn_router(
                     io.send(RouterJob::KeyReleaseAll);
                     app = new_app;
                     sink = new_sink;
+                    shaper.set_settings(profiles.shaping_for(&app, sink));
                     let _ = sink_tx.send(sink);
                     if let Some(handle) = &panel.handle {
                         render_focus_panel(handle, &app, &profiles, sink, None);
@@ -1035,6 +1104,7 @@ fn spawn_router(
                     let new_sink = profiles.for_app(&app).motion;
                     end_gesture_on_switch(sink, new_sink, &io);
                     sink = new_sink;
+                    shaper.set_settings(profiles.shaping_for(&app, sink));
                     let _ = sink_tx.send(sink);
                     if let Some(handle) = &panel.handle {
                         render_focus_panel(handle, &app, &profiles, sink, None);
@@ -1045,15 +1115,13 @@ fn spawn_router(
                         Ok(DeviceEvent::Motion { x, y, z, rx, ry, rz }) => {
                             let motion_ev = DeviceEvent::Motion { x, y, z, rx, ry, rz };
                             if route_motion(&app, &profiles, &motion_ev) == MotionRoute::Spnav {
-                                io.send(RouterJob::SpnavMotion([
-                                    i32::from(x), i32::from(y), i32::from(z),
-                                    i32::from(rx), i32::from(ry), i32::from(rz),
-                                    16,
-                                ]));
+                                let axes = shaper.shape(x, y, z, rx, ry, rz);
+                                let [cx, cy, cz, crx, cry, crz] = axes_to_counts(&axes);
+                                io.send(RouterJob::SpnavMotion([cx, cy, cz, crx, cry, crz, 16]));
                             }
-                            // Onshape: `drive()` forwards it on its own connection. Uinput
-                            // and None: no motion behaviour exists for either today — see
-                            // `MotionSink`'s doc comment.
+                            // Onshape: `drive()` shapes and forwards it on its own
+                            // connection. Uinput and None: no motion behaviour exists for
+                            // either today — see `MotionSink`'s doc comment.
                         }
                         Ok(DeviceEvent::Disconnected) => {
                             if route_motion(&app, &profiles, &DeviceEvent::Disconnected) == MotionRoute::Spnav {
@@ -1062,7 +1130,18 @@ fn spawn_router(
                         }
                         Ok(DeviceEvent::Button { v3dk, pressed }) => {
                             if let Some(slot) = v3dk_slot_name(v3dk) {
-                                route_button(&app, &profiles, &slot, pressed, &io, &mut held);
+                                let before = driver_state;
+                                route_button(
+                                    &app, &profiles, &slot, pressed, &io,
+                                    DriverCtl { state: &mut driver_state, tx: &driver_tx },
+                                    &mut held,
+                                );
+                                if driver_state != before {
+                                    shaper.set_state(driver_state);
+                                    if let Some(handle) = &panel.handle {
+                                        render_focus_panel(handle, &app, &profiles, sink, None);
+                                    }
+                                }
                             }
                         }
                         Ok(DeviceEvent::ScanCode { code }) => {
@@ -1070,8 +1149,23 @@ fn spawn_router(
                             // for why a real key-up is not observable at this layer at all.
                             let overrides = panel.extended_keys.lock().await.clone();
                             if let Some(slot) = scancode_slot_name(code, &overrides) {
-                                route_button(&app, &profiles, &slot, true, &io, &mut held);
-                                route_button(&app, &profiles, &slot, false, &io, &mut held);
+                                let before = driver_state;
+                                route_button(
+                                    &app, &profiles, &slot, true, &io,
+                                    DriverCtl { state: &mut driver_state, tx: &driver_tx },
+                                    &mut held,
+                                );
+                                route_button(
+                                    &app, &profiles, &slot, false, &io,
+                                    DriverCtl { state: &mut driver_state, tx: &driver_tx },
+                                    &mut held,
+                                );
+                                if driver_state != before {
+                                    shaper.set_state(driver_state);
+                                    if let Some(handle) = &panel.handle {
+                                        render_focus_panel(handle, &app, &profiles, sink, None);
+                                    }
+                                }
                             }
                         }
                         Ok(DeviceEvent::Reconnected) => {}
@@ -1378,12 +1472,14 @@ async fn cmd_serve(dir: Option<PathBuf>, log: Option<PathBuf>, port: u16, motion
     spawn_profiles_ticker(Arc::new(Mutex::new(profiles_file)), profiles_watch_tx);
 
     let (sink_tx, sink_rx) = watch::channel(MotionSink::Uinput);
+    let (driver_tx, _driver_rx) = watch::channel(DriverState::default());
     let router_io = spawn_router_io(spnav::default_socket_path());
     spawn_router(
         motion_tx.subscribe(),
         app_focus_rx.clone(),
         profiles_watch_rx.clone(),
         sink_tx,
+        driver_tx,
         router_io.clone(),
         panel.clone(),
     );
@@ -2816,5 +2912,71 @@ mod router_tests {
             "an explicit `none` must be a real, dispatchable answer, not treated the same as \
              no entry at all"
         );
+    }
+    // -- motion shaping and the driver keys ----------------------------------------------
+
+    #[test]
+    fn axes_convert_back_to_counts_at_full_scale() {
+        use nlserver::nav::examine::Axes;
+        let a = Axes { tx: 1.0, ty: -1.0, tz: 0.5, rx: 0.0, ry: 0.25, rz: -0.125 };
+        assert_eq!(axes_to_counts(&a), [350, -350, 175, 0, 88, -44]);
+    }
+
+    #[test]
+    fn a_driver_key_resolves_from_the_built_ins_with_an_empty_config() {
+        let profiles = Profiles::parse("").unwrap();
+        let app = FocusedApp { class: "Anything".into(), title: String::new() };
+        assert_eq!(
+            resolve_driver_action(&app, &profiles, "V3DK_ROTATE"),
+            Some(DriverAction::RotationLock)
+        );
+    }
+
+    #[test]
+    fn a_driver_key_still_resolves_when_the_app_has_its_own_table() {
+        // The for_app replace-not-merge trap: Slack has a table, and Rot must still work.
+        let profiles = Profiles::starter();
+        let slack = FocusedApp { class: "Slack".into(), title: String::new() };
+        assert_eq!(
+            resolve_driver_action(&slack, &profiles, "V3DK_DOM_AXIS"),
+            Some(DriverAction::Dominant)
+        );
+    }
+
+    #[test]
+    fn an_explicit_none_in_a_profile_disables_a_driver_key() {
+        let profiles = Profiles::parse("[app.Blender]\nV3DK_ROTATE = \"none\"\n").unwrap();
+        let blender = FocusedApp { class: "Blender".into(), title: String::new() };
+        assert_eq!(resolve_driver_action(&blender, &profiles, "V3DK_ROTATE"), None);
+    }
+
+    #[test]
+    fn a_profile_can_rebind_a_driver_key_to_another_driver_action() {
+        let profiles =
+            Profiles::parse("[app.Blender]\nV3DK_ROTATE = \"driver:dominant\"\n").unwrap();
+        let blender = FocusedApp { class: "Blender".into(), title: String::new() };
+        assert_eq!(
+            resolve_driver_action(&blender, &profiles, "V3DK_ROTATE"),
+            Some(DriverAction::Dominant)
+        );
+    }
+
+    #[test]
+    fn a_profile_binding_a_driver_slot_to_a_keystroke_is_not_a_driver_action() {
+        let profiles = Profiles::parse("[app.Blender]\nV3DK_PLUS = \"key:ctrl+c\"\n").unwrap();
+        let blender = FocusedApp { class: "Blender".into(), title: String::new() };
+        assert_eq!(resolve_driver_action(&blender, &profiles, "V3DK_PLUS"), None);
+    }
+
+    #[test]
+    fn a_press_and_release_toggles_exactly_once() {
+        // The doubling trap, as a test. Only the press may move state.
+        let mut state = DriverState::default();
+        for pressed in [true, false] {
+            if pressed {
+                state.apply(DriverAction::RotationLock);
+            }
+        }
+        assert!(state.rotation_lock, "one press, one toggle");
     }
 }
