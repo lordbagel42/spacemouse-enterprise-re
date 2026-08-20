@@ -940,7 +940,14 @@ struct RouterContext {
 /// with strictly less information. `handle` is a plain `PanelHandle`, not the whole
 /// `PanelState`, precisely so this function cannot reach for that catalogue-driven path
 /// itself.
-fn render_focus_panel(handle: &PanelHandle, app: &FocusedApp, profiles: &Profiles, sink: MotionSink, pressed: Option<&str>) {
+fn render_focus_panel(
+    handle: &PanelHandle,
+    app: &FocusedApp,
+    profiles: &Profiles,
+    sink: MotionSink,
+    driver: DriverState,
+    pressed: Option<&str>,
+) {
     if sink == MotionSink::Onshape {
         return;
     }
@@ -959,8 +966,20 @@ fn render_focus_panel(handle: &PanelHandle, app: &FocusedApp, profiles: &Profile
         })
         .collect();
     let app_name = if app.class.is_empty() { "(no app focused)".to_string() } else { app.class.clone() };
+    // The trim only earns a place in the line when it is not 1.0 — a chip for it would cost
+    // width in the common case for no information.
+    let mode = if (driver.speed_trim - 1.0).abs() < 1e-9 {
+        motion_sink_label(sink).to_string()
+    } else {
+        format!("{} ×{:.1}", motion_sink_label(sink), driver.speed_trim)
+    };
     handle.render(lcd::PanelModel {
-        info: lcd::InfoLine { app: app_name, mode: motion_sink_label(sink).to_string() },
+        info: lcd::InfoLine {
+            app: app_name,
+            mode,
+            lock: driver.rotation_lock,
+            dominant: driver.dominant,
+        },
         slots,
     });
 }
@@ -1059,14 +1078,9 @@ fn spawn_router(
         let mut profiles = profiles_rx.borrow().clone();
         let mut sink = profiles.for_app(&app).motion;
         let _ = sink_tx.send(sink);
-        if let Some(handle) = &panel.handle {
-            render_focus_panel(handle, &app, &profiles, sink, None);
-        }
-        // slot -> the exact combo currently held for it, so a release always lets go of
-        // exactly what was pressed — see `route_button`.
-        let mut held: HashMap<String, uinput::Combo> = HashMap::new();
 
-        // The runtime toggles, seeded from the config and never persisted back.
+        // The runtime toggles, seeded from the config and never persisted back. Declared
+        // before the first paint below, which shows them.
         let mut driver_state = profiles.driver_defaults();
         let _ = driver_tx.send(driver_state);
         // The spnav sink's shaper. The Onshape sink has its own inside each connection's
@@ -1074,6 +1088,13 @@ fn spawn_router(
         // sink is, and `end_gesture_on_switch` zeroes the outgoing sink — which clears its
         // latch.
         let mut shaper = Shaper::new(profiles.shaping_for(&app, sink), driver_state);
+
+        if let Some(handle) = &panel.handle {
+            render_focus_panel(handle, &app, &profiles, sink, driver_state, None);
+        }
+        // slot -> the exact combo currently held for it, so a release always lets go of
+        // exactly what was pressed — see `route_button`.
+        let mut held: HashMap<String, uinput::Combo> = HashMap::new();
 
         loop {
             tokio::select! {
@@ -1097,7 +1118,7 @@ fn spawn_router(
                     shaper.set_settings(profiles.shaping_for(&app, sink));
                     let _ = sink_tx.send(sink);
                     if let Some(handle) = &panel.handle {
-                        render_focus_panel(handle, &app, &profiles, sink, None);
+                        render_focus_panel(handle, &app, &profiles, sink, driver_state, None);
                     }
                 }
                 changed = profiles_rx.changed() => {
@@ -1111,7 +1132,7 @@ fn spawn_router(
                     shaper.set_settings(profiles.shaping_for(&app, sink));
                     let _ = sink_tx.send(sink);
                     if let Some(handle) = &panel.handle {
-                        render_focus_panel(handle, &app, &profiles, sink, None);
+                        render_focus_panel(handle, &app, &profiles, sink, driver_state, None);
                     }
                 }
                 ev = events.recv() => {
@@ -1143,7 +1164,7 @@ fn spawn_router(
                                 if driver_state != before {
                                     shaper.set_state(driver_state);
                                     if let Some(handle) = &panel.handle {
-                                        render_focus_panel(handle, &app, &profiles, sink, None);
+                                        render_focus_panel(handle, &app, &profiles, sink, driver_state, None);
                                     }
                                 }
                             }
@@ -1167,7 +1188,7 @@ fn spawn_router(
                                 if driver_state != before {
                                     shaper.set_state(driver_state);
                                     if let Some(handle) = &panel.handle {
-                                        render_focus_panel(handle, &app, &profiles, sink, None);
+                                        render_focus_panel(handle, &app, &profiles, sink, driver_state, None);
                                     }
                                 }
                             }

@@ -62,7 +62,14 @@ fn model_bound_icons() -> PanelModel {
         .zip(BOUND.iter())
         .map(|(v3dk, (label, icon))| slot(v3dk, label, Some(icon)))
         .collect();
-    PanelModel { info: InfoLine { app: "Onshape".to_string(), mode: "Part Studio".to_string() }, slots }
+    PanelModel {
+        info: InfoLine {
+            app: "Onshape".to_string(),
+            mode: "Part Studio".to_string(),
+            ..Default::default()
+        },
+        slots,
+    }
 }
 
 fn model_pressed() -> PanelModel {
@@ -94,6 +101,25 @@ fn model_daemon_missing_icon() -> PanelModel {
     let mut model = model_bound_icons();
     model.slots[2] = slot("V3DK_3", "My Custom Feature", Some("definitely-not-in-the-store"));
     model
+}
+
+/// The two driver-state chips, over a realistic bound panel with a non-unity speed trim in
+/// the mode text — the layout that has to survive all three at once.
+fn model_chips(lock: bool, dominant: bool) -> PanelModel {
+    let slots = lcd::SLOTS_KEYS12
+        .iter()
+        .zip(BOUND.iter())
+        .map(|(v3dk, (label, icon))| slot(v3dk, label, Some(icon)))
+        .collect();
+    PanelModel {
+        info: InfoLine {
+            app: "Blender".to_string(),
+            mode: "spnav ×1.3".to_string(),
+            lock,
+            dominant,
+        },
+        slots,
+    }
 }
 
 fn theme_text_only() -> Theme {
@@ -151,6 +177,9 @@ fn goldens_match_committed_pngs() {
     assert_golden("label_no_icon", &render(&model_label_no_icon(), &dark, layout, &mut icons));
     assert_golden("daemon_missing_icon", &render(&model_daemon_missing_icon(), &dark, layout, &mut icons));
     assert_golden("text_only", &render(&model_bound_icons(), &theme_text_only(), layout, &mut icons));
+    assert_golden("chips_lock", &render(&model_chips(true, false), &dark, layout, &mut icons));
+    assert_golden("chips_dom", &render(&model_chips(false, true), &dark, layout, &mut icons));
+    assert_golden("chips_both", &render(&model_chips(true, true), &dark, layout, &mut icons));
 }
 
 /// Not run by default. Regenerates every golden PNG unconditionally, so the developer can
@@ -174,13 +203,16 @@ fn generate_goldens() {
     let layout = Layout::keys12();
     let dark = Theme::dark();
 
-    let cases: [(&str, PanelModel, Theme); 6] = [
+    let cases: [(&str, PanelModel, Theme); 9] = [
         ("empty", model_empty(), dark),
         ("bound_icons", model_bound_icons(), dark),
         ("pressed", model_pressed(), dark),
         ("label_no_icon", model_label_no_icon(), dark),
         ("daemon_missing_icon", model_daemon_missing_icon(), dark),
         ("text_only", model_bound_icons(), theme_text_only()),
+        ("chips_lock", model_chips(true, false), dark),
+        ("chips_dom", model_chips(false, true), dark),
+        ("chips_both", model_chips(true, true), dark),
     ];
 
     for (name, model, theme) in &cases {

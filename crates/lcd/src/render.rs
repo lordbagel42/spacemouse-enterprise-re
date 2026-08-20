@@ -34,6 +34,14 @@ const BORDER_PX: i32 = 1;
 const ICON_LABEL_GAP: i32 = 2;
 /// Horizontal padding for the info line's left/right text.
 const INFO_PAD: f32 = 6.0;
+/// Minimum chip width. Chips size to their label above this, never below it: at the base
+/// text size `LOCK` measures almost exactly this, and a fixed box would have it filling edge
+/// to edge with no inset — and `DOM` overflowing outright at `TextSize::Large`.
+const CHIP_MIN_W: f32 = 24.0;
+/// Horizontal padding inside a chip, each side.
+const CHIP_PAD: f32 = 4.0;
+/// Gap between chips, and between the chip row and the mode text.
+const CHIP_GAP: f32 = 4.0;
 
 /// A rendered 640x150 RGB24 frame — exactly [`RGB24_LEN`] bytes, row-major, no padding.
 #[derive(Clone)]
@@ -207,6 +215,53 @@ fn tile_regions(inner: Rect, has_icon: bool, has_label: bool) -> (Option<Rect>, 
     }
 }
 
+/// The width one chip reserves, which is also the width it draws. Both the layout and the
+/// renderer call this, so the space reserved and the space used cannot drift apart.
+fn chip_width(font: &fontdue::Font, px: f32, label: &str) -> f32 {
+    (text_width(font, px, label) + CHIP_PAD * 2.0).max(CHIP_MIN_W)
+}
+
+/// Total width of the chip row, summed from the same helper that draws each chip.
+fn chips_width(font: &fontdue::Font, px: f32, lock: bool, dominant: bool) -> f32 {
+    let mut w = 0.0;
+    for (on, label) in [(lock, "LOCK"), (dominant, "DOM")] {
+        if on {
+            w += chip_width(font, px, label) + CHIP_GAP;
+        }
+    }
+    w
+}
+
+/// Draws one chip with its right edge at `right_x`, returning the x of its left edge so the
+/// caller can place the next thing to its left.
+#[allow(clippy::too_many_arguments)] // a pen, a clip, a theme and a label is irreducible here
+fn draw_chip(
+    buf: &mut [u8],
+    font: &fontdue::Font,
+    px: f32,
+    label: &str,
+    right_x: f32,
+    baseline: f32,
+    theme: &Theme,
+    clip: Rect,
+) -> f32 {
+    let w = chip_width(font, px, label);
+    let x0 = right_x - w;
+    let box_rect = Rect {
+        x0: x0.round() as i32,
+        y0: clip.y0 + 4,
+        x1: right_x.round() as i32,
+        y1: clip.y1 - 4,
+    };
+    fill_rect(buf, box_rect, theme.accent);
+
+    let tw = text_width(font, px, label);
+    let style = TextStyle { font, px, color: theme.info_back };
+    let pen = Pen { x: x0 + (w - tw) / 2.0, y: baseline };
+    draw_text_clipped(buf, &style, label, pen, clip);
+    x0
+}
+
 fn draw_info_line(buf: &mut [u8], model: &PanelModel, theme: &Theme, info_rect: Rect) {
     let Some(font) = font() else { return };
     let px = info_px(theme.text_size);
@@ -220,11 +275,24 @@ fn draw_info_line(buf: &mut [u8], model: &PanelModel, theme: &Theme, info_rect: 
         let pen = Pen { x: info_rect.x0 as f32 + INFO_PAD, y: baseline };
         draw_text_clipped(buf, &style, &text, pen, info_rect);
     }
+    // Chips are placed from the right edge inward, then the mode text takes the space that
+    // remains. Reserving the chip row from the same helper that draws it is what keeps DOM
+    // inside its box at every text size.
+    let mut right = info_rect.x1 as f32 - INFO_PAD;
+    if model.info.dominant {
+        right = draw_chip(buf, font, px, "DOM", right, baseline, theme, info_rect) - CHIP_GAP;
+    }
+    if model.info.lock {
+        right = draw_chip(buf, font, px, "LOCK", right, baseline, theme, info_rect) - CHIP_GAP;
+    }
+
     if !model.info.mode.is_empty() {
-        let text = ellipsize(font, px, &model.info.mode, half_w);
+        let chips = chips_width(font, px, model.info.lock, model.info.dominant);
+        let avail = (half_w - chips).max(0.0);
+        let text = ellipsize(font, px, &model.info.mode, avail);
         let w = text_width(font, px, &text);
         let style = TextStyle { font, px, color: theme.accent };
-        let pen = Pen { x: info_rect.x1 as f32 - INFO_PAD - w, y: baseline };
+        let pen = Pen { x: right - w, y: baseline };
         draw_text_clipped(buf, &style, &text, pen, info_rect);
     }
 }
@@ -580,5 +648,37 @@ mod tests {
         let via_text_only_mode = tile_regions(inner, false, true);
         assert_eq!(via_no_icon, via_text_only_mode);
         assert_eq!(via_no_icon.1, Some(inner), "a label-only tile should use the whole inner rect");
+    }
+    #[test]
+    fn a_chip_is_at_least_the_floor_and_grows_with_its_label() {
+        let Some(font) = font() else { return }; // no system font in this environment
+        for size in [TextSize::Small, TextSize::Medium, TextSize::Large] {
+            let px = info_px(size);
+            let narrow = chip_width(font, px, "DOM");
+            let wide = chip_width(font, px, "DOMINANT");
+            assert!(narrow >= CHIP_MIN_W, "{size:?}: {narrow} below floor {CHIP_MIN_W}");
+            assert!(wide > narrow, "{size:?}: a longer label must reserve more width");
+        }
+    }
+
+    #[test]
+    fn the_reserved_row_width_is_the_sum_of_the_chips_drawn() {
+        // The lesson from the Windows shim: reserved width and used width must come from
+        // the same helper, or DOM overflows its box at TextSize::Large.
+        let Some(font) = font() else { return };
+        let px = info_px(TextSize::Large);
+        let both = chips_width(font, px, true, true);
+        let lock_only = chips_width(font, px, true, false);
+        let neither = chips_width(font, px, false, false);
+
+        assert_eq!(neither, 0.0, "no chips must reserve no width");
+        assert!(both > lock_only && lock_only > 0.0);
+        assert!(
+            (both
+                - (chip_width(font, px, "LOCK") + chip_width(font, px, "DOM") + CHIP_GAP * 2.0))
+                .abs()
+                < 1e-6,
+            "row width must be the summed chip widths plus their gaps"
+        );
     }
 }

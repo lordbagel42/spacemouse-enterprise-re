@@ -450,6 +450,9 @@ impl ConfiguratorState {
             info: InfoLine {
                 app: "Onshape".to_string(),
                 mode: self.current_action_set.clone(),
+                // The configurator previews Onshape bindings; it has no daemon to ask for
+                // the live driver toggles, so it never draws the chips.
+                ..Default::default()
             },
             slots,
         }

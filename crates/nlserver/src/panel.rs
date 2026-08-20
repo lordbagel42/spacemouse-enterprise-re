@@ -60,7 +60,11 @@ pub fn build_model(cat: Option<&Catalogue>, b: &Bindings, action_set: &str, pres
         .collect();
 
     PanelModel {
-        info: InfoLine { app: "Onshape".to_string(), mode: action_set.to_string() },
+        info: InfoLine {
+            app: "Onshape".to_string(),
+            mode: action_set.to_string(),
+            ..Default::default()
+        },
         slots,
     }
 }

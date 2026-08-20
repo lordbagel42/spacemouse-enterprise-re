@@ -10,11 +10,16 @@ pub struct Slot {
     pub pressed: bool,
 }
 
-/// The info line above the tile grid: the running app on the left, the mode on the right.
+/// The info line above the tile grid: the running app on the left, then the mode and any
+/// driver-state chips on the right.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct InfoLine {
     pub app: String,
     pub mode: String,
+    /// Rotations are locked — pan and zoom only.
+    pub lock: bool,
+    /// Dominant-axis mode is on.
+    pub dominant: bool,
 }
 
 /// Everything the renderer needs to draw one frame.
