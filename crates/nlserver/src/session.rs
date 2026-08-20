@@ -1,6 +1,7 @@
 use crate::bindings::Bindings;
 use crate::device::DeviceEvent;
-use crate::nav::{Axes, Examine, Mat4, Vec3};
+use crate::shaping::{DriverState, Shaper, ShapingSettings};
+use crate::nav::{Examine, Mat4, Vec3};
 use crate::objects::{ConnexionId, InstanceId, ObjectStore};
 use crate::protolog::ProtoLog;
 use crate::reverse::{event_for, read_call, update_call, Correlator};
@@ -197,6 +198,10 @@ pub struct Session {
     /// (`READ_TIMEOUT`). `self:update` never appears here — see `issue_update`.
     pending_order: VecDeque<(String, Instant)>,
     examine: Examine,
+    /// This connection's shaper. Lives here rather than in `drive()` so `on_motion` keeps
+    /// its signature — and with it all forty of its existing call sites and the tests behind
+    /// them, which are the regression proof that default settings change nothing.
+    shaper: Shaper,
     session_id: String,
     moving: bool,
     last_motion: Option<Instant>,
@@ -254,6 +259,7 @@ impl Session {
             reads: HashMap::new(),
             pending_order: VecDeque::new(),
             examine: Examine::new(),
+            shaper: Shaper::with_defaults(),
             session_id: format!("{seed:016x}"),
             moving: false,
             last_motion: None,
@@ -271,6 +277,13 @@ impl Session {
 
     pub fn examine(&self) -> &Examine {
         &self.examine
+    }
+
+    /// Updates how this connection shapes device samples. `drive()` calls this whenever the
+    /// focused app, the loaded profiles, or the runtime driver state changes.
+    pub fn set_shaping(&mut self, settings: ShapingSettings, state: DriverState) {
+        self.shaper.set_settings(settings);
+        self.shaper.set_state(state);
     }
 
     /// Override how often `on_motion` may emit a `view.affine` (see
@@ -779,7 +792,7 @@ impl Session {
         };
 
         let axes = match ev {
-            DeviceEvent::Motion { x, y, z, rx, ry, rz } => Axes::from_raw(x, y, z, rx, ry, rz),
+            DeviceEvent::Motion { x, y, z, rx, ry, rz } => self.shaper.shape(x, y, z, rx, ry, rz),
             DeviceEvent::Disconnected => {
                 // Never leave the client believing motion is still in progress.
                 return self.end_burst(inst, now);
@@ -1089,6 +1102,7 @@ mod binding_value_tests {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::shaping::{DriverState, ShapingSettings};
     use serde_json::json;
 
     fn sess() -> Session {
@@ -2469,5 +2483,87 @@ mod tests {
         assert!(decode_base64("abc").is_none(), "not a multiple of four");
         assert!(decode_base64("!!!!").is_none(), "not in the base64 alphabet");
         assert_eq!(decode_base64(SAMPLE_SVG_B64).unwrap(), SAMPLE_SVG.as_bytes());
+    }
+    // -- shaping reaches the camera ------------------------------------------------------
+
+    /// The only test that proves the session's shaper is actually in the motion path: the
+    /// same gesture at 4x speed must move the camera measurably further.
+    #[test]
+    fn shaping_settings_reach_the_camera() {
+        let t0 = Instant::now();
+
+        let mut slow = sess();
+        open_to_focus(&mut slow);
+        slow.on_motion(DeviceEvent::Motion { x: 350, y: 0, z: 0, rx: 0, ry: 0, rz: 0 }, t0);
+        complete_gesture_start(&mut slow, Mat4::identity(), None);
+
+        let mut fast = sess();
+        open_to_focus(&mut fast);
+        fast.set_shaping(
+            ShapingSettings { speed: 4.0, ..ShapingSettings::default() },
+            DriverState::default(),
+        );
+        fast.on_motion(DeviceEvent::Motion { x: 350, y: 0, z: 0, rx: 0, ry: 0, rz: 0 }, t0);
+        complete_gesture_start(&mut fast, Mat4::identity(), None);
+
+        for i in 1..=4u64 {
+            let at = t0 + Duration::from_millis(16 * i);
+            slow.on_motion(DeviceEvent::Motion { x: 350, y: 0, z: 0, rx: 0, ry: 0, rz: 0 }, at);
+            fast.on_motion(DeviceEvent::Motion { x: 350, y: 0, z: 0, rx: 0, ry: 0, rz: 0 }, at);
+        }
+
+        let d_slow = slow.examine().camera().position().length();
+        let d_fast = fast.examine().camera().position().length();
+        assert!(d_slow > 0.0, "sanity: the default gesture must move the camera at all");
+        assert!(
+            d_fast > d_slow * 2.0,
+            "4x speed should travel far further: slow {d_slow}, fast {d_fast}"
+        );
+    }
+
+    /// With rotations locked, a pure-rotation gesture never even starts: all three rotation
+    /// axes shape to zero, `on_motion` takes its `axes.is_zero()` early return, and no frame
+    /// is emitted at all. Translation under the same lock must still work, or the lock would
+    /// be indistinguishable from switching the device off.
+    #[test]
+    fn the_rotation_lock_stops_the_camera_rotating() {
+        let t0 = Instant::now();
+
+        let mut locked = sess();
+        open_to_focus(&mut locked);
+        locked.set_shaping(
+            ShapingSettings::default(),
+            DriverState { rotation_lock: true, ..DriverState::default() },
+        );
+
+        let before = locked.examine().camera();
+        for i in 0..=4u64 {
+            let out = locked.on_motion(
+                DeviceEvent::Motion { x: 0, y: 0, z: 0, rx: 350, ry: 0, rz: 0 },
+                t0 + Duration::from_millis(16 * i),
+            );
+            assert!(out.is_empty(), "a fully locked sample must emit nothing: {out:?}");
+        }
+        assert_eq!(locked.examine().camera(), before, "a locked rotation must not move it");
+
+        // Pan and zoom only — so translation on the very same session must still drive a
+        // gesture. This is what separates "rotations locked" from "device ignored".
+        let opening = locked.on_motion(
+            DeviceEvent::Motion { x: 350, y: 0, z: 0, rx: 0, ry: 0, rz: 0 },
+            t0 + Duration::from_millis(100),
+        );
+        assert!(!opening.is_empty(), "translation must still start a gesture under the lock");
+        complete_gesture_start(&mut locked, Mat4::identity(), None);
+        for i in 7..=10u64 {
+            locked.on_motion(
+                DeviceEvent::Motion { x: 350, y: 0, z: 0, rx: 0, ry: 0, rz: 0 },
+                t0 + Duration::from_millis(16 * i + 100),
+            );
+        }
+        assert_ne!(
+            locked.examine().camera(),
+            before,
+            "translation under the lock must move the camera"
+        );
     }
 }

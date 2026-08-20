@@ -916,7 +916,7 @@ fn spawn_router_io(spnav_path: PathBuf) -> RouterIoHandle {
     RouterIoHandle { jobs_tx }
 }
 
-/// The three pieces of live router state each `drive()` connection needs: the currently
+/// The four pieces of live router state each `drive()` connection needs: the currently
 /// focused app and loaded profiles (to resolve a button's profile action, same as the
 /// router itself does) and the currently active motion sink (to know whether *this*
 /// connection, not the router's own spnav/uinput sinks, is allowed to drive Onshape's
@@ -927,6 +927,10 @@ struct RouterContext {
     app: watch::Receiver<FocusedApp>,
     profiles: watch::Receiver<Profiles>,
     sink: watch::Receiver<MotionSink>,
+    /// The runtime driver toggles, owned and published by the router. Read-only here: only
+    /// the router may move them (see `route_button`), or a press seen by both the router and
+    /// a `drive()` connection would toggle twice and net to nothing.
+    driver: watch::Receiver<DriverState>,
 }
 
 /// Renders the panel from the focused app's own profile — requirement #6 — but only when
@@ -1472,7 +1476,7 @@ async fn cmd_serve(dir: Option<PathBuf>, log: Option<PathBuf>, port: u16, motion
     spawn_profiles_ticker(Arc::new(Mutex::new(profiles_file)), profiles_watch_tx);
 
     let (sink_tx, sink_rx) = watch::channel(MotionSink::Uinput);
-    let (driver_tx, _driver_rx) = watch::channel(DriverState::default());
+    let (driver_tx, driver_rx) = watch::channel(DriverState::default());
     let router_io = spawn_router_io(spnav::default_socket_path());
     spawn_router(
         motion_tx.subscribe(),
@@ -1483,7 +1487,12 @@ async fn cmd_serve(dir: Option<PathBuf>, log: Option<PathBuf>, port: u16, motion
         router_io.clone(),
         panel.clone(),
     );
-    let router_ctx = RouterContext { app: app_focus_rx, profiles: profiles_watch_rx, sink: sink_rx };
+    let router_ctx = RouterContext {
+        app: app_focus_rx,
+        profiles: profiles_watch_rx,
+        sink: sink_rx,
+        driver: driver_rx,
+    };
 
     {
         // Best-effort: a stuck modifier ruins the user's whole desktop session, so `Ctrl+C`
@@ -2064,6 +2073,21 @@ async fn sync_panel(session: &Arc<Mutex<Session>>, panel: &PanelState, bindings:
     }
 }
 
+/// Pushes the shaping settings for `(focused app, Onshape sink)` plus the current driver
+/// state into this connection's `Session`.
+///
+/// Called from every branch that can change any of the three inputs — focus, `profiles.toml`
+/// and the driver toggles — so none of them has to wait on another to take effect. Always
+/// resolves for `MotionSink::Onshape`, because that is the only sink a `drive()` connection
+/// ever feeds; the router resolves spnav's separately for its own shaper.
+async fn push_shaping(session: &Arc<Mutex<Session>>, router: &RouterContext) {
+    let app = router.app.borrow().clone();
+    let profiles = router.profiles.borrow().clone();
+    let state = *router.driver.borrow();
+    let settings = profiles.shaping_for(&app, MotionSink::Onshape);
+    session.lock().await.set_shaping(settings, state);
+}
+
 /// One connection's read loop, motion pump and idle tick.
 #[allow(clippy::too_many_arguments)] // `router` bundles three more so this isn't seven separate params
 async fn drive(
@@ -2092,6 +2116,10 @@ async fn drive(
     let mut session = Session::new(conn_id.clone(), log);
     session.set_min_emit_interval(min_emit_interval);
     let session = Arc::new(Mutex::new(session));
+    // Seed the shaper before the first sample rather than waiting for a watch to fire: a
+    // connection opened while `profiles.toml` already says `speed = 0.5` must feel that way
+    // from its first gesture, not from whenever focus next changes.
+    push_shaping(&session, &router).await;
     let (mut sink, mut stream) = ws.split();
 
     // Greet first: the server speaks before the client does. Sent directly
@@ -2327,6 +2355,24 @@ async fn drive(
                             tokio::time::Instant::now().into_std(),
                         );
                     }
+                }
+            }
+            changed = router.driver.changed() => {
+                if changed.is_ok() {
+                    let _ = router.driver.borrow_and_update();
+                    push_shaping(&session, &router).await;
+                }
+            }
+            changed = router.app.changed() => {
+                if changed.is_ok() {
+                    let _ = router.app.borrow_and_update();
+                    push_shaping(&session, &router).await;
+                }
+            }
+            changed = router.profiles.changed() => {
+                if changed.is_ok() {
+                    let _ = router.profiles.borrow_and_update();
+                    push_shaping(&session, &router).await;
                 }
             }
             _ = ticker.tick() => {
