@@ -30,7 +30,7 @@ use std::collections::BTreeMap;
 use std::path::PathBuf;
 
 use crate::error::{Error, Result};
-use crate::shaping::{AxisSet, DriverState, ShapingSettings};
+use crate::shaping::{AxisSet, DriverAction, DriverState, ShapingSettings};
 use crate::focus::FocusedApp;
 
 /// Which motion sink — if any — receives the device's translation/rotation reports while an
@@ -90,6 +90,9 @@ pub enum ButtonAction {
     /// Sends a navlib `events.keyPress` code — the physical button semantics Onshape (and the
     /// real 3Dconnexion driver) know about, independent of any keyboard.
     V3dk(u16),
+    /// Changes driver state — the rotation lock, dominant-axis mode, or the speed trim.
+    /// Dispatched by the router and by nothing else; see `smnld.rs`'s `route_button`.
+    Driver(DriverAction),
     /// The slot does nothing.
     None,
 }
@@ -105,6 +108,7 @@ impl ButtonAction {
             ButtonAction::Command(id) => format!("cmd:{id}"),
             ButtonAction::Key(combo) => format!("key:{combo}"),
             ButtonAction::V3dk(n) => format!("v3dk:{n}"),
+            ButtonAction::Driver(a) => format!("driver:{}", a.as_toml_str()),
             ButtonAction::None => "none".to_string(),
         }
     }
@@ -115,6 +119,8 @@ impl ButtonAction {
 /// - `"cmd:<id>"` — an Onshape command id.
 /// - `"key:<combo>"` — a keyboard combination through `uinput` (e.g. `"key:ctrl+c"`).
 /// - `"v3dk:<n>"` — a navlib button code (e.g. `"v3dk:31"`, FIT).
+/// - `"driver:<name>"` — changes driver state: `rotation-lock`, `dominant`, `speed-up`,
+///   `speed-down`.
 /// - `"none"` or `""` — the slot does nothing.
 /// - anything else (a bare string with none of the above prefixes) — an Onshape command id,
 ///   because every value in the pre-existing `bindings.toml` format was a bare command id
@@ -153,6 +159,15 @@ pub fn parse_button_action(s: &str) -> ButtonAction {
         return match rest.parse::<u16>() {
             Ok(n) => ButtonAction::V3dk(n),
             Err(_) => ButtonAction::Key(rest.to_string()),
+        };
+    }
+    if let Some(name) = s.strip_prefix("driver:") {
+        return match DriverAction::from_toml_str(name) {
+            Some(a) => ButtonAction::Driver(a),
+            // No sane fallback exists, so keep the value visible as a command id rather than
+            // silently discarding it. `validate_button_action` is what turns this into a
+            // reported error when the value came from a file.
+            None => ButtonAction::Command(s.to_string()),
         };
     }
     // Bare string, no recognised prefix: the existing bindings.toml shape.
@@ -300,6 +315,83 @@ fn bool_field(table: &toml::value::Table, key: &str, context: &str) -> Result<Op
     }
 }
 
+/// Rejects a button value that names a `driver:` action which does not exist. This exists
+/// separately from [`parse_button_action`] because that function is infallible by design —
+/// it has to be, since it also parses values that predate every prefix — while a *file*
+/// containing `driver:frobnicate` is a mistake the user needs told about.
+fn validate_button_action(s: &str, context: &str, key: &str) -> Result<()> {
+    if let Some(name) = s.trim().strip_prefix("driver:") {
+        if DriverAction::from_toml_str(name).is_none() {
+            let known: Vec<_> = DriverAction::ALL.iter().map(|a| a.as_toml_str()).collect();
+            return Err(Error::Protocol(format!(
+                "profiles.toml: {context}.{key}: unknown driver action \"{name}\" (expected {})",
+                known.join(", ")
+            )));
+        }
+    }
+    Ok(())
+}
+
+/// The four hardware keys that move driver state, and what each one does.
+///
+/// These are **built-in**, deliberately not written into `profiles.toml`. [`Profiles::for_app`]
+/// returns an `[app.<class>]` table *instead of* `[default]`, not merged with it, so a driver
+/// key placed in `[default]` would work on the desktop and then silently stop working the
+/// moment an app with its own table took focus — and the starter config ships `[app.Slack]`.
+/// A key that works in some applications and not others, for reasons nothing in the file
+/// explains, is worse than one that does nothing.
+///
+/// This is the same shape as `defaults::FIXED_KEY_DEFAULTS`: slots outside
+/// `lcd::SLOTS_KEYS12`, given a built-in value, applied only where nothing else has spoken.
+/// An explicit profile entry — including `"none"` — always wins, because that is an existing
+/// entry and `resolve_button_action` stops there.
+pub const DRIVER_KEY_DEFAULTS: [(&str, DriverAction); 4] = [
+    ("V3DK_ROTATE", DriverAction::RotationLock),
+    ("V3DK_DOM_AXIS", DriverAction::Dominant),
+    ("V3DK_PLUS", DriverAction::SpeedUp),
+    ("V3DK_MINUS", DriverAction::SpeedDown),
+];
+
+/// `slot`'s built-in driver action, if it has one.
+///
+/// `V3DK_PAN_ZOOM` is absent on purpose: nothing has been verified about what that key does
+/// on this unit, and a guessed binding would be worse than a key the user can bind themselves.
+pub fn builtin_driver_action(slot: &str) -> Option<DriverAction> {
+    DRIVER_KEY_DEFAULTS.iter().find(|(s, _)| *s == slot).map(|(_, a)| *a)
+}
+
+/// Comment header prepended to a freshly written `profiles.toml`.
+///
+/// The four driver keys are built-in and deliberately absent from the file (see
+/// [`DRIVER_KEY_DEFAULTS`] for why putting them in `[default]` would break them), so this
+/// header is the only place a reader can discover they exist and how to change them.
+/// [`Profiles::to_toml`] is a pure serialiser and cannot carry comments, which is why this is
+/// prepended at write time rather than emitted from it.
+pub const STARTER_HEADER: &str = "\
+# smnld per-application profiles.
+#
+# `motion` picks where a focused application's 6-DoF samples go: onshape, spnav, uinput or
+# none. `none` is load-bearing for BambuStudio and OrcaSlicer, which open the device
+# themselves -- routing motion to them too would double every input.
+#
+# [shaping] tunes how the cap feels. Fields resolve per field, most specific first:
+#   [app.<class>.shaping]  ->  [shaping.<sink>]  ->  [shaping]  ->  built-in
+#   speed     0 < n <= 10     overall gain                             (default 1.0)
+#   curve     0.1 <= n <= 5   response exponent; 1.0 is linear         (default 1.5)
+#   deadzone  0 <= n < 1      fraction of full scale treated as centre (default 0.08)
+#   invert    list of tx ty tz rx ry rz  -- axes to negate
+#   disabled  list of tx ty tz rx ry rz  -- axes to zero
+#   rotation_lock / dominant  startup state of the two toggles below
+#
+# Four keys are bound by the driver itself and do NOT appear below:
+#   Rot (V3DK_ROTATE)     driver:rotation-lock   pan and zoom only
+#   Dom (V3DK_DOM_AXIS)   driver:dominant        one axis at a time
+#   +   (V3DK_PLUS)       driver:speed-up        speed trim x1.25, up to 4.0
+#   -   (V3DK_MINUS)      driver:speed-down      speed trim /1.25, down to 0.1
+# The trim is not persisted; it resets to 1.0 on restart. To change or disable one, give it
+# an entry in a profile below -- e.g. `V3DK_ROTATE = \"none\"` under [app.Blender].
+";
+
 /// One application's (or the default's) configuration: where motion goes, and what each
 /// button slot does.
 ///
@@ -376,6 +468,7 @@ impl Profile {
             let s = val.as_str().ok_or_else(|| {
                 Error::Protocol(format!("profiles.toml: {context}.{key} must be a string"))
             })?;
+            validate_button_action(s, context, key)?;
             buttons.insert(key.clone(), parse_button_action(s));
         }
 
@@ -526,6 +619,12 @@ impl Profiles {
         self.driver_defaults
     }
 
+    /// The exact bytes a freshly created `profiles.toml` should contain: the header comment
+    /// followed by the starter configuration.
+    pub fn starter_file_contents() -> String {
+        format!("{STARTER_HEADER}\n{}", Profiles::starter().to_toml())
+    }
+
     /// `$XDG_CONFIG_HOME/smnld/profiles.toml`, falling back to `~/.config/smnld/profiles.toml`
     /// — the same convention `bindings::BindingsFile::default_path` uses, so both
     /// configuration files live side by side.
@@ -619,7 +718,7 @@ impl Profiles {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::shaping::Axis;
+    use crate::shaping::{Axis, DriverAction};
 
     fn app(class: &str) -> FocusedApp {
         FocusedApp { class: class.to_string(), title: String::new() }
@@ -944,5 +1043,77 @@ speed = 0.7
             s.shaping_for(&app("Google-chrome"), MotionSink::Onshape).curve,
             crate::nav::shape::RESPONSE_EXP
         );
+    }
+    // -- driver actions ------------------------------------------------------------------
+
+    #[test]
+    fn driver_actions_parse_and_round_trip() {
+        for a in DriverAction::ALL {
+            let spelling = format!("driver:{}", a.as_toml_str());
+            assert_eq!(parse_button_action(&spelling), ButtonAction::Driver(a));
+            assert_eq!(ButtonAction::Driver(a).to_toml_str(), spelling);
+        }
+    }
+
+    #[test]
+    fn an_unknown_driver_name_is_an_error_in_a_file() {
+        let err = Profiles::parse("[default]\nV3DK_1 = \"driver:frobnicate\"\n")
+            .unwrap_err()
+            .to_string();
+        assert!(err.contains("frobnicate"), "{err}");
+    }
+
+    #[test]
+    fn the_four_hardware_keys_have_built_in_actions() {
+        assert_eq!(builtin_driver_action("V3DK_ROTATE"), Some(DriverAction::RotationLock));
+        assert_eq!(builtin_driver_action("V3DK_DOM_AXIS"), Some(DriverAction::Dominant));
+        assert_eq!(builtin_driver_action("V3DK_PLUS"), Some(DriverAction::SpeedUp));
+        assert_eq!(builtin_driver_action("V3DK_MINUS"), Some(DriverAction::SpeedDown));
+    }
+
+    #[test]
+    fn pan_zoom_is_deliberately_not_bound() {
+        // Nothing has been verified about what this key does on this unit.
+        assert_eq!(builtin_driver_action("V3DK_PAN_ZOOM"), None);
+        assert_eq!(builtin_driver_action("V3DK_1"), None);
+    }
+
+    #[test]
+    fn the_built_ins_are_not_written_into_the_starter_file() {
+        // They must NOT live in [default]: `for_app` replaces rather than merges, so a
+        // driver key in [default] would stop working the moment an [app.*] table has focus.
+        let s = Profiles::starter();
+        let toml = s.to_toml();
+        for (slot, _) in DRIVER_KEY_DEFAULTS {
+            assert!(!toml.contains(slot), "{slot} must not be written to the file:\n{toml}");
+        }
+    }
+
+    #[test]
+    fn a_built_in_driver_key_is_not_a_button_in_any_profile() {
+        // Sanity: the starter config's own app tables must not shadow them either.
+        let s = Profiles::starter();
+        for class in ["Blender", "BambuStudio", "Slack", "Google-chrome", "Unknown"] {
+            let p = s.for_app(&app(class));
+            for (slot, _) in DRIVER_KEY_DEFAULTS {
+                assert!(!p.buttons.contains_key(slot), "{class} shadows {slot}");
+            }
+        }
+    }
+
+    #[test]
+    fn the_starter_file_parses_with_its_header() {
+        let text = Profiles::starter_file_contents();
+        let parsed = Profiles::parse(&text).expect("the header must not break parsing");
+        assert_eq!(parsed, Profiles::starter(), "the header must not change the config");
+    }
+
+    #[test]
+    fn the_header_documents_every_driver_key_and_action() {
+        let h = STARTER_HEADER;
+        for (slot, action) in DRIVER_KEY_DEFAULTS {
+            assert!(h.contains(slot), "header must name {slot}");
+            assert!(h.contains(action.as_toml_str()), "header must name {}", action.as_toml_str());
+        }
     }
 }

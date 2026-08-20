@@ -912,6 +912,7 @@ fn render_focus_panel(handle: &PanelHandle, app: &FocusedApp, profiles: &Profile
                 Some(ButtonAction::Command(id)) => id.clone(),
                 Some(ButtonAction::V3dk(n)) => format!("v3dk:{n}"),
                 Some(ButtonAction::Key(combo)) => combo.clone(),
+                Some(ButtonAction::Driver(a)) => a.as_toml_str().to_string(),
                 Some(ButtonAction::None) | None => String::new(),
             };
             lcd::Slot { v3dk: v3dk.to_string(), label, icon: None, pressed: pressed == Some(v3dk) }
@@ -1160,7 +1161,7 @@ fn ensure_profiles_file(path: &std::path::Path) -> Result<bool> {
             std::fs::create_dir_all(parent)?;
         }
     }
-    std::fs::write(path, Profiles::starter().to_toml())?;
+    std::fs::write(path, Profiles::starter_file_contents())?;
     Ok(true)
 }
 
@@ -2107,6 +2108,13 @@ async fn drive(
                                 let bindings_snapshot = panel.bindings.lock().await.current().clone();
                                 to_send = match profile_action {
                                     Some(ButtonAction::Key(_)) | Some(ButtonAction::None) => Vec::new(),
+                                    // The router owns driver state and has already acted on
+                                    // this press. Acting here too would toggle twice per
+                                    // press and net to nothing — the same shape of bug as
+                                    // routing motion to an application that already reads
+                                    // the device itself. Kept as its own arm, not folded
+                                    // into the `Key | None` one, so this reason has a home.
+                                    Some(ButtonAction::Driver(_)) => Vec::new(),
                                     Some(ButtonAction::Command(id)) => {
                                         dispatch_profile_binding(&session, &slot, &id, is_pressed).await
                                     }
@@ -2155,6 +2163,13 @@ async fn drive(
                                 let bindings_snapshot = panel.bindings.lock().await.current().clone();
                                 to_send = match profile_action {
                                     Some(ButtonAction::Key(_)) | Some(ButtonAction::None) => Vec::new(),
+                                    // The router owns driver state and has already acted on
+                                    // this press. Acting here too would toggle twice per
+                                    // press and net to nothing — the same shape of bug as
+                                    // routing motion to an application that already reads
+                                    // the device itself. Kept as its own arm, not folded
+                                    // into the `Key | None` one, so this reason has a home.
+                                    Some(ButtonAction::Driver(_)) => Vec::new(),
                                     Some(ButtonAction::Command(id)) => {
                                         dispatch_profile_binding(&session, &slot, &id, true).await
                                     }
