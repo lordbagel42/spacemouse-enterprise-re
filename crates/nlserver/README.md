@@ -394,6 +394,101 @@ focus is being tracked, the profile that resolves to, and the spnav socket's pat
 reachability — with no daemon, no USB, and no port bound, so it is safe to run next to a
 live `smnld serve`.
 
+## Shaping — how the cap feels
+
+Speed, response curve, deadzone, per-axis enable and invert, dominant-axis mode and the
+rotation lock. One shaping stage sits before the sink split, so every sink gets the same
+treatment — before this, Blender received raw counts with no deadzone at all, and Onshape's
+feel was three constants you could only change by rebuilding. See
+[`docs/superpowers/specs/2026-08-20-motion-shaping-design.md`](../../docs/superpowers/specs/2026-08-20-motion-shaping-design.md)
+for the design.
+
+```toml
+[shaping]                 # global defaults
+speed = 1.0
+curve = 1.5
+deadzone = 0.08
+invert = []               # e.g. ["ty", "rz"]
+disabled = []
+rotation_lock = false     # startup state of the Rot toggle
+dominant = false          # startup state of the Dom toggle
+
+[shaping.spnav]           # per-sink override
+curve = 1.0               # spacenavd is linear and Blender scales on top of it
+
+[app.Blender.shaping]     # per-application override
+speed = 0.7
+```
+
+| Field | Accepted | Means |
+|---|---|---|
+| `speed` | `0 < n <= 10` | Overall gain, applied last |
+| `curve` | `0.1 <= n <= 5` | Response exponent over the post-deadzone travel; `1.0` is linear |
+| `deadzone` | `0 <= n < 1` | Fraction of full scale treated as centre |
+| `invert` | any of `tx ty tz rx ry rz` | Axes to negate |
+| `disabled` | any of `tx ty tz rx ry rz` | Axes to zero |
+
+Anything outside those ranges is an error naming the value, as is an unknown axis name — and
+as everywhere else in this file, a malformed config is reported and the previous good one
+stays in force.
+
+The tables are spelled `shaping`, not `motion`, because a profile table already has a
+`motion` *key* holding the sink name: `motion` is where samples go, `shaping` is how they are
+shaped on the way.
+
+**Resolution is per field**, most specific first:
+
+```
+[app.<class>.shaping]  ->  [shaping.<sink>]  ->  [shaping]  ->  built-in
+```
+
+Per field, not per table — so `[app.Blender.shaping] speed = 0.7` above leaves
+`[shaping.spnav] curve = 1.0` in force for Blender rather than reverting it.
+
+### The pipeline, in order
+
+The order is load-bearing, and each step is where it is for a reason:
+
+1. Normalise to ±1 and clamp — the logical range is ±350 but the physical range is ±1400.
+2. Deadzone, then curve — the cap does not return to exactly zero.
+3. Zero `disabled` axes — **before** dominant selection, or a disabled axis wins the contest
+   and zeroes the five you wanted.
+4. Rotation lock: zero `rx`/`ry`/`rz` — same reason.
+5. Dominant: keep the largest remaining deflection, zero the rest.
+6. Negate `invert` axes.
+7. Multiply by `speed × trim` — **last**, or it would change which axis dominant picked.
+
+Dominant mode latches: an axis holds the slot until another beats it by 1.2×, and the latch
+clears when motion returns to zero so each gesture picks freshly. Without that, two
+near-equal axes swap at report rate and the axis under your hand flickers.
+
+### The driver keys
+
+Four keys are bound by the driver itself and work with no configuration:
+
+| Key | V3DK | Does |
+|---|---|---|
+| Rot | 40 | Locks rotation — pan and zoom only |
+| Dom | 42 | Restricts motion to one axis at a time |
+| `+` | 43 | Speed trim ×1.25, up to 4.0 |
+| `-` | 44 | Speed trim ÷1.25, down to 0.1 |
+
+This state is **global to the daemon and not persisted**: there is one Rot key and one LCD
+chip showing one state, so a per-application flag would make the same key report different
+things depending on focus. A restart returns everything to what `[shaping]` says, and the
+trim to 1.0.
+
+The LCD shows it: a **LOCK** chip while rotations are locked, a **DOM** chip in dominant
+mode, and the trim appended to the mode text (`spnav ×1.3`) whenever it is not 1.0.
+
+These four bindings are built in rather than written into `profiles.toml`, deliberately: an
+`[app.*]` table *replaces* `[default]` rather than merging with it, so a driver key placed in
+`[default]` would work on the desktop and then silently stop working the moment an app with
+its own table took focus. To change or disable one, give it an entry in that application's
+profile — `V3DK_ROTATE = "none"` turns it off, `V3DK_ROTATE = "driver:dominant"` moves it,
+and `V3DK_ROTATE = "key:ctrl+z"` makes it an ordinary keystroke. `V3DK_PAN_ZOOM` (41) is
+left unbound: nothing has been verified about what that key does on this unit.
+
 ## The protocol log
 
 `--log <path>` appends every frame, in both directions, as newline-delimited JSON:
@@ -420,6 +515,11 @@ Named so nothing is assumed:
 - Onshape Drawings, which is a separate application identity with its own profile.
 - Discovery on the WebSocket port. The real server answers it on both; we answer on 8181
   only, which is where the client asks first.
+- **Shaping:** per-axis *speed*. Axes get enable and invert; magnitude is one number for all
+  six. 3Dconnexion's Advanced Settings has a slider per axis, and this is six more fields
+  whenever something actually needs it.
+- **Shaping:** motion to the `uinput` sink — the cap as a mouse or scroll wheel.
+  `motion = "uinput"` still means buttons only.
 
 ## Design notes worth knowing
 

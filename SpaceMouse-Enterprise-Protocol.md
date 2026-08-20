@@ -218,6 +218,13 @@ and Esc/Alt/Shift/Ctrl→#23–26 — all consistent.
 | 11 | 24 | `V3DK_ISO1` | 27 | 40 | `V3DK_ROTATE` (rotations on/off) |
 | 12 | 25 | `V3DK_ISO2` | 28 | 41 | pan/zoom on/off |
 | 13 | 26 | `V3DK_1` ✅ | 29 | 42 | dominant-axis on/off |
+
+**Driven on Linux.** `smnld` implements V3DK 40 (`V3DK_ROTATE`), 42 (dominant axis), 43
+(`V3DK_PLUS`) and 44 (`V3DK_MINUS`) as driver-state toggles — rotation lock, dominant-axis
+mode, and a speed trim — bound by default so they need no configuration, and shown on the
+LCD as `LOCK`/`DOM` chips. V3DK **41** (`V3DK_PAN_ZOOM`) is **deliberately left unbound**:
+its physical behaviour on this unit has never been established, and a guessed binding would
+be worse than a key the user can bind themselves. See `crates/nlserver/README.md`.
 | 14 | 27 | `V3DK_2` ✅ | 30 | 43 | `V3DK_PLUS` |
 | 15 | 28 | `V3DK_3` ✅ | 31 | 44 | `V3DK_MINUS` |
 | 16 | 29 | `V3DK_4` ✅ | | | |

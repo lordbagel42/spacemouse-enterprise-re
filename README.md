@@ -120,6 +120,12 @@ Navigation and the panel both work today. Bind the twelve function keys with `sm
 (`crates/smconf`), a native configurator whose live preview is pixel-identical to what the
 physical LCD shows, since both call the same [`crates/lcd`](crates/lcd/README.md) renderer.
 
+How the cap *feels* is configurable too — speed, response curve, deadzone, per-axis enable
+and invert — and the four hardware keys that 3Dconnexion's driver uses for this work as they
+do on Windows: **Rot** locks rotation to pan and zoom, **Dom** restricts motion to one axis,
+and **+**/**−** trim the speed, with `LOCK` and `DOM` chips on the LCD showing the state. See
+the shaping section of [crates/nlserver/README.md](crates/nlserver/README.md).
+
 ### Linux (C, reference implementation)
 
 The original working client for the LCD, the cap and the buttons, kept as the verified
