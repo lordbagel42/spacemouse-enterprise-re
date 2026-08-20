@@ -526,7 +526,7 @@ impl DriverAction {
 }
 ```
 
-Note: `shape_axis`, `Error` and `Result` are imported here for Task 3's benefit; if the compiler warns they are unused at this step, leave the import and finish Task 3 rather than removing it.
+Note: import only `{DEADZONE, RESPONSE_EXP}` from `nav::shape` at this step. `shape_axis` is Task 3's, and importing it early makes this task's commit fail `clippy -D warnings` on an unused import.
 
 - [ ] **Step 4: Run tests to verify they pass**
 

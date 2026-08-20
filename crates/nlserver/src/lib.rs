@@ -19,6 +19,7 @@ pub mod reverse;
 pub mod focus;
 pub mod profiles;
 pub mod session;
+pub mod shaping;
 pub mod spnav;
 pub mod uinput;
 pub mod wamp;
