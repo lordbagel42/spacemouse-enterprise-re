@@ -1179,7 +1179,9 @@ impl ShapingOverride {
         })
     }
 
-    fn to_toml_table(&self) -> toml::value::Table {
+    // By value, not by reference: `ShapingOverride` is `Copy`, and clippy's
+    // `wrong_self_convention` is right that a `to_*` on a Copy type should take `self`.
+    fn to_toml_table(self) -> toml::value::Table {
         let mut t = toml::value::Table::new();
         if let Some(v) = self.speed {
             t.insert("speed".to_string(), toml::Value::Float(v));

@@ -30,6 +30,7 @@ use std::collections::BTreeMap;
 use std::path::PathBuf;
 
 use crate::error::{Error, Result};
+use crate::shaping::{AxisSet, DriverState, ShapingSettings};
 use crate::focus::FocusedApp;
 
 /// Which motion sink — if any — receives the device's translation/rotation reports while an
@@ -52,7 +53,7 @@ pub enum MotionSink {
 
 impl MotionSink {
     /// The exact string this sink is spelled as in `profiles.toml`.
-    fn as_toml_str(self) -> &'static str {
+    pub fn as_toml_str(self) -> &'static str {
         match self {
             MotionSink::Onshape => "onshape",
             MotionSink::Spnav => "spnav",
@@ -158,16 +159,161 @@ pub fn parse_button_action(s: &str) -> ButtonAction {
     ButtonAction::Command(s.to_string())
 }
 
+
+/// Reserved key inside a `[default]` or `[app.<class>]` table: the per-application shaping
+/// override, a table rather than a button-slot string. It is spelled `shaping` and not
+/// `motion` because `motion` is already that table's *sink name* key — one key cannot hold
+/// both a string and a sub-table.
+const SHAPING_KEY: &str = "shaping";
+
+/// One `[shaping]`, `[shaping.<sink>]` or `[app.<class>.shaping]` table: every field
+/// optional, because resolution is per field. A `None` means "say nothing about this one",
+/// which is what lets an app override `speed` without discarding a sink's `curve`.
+#[derive(Debug, Clone, Copy, PartialEq, Default)]
+pub struct ShapingOverride {
+    pub speed: Option<f64>,
+    pub curve: Option<f64>,
+    pub deadzone: Option<f64>,
+    pub invert: Option<AxisSet>,
+    pub disabled: Option<AxisSet>,
+}
+
+impl ShapingOverride {
+    pub fn is_empty(&self) -> bool {
+        *self == ShapingOverride::default()
+    }
+
+    /// Overlays this override's set fields onto `s`. Callers apply overrides
+    /// lowest-precedence first, so the last one applied wins per field.
+    fn apply_to(&self, s: &mut ShapingSettings) {
+        if let Some(v) = self.speed {
+            s.speed = v;
+        }
+        if let Some(v) = self.curve {
+            s.curve = v;
+        }
+        if let Some(v) = self.deadzone {
+            s.deadzone = v;
+        }
+        if let Some(v) = self.invert {
+            s.invert = v;
+        }
+        if let Some(v) = self.disabled {
+            s.disabled = v;
+        }
+    }
+
+    /// Reads one number, range-checking it. `NaN` and infinities are rejected along with
+    /// out-of-range values: a non-finite gain would propagate straight through the pipeline
+    /// into the camera matrix, and `Axes::is_finite` exists precisely because that has to be
+    /// stopped somewhere.
+    fn number(
+        table: &toml::value::Table,
+        key: &str,
+        context: &str,
+        lo: f64,
+        lo_inclusive: bool,
+        hi: f64,
+        hi_inclusive: bool,
+    ) -> Result<Option<f64>> {
+        let Some(v) = table.get(key) else {
+            return Ok(None);
+        };
+        let n = v.as_float().or_else(|| v.as_integer().map(|i| i as f64)).ok_or_else(|| {
+            Error::Protocol(format!("profiles.toml: {context}.{key} must be a number"))
+        })?;
+        let low_ok = if lo_inclusive { n >= lo } else { n > lo };
+        let high_ok = if hi_inclusive { n <= hi } else { n < hi };
+        if !n.is_finite() || !low_ok || !high_ok {
+            let l = if lo_inclusive { '[' } else { '(' };
+            let r = if hi_inclusive { ']' } else { ')' };
+            return Err(Error::Protocol(format!(
+                "profiles.toml: {context}.{key} is {n}, which is outside {l}{lo}, {hi}{r}"
+            )));
+        }
+        Ok(Some(n))
+    }
+
+    fn axis_set(table: &toml::value::Table, key: &str, context: &str) -> Result<Option<AxisSet>> {
+        let Some(v) = table.get(key) else {
+            return Ok(None);
+        };
+        let arr = v.as_array().ok_or_else(|| {
+            Error::Protocol(format!(
+                "profiles.toml: {context}.{key} must be an array of axis names"
+            ))
+        })?;
+        let mut names = Vec::with_capacity(arr.len());
+        for item in arr {
+            let s = item.as_str().ok_or_else(|| {
+                Error::Protocol(format!("profiles.toml: {context}.{key} must contain only strings"))
+            })?;
+            names.push(s.to_string());
+        }
+        Ok(Some(AxisSet::from_names(&names, &format!("{context}.{key}"))?))
+    }
+
+    /// Parses the shaping fields out of `table`. Nested tables are ignored here: in
+    /// `[shaping]` they are the per-sink overrides, handled by `Profiles::parse`.
+    fn parse(table: &toml::value::Table, context: &str) -> Result<ShapingOverride> {
+        Ok(ShapingOverride {
+            speed: Self::number(table, "speed", context, 0.0, false, 10.0, true)?,
+            curve: Self::number(table, "curve", context, 0.1, true, 5.0, true)?,
+            deadzone: Self::number(table, "deadzone", context, 0.0, true, 1.0, false)?,
+            invert: Self::axis_set(table, "invert", context)?,
+            disabled: Self::axis_set(table, "disabled", context)?,
+        })
+    }
+
+    // By value, not by reference: `ShapingOverride` is `Copy`, and clippy's
+    // `wrong_self_convention` is right that a `to_*` on a Copy type should take `self`.
+    fn to_toml_table(self) -> toml::value::Table {
+        let mut t = toml::value::Table::new();
+        if let Some(v) = self.speed {
+            t.insert("speed".to_string(), toml::Value::Float(v));
+        }
+        if let Some(v) = self.curve {
+            t.insert("curve".to_string(), toml::Value::Float(v));
+        }
+        if let Some(v) = self.deadzone {
+            t.insert("deadzone".to_string(), toml::Value::Float(v));
+        }
+        for (key, set) in [("invert", self.invert), ("disabled", self.disabled)] {
+            if let Some(set) = set {
+                let arr =
+                    set.names().into_iter().map(|n| toml::Value::String(n.to_string())).collect();
+                t.insert(key.to_string(), toml::Value::Array(arr));
+            }
+        }
+        t
+    }
+}
+
+/// Reads an optional boolean, erroring rather than silently treating a non-boolean as false.
+fn bool_field(table: &toml::value::Table, key: &str, context: &str) -> Result<Option<bool>> {
+    match table.get(key) {
+        None => Ok(None),
+        Some(toml::Value::Boolean(b)) => Ok(Some(*b)),
+        Some(_) => {
+            Err(Error::Protocol(format!("profiles.toml: {context}.{key} must be true or false")))
+        }
+    }
+}
+
 /// One application's (or the default's) configuration: where motion goes, and what each
 /// button slot does.
 ///
 /// `buttons` is a `BTreeMap` so [`Profiles::to_toml`]'s output is always in sorted slot order,
 /// keeping the file diffable and repeated saves of unchanged content byte-identical — the
 /// same reasoning `bindings.rs`'s `Bindings` documents for the same choice.
-#[derive(Debug, Clone, PartialEq, Eq)]
+///
+/// `PartialEq` but not `Eq`: `shaping` carries `f64` gains, so there is no total equality to
+/// derive. Nothing needs one — the profiles ticker only ever asks whether the file changed.
+#[derive(Debug, Clone, PartialEq)]
 pub struct Profile {
     pub motion: MotionSink,
     pub buttons: BTreeMap<String, ButtonAction>,
+    pub shaping: ShapingOverride,
 }
 
 impl Profile {
@@ -179,6 +325,10 @@ impl Profile {
         );
         for (slot, action) in &self.buttons {
             table.insert(slot.clone(), toml::Value::String(action.to_toml_str()));
+        }
+        // Last, so the button slots keep their sorted order above it.
+        if !self.shaping.is_empty() {
+            table.insert(SHAPING_KEY.to_string(), toml::Value::Table(self.shaping.to_toml_table()));
         }
         table
     }
@@ -204,9 +354,23 @@ impl Profile {
             None => MotionSink::Uinput,
         };
 
+        let shaping = match table.get(SHAPING_KEY) {
+            Some(toml::Value::Table(t)) => {
+                ShapingOverride::parse(t, &format!("{context}.{SHAPING_KEY}"))?
+            }
+            Some(_) => {
+                return Err(Error::Protocol(format!(
+                    "profiles.toml: {context}.{SHAPING_KEY} must be a table"
+                )))
+            }
+            None => ShapingOverride::default(),
+        };
+
         let mut buttons = BTreeMap::new();
         for (key, val) in table {
-            if key == "motion" {
+            // `motion` is the sink name and `shaping` is the override table; neither is a
+            // button slot, and the string check below would reject the latter outright.
+            if key == "motion" || key == SHAPING_KEY {
                 continue;
             }
             let s = val.as_str().ok_or_else(|| {
@@ -215,16 +379,21 @@ impl Profile {
             buttons.insert(key.clone(), parse_button_action(s));
         }
 
-        Ok(Profile { motion, buttons })
+        Ok(Profile { motion, buttons, shaping })
     }
 }
 
 /// The full set of per-application profiles: a `[default]` plus zero or more `[app.<class>]`
 /// entries, matched by [`Profiles::for_app`].
-#[derive(Debug, Clone, PartialEq, Eq)]
+///
+/// `PartialEq` but not `Eq`, for the same reason as [`Profile`]: shaping settings are `f64`.
+#[derive(Debug, Clone, PartialEq)]
 pub struct Profiles {
     default: Profile,
     apps: BTreeMap<String, Profile>,
+    shaping: ShapingOverride,
+    shaping_by_sink: BTreeMap<String, ShapingOverride>,
+    driver_defaults: DriverState,
 }
 
 impl Profiles {
@@ -243,7 +412,11 @@ impl Profiles {
 
         let default = match table.get("default") {
             Some(v) => Profile::from_toml_value(v, "[default]")?,
-            None => Profile { motion: MotionSink::Uinput, buttons: BTreeMap::new() },
+            None => Profile {
+                motion: MotionSink::Uinput,
+                buttons: BTreeMap::new(),
+                shaping: ShapingOverride::default(),
+            },
         };
 
         let mut apps = BTreeMap::new();
@@ -257,7 +430,33 @@ impl Profiles {
             }
         }
 
-        Ok(Profiles { default, apps })
+        let mut shaping = ShapingOverride::default();
+        let mut shaping_by_sink = BTreeMap::new();
+        let mut driver_defaults = DriverState::default();
+
+        if let Some(section) = table.get("shaping") {
+            let t = section.as_table().ok_or_else(|| {
+                Error::Protocol("profiles.toml: [shaping] must be a table".to_string())
+            })?;
+            shaping = ShapingOverride::parse(t, "[shaping]")?;
+
+            driver_defaults.rotation_lock =
+                bool_field(t, "rotation_lock", "[shaping]")?.unwrap_or(false);
+            driver_defaults.dominant = bool_field(t, "dominant", "[shaping]")?.unwrap_or(false);
+
+            // Nested tables are per-sink overrides. Validating the name here means a typo'd
+            // sink is reported rather than silently never applying to anything.
+            for (name, v) in t {
+                let Some(sub) = v.as_table() else { continue };
+                MotionSink::from_toml_str(name)?;
+                shaping_by_sink.insert(
+                    name.clone(),
+                    ShapingOverride::parse(sub, &format!("[shaping.{name}]"))?,
+                );
+            }
+        }
+
+        Ok(Profiles { default, apps, shaping, shaping_by_sink, driver_defaults })
     }
 
     /// Serialises back to the shape [`Self::parse`] accepts. `[app.*]` entries are emitted in
@@ -278,6 +477,22 @@ impl Profiles {
             root.insert("app".to_string(), toml::Value::Table(app_table));
         }
 
+        let mut shaping_table = self.shaping.to_toml_table();
+        for (sink, ov) in &self.shaping_by_sink {
+            if !ov.is_empty() {
+                shaping_table.insert(sink.clone(), toml::Value::Table(ov.to_toml_table()));
+            }
+        }
+        if self.driver_defaults.rotation_lock {
+            shaping_table.insert("rotation_lock".to_string(), toml::Value::Boolean(true));
+        }
+        if self.driver_defaults.dominant {
+            shaping_table.insert("dominant".to_string(), toml::Value::Boolean(true));
+        }
+        if !shaping_table.is_empty() {
+            root.insert("shaping".to_string(), toml::Value::Table(shaping_table));
+        }
+
         toml::to_string_pretty(&toml::Value::Table(root)).unwrap_or_default()
     }
 
@@ -287,6 +502,28 @@ impl Profiles {
     /// one rather than a bare `&str`, but only `class` is consulted.
     pub fn for_app(&self, app: &FocusedApp) -> &Profile {
         self.apps.get(&app.class).unwrap_or(&self.default)
+    }
+
+    /// The fully resolved shaping settings for one (application, sink) pair.
+    ///
+    /// Overrides are applied lowest-precedence first — built-in, then `[shaping]`, then
+    /// `[shaping.<sink>]`, then `[app.<class>.shaping]` — and each one only touches the
+    /// fields it actually sets. That is what makes resolution per *field* rather than per
+    /// *table*, so an app override of `speed` leaves a sink override of `curve` in force.
+    pub fn shaping_for(&self, app: &FocusedApp, sink: MotionSink) -> ShapingSettings {
+        let mut s = ShapingSettings::default();
+        self.shaping.apply_to(&mut s);
+        if let Some(ov) = self.shaping_by_sink.get(sink.as_toml_str()) {
+            ov.apply_to(&mut s);
+        }
+        self.for_app(app).shaping.apply_to(&mut s);
+        s
+    }
+
+    /// The startup value of the runtime driver toggles. `speed_trim` is never configured —
+    /// it only ever moves via the `+`/`-` keys, and resets to 1.0 on restart.
+    pub fn driver_defaults(&self) -> DriverState {
+        self.driver_defaults
     }
 
     /// `$XDG_CONFIG_HOME/smnld/profiles.toml`, falling back to `~/.config/smnld/profiles.toml`
@@ -324,7 +561,7 @@ impl Profiles {
 
         apps.insert(
             "Blender".to_string(),
-            Profile { motion: MotionSink::Spnav, buttons: BTreeMap::new() },
+            Profile { motion: MotionSink::Spnav, buttons: BTreeMap::new(), shaping: ShapingOverride::default() },
         );
 
         // See the doc comment above: this MUST stay `MotionSink::None`. Do not "fix" this to
@@ -332,13 +569,13 @@ impl Profiles {
         // connection to the device already delivers.
         apps.insert(
             "BambuStudio".to_string(),
-            Profile { motion: MotionSink::None, buttons: BTreeMap::new() },
+            Profile { motion: MotionSink::None, buttons: BTreeMap::new(), shaping: ShapingOverride::default() },
         );
         // OrcaSlicer is a BambuStudio fork sharing the same hidapi behaviour — same reasoning,
         // same setting.
         apps.insert(
             "OrcaSlicer".to_string(),
-            Profile { motion: MotionSink::None, buttons: BTreeMap::new() },
+            Profile { motion: MotionSink::None, buttons: BTreeMap::new(), shaping: ShapingOverride::default() },
         );
 
         let mut slack_buttons = BTreeMap::new();
@@ -347,17 +584,34 @@ impl Profiles {
         slack_buttons.insert("V3DK_3".to_string(), ButtonAction::Key("alt+Tab".to_string()));
         apps.insert(
             "Slack".to_string(),
-            Profile { motion: MotionSink::None, buttons: slack_buttons },
+            Profile { motion: MotionSink::None, buttons: slack_buttons, shaping: ShapingOverride::default() },
         );
 
         apps.insert(
             "Google-chrome".to_string(),
-            Profile { motion: MotionSink::Onshape, buttons: BTreeMap::new() },
+            Profile { motion: MotionSink::Onshape, buttons: BTreeMap::new(), shaping: ShapingOverride::default() },
+        );
+
+        // spacenavd applies sensitivity but is otherwise linear, and Blender scales on top
+        // of whatever the socket sends. Shipping the expo curve here would make Blender feel
+        // different from the daemon we are impersonating, so the starter file says so
+        // explicitly rather than hiding a per-sink default in the code.
+        let mut shaping_by_sink = BTreeMap::new();
+        shaping_by_sink.insert(
+            MotionSink::Spnav.as_toml_str().to_string(),
+            ShapingOverride { curve: Some(1.0), ..ShapingOverride::default() },
         );
 
         Profiles {
-            default: Profile { motion: MotionSink::Uinput, buttons: BTreeMap::new() },
+            default: Profile {
+                motion: MotionSink::Uinput,
+                buttons: BTreeMap::new(),
+                shaping: ShapingOverride::default(),
+            },
             apps,
+            shaping: ShapingOverride::default(),
+            shaping_by_sink,
+            driver_defaults: DriverState::default(),
         }
     }
 }
@@ -365,6 +619,7 @@ impl Profiles {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::shaping::Axis;
 
     fn app(class: &str) -> FocusedApp {
         FocusedApp { class: class.to_string(), title: String::new() }
@@ -549,5 +804,145 @@ V3DK_1 = "key:ctrl+c"
 
         assert_eq!(p, dir.join("smnld").join("profiles.toml"));
         std::fs::remove_dir_all(&dir).ok();
+    }
+    // -- [shaping] tables ----------------------------------------------------------------
+
+    #[test]
+    fn shaping_defaults_when_the_file_says_nothing() {
+        let p = Profiles::parse("").unwrap();
+        let s = p.shaping_for(&app("Whatever"), MotionSink::Uinput);
+        assert_eq!(s, ShapingSettings::default());
+        assert_eq!(p.driver_defaults(), DriverState::default());
+    }
+
+    #[test]
+    fn a_global_shaping_table_applies_everywhere() {
+        let p = Profiles::parse("[shaping]\nspeed = 2.0\n").unwrap();
+        assert_eq!(p.shaping_for(&app("A"), MotionSink::Spnav).speed, 2.0);
+        assert_eq!(p.shaping_for(&app("B"), MotionSink::Onshape).speed, 2.0);
+    }
+
+    #[test]
+    fn a_sink_override_beats_the_global() {
+        let p =
+            Profiles::parse("[shaping]\ncurve = 1.5\n\n[shaping.spnav]\ncurve = 1.0\n").unwrap();
+        assert_eq!(p.shaping_for(&app("A"), MotionSink::Spnav).curve, 1.0);
+        assert_eq!(p.shaping_for(&app("A"), MotionSink::Onshape).curve, 1.5);
+    }
+
+    #[test]
+    fn resolution_is_per_field_not_per_table() {
+        // The trap: an app override must not discard the sink override for other fields.
+        let toml = r#"
+[shaping]
+speed = 1.0
+curve = 1.5
+
+[shaping.spnav]
+curve = 1.0
+
+[app.Blender]
+motion = "spnav"
+
+[app.Blender.shaping]
+speed = 0.7
+"#;
+        let p = Profiles::parse(toml).unwrap();
+        let s = p.shaping_for(&app("Blender"), MotionSink::Spnav);
+        assert_eq!(s.speed, 0.7, "app override should apply");
+        assert_eq!(s.curve, 1.0, "sink override must survive the app override");
+    }
+
+    #[test]
+    fn driver_defaults_come_from_the_global_table() {
+        let p = Profiles::parse("[shaping]\nrotation_lock = true\ndominant = true\n").unwrap();
+        let d = p.driver_defaults();
+        assert!(d.rotation_lock && d.dominant);
+        assert_eq!(d.speed_trim, 1.0, "trim is never configured, only stepped at runtime");
+    }
+
+    #[test]
+    fn axis_lists_parse_into_sets() {
+        let p = Profiles::parse("[shaping]\ninvert = [\"ty\"]\ndisabled = [\"rz\", \"tz\"]\n")
+            .unwrap();
+        let s = p.shaping_for(&app("A"), MotionSink::Uinput);
+        assert!(s.invert.has(Axis::Ty) && !s.invert.has(Axis::Tx));
+        assert!(s.disabled.has(Axis::Rz) && s.disabled.has(Axis::Tz));
+    }
+
+    #[test]
+    fn out_of_range_values_are_errors_naming_the_value() {
+        for (toml, needle) in [
+            ("[shaping]\nspeed = 0.0\n", "0"),
+            ("[shaping]\nspeed = -1.0\n", "-1"),
+            ("[shaping]\ncurve = 0.0\n", "0"),
+            ("[shaping]\ndeadzone = 1.0\n", "1"),
+            ("[shaping]\ndeadzone = -0.5\n", "-0.5"),
+        ] {
+            let err = Profiles::parse(toml).unwrap_err().to_string();
+            assert!(err.contains(needle), "{toml:?} -> {err}");
+        }
+    }
+
+    #[test]
+    fn an_unknown_sink_table_is_an_error() {
+        let err = Profiles::parse("[shaping.onshpae]\nspeed = 1.0\n").unwrap_err().to_string();
+        assert!(err.contains("onshpae"), "{err}");
+    }
+
+    #[test]
+    fn an_unknown_axis_name_in_the_file_is_an_error() {
+        let err =
+            Profiles::parse("[shaping]\ninvert = [\"wobble\"]\n").unwrap_err().to_string();
+        assert!(err.contains("wobble"), "{err}");
+    }
+
+    #[test]
+    fn a_shaping_key_is_not_mistaken_for_a_button() {
+        // `Profile::from_toml_value` treats every non-`motion` key as a button slot; the
+        // shaping table is a table, not a string, and must be skipped explicitly.
+        let p = Profiles::parse(
+            "[app.Blender]\nmotion = \"spnav\"\n\n[app.Blender.shaping]\nspeed = 0.5\n",
+        )
+        .unwrap();
+        let profile = p.for_app(&app("Blender"));
+        assert!(
+            profile.buttons.is_empty(),
+            "shaping must not become a button: {:?}",
+            profile.buttons
+        );
+        assert_eq!(p.shaping_for(&app("Blender"), MotionSink::Spnav).speed, 0.5);
+    }
+
+    #[test]
+    fn shaping_survives_a_to_toml_round_trip() {
+        let toml = r#"
+[shaping]
+speed = 2.0
+invert = ["ty"]
+
+[shaping.spnav]
+curve = 1.0
+
+[app.Blender]
+motion = "spnav"
+
+[app.Blender.shaping]
+speed = 0.7
+"#;
+        let a = Profiles::parse(toml).unwrap();
+        let b = Profiles::parse(&a.to_toml()).unwrap();
+        assert_eq!(a, b, "round trip must be lossless");
+        assert_eq!(b.to_toml(), a.to_toml(), "and byte-stable");
+    }
+
+    #[test]
+    fn the_starter_config_pins_spnav_to_a_linear_curve() {
+        let s = Profiles::starter();
+        assert_eq!(s.shaping_for(&app("Blender"), MotionSink::Spnav).curve, 1.0);
+        assert_eq!(
+            s.shaping_for(&app("Google-chrome"), MotionSink::Onshape).curve,
+            crate::nav::shape::RESPONSE_EXP
+        );
     }
 }
