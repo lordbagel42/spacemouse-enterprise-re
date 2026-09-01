@@ -37,11 +37,11 @@ const PANEL_INSURANCE_INTERVAL: Duration = Duration::from_secs(30);
 /// so a daemon started with no flag at all behaves identically to one started with
 /// `--motion-hz 125`.
 const DEFAULT_MOTION_HZ: u32 = 125;
-/// `--motion-hz` ceiling. Well above anything Onshape needs (125 Hz already clears
-/// the 50 Hz regression this flag exists to fix) and well below the device's own
-/// flood ceiling (~1 kHz, see `crates/nlserver/README.md`) — a guard against
-/// configuring the daemon into hammering Onshape, not a value anyone should target.
-const MAX_MOTION_HZ: u32 = 500;
+/// `--motion-hz` ceiling — now the integration/emit rate of the held-velocity advance loop,
+/// not a coalescing cap. 1 kHz is the device's own flood ceiling and the practical top: the
+/// advance loop re-integrates and emits at this rate, so higher just spends CPU and WS traffic
+/// with no visual gain past the display's refresh. Kept as a guard, not a target.
+const MAX_MOTION_HZ: u32 = 1000;
 
 /// Validate and clamp `--motion-hz`. `0` has no sensible interpretation as a rate — a
 /// `view.affine` that never goes out is worse than a slow one — so it is rejected
@@ -2181,6 +2181,15 @@ async fn drive(
 
     let mut ticker = tokio::time::interval(IDLE_TIMEOUT / 2);
     ticker.tick().await; // `interval` fires immediately; skip that first, redundant tick.
+    // Steady high-rate integrator. The puck's deflection is a velocity held between the
+    // device's ~62 Hz reports; this ticks far faster (`min_emit_interval`, ~125 Hz by
+    // default) so `Session::advance` re-integrates the held velocity and emits a fresh pose
+    // every tick — smooth motion at the display's rate, not the device's, which is the fix for
+    // the roughness. `MissedTickBehavior::Delay` keeps it from bursting to catch up after any
+    // stall (the dt clamp in `advance` would cap those anyway).
+    let mut motion_ticker = tokio::time::interval(min_emit_interval);
+    motion_ticker.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Delay);
+    motion_ticker.tick().await;
     // The physical key currently held down, if any and if this connection holds focus —
     // mirrored on the panel as the pressed tile's highlight (see `build_model`'s `pressed`
     // rule) and cleared on release.
@@ -2424,6 +2433,11 @@ async fn drive(
             }
             _ = ticker.tick() => {
                 to_send = session.lock().await.tick(tokio::time::Instant::now().into_std());
+            }
+            _ = motion_ticker.tick() => {
+                // Integrate the held velocity for this tick. Returns nothing unless a gesture
+                // is actively producing motion, so an idle connection costs one cheap lock.
+                to_send = session.lock().await.advance(tokio::time::Instant::now().into_std());
             }
         }
 

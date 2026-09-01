@@ -1,9 +1,19 @@
 [Unit]
 Description=SpaceMouse Enterprise driver (Onshape, spnav, uinput, LCD)
 # The device may not be enumerated yet at login; smnld waits for one to appear
-# rather than failing, so no device dependency is declared here.
+# rather than failing, so no device dependency is declared here. The focus watcher
+# likewise re-detects the compositor until it appears (see focus.rs), so starting
+# before the Wayland session is fully up costs nothing and recovers on its own.
+#
+# Bound to default.target, NOT graphical-session.target. graphical-session.target is
+# only ever reached when the compositor integrates with the systemd user manager --
+# uwsm, or an explicit `systemctl --user start graphical-session.target` from the
+# session. A bare Hyprland (or sway, or river) session never reaches it, so a unit
+# WantedBy=graphical-session.target stays enabled-but-inactive and the driver
+# silently never starts at login. default.target is reached at every login, on every
+# desktop. After= still orders us behind graphical-session.target where it does
+# exist (GNOME, KDE), and is a harmless no-op where it does not.
 After=graphical-session.target
-PartOf=graphical-session.target
 # Recovery: never stop retrying. systemd's default is to give up permanently after
 # 5 restarts in 10s, which would leave the user with no driver until they noticed
 # and intervened. StartLimitIntervalSec must live in [Unit] -- in [Service] it is
@@ -12,11 +22,11 @@ StartLimitIntervalSec=0
 
 [Service]
 Type=simple
-ExecStart=%h/.local/bin/smnld serve
+ExecStart=%h/.local/bin/smnld serve --motion-hz 1000
 Restart=always
 RestartSec=3
 TimeoutStopSec=10
 Environment=RUST_BACKTRACE=1
 
 [Install]
-WantedBy=graphical-session.target
+WantedBy=default.target

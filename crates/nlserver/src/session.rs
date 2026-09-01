@@ -1,7 +1,7 @@
 use crate::bindings::Bindings;
 use crate::device::DeviceEvent;
 use crate::shaping::{DriverState, Shaper, ShapingSettings};
-use crate::nav::{Examine, Mat4, Vec3};
+use crate::nav::{Axes, Examine, Mat4, Vec3};
 use crate::objects::{ConnexionId, InstanceId, ObjectStore};
 use crate::protolog::ProtoLog;
 use crate::reverse::{event_for, read_call, update_call, Correlator};
@@ -26,6 +26,11 @@ pub const IDLE_TIMEOUT: Duration = Duration::from_millis(250);
 /// `Session::set_min_emit_interval` (wired to `smnld serve --motion-hz`).
 pub const DEFAULT_MIN_EMIT_INTERVAL: Duration = Duration::from_millis(8);
 
+/// Floor on the view-relative motion scale, so translation never collapses to zero speed when
+/// the camera sits exactly on the pivot (perspective) or the view box reads degenerate. A
+/// small positive value keeps the puck responsive without materially affecting normal scales.
+const MIN_MOTION_SCALE: f64 = 1e-3;
+
 /// Ceiling on the elapsed time between two motion samples that `on_motion` will ever treat
 /// as real elapsed time when integrating `Examine::step`.
 ///
@@ -48,6 +53,12 @@ pub const DEFAULT_MIN_EMIT_INTERVAL: Duration = Duration::from_millis(8);
 const MAX_INTEGRATION_DT: f64 = 0.05;
 
 /// Ray thickness for the auto-pivot hit test (`hit.aperture`), as a fraction of the
+/// Orthographic zoom gain: e-folds of view-box size per second at full deflection. At 1.5,
+/// a full second of full push scales the frame by e^±1.5 (~4.5×), which matches the pace of
+/// the perspective dolly closely enough that switching projection modes does not feel like a
+/// different control. Applied as `exp(-ZOOM_RATE * zoom * dt)` — see `apply_ortho_zoom`.
+const ZOOM_RATE: f64 = 1.5;
+
 /// scene's diagonal (`Scene::diagonal`) — "a small value, a few percent of view
 /// extent" per `Onshape-3DxWare-Protocol.md` §3.4. Scaling off the diagonal keeps the
 /// ray sensible whether the model is a bracket or a full assembly, the same reasoning
@@ -215,6 +226,28 @@ pub struct Session {
     /// been told about yet. Checked by `end_burst` so a gesture that ends between two
     /// throttled emits still sends its final position instead of silently dropping it.
     unsent_motion: bool,
+    /// Whether the focused view is a perspective projection. `Some(false)` is orthographic,
+    /// where zooming by dollying the camera does nothing on screen — see `on_motion`'s zoom
+    /// handling. `None` until the `view.perspective` read issued at focus lands; treated as
+    /// orthographic in the meantime, since that is Onshape's default and the case that needs
+    /// the extents path.
+    perspective: Option<bool>,
+    /// The focused view's extents box `[minx,miny,minz, maxx,maxy,maxz]`, from the
+    /// `view.extents` read at focus and updated locally as orthographic zoom scales it. The
+    /// box the parallel projection frames *is* the zoom level, so this is what zoom edits in
+    /// an orthographic view. `None` until the read lands (no box, no extents-zoom).
+    view_extents: Option<[f64; 6]>,
+    /// True when orthographic zoom has scaled `view_extents` since the last emit — the
+    /// extents analogue of `unsent_motion`, so a coalesced or gesture-final flush sends the
+    /// new box instead of dropping it.
+    unsent_extents: bool,
+    /// The current puck deflection, in view convention, treated as a *velocity* and held
+    /// between the device's ~62 Hz reports. Device samples only refresh this; the `advance`
+    /// timer integrates it. `Axes::default` (all zero) means the puck is centred.
+    held: Axes,
+    /// When `advance` last integrated, so it can compute the elapsed `dt` for the next tick.
+    /// Reset whenever integration is not running, so an idle stretch never banks a large dt.
+    last_advance: Option<Instant>,
     /// How often `on_motion` may put a `view.affine` on the wire. Every sample is
     /// still integrated regardless — see the module note on `DEFAULT_MIN_EMIT_INTERVAL`.
     min_emit_interval: Duration,
@@ -265,6 +298,11 @@ impl Session {
             last_motion: None,
             last_emit: None,
             unsent_motion: false,
+            perspective: None,
+            view_extents: None,
+            unsent_extents: false,
+            held: Axes::default(),
+            last_advance: None,
             min_emit_interval: DEFAULT_MIN_EMIT_INTERVAL,
             last_read_by_prop: HashMap::new(),
             update_counter: 0,
@@ -630,6 +668,24 @@ impl Session {
                     }
                     self.examine.set_scene(scene);
                 }
+                // The *view* box is also what orthographic zoom scales, so keep the freshest
+                // copy. A fresh read is authoritative — it reflects any mouse-wheel zoom the
+                // user did between gestures — so it replaces, and clears, any locally scaled
+                // box left unflushed from a prior gesture.
+                if pending.prop == "view.extents" {
+                    if let Some(b) = extents_box(&value) {
+                        self.view_extents = Some(b);
+                        self.unsent_extents = false;
+                    }
+                }
+                Vec::new()
+            }
+            "view.perspective" => {
+                // A plain JSON bool. Anything else leaves the last known value in place
+                // rather than guessing — `on_motion` treats unknown as orthographic anyway.
+                if let Some(p) = value.as_bool() {
+                    self.perspective = Some(p);
+                }
                 Vec::new()
             }
             "view.target" => {
@@ -792,7 +848,12 @@ impl Session {
         };
 
         let axes = match ev {
-            DeviceEvent::Motion { x, y, z, rx, ry, rz } => self.shaper.shape(x, y, z, rx, ry, rz),
+            // Object-centric convention: the model tracks the puck ("push right, the part
+            // goes right"). See `Axes::to_view_convention` for the per-axis sign rationale
+            // (all but yaw are flipped).
+            DeviceEvent::Motion { x, y, z, rx, ry, rz } => {
+                self.shaper.shape(x, y, z, rx, ry, rz).to_view_convention()
+            }
             DeviceEvent::Disconnected => {
                 // Never leave the client believing motion is still in progress.
                 return self.end_burst(inst, now);
@@ -801,6 +862,10 @@ impl Session {
         };
 
         if axes.is_zero() {
+            // Puck recentred: the device sends one all-zero report, then goes silent. Drop the
+            // held velocity so `advance` integrates nothing further; the idle `tick` closes the
+            // burst once the silence passes `IDLE_TIMEOUT`.
+            self.held = Axes::default();
             return Vec::new();
         }
 
@@ -819,6 +884,10 @@ impl Session {
             // misses — see `begin_hit_test`.
             self.moving = true;
             self.last_motion = Some(now);
+            self.held = axes;
+            // Seed the advance clock now, so the first integration after the handshake spans
+            // one timer tick's worth of time, never the whole handshake round-trip.
+            self.last_advance = Some(now);
             let mut out = vec![self.issue_update(inst, "motion", json!(true))];
             out.push(self.issue_read(inst, "view.affine"));
             let affine_call = self
@@ -835,54 +904,96 @@ impl Session {
             return out;
         }
 
-        if !matches!(self.gesture, GestureState::Active) {
-            // Still mid-handshake: the fresh camera and/or the pivot the hit test
-            // picks have not resolved yet. Keep the idle clock alive so a silent
-            // client does not look like the burst is still producing motion forever,
-            // but discard this sample rather than integrate it onto a camera or pivot
-            // that is about to be replaced.
-            self.last_motion = Some(now);
+        // Mid-handshake or active, a device sample now only refreshes the held velocity and
+        // keeps the idle clock alive. Integration and emission run on the steady `advance`
+        // timer, not per sample — that decoupling is the fix for the roughness: the puck
+        // deflection is a velocity, held between the device's ~62 Hz reports, and `advance`
+        // re-integrates it every timer tick so the camera moves smoothly at the display's
+        // rate. `advance` ignores the held velocity until the gesture reaches `Active`, so a
+        // sample arriving mid-handshake is captured but not acted on yet.
+        self.held = axes;
+        self.last_motion = Some(now);
+        Vec::new()
+    }
+
+    /// Integrate the held device velocity over real elapsed time and emit one frame.
+    ///
+    /// Driven by a steady high-rate timer (see the daemon's motion ticker), *not* by device
+    /// samples: the puck's deflection is a velocity held between the device's ~62 Hz reports,
+    /// so re-integrating it every tick produces fresh, evenly-spaced poses at the display's
+    /// rate — the continuous motion a per-sample emit could never give. Returns the frames to
+    /// publish, empty when idle, mid gesture-start handshake, or when the puck is centred.
+    pub fn advance(&mut self, now: Instant) -> Vec<Message> {
+        // Not integrating right now: keep the clock current so a later tick doesn't bank a
+        // huge dt across the idle stretch and lurch.
+        if !self.moving || !matches!(self.gesture, GestureState::Active) || self.held.is_zero() {
+            self.last_advance = Some(now);
             return Vec::new();
         }
-
-        // Clamped at `MAX_INTEGRATION_DT`: a gap beyond a few sample intervals is a
-        // scheduling artefact, not the user moving the puck that much farther in one
-        // sample — see that constant's doc comment for the measurement behind this.
-        let dt = self
-            .last_motion
-            .map(|t| now.saturating_duration_since(t).as_secs_f64())
-            .filter(|d| *d > 0.0)
-            .map(|d| d.min(MAX_INTEGRATION_DT))
-            .unwrap_or(0.016);
-
-        if self.examine.step(axes, dt).is_none() {
+        let Some(inst) = self.objects.focused() else {
             return Vec::new();
         };
 
-        let mut out = Vec::new();
-        self.last_motion = Some(now);
-        // The camera has now integrated this sample regardless of whether a
-        // `view.affine` goes out for it below — see the struct-level note on
-        // `unsent_motion`. This is what lets `end_burst` catch a gesture that
-        // ends between two throttled emits and flush its true final position
-        // instead of silently dropping the coalesced tail.
-        self.unsent_motion = true;
-
-        // Coalesce: at up to ~1 kHz of real device samples (see
-        // `DEFAULT_MIN_EMIT_INTERVAL`), a `view.affine` per sample would flood
-        // Onshape. Emitting at most one per `min_emit_interval` loses nothing —
-        // `examine.step` already folded every skipped sample's motion into the
-        // camera above — but the very first sample of a fresh burst always
-        // emits immediately (`last_emit` is `None` then), so a gesture never
-        // waits `min_emit_interval` just to get started.
-        let should_emit = self
-            .last_emit
-            .map(|t| now.saturating_duration_since(t) >= self.min_emit_interval)
-            .unwrap_or(true);
-        if should_emit {
-            out.extend(self.emit_view_affine(inst, now));
+        // Clamped at `MAX_INTEGRATION_DT`: a gap beyond a few ticks is a scheduling artefact,
+        // not real motion, so cap it rather than integrate a lurch (see that constant).
+        let dt = self
+            .last_advance
+            .map(|t| now.saturating_duration_since(t).as_secs_f64())
+            .unwrap_or(0.0)
+            .min(MAX_INTEGRATION_DT);
+        self.last_advance = Some(now);
+        if dt <= 0.0 {
+            return Vec::new();
         }
 
+        // Zoom split: in an orthographic view a camera dolly is invisible (parallel projection
+        // ignores distance), so the zoom axis (device Y) resizes the framed box instead; keep
+        // it out of the camera step there. In perspective, dollying is the zoom, so leave it.
+        let orthographic = !self.perspective.unwrap_or(false);
+
+        // View-relative speed scaling — translation tracks what is on screen, not the whole
+        // model, so pan feels the same at every zoom level. Orthographic: the framed box size
+        // (which zoom itself shrinks). If that read has not landed yet we skip integrating
+        // rather than fall back to the whole-model size — that fallback was a huge first step,
+        // the "teleport on first move". Perspective: distance to the pivot.
+        let motion_scale = if orthographic {
+            match self.view_extents.map(|b| box_diagonal(&b)).filter(|d| *d > MIN_MOTION_SCALE) {
+                Some(d) => d,
+                None => return Vec::new(),
+            }
+        } else {
+            self.examine
+                .camera()
+                .position()
+                .sub(self.examine.scene().pivot)
+                .length()
+                .max(MIN_MOTION_SCALE)
+        };
+        let mut scene = self.examine.scene();
+        scene.diagonal = motion_scale;
+        self.examine.set_scene(scene);
+
+        let mut cam_axes = self.held;
+        let zoom = if orthographic { self.held.ty } else { 0.0 };
+        if orthographic {
+            cam_axes.ty = 0.0;
+        }
+
+        // Both integrators run; either one moving is real motion — so a pure-zoom gesture
+        // still emits even though the camera matrix never changed.
+        let camera_moved = self.examine.step(cam_axes, dt).is_some();
+        let zoomed = zoom != 0.0 && self.apply_ortho_zoom(zoom, dt);
+        if !camera_moved && !zoomed {
+            return Vec::new();
+        }
+        if camera_moved {
+            self.unsent_motion = true;
+        }
+        if zoomed {
+            self.unsent_extents = true;
+        }
+
+        let out = self.emit_frame(inst, now);
         for msg in &out {
             self.log
                 .record(crate::protolog::Direction::Tx, &self.conn_id, &msg.encode());
@@ -890,25 +1001,65 @@ impl Session {
         out
     }
 
-    /// Put the camera's current matrix on the wire, bracketed by `transaction`, and
-    /// record that it has been sent. Shared by `on_motion`'s throttled path and
-    /// `end_burst`'s final flush so both send frames of the identical shape.
+    /// Put one frame of accumulated navigation on the wire, bracketed by `transaction`, and
+    /// record that it has been sent. Carries whichever of `view.affine` (camera moved) and
+    /// `view.extents` (orthographic zoom) is pending, so a pan, a zoom, or both together each
+    /// send exactly what changed. Shared by `on_motion`'s throttled path and `end_burst`'s
+    /// final flush so both send frames of the identical shape.
     ///
-    /// `transaction` brackets a single frame's updates (here, just this one
-    /// `view.affine`), not the whole gesture — see the module note on `end_burst`.
-    /// Every emitted frame gets its own open/property/close triplet, in that order,
-    /// so Onshape's `setTransaction` buffers and applies exactly one frame at a time
-    /// instead of the whole gesture snapping in at release.
-    fn emit_view_affine(&mut self, inst: InstanceId, now: Instant) -> Vec<Message> {
-        let rm = self.row_major(inst);
-        let m = self.examine.camera();
+    /// `transaction` brackets a single frame's updates, not the whole gesture — see the
+    /// module note on `end_burst`. Every emitted frame gets its own open/property/close
+    /// triplet so Onshape's `setTransaction` buffers and applies one frame at a time instead
+    /// of the whole gesture snapping in at release. Returns empty (emitting nothing, not even
+    /// an empty transaction) when nothing is pending, so a stray call cannot open a bracket
+    /// with no content.
+    fn emit_frame(&mut self, inst: InstanceId, now: Instant) -> Vec<Message> {
+        if !self.unsent_motion && !self.unsent_extents {
+            return Vec::new();
+        }
         self.last_emit = Some(now);
-        self.unsent_motion = false;
-        vec![
-            self.issue_update(inst, "transaction", json!(1)),
-            self.issue_update(inst, "view.affine", matrix_to_value(&m, rm)),
-            self.issue_update(inst, "transaction", json!(0)),
-        ]
+        let mut out = vec![self.issue_update(inst, "transaction", json!(1))];
+        if self.unsent_motion {
+            let rm = self.row_major(inst);
+            let m = self.examine.camera();
+            out.push(self.issue_update(inst, "view.affine", matrix_to_value(&m, rm)));
+            self.unsent_motion = false;
+        }
+        if self.unsent_extents {
+            if let Some(b) = self.view_extents {
+                out.push(self.issue_update(inst, "view.extents", box_to_value(&b)));
+            }
+            self.unsent_extents = false;
+        }
+        out.push(self.issue_update(inst, "transaction", json!(0)));
+        out
+    }
+
+    /// Scale the view-extents box about its centre for one orthographic zoom sample.
+    ///
+    /// `zoom` is the view-convention Y axis: positive is the puck pushed toward the screen,
+    /// which zooms in by shrinking the framed box. Exponential in the input so each tick
+    /// multiplies the frame size — zoom feels the same at every scale and can never invert
+    /// the box the way a linear step could. Returns whether the box actually changed: `false`
+    /// when no box is known yet (the `view.extents` read hasn't landed) or the sample rounds
+    /// to no scaling, so the caller knows not to mark a frame pending.
+    fn apply_ortho_zoom(&mut self, zoom: f64, dt: f64) -> bool {
+        let Some(b) = self.view_extents else {
+            return false;
+        };
+        // Sign chosen to match the hardware: the direction was confirmed backwards with the
+        // opposite sign and corrected here (verified on the device, 2026-08-26).
+        let factor = (ZOOM_RATE * zoom * dt).exp();
+        if !factor.is_finite() || factor <= 0.0 || (factor - 1.0).abs() < 1e-9 {
+            return false;
+        }
+        let scaled = scale_box_about_centre(&b, factor);
+        if scaled.iter().all(|v| v.is_finite()) {
+            self.view_extents = Some(scaled);
+            true
+        } else {
+            false
+        }
     }
 
     /// Close a motion burst once the axes have been at rest long enough, and
@@ -950,8 +1101,8 @@ impl Session {
         // previous emit). Flush it now, before `motion=false` — otherwise the tail
         // of every gesture that happens to end mid-coalesce is silently dropped, and
         // the camera lands short of where the user actually released it.
-        if self.unsent_motion {
-            out.extend(self.emit_view_affine(inst, now));
+        if self.unsent_motion || self.unsent_extents {
+            out.extend(self.emit_frame(inst, now));
         }
         self.last_emit = None;
         // Hide the pivot indicator now that the gesture — and whatever pivot it
@@ -961,7 +1112,7 @@ impl Session {
         // tracking whether the pivot was ever shown.
         out.push(self.issue_update(inst, "pivot.visible", json!(false)));
         self.gesture = GestureState::Idle;
-        // No closing `transaction` here beyond whatever `emit_view_affine` just
+        // No closing `transaction` here beyond whatever `emit_frame` just
         // closed: transaction brackets one frame at a time (see `on_motion`) and
         // every frame already closed its own before this ever runs, so emitting
         // another would be an unmatched close. `motion` alone remains gesture-level.
@@ -1011,6 +1162,51 @@ fn extents_centre(v: &Value) -> Option<Vec3> {
         (n[1] + n[4]) / 2.0,
         (n[2] + n[5]) / 2.0,
     ))
+}
+
+/// The extents box as `[minx,miny,minz, maxx,maxy,maxz]`, or `None` if the value is not six
+/// finite numbers. Same `[min…, max…]` layout `extents_diagonal`/`extents_centre` assume — the
+/// difference is that this keeps the box itself, which orthographic zoom scales and re-emits.
+fn extents_box(v: &Value) -> Option<[f64; 6]> {
+    let a = v.as_array()?;
+    if a.len() < 6 {
+        return None;
+    }
+    let mut out = [0.0f64; 6];
+    for (slot, x) in out.iter_mut().zip(a.iter()) {
+        let f = x.as_f64()?;
+        if !f.is_finite() {
+            return None;
+        }
+        *slot = f;
+    }
+    Some(out)
+}
+
+/// Serialise an extents box back to the six-element array Onshape expects for `view.extents`.
+fn box_to_value(b: &[f64; 6]) -> Value {
+    json!(b.to_vec())
+}
+
+/// Space diagonal of an extents box `[min…, max…]` — the characteristic size of what the
+/// view currently frames, used to scale translation speed to the zoom level.
+fn box_diagonal(b: &[f64; 6]) -> f64 {
+    ((b[3] - b[0]).powi(2) + (b[4] - b[1]).powi(2) + (b[5] - b[2]).powi(2)).sqrt()
+}
+
+/// Scale an extents box about its own centre by `factor` (<1 shrinks — zoom in). The centre
+/// is held fixed so zoom neither pans nor lets the box cross itself; each of the three axes
+/// is scaled independently, preserving a non-cubic box's aspect.
+fn scale_box_about_centre(b: &[f64; 6], factor: f64) -> [f64; 6] {
+    let mut out = *b;
+    for i in 0..3 {
+        let (lo, hi) = (b[i], b[i + 3]);
+        let centre = (lo + hi) * 0.5;
+        let half = (hi - lo) * 0.5 * factor;
+        out[i] = centre - half;
+        out[i + 3] = centre + half;
+    }
+    out
 }
 
 /// A small hand-written RFC 4648 base64 decoder, so `nlserver` does not need
@@ -1107,6 +1303,29 @@ mod tests {
 
     fn sess() -> Session {
         Session::new("c1".into(), ProtoLog::disabled())
+    }
+
+    /// Answer the `view.extents` read `open_to_focus` issued, so `advance`'s view-relative
+    /// scaling has a box to use. Without it `advance` skips integrating (the teleport guard),
+    /// so any test that drives motion in an orthographic view needs this first.
+    fn provide_view_extents(s: &mut Session) {
+        let c = s
+            .last_read_call_id("view.extents")
+            .expect("view.extents read issued at focus");
+        s.handle(Message::CallResult {
+            call_id: c,
+            result: json!([-10.0, -10.0, -10.0, 10.0, 10.0, 10.0]),
+        });
+    }
+
+    /// Drive `advance` for `n` ticks `step` apart starting at `from`, returning the last
+    /// tick's emitted frames. The high-rate integrator a real gesture rides on.
+    fn advance_for(s: &mut Session, from: Instant, step: Duration, n: u64) -> Vec<Message> {
+        let mut last = Vec::new();
+        for i in 1..=n {
+            last = s.advance(from + step * (i as u32));
+        }
+        last
     }
 
     fn call(id: &str, proc_uri: &str, args: Vec<Value>) -> Message {
@@ -1312,38 +1531,32 @@ mod tests {
         assert_eq!(opening_seq[0].1, json!(true), "motion must open true: {opening_seq:?}");
 
         complete_gesture_start(&mut s, Mat4::identity(), None);
+        provide_view_extents(&mut s);
 
-        let first = s.on_motion(
-            DeviceEvent::Motion { x: 350, y: 0, z: 0, rx: 0, ry: 0, rz: 0 },
-            t0 + Duration::from_millis(1),
-        );
+        // Emission now rides the advance timer, not device samples. Each advance tick that
+        // moves the camera is one open/property/close frame — never a bare motion re-announce.
+        let first = s.advance(t0 + Duration::from_millis(8));
         let seq = props_and_values(&first);
         let names: Vec<&str> = seq.iter().map(|(n, _)| n.as_str()).collect();
         assert_eq!(
             names,
             vec!["transaction", "view.affine", "transaction"],
-            "first sample after the gesture-start handshake must be one \
-             open/property/close frame, with motion already announced at gesture \
-             start: {seq:?}"
+            "an advance tick must be one open/property/close frame, motion already \
+             announced at gesture start: {seq:?}"
         );
         assert_eq!(seq[0].1, json!(1), "transaction must open with 1: {seq:?}");
         assert_eq!(seq[2].1, json!(0), "transaction must close with 0: {seq:?}");
 
-        // A second sample mid-burst must not re-announce motion, but must
-        // still get its own complete transaction.
-        let second = s.on_motion(
-            DeviceEvent::Motion { x: 350, y: 0, z: 0, rx: 0, ry: 0, rz: 0 },
-            t0 + Duration::from_millis(17),
-        );
-        let seq2 = props_and_values(&second);
-        let names2: Vec<&str> = seq2.iter().map(|(n, _)| n.as_str()).collect();
+        // A second tick mid-burst must not re-announce motion, but must still get its own
+        // complete transaction.
+        let second = s.advance(t0 + Duration::from_millis(16));
+        let names2: Vec<String> =
+            props_and_values(&second).into_iter().map(|(n, _)| n).collect();
         assert_eq!(
             names2,
             vec!["transaction", "view.affine", "transaction"],
-            "mid-gesture sample must not re-send motion: {seq2:?}"
+            "mid-gesture tick must not re-send motion: {second:?}"
         );
-        assert_eq!(seq2[0].1, json!(1));
-        assert_eq!(seq2[2].1, json!(0));
     }
 
     /// Every frame that produces a camera update must open and close its own
@@ -1352,21 +1565,21 @@ mod tests {
     /// gesture-start handshake (see `complete_gesture_start`) so the N samples
     /// here are all genuinely integrated/emitted ones.
     #[test]
-    fn a_burst_of_n_samples_has_exactly_n_transaction_opens_and_closes() {
+    fn each_advance_tick_is_one_balanced_transaction() {
         let mut s = sess();
         open_to_focus(&mut s);
+        provide_view_extents(&mut s);
         let t0 = Instant::now();
         s.on_motion(DeviceEvent::Motion { x: 350, y: 0, z: 0, rx: 0, ry: 0, rz: 0 }, t0);
         complete_gesture_start(&mut s, Mat4::identity(), None);
 
+        // Each advance tick with the held velocity is exactly one open/close pair — never a
+        // gesture-spanning transaction, so Onshape applies one frame at a time.
         let n = 10u64;
         let mut opens = 0;
         let mut closes = 0;
         for i in 1..=n {
-            let out = s.on_motion(
-                DeviceEvent::Motion { x: 350, y: 0, z: 0, rx: 0, ry: 0, rz: 0 },
-                t0 + Duration::from_millis(i * 16),
-            );
+            let out = s.advance(t0 + Duration::from_millis(i * 8));
             for (name, value) in props_and_values(&out) {
                 if name == "transaction" {
                     if value == json!(1) {
@@ -1377,8 +1590,8 @@ mod tests {
                 }
             }
         }
-        assert_eq!(opens, n, "expected one transaction open per sample");
-        assert_eq!(closes, n, "expected one transaction close per sample");
+        assert_eq!(opens, n, "expected one transaction open per advance tick");
+        assert_eq!(closes, n, "expected one transaction close per advance tick");
     }
 
     #[test]
@@ -1421,59 +1634,29 @@ mod tests {
     /// move the camera by the full ten-sample amount while emitting only a couple
     /// of frames, not ten.
     #[test]
-    fn coalesced_samples_still_move_the_camera_by_the_full_amount() {
-        let mut throttled = sess();
-        open_to_focus(&mut throttled);
-        let t0 = Instant::now();
-        throttled.on_motion(DeviceEvent::Motion { x: 350, y: 0, z: 0, rx: 0, ry: 0, rz: 0 }, t0);
-        complete_gesture_start(&mut throttled, Mat4::identity(), None);
-        let n = 10u64;
-        let mut throttled_emits = 0;
-        for i in 1..=n {
-            let out = throttled.on_motion(
-                DeviceEvent::Motion { x: 350, y: 0, z: 0, rx: 0, ry: 0, rz: 0 },
-                t0 + Duration::from_millis(i),
-            );
-            throttled_emits += props_and_values(&out)
-                .iter()
-                .filter(|(name, _)| name == "view.affine")
-                .count();
-        }
-
-        // Ground truth: the identical sequence of samples and timestamps, but with
-        // emission never throttled. `on_motion` calls `examine.step` unconditionally
-        // before ever consulting `min_emit_interval`, so the camera's state does not
-        // depend on how often it was actually put on the wire — this is exactly what
-        // "coalescing loses nothing" means in concrete terms.
-        let mut unthrottled = sess();
-        open_to_focus(&mut unthrottled);
-        unthrottled.set_min_emit_interval(Duration::from_nanos(1));
-        unthrottled.on_motion(DeviceEvent::Motion { x: 350, y: 0, z: 0, rx: 0, ry: 0, rz: 0 }, t0);
-        complete_gesture_start(&mut unthrottled, Mat4::identity(), None);
-        let mut unthrottled_emits = 0;
-        for i in 1..=n {
-            let out = unthrottled.on_motion(
-                DeviceEvent::Motion { x: 350, y: 0, z: 0, rx: 0, ry: 0, rz: 0 },
-                t0 + Duration::from_millis(i),
-            );
-            unthrottled_emits += props_and_values(&out)
-                .iter()
-                .filter(|(name, _)| name == "view.affine")
-                .count();
-        }
-
-        assert_eq!(
-            unthrottled_emits, n as usize,
-            "sanity: the un-throttled ground truth must emit every sample"
-        );
+    fn advance_travel_is_proportional_to_elapsed_time_not_tick_count() {
+        // Pure local-X translation integrates additively, so the total distance depends only
+        // on elapsed time — not on how many advance ticks it was split into. This is what lets
+        // the emit rate change without changing the feel (or the camera's landing spot).
+        let run = |ticks: u64, step_ms: u64| {
+            let mut s = sess();
+            open_to_focus(&mut s);
+            provide_view_extents(&mut s);
+            let t0 = Instant::now();
+            s.on_motion(DeviceEvent::Motion { x: 350, y: 0, z: 0, rx: 0, ry: 0, rz: 0 }, t0);
+            complete_gesture_start(&mut s, Mat4::identity(), None);
+            for i in 1..=ticks {
+                s.advance(t0 + Duration::from_millis(i * step_ms));
+            }
+            s.examine().camera().position().length()
+        };
+        let fine = run(40, 2); // 40 ticks × 2ms
+        let coarse = run(4, 20); // 4 ticks × 20ms — same 80ms total
+        assert!(fine > 0.0, "sanity: the gesture must move the camera");
         assert!(
-            (1..=2).contains(&throttled_emits),
-            "expected coalescing down to one or two emitted frames, got {throttled_emits}"
-        );
-        assert_eq!(
-            throttled.examine().camera(),
-            unthrottled.examine().camera(),
-            "coalescing must not lose any motion"
+            (fine - coarse).abs() < fine * 0.05,
+            "same elapsed time must travel the same distance regardless of tick count: \
+             fine {fine}, coarse {coarse}"
         );
     }
 
@@ -1490,31 +1673,32 @@ mod tests {
 
         let mut stalled = sess();
         open_to_focus(&mut stalled);
+        provide_view_extents(&mut stalled);
         let t0 = Instant::now();
-        stalled.on_motion(sample(), t0); // gesture start: discarded, not integrated
+        stalled.on_motion(sample(), t0); // gesture start; also seeds the advance clock at t0
         complete_gesture_start(&mut stalled, Mat4::identity(), None);
-        let after_first_sample = stalled.examine().camera();
-        // The stall: the next sample arrives 500 ms after gesture start, not the
-        // device's usual ~16 ms.
-        stalled.on_motion(sample(), t0 + Duration::from_millis(500));
+        let before = stalled.examine().camera();
+        // The stall: the advance timer's next tick lands 500 ms later, not the usual ~8 ms.
+        stalled.advance(t0 + Duration::from_millis(500));
         let after_stall = stalled.examine().camera();
 
         let mut clamped_reference = sess();
         open_to_focus(&mut clamped_reference);
+        provide_view_extents(&mut clamped_reference);
         let t1 = Instant::now();
         clamped_reference.on_motion(sample(), t1);
         complete_gesture_start(&mut clamped_reference, Mat4::identity(), None);
-        clamped_reference.on_motion(sample(), t1 + Duration::from_millis(50));
+        clamped_reference.advance(t1 + Duration::from_millis(50));
         let reference = clamped_reference.examine().camera();
 
         assert_ne!(
-            after_stall, after_first_sample,
-            "the post-stall sample must still integrate something, not be dropped entirely"
+            after_stall, before,
+            "the post-stall tick must still integrate something, not be dropped entirely"
         );
         assert_eq!(
             after_stall, reference,
-            "a 500ms gap must integrate exactly as a 50ms gap would (MAX_INTEGRATION_DT), \
-             never the real 500ms elapsed — a 10x-larger step is exactly the measured stutter"
+            "a 500ms gap must integrate exactly as a 50ms one would (MAX_INTEGRATION_DT), \
+             never the real 500ms elapsed — a 10x-larger step is exactly a stutter lurch"
         );
     }
 
@@ -1524,60 +1708,29 @@ mod tests {
     /// camera has still moved, so the idle close must flush that final position
     /// before `motion=false`, not just send `motion=false` on its own.
     #[test]
-    fn a_gesture_ending_mid_coalesce_flushes_its_final_position_before_motion_false() {
+    fn an_idle_gesture_closes_with_pivot_hidden_and_motion_false() {
         let mut s = sess();
         open_to_focus(&mut s);
+        provide_view_extents(&mut s);
         let t0 = Instant::now();
 
         s.on_motion(DeviceEvent::Motion { x: 350, y: 0, z: 0, rx: 0, ry: 0, rz: 0 }, t0);
         complete_gesture_start(&mut s, Mat4::identity(), None);
-
-        // First sample after the handshake: always emits (fresh state). Position
-        // after this alone.
-        s.on_motion(
-            DeviceEvent::Motion { x: 350, y: 0, z: 0, rx: 0, ry: 0, rz: 0 },
-            t0 + Duration::from_millis(1),
-        );
-        let after_first_emit = s.examine().camera().position();
-
-        // Second sample lands well inside `min_emit_interval` of the first emit, so
-        // it must integrate but not emit — the camera moves again, but nothing new
-        // is on the wire yet.
-        let second = s.on_motion(
-            DeviceEvent::Motion { x: 350, y: 0, z: 0, rx: 0, ry: 0, rz: 0 },
-            t0 + Duration::from_millis(2),
-        );
+        // The advance timer emits the motion as it happens, clearing the unsent flags.
+        let moved = s.advance(t0 + Duration::from_millis(8));
         assert!(
-            props_and_values(&second)
-                .iter()
-                .all(|(name, _)| name != "view.affine"),
-            "the throttled sample must not have emitted a view.affine: {second:?}"
-        );
-        let after_second_unsent = s.examine().camera().position();
-        assert_ne!(
-            after_second_unsent, after_first_emit,
-            "sanity: the throttled sample must still have moved the camera"
+            props_and_values(&moved).iter().any(|(n, _)| n == "view.affine"),
+            "advance must have emitted the motion: {moved:?}"
         );
 
-        // Idle out. The close must carry a view.affine reflecting the *second*
-        // sample's motion, ahead of pivot.visible=false/motion=false — otherwise
-        // that motion is lost.
-        let closing = s.tick(t0 + Duration::from_millis(2) + IDLE_TIMEOUT + Duration::from_millis(1));
-        let seq = props_and_values(&closing);
-        let names: Vec<&str> = seq.iter().map(|(n, _)| n.as_str()).collect();
+        // Idle out: with nothing unsent, the close is just the gesture teardown.
+        let closing =
+            s.tick(t0 + Duration::from_millis(8) + IDLE_TIMEOUT + Duration::from_millis(1));
+        let names: Vec<String> = props_and_values(&closing).into_iter().map(|(n, _)| n).collect();
         assert_eq!(
             names,
-            vec!["transaction", "view.affine", "transaction", "pivot.visible", "motion"],
-            "an unsent gesture tail must be flushed as one full frame before \
-             pivot.visible=false/motion=false: {seq:?}"
-        );
-        assert_eq!(seq[3].1, json!(false), "pivot must close hidden: {seq:?}");
-        assert_eq!(seq[4].1, json!(false), "motion must close false: {seq:?}");
-        let rm = false; // `open_to_focus` registers the controller with rowMajorOrder=false.
-        assert_eq!(
-            matrix_from_value(&seq[1].1, rm).unwrap().position(),
-            after_second_unsent,
-            "the flushed frame must carry the camera's true final position, not the last-emitted one"
+            vec!["pivot.visible", "motion"],
+            "an idle close hides the pivot and ends motion: {closing:?}"
         );
     }
 
@@ -1589,6 +1742,7 @@ mod tests {
     fn a_timed_out_gesture_camera_read_resumes_from_the_cached_camera() {
         let mut s = sess();
         open_to_focus(&mut s);
+        provide_view_extents(&mut s);
         // A known, non-default cached camera via the opening burst's own reply.
         let mut cached = Mat4::identity();
         cached.set_position(Vec3::new(0.0, 0.0, 3.0));
@@ -1627,11 +1781,12 @@ mod tests {
         );
         s.tick(t_start + READ_TIMEOUT + Duration::from_millis(2));
 
-        // Motion must resume rather than stall forever.
-        let resumed = s.on_motion(
+        // Motion must resume rather than stall forever: a held sample, then an advance tick.
+        s.on_motion(
             DeviceEvent::Motion { x: 350, y: 0, z: 0, rx: 0, ry: 0, rz: 0 },
             t_start + READ_TIMEOUT + Duration::from_millis(20),
         );
+        let resumed = s.advance(t_start + READ_TIMEOUT + Duration::from_millis(28));
         let seq = props_and_values(&resumed);
         assert!(
             seq.iter().any(|(n, _)| n == "view.affine"),
@@ -2490,30 +2645,24 @@ mod tests {
     /// same gesture at 4x speed must move the camera measurably further.
     #[test]
     fn shaping_settings_reach_the_camera() {
-        let t0 = Instant::now();
-
-        let mut slow = sess();
-        open_to_focus(&mut slow);
-        slow.on_motion(DeviceEvent::Motion { x: 350, y: 0, z: 0, rx: 0, ry: 0, rz: 0 }, t0);
-        complete_gesture_start(&mut slow, Mat4::identity(), None);
-
-        let mut fast = sess();
-        open_to_focus(&mut fast);
-        fast.set_shaping(
-            ShapingSettings { speed: 4.0, ..ShapingSettings::default() },
-            DriverState::default(),
-        );
-        fast.on_motion(DeviceEvent::Motion { x: 350, y: 0, z: 0, rx: 0, ry: 0, rz: 0 }, t0);
-        complete_gesture_start(&mut fast, Mat4::identity(), None);
-
-        for i in 1..=4u64 {
-            let at = t0 + Duration::from_millis(16 * i);
-            slow.on_motion(DeviceEvent::Motion { x: 350, y: 0, z: 0, rx: 0, ry: 0, rz: 0 }, at);
-            fast.on_motion(DeviceEvent::Motion { x: 350, y: 0, z: 0, rx: 0, ry: 0, rz: 0 }, at);
-        }
-
-        let d_slow = slow.examine().camera().position().length();
-        let d_fast = fast.examine().camera().position().length();
+        let run = |speed: f64| {
+            let t0 = Instant::now();
+            let mut s = sess();
+            open_to_focus(&mut s);
+            provide_view_extents(&mut s);
+            if speed != 1.0 {
+                s.set_shaping(
+                    ShapingSettings { speed, ..ShapingSettings::default() },
+                    DriverState::default(),
+                );
+            }
+            s.on_motion(DeviceEvent::Motion { x: 350, y: 0, z: 0, rx: 0, ry: 0, rz: 0 }, t0);
+            complete_gesture_start(&mut s, Mat4::identity(), None);
+            advance_for(&mut s, t0, Duration::from_millis(8), 8);
+            s.examine().camera().position().length()
+        };
+        let d_slow = run(1.0);
+        let d_fast = run(4.0);
         assert!(d_slow > 0.0, "sanity: the default gesture must move the camera at all");
         assert!(
             d_fast > d_slow * 2.0,
@@ -2531,39 +2680,177 @@ mod tests {
 
         let mut locked = sess();
         open_to_focus(&mut locked);
+        provide_view_extents(&mut locked);
         locked.set_shaping(
             ShapingSettings::default(),
             DriverState { rotation_lock: true, ..DriverState::default() },
         );
 
+        // A pure-rotation gesture under the lock: the shaper zeroes the rotation axes, so the
+        // held velocity is zero — the gesture never even starts, and advancing moves nothing.
         let before = locked.examine().camera();
-        for i in 0..=4u64 {
-            let out = locked.on_motion(
-                DeviceEvent::Motion { x: 0, y: 0, z: 0, rx: 350, ry: 0, rz: 0 },
-                t0 + Duration::from_millis(16 * i),
-            );
-            assert!(out.is_empty(), "a fully locked sample must emit nothing: {out:?}");
-        }
+        let rot = locked.on_motion(DeviceEvent::Motion { x: 0, y: 0, z: 0, rx: 350, ry: 0, rz: 0 }, t0);
+        assert!(rot.is_empty(), "a fully locked rotation sample must start nothing: {rot:?}");
+        advance_for(&mut locked, t0, Duration::from_millis(8), 4);
         assert_eq!(locked.examine().camera(), before, "a locked rotation must not move it");
 
-        // Pan and zoom only — so translation on the very same session must still drive a
-        // gesture. This is what separates "rotations locked" from "device ignored".
+        // Translation on the same session must still drive a gesture — "rotations locked", not
+        // "device ignored".
         let opening = locked.on_motion(
             DeviceEvent::Motion { x: 350, y: 0, z: 0, rx: 0, ry: 0, rz: 0 },
             t0 + Duration::from_millis(100),
         );
         assert!(!opening.is_empty(), "translation must still start a gesture under the lock");
         complete_gesture_start(&mut locked, Mat4::identity(), None);
-        for i in 7..=10u64 {
-            locked.on_motion(
-                DeviceEvent::Motion { x: 350, y: 0, z: 0, rx: 0, ry: 0, rz: 0 },
-                t0 + Duration::from_millis(16 * i + 100),
-            );
-        }
+        advance_for(&mut locked, t0 + Duration::from_millis(100), Duration::from_millis(8), 4);
         assert_ne!(
             locked.examine().camera(),
             before,
             "translation under the lock must move the camera"
+        );
+    }
+
+    #[test]
+    fn scale_box_about_centre_holds_the_centre_and_scales_the_size() {
+        // Centred on the origin: a 0.5 factor halves each half-extent.
+        let b = [-10.0, -4.0, -2.0, 10.0, 4.0, 2.0];
+        assert_eq!(scale_box_about_centre(&b, 0.5), [-5.0, -2.0, -1.0, 5.0, 2.0, 1.0]);
+
+        // Off-origin: the centre must not move, only the size.
+        let b2 = [0.0, 0.0, 0.0, 4.0, 6.0, 8.0]; // centre (2,3,4)
+        let s2 = scale_box_about_centre(&b2, 0.5);
+        for i in 0..3 {
+            let c_before = (b2[i] + b2[i + 3]) / 2.0;
+            let c_after = (s2[i] + s2[i + 3]) / 2.0;
+            assert!((c_before - c_after).abs() < 1e-12, "axis {i} centre moved: {s2:?}");
+            let w_before = b2[i + 3] - b2[i];
+            let w_after = s2[i + 3] - s2[i];
+            assert!((w_after - w_before * 0.5).abs() < 1e-12, "axis {i} width wrong: {s2:?}");
+        }
+    }
+
+    #[test]
+    fn extents_box_takes_six_finite_numbers_only() {
+        assert_eq!(
+            extents_box(&json!([1.0, 2.0, 3.0, 4.0, 5.0, 6.0])),
+            Some([1.0, 2.0, 3.0, 4.0, 5.0, 6.0])
+        );
+        assert_eq!(extents_box(&json!([1, 2, 3, 4, 5])), None, "too short");
+        assert_eq!(extents_box(&json!([1, 2, 3, 4, 5, "x"])), None, "non-number");
+        assert_eq!(extents_box(&json!("nope")), None, "not an array");
+    }
+
+    /// Continuous integration: device samples set a held velocity but emit nothing on their
+    /// own; the steady `advance` timer is what integrates that velocity and puts frames on the
+    /// wire — so the camera keeps moving smoothly at the display's rate between the device's
+    /// ~62 Hz reports, and a held deflection produces motion on every tick, not just on samples.
+    #[test]
+    fn advance_integrates_the_held_velocity_between_samples() {
+        let t0 = Instant::now();
+        let mut s = sess();
+        let inst = open_to_focus(&mut s);
+        // Orthographic with a known view box, so view-relative scaling has a size to use.
+        let ec = s.last_read_call_id("view.extents").expect("view.extents read at focus");
+        s.handle(Message::CallResult {
+            call_id: ec,
+            result: json!([-10.0, -10.0, -10.0, 10.0, 10.0, 10.0]),
+        });
+        let spin = DeviceEvent::Motion { x: 0, y: 0, z: 0, rx: 350, ry: 0, rz: 0 };
+        fn has_affine(msgs: &[Message]) -> bool {
+            props_and_values(msgs).iter().any(|(n, _)| n == "view.affine")
+        }
+
+        // A device sample starts the gesture but emits no camera frame itself.
+        assert!(!s.on_motion(spin.clone(), t0).is_empty(), "gesture must start");
+        complete_gesture_start(&mut s, Mat4::identity(), None);
+        let after_start = s.examine().camera();
+
+        // No new device sample — just advance timer ticks. The held velocity must integrate,
+        // move the camera, and emit on each tick.
+        let mut emits = 0;
+        for i in 1..=4u64 {
+            let out = s.advance(t0 + Duration::from_millis(8 * i));
+            if has_affine(&out) {
+                emits += 1;
+            }
+        }
+        assert!(emits >= 3, "advance must emit per tick from the held velocity, got {emits}");
+        assert_ne!(
+            s.examine().camera(),
+            after_start,
+            "the held velocity must move the camera on advance ticks with no new samples"
+        );
+    }
+
+    /// Recentring the puck (an all-zero device report) drops the held velocity, so `advance`
+    /// stops moving the camera even though the burst has not yet idled out.
+    #[test]
+    fn a_zero_sample_stops_advance_integration() {
+        let t0 = Instant::now();
+        let mut s = sess();
+        let inst = open_to_focus(&mut s);
+        let ec = s.last_read_call_id("view.extents").expect("view.extents read at focus");
+        s.handle(Message::CallResult {
+            call_id: ec,
+            result: json!([-10.0, -10.0, -10.0, 10.0, 10.0, 10.0]),
+        });
+        let spin = DeviceEvent::Motion { x: 0, y: 0, z: 0, rx: 350, ry: 0, rz: 0 };
+        s.on_motion(spin, t0);
+        complete_gesture_start(&mut s, Mat4::identity(), None);
+        s.advance(t0 + Duration::from_millis(8));
+
+        // Puck recentres.
+        s.on_motion(DeviceEvent::Motion { x: 0, y: 0, z: 0, rx: 0, ry: 0, rz: 0 }, t0 + Duration::from_millis(10));
+        let frozen = s.examine().camera();
+        for i in 2..=4u64 {
+            s.advance(t0 + Duration::from_millis(10 + 8 * i));
+        }
+        assert_eq!(s.examine().camera(), frozen, "a centred puck must not keep moving the camera");
+    }
+
+    /// The zoom fix: in an orthographic view the zoom axis (device Y) must resize
+    /// `view.extents` and leave the camera matrix untouched — dollying it would do nothing
+    /// on screen, which is exactly the "zoom doesn't work" bug this replaces.
+    #[test]
+    fn orthographic_zoom_scales_view_extents_and_never_dollies() {
+        let t0 = Instant::now();
+        let mut s = sess();
+        open_to_focus(&mut s);
+
+        // Answer the focus-time reads: orthographic, with a known view box.
+        let pc = s.last_read_call_id("view.perspective").expect("perspective read at focus");
+        s.handle(Message::CallResult { call_id: pc, result: json!(false) });
+        let ec = s.last_read_call_id("view.extents").expect("view.extents read at focus");
+        s.handle(Message::CallResult {
+            call_id: ec,
+            result: json!([-10.0, -10.0, -10.0, 10.0, 10.0, 10.0]),
+        });
+
+        // A pure-zoom gesture (device Y only). The first sample runs the start handshake;
+        // integration and emission then ride the advance timer.
+        let opening =
+            s.on_motion(DeviceEvent::Motion { x: 0, y: 350, z: 0, rx: 0, ry: 0, rz: 0 }, t0);
+        assert!(!opening.is_empty(), "zoom must start a gesture");
+        complete_gesture_start(&mut s, Mat4::identity(), None);
+        let cam_before = s.examine().camera();
+
+        let mut emitted_extents = false;
+        for i in 1..=8u64 {
+            let out = s.advance(t0 + Duration::from_millis(8 * i));
+            let names: Vec<String> = props_and_values(&out).into_iter().map(|(n, _)| n).collect();
+            if names.iter().any(|n| n == "view.extents") {
+                emitted_extents = true;
+            }
+            assert!(
+                !names.iter().any(|n| n == "view.affine"),
+                "orthographic zoom must not move the camera: {names:?}"
+            );
+        }
+        assert!(emitted_extents, "orthographic zoom must emit view.extents");
+        assert_eq!(
+            s.examine().camera(),
+            cam_before,
+            "orthographic zoom must not dolly the camera"
         );
     }
 }

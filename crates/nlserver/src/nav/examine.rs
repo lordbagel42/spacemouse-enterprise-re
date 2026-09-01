@@ -38,6 +38,29 @@ impl Axes {
             && self.rz == 0.0
     }
 
+    /// Shaped device axes remapped into the convention the sink integrates.
+    ///
+    /// [`Examine`]'s raw mapping moves the *camera* in the puck's direction, which makes the
+    /// model appear to move the opposite way — the reverse of the object-centric feel a
+    /// SpaceMouse user expects ("push right, the part goes right"). Driving the real device
+    /// showed five of the six axes reversed against that expectation, so they are negated
+    /// here; **yaw (`rz`) is the lone exception** — with it negated too, turning the puck
+    /// right turned the view left, so it keeps the device sign. This asymmetry is empirical
+    /// (verified against the hardware, 2026-08-26), not derived: rotation-about-vertical
+    /// relates to screen "turn right" with the opposite handedness of pitch and roll.
+    ///
+    /// One operation, one home for the convention, so it cannot drift apart axis-by-axis.
+    pub fn to_view_convention(self) -> Self {
+        Self {
+            tx: -self.tx,
+            ty: -self.ty,
+            tz: -self.tz,
+            rx: -self.rx,
+            ry: -self.ry,
+            rz: self.rz,
+        }
+    }
+
     fn is_finite(&self) -> bool {
         [self.tx, self.ty, self.tz, self.rx, self.ry, self.rz]
             .iter()
@@ -310,6 +333,14 @@ mod tests {
         let good = e.camera();
         assert_eq!(e.step(Axes { tx: f64::NAN, ..Default::default() }, 0.016), None);
         assert_eq!(e.camera(), good, "a NaN axis corrupted the camera");
+    }
+
+    #[test]
+    fn view_convention_flips_all_but_yaw() {
+        let a = Axes { tx: 1.0, ty: -2.0, tz: 3.0, rx: -4.0, ry: 5.0, rz: 6.0 };
+        let v = a.to_view_convention();
+        // tx,ty,tz,rx,ry flip; rz (yaw) keeps its sign — the empirical exception.
+        assert_eq!(v, Axes { tx: -1.0, ty: 2.0, tz: -3.0, rx: 4.0, ry: -5.0, rz: 6.0 });
     }
 
     #[test]

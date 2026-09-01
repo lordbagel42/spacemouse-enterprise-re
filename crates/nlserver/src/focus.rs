@@ -85,6 +85,15 @@ const HYPRCTL_POLL_INTERVAL: Duration = Duration::from_millis(250);
 /// genuinely gone.
 const HYPRCTL_GIVE_UP_AFTER: u32 = 5;
 
+/// How long [`watch`] waits before re-detecting the focus source after every strategy has
+/// given up. The compositor may simply not be up yet when the daemon starts: systemd reaches
+/// `default.target` at login, which can happen before Hyprland has imported its environment
+/// (`HYPRLAND_INSTANCE_SIGNATURE`, `XDG_RUNTIME_DIR`) into the user manager and created its
+/// event socket. "Give up" must therefore mean "wait and look again", never "stop tracking
+/// focus for the rest of the session" — otherwise a boot-time start silently loses every
+/// per-application profile, Onshape's included, until the daemon is manually restarted.
+const REDETECT_INTERVAL: Duration = Duration::from_secs(3);
+
 /// The path Hyprland's event socket lives at, per its own documentation: a directory named
 /// for the current instance under `$XDG_RUNTIME_DIR/hypr/`. `None` if either environment
 /// variable needed to build it is absent or empty — which is exactly "not running under
@@ -205,14 +214,13 @@ fn send_if_changed(tx: &mpsc::Sender<FocusedApp>, last: &mut Option<FocusedApp>,
 /// reports a change. Runs until the socket cannot be opened or read (`GaveUp`, so the caller
 /// can fall back to polling) or the channel closes (`ChannelClosed`, so the caller stops for
 /// good).
-fn watch_socket(tx: &mpsc::Sender<FocusedApp>) -> WatchOutcome {
+fn watch_socket(tx: &mpsc::Sender<FocusedApp>, last: &mut Option<FocusedApp>) -> WatchOutcome {
     let Some(path) = hypr_socket_path() else {
         return WatchOutcome::GaveUp;
     };
     let Ok(stream) = UnixStream::connect(&path) else {
         return WatchOutcome::GaveUp;
     };
-    let mut last: Option<FocusedApp> = None;
     for line in BufReader::new(stream).lines() {
         let Ok(line) = line else {
             // A read error mid-stream (the compositor restarted, the socket died, ...) is
@@ -221,7 +229,7 @@ fn watch_socket(tx: &mpsc::Sender<FocusedApp>) -> WatchOutcome {
             return WatchOutcome::GaveUp;
         };
         if let Some(app) = parse_hypr_event(&line) {
-            if send_if_changed(tx, &mut last, app).is_err() {
+            if send_if_changed(tx, last, app).is_err() {
                 return WatchOutcome::ChannelClosed;
             }
         }
@@ -233,14 +241,13 @@ fn watch_socket(tx: &mpsc::Sender<FocusedApp>) -> WatchOutcome {
 /// Polls `hyprctl activewindow -j` at [`HYPRCTL_POLL_INTERVAL`], forwarding a [`FocusedApp`]
 /// each time it changes. Gives up after [`HYPRCTL_GIVE_UP_AFTER`] consecutive query failures
 /// rather than retrying forever against a binary that is never coming back.
-fn watch_polling(tx: &mpsc::Sender<FocusedApp>) -> WatchOutcome {
-    let mut last: Option<FocusedApp> = None;
+fn watch_polling(tx: &mpsc::Sender<FocusedApp>, last: &mut Option<FocusedApp>) -> WatchOutcome {
     let mut consecutive_failures = 0u32;
     loop {
         match query_hyprctl_activewindow() {
             Some(app) => {
                 consecutive_failures = 0;
-                if send_if_changed(tx, &mut last, app).is_err() {
+                if send_if_changed(tx, last, app).is_err() {
                     return WatchOutcome::ChannelClosed;
                 }
             }
@@ -255,31 +262,71 @@ fn watch_polling(tx: &mpsc::Sender<FocusedApp>) -> WatchOutcome {
     }
 }
 
-/// Runs the fallback chain for a given, already-decided `source`: pick a strategy, run it,
-/// and fall back — never fatally — all the way down to sending one default `FocusedApp` and
-/// returning, per the module's headline guarantee that a daemon with no compositor support
-/// just runs without per-app profiles instead of failing to start.
+/// Runs the fallback chain for a given, already-decided `source`: try the socket, fall back to
+/// polling, and report how it ended. Unlike an earlier version, this no longer emits the
+/// default `FocusedApp` itself — that (and the decision to try again) belongs to [`watch`],
+/// which owns the retry loop and the shared `last` used to keep from spamming duplicates.
+///
+/// `last` is threaded through both watchers (and reused across retries by the caller) so a
+/// socket→polling fallback, or a reconnect after the compositor restarts, does not re-announce
+/// a focus that has not actually changed.
 ///
 /// Split out from [`watch`] purely so tests can drive the fallback logic itself against a
 /// chosen `source` without needing to fake the environment `detect_source` reads.
-fn run_with_fallback(source: FocusSource, tx: &mpsc::Sender<FocusedApp>) {
-    let outcome = match source {
-        FocusSource::HyprlandSocket => match watch_socket(tx) {
-            WatchOutcome::ChannelClosed => return,
-            WatchOutcome::GaveUp => watch_polling(tx),
+fn run_with_fallback(
+    source: FocusSource,
+    tx: &mpsc::Sender<FocusedApp>,
+    last: &mut Option<FocusedApp>,
+) -> WatchOutcome {
+    match source {
+        FocusSource::HyprlandSocket => match watch_socket(tx, last) {
+            WatchOutcome::ChannelClosed => WatchOutcome::ChannelClosed,
+            WatchOutcome::GaveUp => watch_polling(tx, last),
         },
-        FocusSource::HyprctlPolling => watch_polling(tx),
+        FocusSource::HyprctlPolling => watch_polling(tx, last),
         FocusSource::Unavailable => WatchOutcome::GaveUp,
-    };
-    if let WatchOutcome::GaveUp = outcome {
-        let _ = tx.blocking_send(FocusedApp::default());
     }
 }
 
-/// The watcher thread's whole body: detect what's available in this environment, then run
-/// the fallback chain against it. See [`run_with_fallback`] for the actual logic.
+/// The watcher thread's whole body: keep detecting what's available and running the fallback
+/// chain against it, re-detecting after every give-up rather than stopping for good — see
+/// [`REDETECT_INTERVAL`] for why a boot-time start makes this recovery mandatory. Returns only
+/// when the channel's receiver is gone (the daemon is shutting down). Whenever no strategy is
+/// available it emits a single default `FocusedApp` (deduped through `last`) so the router
+/// falls back to the default profile, then waits and looks again.
 fn watch(tx: mpsc::Sender<FocusedApp>) {
-    run_with_fallback(detect_source(), &tx);
+    watch_retrying(
+        |tx, last| run_with_fallback(detect_source(), tx, last),
+        &tx,
+        REDETECT_INTERVAL,
+        std::thread::sleep,
+    );
+}
+
+/// The retry loop behind [`watch`], with its three impure dependencies — the per-attempt work,
+/// the wall-clock sleep — passed in so a test can drive the control flow (retry after a
+/// give-up, stop on channel close, emit exactly one default across a run of give-ups) without
+/// real sockets, real `hyprctl`, or a real three-second wait between iterations.
+fn watch_retrying(
+    mut attempt: impl FnMut(&mpsc::Sender<FocusedApp>, &mut Option<FocusedApp>) -> WatchOutcome,
+    tx: &mpsc::Sender<FocusedApp>,
+    interval: Duration,
+    mut sleep: impl FnMut(Duration),
+) {
+    let mut last: Option<FocusedApp> = None;
+    loop {
+        match attempt(tx, &mut last) {
+            WatchOutcome::ChannelClosed => return,
+            WatchOutcome::GaveUp => {
+                // "No app is focused" — but only if that is news, so a compositor that is not
+                // up yet does not flood the router with an identical default every interval.
+                if send_if_changed(tx, &mut last, FocusedApp::default()).is_err() {
+                    return;
+                }
+                sleep(interval);
+            }
+        }
+    }
 }
 
 /// Spawns the focus watcher on its own OS thread — never a tokio worker, since both the
@@ -391,27 +438,56 @@ mod tests {
         assert!(rx.try_recv().is_err(), "no third message: the repeat must have been suppressed");
     }
 
-    /// `Unavailable` must degrade to exactly one default `FocusedApp`, then return — never
-    /// spin, never panic, never leave the daemon without a signal to fall back to `[default]`.
+    /// `Unavailable` gives up without emitting anything itself: emitting the default (and
+    /// deciding whether to retry) is now [`watch_retrying`]'s job, not `run_with_fallback`'s.
     ///
     /// Drives `run_with_fallback` directly with a forced `FocusSource::Unavailable`, rather
     /// than going through `detect_source()`'s real environment — this is a plain, non-`tokio`
-    /// test on the test's own thread (no runtime, so `blocking_send` is exactly the intended
-    /// "non-async context" use), and it never has to touch process-global `PATH`/env vars,
-    /// which would risk racing other tests in this binary that shell out to a program on
+    /// test on the test's own thread, and it never has to touch process-global `PATH`/env
+    /// vars, which would risk racing other tests in this binary that shell out to a program on
     /// `PATH` (see `cert/generate.rs`'s `openssl` checks) if `cargo test` runs them in
     /// parallel.
     #[test]
-    fn an_unavailable_source_sends_one_default_and_returns() {
+    fn an_unavailable_source_gives_up_without_emitting() {
         let (tx, mut rx) = mpsc::channel(8);
-        run_with_fallback(FocusSource::Unavailable, &tx);
-        assert_eq!(rx.try_recv(), Ok(FocusedApp::default()));
+        let mut last = None;
+        let outcome = run_with_fallback(FocusSource::Unavailable, &tx, &mut last);
+        assert!(matches!(outcome, WatchOutcome::GaveUp));
 
         drop(tx);
-        assert_eq!(
-            rx.try_recv(),
-            Err(mpsc::error::TryRecvError::Disconnected),
-            "exactly one default must have been sent, nothing more"
+        assert!(
+            rx.try_recv().is_err(),
+            "run_with_fallback no longer emits the default itself — watch_retrying does"
+        );
+    }
+
+    /// The recovery guarantee that makes a boot-time start reliable: after a give-up the loop
+    /// re-detects and tries again rather than stopping, it stops only when the channel closes,
+    /// and a run of consecutive give-ups (a compositor that is not up yet) emits the default
+    /// exactly once, never one per interval.
+    #[test]
+    fn watch_retrying_retries_after_give_up_and_deduplicates_the_default() {
+        let (tx, mut rx) = mpsc::channel(8);
+        let mut attempts = 0u32;
+        // Give up twice, then report the channel closed so the loop terminates.
+        let attempt = |_tx: &mpsc::Sender<FocusedApp>, _last: &mut Option<FocusedApp>| {
+            attempts += 1;
+            if attempts < 3 {
+                WatchOutcome::GaveUp
+            } else {
+                WatchOutcome::ChannelClosed
+            }
+        };
+        let mut slept = 0u32;
+        watch_retrying(attempt, &tx, Duration::ZERO, |_d| slept += 1);
+
+        assert_eq!(attempts, 3, "must retry after each give-up, then stop on channel close");
+        assert_eq!(slept, 2, "waits once after each of the two give-ups");
+
+        assert_eq!(rx.try_recv(), Ok(FocusedApp::default()), "one default on the first give-up");
+        assert!(
+            rx.try_recv().is_err(),
+            "the second give-up must be deduplicated — no default flood while the compositor is down"
         );
     }
 }
