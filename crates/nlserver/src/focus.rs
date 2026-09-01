@@ -70,7 +70,14 @@ pub enum FocusSource {
     HyprlandSocket,
     /// No socket, but `hyprctl` is on `PATH`: poll `hyprctl activewindow -j`.
     HyprctlPolling,
-    /// Neither: a different compositor, or none at all. Focus tracking is not available.
+    /// A wlroots compositor (sway, river, Wayfire, ...) exposing
+    /// `zwlr_foreign_toplevel_manager_v1`: push-based, no polling.
+    WlrToplevel,
+    /// An X11 server (or XWayland) is reachable: track `_NET_ACTIVE_WINDOW` on the root
+    /// window, push-based via `PropertyNotify`.
+    X11,
+    /// None of the above: an unsupported compositor, or no display at all. Focus tracking is
+    /// not available; Onshape still works (its focus rides the WAMP session, not this).
     Unavailable,
 }
 
@@ -124,12 +131,21 @@ fn command_in_path(name: &str) -> bool {
     std::env::split_paths(&path_var).any(|dir| dir.join(name).is_file())
 }
 
-/// Decides which focus-tracking strategy is available in the current environment: the
-/// Hyprland socket if it exists, `hyprctl` polling if only the binary is available, or
-/// [`FocusSource::Unavailable`] if neither is.
+/// Decides which focus-tracking strategy is available in the current environment, best
+/// (push-based, specific) first: the Hyprland event socket, then any wlroots compositor's
+/// `zwlr_foreign_toplevel_manager_v1`, then an X11 (or XWayland) server, then `hyprctl`
+/// polling, and finally [`FocusSource::Unavailable`] when none is reachable.
+///
+/// wlr is probed before X11 on purpose: a wlroots session usually also runs XWayland (so a
+/// display is present), but native Wayland windows never appear in X11's `_NET_ACTIVE_WINDOW`
+/// — only the toplevel protocol sees them.
 pub fn detect_source() -> FocusSource {
     if hypr_socket_path().is_some_and(|p| p.exists()) {
         FocusSource::HyprlandSocket
+    } else if wlr::available() {
+        FocusSource::WlrToplevel
+    } else if x11::available() {
+        FocusSource::X11
     } else if command_in_path("hyprctl") {
         FocusSource::HyprctlPolling
     } else {
@@ -283,6 +299,8 @@ fn run_with_fallback(
             WatchOutcome::ChannelClosed => WatchOutcome::ChannelClosed,
             WatchOutcome::GaveUp => watch_polling(tx, last),
         },
+        FocusSource::WlrToplevel => wlr::watch(tx, last),
+        FocusSource::X11 => x11::watch(tx, last),
         FocusSource::HyprctlPolling => watch_polling(tx, last),
         FocusSource::Unavailable => WatchOutcome::GaveUp,
     }
@@ -337,6 +355,304 @@ fn watch_retrying(
 pub fn spawn(tx: mpsc::Sender<FocusedApp>) -> FocusHandle {
     let thread = std::thread::spawn(move || watch(tx));
     FocusHandle { thread: Some(thread) }
+}
+
+/// The X11 focus backend: track `_NET_ACTIVE_WINDOW` on the root window and read the active
+/// window's class and title. Works on any X11 desktop and on XWayland. Pure-Rust connection
+/// (`x11rb`), so it links no C libraries.
+mod x11 {
+    use super::{send_if_changed, FocusedApp, WatchOutcome};
+    use tokio::sync::mpsc;
+    use x11rb::connection::Connection;
+    use x11rb::protocol::xproto::{
+        AtomEnum, ChangeWindowAttributesAux, ConnectionExt, EventMask, Window,
+    };
+    use x11rb::protocol::Event;
+
+    struct Atoms {
+        active_window: u32,
+        wm_name: u32,
+        utf8_string: u32,
+    }
+
+    fn intern(conn: &impl Connection, name: &[u8]) -> Option<u32> {
+        Some(conn.intern_atom(false, name).ok()?.reply().ok()?.atom)
+    }
+
+    /// True if an X11 (or XWayland) server accepts a connection right now.
+    pub fn available() -> bool {
+        x11rb::connect(None).is_ok()
+    }
+
+    pub fn watch(tx: &mpsc::Sender<FocusedApp>, last: &mut Option<FocusedApp>) -> WatchOutcome {
+        let Ok((conn, screen_num)) = x11rb::connect(None) else {
+            return WatchOutcome::GaveUp;
+        };
+        let root = conn.setup().roots[screen_num].root;
+        let (Some(active_window), Some(wm_name), Some(utf8_string)) = (
+            intern(&conn, b"_NET_ACTIVE_WINDOW"),
+            intern(&conn, b"_NET_WM_NAME"),
+            intern(&conn, b"UTF8_STRING"),
+        ) else {
+            return WatchOutcome::GaveUp;
+        };
+        let atoms = Atoms { active_window, wm_name, utf8_string };
+
+        // Ask the server to report every root-window property change (which includes
+        // `_NET_ACTIVE_WINDOW`). `check()` flushes and surfaces a failure here, up front,
+        // rather than mid-loop.
+        let aux = ChangeWindowAttributesAux::new().event_mask(EventMask::PROPERTY_CHANGE);
+        match conn.change_window_attributes(root, &aux) {
+            Ok(cookie) => {
+                if cookie.check().is_err() {
+                    return WatchOutcome::GaveUp;
+                }
+            }
+            Err(_) => return WatchOutcome::GaveUp,
+        }
+
+        if let Some(app) = read_active_app(&conn, root, &atoms) {
+            if send_if_changed(tx, last, app).is_err() {
+                return WatchOutcome::ChannelClosed;
+            }
+        }
+
+        loop {
+            match conn.wait_for_event() {
+                Ok(Event::PropertyNotify(ev)) if ev.atom == atoms.active_window => {
+                    if let Some(app) = read_active_app(&conn, root, &atoms) {
+                        if send_if_changed(tx, last, app).is_err() {
+                            return WatchOutcome::ChannelClosed;
+                        }
+                    }
+                }
+                Ok(_) => {}
+                // The server went away or the connection broke: let the caller re-detect.
+                Err(_) => return WatchOutcome::GaveUp,
+            }
+        }
+    }
+
+    /// Reads `_NET_ACTIVE_WINDOW` off the root, then that window's class and title. A missing
+    /// or zero active window is a real "nothing is focused" state, returned as the default.
+    fn read_active_app(conn: &impl Connection, root: Window, atoms: &Atoms) -> Option<FocusedApp> {
+        let reply = conn
+            .get_property(false, root, atoms.active_window, AtomEnum::WINDOW, 0, 1)
+            .ok()?
+            .reply()
+            .ok()?;
+        let win = reply.value32().and_then(|mut it| it.next()).unwrap_or(0);
+        if win == 0 {
+            return Some(FocusedApp::default());
+        }
+        Some(FocusedApp {
+            class: wm_class(conn, win).unwrap_or_default(),
+            title: window_title(conn, win, atoms).unwrap_or_default(),
+        })
+    }
+
+    /// The second NUL-delimited field of `WM_CLASS` — the class, matching what Hyprland
+    /// reports for XWayland windows — falling back to the first (the instance) if there is
+    /// only one.
+    fn wm_class(conn: &impl Connection, win: Window) -> Option<String> {
+        let reply = conn
+            .get_property(false, win, AtomEnum::WM_CLASS, AtomEnum::STRING, 0, 1024)
+            .ok()?
+            .reply()
+            .ok()?;
+        let mut parts = reply.value.split(|&b| b == 0).filter(|s| !s.is_empty());
+        let instance = parts.next();
+        let class = parts.next().or(instance)?;
+        Some(String::from_utf8_lossy(class).into_owned())
+    }
+
+    fn get_string(conn: &impl Connection, win: Window, prop: u32, ty: u32) -> Option<String> {
+        let reply = conn.get_property(false, win, prop, ty, 0, 1024).ok()?.reply().ok()?;
+        if reply.value.is_empty() {
+            return None;
+        }
+        Some(String::from_utf8_lossy(&reply.value).into_owned())
+    }
+
+    /// `_NET_WM_NAME` (UTF-8) if set, else legacy `WM_NAME`. Informational only — the router
+    /// matches on class — so an empty result is fine.
+    fn window_title(conn: &impl Connection, win: Window, atoms: &Atoms) -> Option<String> {
+        get_string(conn, win, atoms.wm_name, atoms.utf8_string).or_else(|| {
+            get_string(conn, win, u32::from(AtomEnum::WM_NAME), u32::from(AtomEnum::STRING))
+        })
+    }
+}
+
+/// The wlroots focus backend: bind `zwlr_foreign_toplevel_manager_v1` and follow which
+/// toplevel carries the `activated` state. Covers sway, river, Wayfire and other wlroots
+/// compositors; Hyprland is handled by its own socket first. Native Wayland windows appear
+/// here (unlike X11's `_NET_ACTIVE_WINDOW`, which only sees XWayland).
+mod wlr {
+    use super::{send_if_changed, FocusedApp, WatchOutcome};
+    use std::collections::HashMap;
+    use tokio::sync::mpsc;
+    use wayland_client::backend::ObjectId;
+    use wayland_client::globals::{registry_queue_init, GlobalListContents};
+    use wayland_client::protocol::wl_registry::WlRegistry;
+    use wayland_client::{event_created_child, Connection, Dispatch, EventQueue, Proxy, QueueHandle};
+    use wayland_protocols_wlr::foreign_toplevel::v1::client::zwlr_foreign_toplevel_handle_v1::{
+        self, ZwlrForeignToplevelHandleV1,
+    };
+    use wayland_protocols_wlr::foreign_toplevel::v1::client::zwlr_foreign_toplevel_manager_v1::{
+        self, ZwlrForeignToplevelManagerV1,
+    };
+
+    /// `zwlr_foreign_toplevel_handle_v1::state::activated` — the toplevel that currently has
+    /// keyboard focus. The `state` event carries a wl_array of these `u32` values.
+    const ACTIVATED: u32 = 2;
+
+    #[derive(Default)]
+    struct Toplevel {
+        app_id: String,
+        title: String,
+        activated: bool,
+    }
+
+    struct State {
+        toplevels: HashMap<ObjectId, Toplevel>,
+        focused: Option<ObjectId>,
+        emit: Option<FocusedApp>,
+        finished: bool,
+    }
+
+    impl Dispatch<WlRegistry, GlobalListContents> for State {
+        fn event(
+            _: &mut Self,
+            _: &WlRegistry,
+            _: <WlRegistry as Proxy>::Event,
+            _: &GlobalListContents,
+            _: &Connection,
+            _: &QueueHandle<Self>,
+        ) {
+            // Globals are tracked by `registry_queue_init`; the manager is the only one we
+            // bind, and it never disappears except via its own `finished` event.
+        }
+    }
+
+    impl Dispatch<ZwlrForeignToplevelManagerV1, ()> for State {
+        fn event(
+            state: &mut Self,
+            _: &ZwlrForeignToplevelManagerV1,
+            event: zwlr_foreign_toplevel_manager_v1::Event,
+            _: &(),
+            _: &Connection,
+            _: &QueueHandle<Self>,
+        ) {
+            match event {
+                zwlr_foreign_toplevel_manager_v1::Event::Toplevel { toplevel } => {
+                    state.toplevels.insert(toplevel.id(), Toplevel::default());
+                }
+                zwlr_foreign_toplevel_manager_v1::Event::Finished => state.finished = true,
+                _ => {}
+            }
+        }
+
+        event_created_child!(State, ZwlrForeignToplevelManagerV1, [
+            zwlr_foreign_toplevel_manager_v1::EVT_TOPLEVEL_OPCODE => (ZwlrForeignToplevelHandleV1, ()),
+        ]);
+    }
+
+    impl Dispatch<ZwlrForeignToplevelHandleV1, ()> for State {
+        fn event(
+            state: &mut Self,
+            handle: &ZwlrForeignToplevelHandleV1,
+            event: zwlr_foreign_toplevel_handle_v1::Event,
+            _: &(),
+            _: &Connection,
+            _: &QueueHandle<Self>,
+        ) {
+            use zwlr_foreign_toplevel_handle_v1::Event;
+            let id = handle.id();
+            match event {
+                Event::AppId { app_id } => {
+                    if let Some(t) = state.toplevels.get_mut(&id) {
+                        t.app_id = app_id;
+                    }
+                }
+                Event::Title { title } => {
+                    if let Some(t) = state.toplevels.get_mut(&id) {
+                        t.title = title;
+                    }
+                }
+                Event::State { state: bytes } => {
+                    // A wl_array of u32 in native byte order; the complete current state each
+                    // time, so recomputing `activated` from scratch is correct.
+                    let activated = bytes
+                        .chunks_exact(4)
+                        .any(|c| u32::from_ne_bytes([c[0], c[1], c[2], c[3]]) == ACTIVATED);
+                    if let Some(t) = state.toplevels.get_mut(&id) {
+                        t.activated = activated;
+                    }
+                }
+                // `done` is the atomic-commit signal: act on the toplevel's settled state.
+                Event::Done => {
+                    if let Some(t) = state.toplevels.get(&id) {
+                        if t.activated {
+                            state.focused = Some(id.clone());
+                            state.emit =
+                                Some(FocusedApp { class: t.app_id.clone(), title: t.title.clone() });
+                        } else if state.focused.as_ref() == Some(&id) {
+                            state.focused = None;
+                            state.emit = Some(FocusedApp::default());
+                        }
+                    }
+                }
+                Event::Closed => {
+                    state.toplevels.remove(&id);
+                    if state.focused.as_ref() == Some(&id) {
+                        state.focused = None;
+                        state.emit = Some(FocusedApp::default());
+                    }
+                }
+                _ => {}
+            }
+        }
+    }
+
+    /// Connect, initialise the registry, and bind the foreign-toplevel manager. `None` if the
+    /// display is unreachable or the compositor does not implement the protocol — which is
+    /// exactly the availability probe [`available`] needs.
+    fn setup() -> Option<(Connection, EventQueue<State>, ZwlrForeignToplevelManagerV1)> {
+        let conn = Connection::connect_to_env().ok()?;
+        let (globals, queue) = registry_queue_init::<State>(&conn).ok()?;
+        let manager =
+            globals.bind::<ZwlrForeignToplevelManagerV1, State, ()>(&queue.handle(), 1..=3, ()).ok()?;
+        Some((conn, queue, manager))
+    }
+
+    /// True if a wlroots compositor exposing the foreign-toplevel manager is reachable.
+    pub fn available() -> bool {
+        setup().is_some()
+    }
+
+    pub fn watch(tx: &mpsc::Sender<FocusedApp>, last: &mut Option<FocusedApp>) -> WatchOutcome {
+        // `_conn`/`_manager` are held for the life of the loop: dropping either tears the
+        // Wayland connection down.
+        let Some((_conn, mut queue, _manager)) = setup() else {
+            return WatchOutcome::GaveUp;
+        };
+        let mut state = State {
+            toplevels: HashMap::new(),
+            focused: None,
+            emit: None,
+            finished: false,
+        };
+        loop {
+            if queue.blocking_dispatch(&mut state).is_err() || state.finished {
+                return WatchOutcome::GaveUp;
+            }
+            if let Some(app) = state.emit.take() {
+                if send_if_changed(tx, last, app).is_err() {
+                    return WatchOutcome::ChannelClosed;
+                }
+            }
+        }
+    }
 }
 
 #[cfg(test)]

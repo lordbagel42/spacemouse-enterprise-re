@@ -30,6 +30,9 @@ tokio = { version = "1.53", features = [
 tokio-rustls = "0.26"
 tokio-tungstenite = "0.30"
 toml = "1"
+wayland-client = { version = "0.31.15", features = ["dlopen"] }
+wayland-protocols-wlr = { version = "0.3.12", features = ["client"] }
+x11rb = "0.14.0"
 
 [[bin]]
 name = "smnld"
