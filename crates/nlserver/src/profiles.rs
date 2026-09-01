@@ -6,7 +6,7 @@
 //!
 //! ```toml
 //! [default]
-//! motion = "uinput"
+//! motion = "spnav"        # generic 6-DoF default: any libspnav app just works
 //!
 //! [app.Blender]
 //! motion = "spnav"
@@ -42,8 +42,8 @@ pub enum MotionSink {
     Onshape,
     /// The spnav protocol socket, for Blender/FreeCAD.
     Spnav,
-    /// Synthetic keyboard/mouse input via `/dev/uinput` — the harmless default: with no
-    /// button bindings configured, this maps to nothing at all.
+    /// Synthetic keyboard input via `/dev/uinput`: button slots bound to `key:` combos are
+    /// typed as keystrokes. No motion mapping exists, so motion is dropped for this sink.
     Uinput,
     /// No motion is routed anywhere. This is not "unconfigured" — it is a deliberate,
     /// load-bearing choice for applications (BambuStudio, OrcaSlicer) that already read the
@@ -458,9 +458,10 @@ impl Profile {
                 )))
             }
             // Omitting `motion` entirely is allowed for an app table (it inherits nothing
-            // automatically — see `Profiles::for_app` — but forcing every app entry to repeat
-            // `motion = "uinput"` just to get the harmless default would be pure noise).
-            None => MotionSink::Uinput,
+            // automatically — see `Profiles::for_app`) and falls back to the same generic
+            // built-in as a missing `[default]`: `spnav`, so any 6-DoF app is driven without
+            // per-app configuration. Set `motion = "none"` explicitly for a non-3D app.
+            None => MotionSink::Spnav,
         };
 
         let shaping = match table.get(SHAPING_KEY) {
@@ -508,7 +509,7 @@ pub struct Profiles {
 
 impl Profiles {
     /// Parses the documented shape (see the module docs). A missing `[default]` table is not
-    /// an error — it is filled in with the harmless built-in default (`motion = "uinput"`, no
+    /// an error — it is filled in with the generic built-in default (`motion = "spnav"`, no
     /// buttons) — but anything actually malformed (invalid TOML syntax, a `motion` value that
     /// isn't one of the four known sinks, a button value that isn't a string, an `[app.*]`
     /// entry that isn't a table) is rejected with `Err` rather than silently producing
@@ -523,7 +524,7 @@ impl Profiles {
         let default = match table.get("default") {
             Some(v) => Profile::from_toml_value(v, "[default]")?,
             None => Profile {
-                motion: MotionSink::Uinput,
+                motion: MotionSink::Spnav,
                 buttons: BTreeMap::new(),
                 shaping: ShapingOverride::default(),
             },
@@ -720,7 +721,7 @@ impl Profiles {
 
         Profiles {
             default: Profile {
-                motion: MotionSink::Uinput,
+                motion: MotionSink::Spnav,
                 buttons: BTreeMap::new(),
                 shaping: ShapingOverride::default(),
             },
@@ -852,7 +853,7 @@ mod tests {
 motion = "spnav"
 "#)
         .expect("parse");
-        assert_eq!(p.default.motion, MotionSink::Uinput);
+        assert_eq!(p.default.motion, MotionSink::Spnav);
         assert!(p.default.buttons.is_empty());
     }
 
@@ -862,7 +863,7 @@ motion = "spnav"
 V3DK_1 = "key:ctrl+c"
 "#)
         .expect("parse");
-        assert_eq!(p.for_app(&app("Slack")).motion, MotionSink::Uinput);
+        assert_eq!(p.for_app(&app("Slack")).motion, MotionSink::Spnav);
     }
 
     // -- starter() -------------------------------------------------------------------------
@@ -885,7 +886,7 @@ V3DK_1 = "key:ctrl+c"
     #[test]
     fn starter_covers_the_rest_of_the_verified_applications() {
         let p = Profiles::starter();
-        assert_eq!(p.default.motion, MotionSink::Uinput);
+        assert_eq!(p.default.motion, MotionSink::Spnav);
         assert_eq!(p.for_app(&app("Blender")).motion, MotionSink::Spnav);
         assert_eq!(p.for_app(&app("Slack")).motion, MotionSink::None);
         assert_eq!(p.for_app(&app("Google-chrome")).motion, MotionSink::Onshape);

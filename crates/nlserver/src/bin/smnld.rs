@@ -704,15 +704,30 @@ enum MotionRoute {
 }
 
 /// Pure routing decision for a motion-shaped event (`Motion` or `Disconnected`; anything
-/// else is never motion, regardless of focus or profile). See [`MotionRoute`].
-fn route_motion(app: &FocusedApp, profiles: &Profiles, ev: &DeviceEvent) -> MotionRoute {
+/// else is never motion, regardless of sink). `sink` is the *effective* sink the router has
+/// already decided for the current instant — which is `Onshape` whenever a browser tab holds
+/// WAMP focus (see [`effective_sink`]), regardless of the OS-focused app. See [`MotionRoute`].
+fn route_motion(sink: MotionSink, ev: &DeviceEvent) -> MotionRoute {
     if !matches!(ev, DeviceEvent::Motion { .. } | DeviceEvent::Disconnected) {
         return MotionRoute::Nothing;
     }
-    match profiles.for_app(app).motion {
+    match sink {
         MotionSink::Onshape => MotionRoute::Onshape,
         MotionSink::Spnav => MotionRoute::Spnav,
         MotionSink::Uinput | MotionSink::None => MotionRoute::Nothing,
+    }
+}
+
+/// The sink that should receive motion *right now*. Onshape's browser client signals focus
+/// over the WAMP session itself (`focus:true`/`false`), which is independent of the OS
+/// compositor and of the focused window's class — so whenever any connection holds that
+/// focus, Onshape wins and every other sink is suppressed (no double-drive). Otherwise the
+/// OS-focused application's profile decides, which is where spnav/uinput/none come from.
+fn effective_sink(onshape_focused: bool, app: &FocusedApp, profiles: &Profiles) -> MotionSink {
+    if onshape_focused {
+        MotionSink::Onshape
+    } else {
+        profiles.for_app(app).motion
     }
 }
 
@@ -808,6 +823,12 @@ enum RouterJob {
     /// order collapsed into one array so this variant does not itself need the same
     /// `#[allow(clippy::too_many_arguments)]` that method already carries.
     SpnavMotion([i32; 7]),
+    /// A puck button pressed or released while the spnav sink is active and the slot has no
+    /// explicit profile binding, forwarded to libspnav clients (Blender/FreeCAD) as a raw
+    /// button event — the pass-through a real `spacenavd` gives. `index` is the puck button
+    /// number (0-based, HID-usage order); an explicit profile binding takes over the slot
+    /// instead and this is never sent for it.
+    SpnavButton { index: i32, pressed: bool },
 }
 
 /// Non-blocking handle to the router's IO thread. Every method here only ever pushes onto
@@ -896,6 +917,11 @@ fn spawn_router_io(spnav_path: PathBuf) -> RouterIoHandle {
                 Ok(RouterJob::SpnavMotion([x, y, z, rx, ry, rz, period_ms])) => {
                     if let Some(s) = &mut spnav {
                         s.send_motion(x, y, z, rx, ry, rz, period_ms);
+                    }
+                }
+                Ok(RouterJob::SpnavButton { index, pressed }) => {
+                    if let Some(s) = &mut spnav {
+                        s.send_button(index, pressed);
                     }
                 }
                 Err(mpsc::RecvTimeoutError::Timeout) => {}
@@ -1090,6 +1116,7 @@ fn route_button(
 /// `profiles.toml` together and decides, for every device event, which motion sink is
 /// active and what a button slot's profile action is. Never touches `/dev/uinput` or the
 /// spnav socket directly (see `spawn_router_io`), so nothing here ever blocks.
+#[allow(clippy::too_many_arguments)] // distinct channels/handles; bundling them would only hide the wiring
 fn spawn_router(
     mut events: broadcast::Receiver<DeviceEvent>,
     mut app_rx: watch::Receiver<FocusedApp>,
@@ -1098,11 +1125,13 @@ fn spawn_router(
     driver_tx: watch::Sender<DriverState>,
     io: RouterIoHandle,
     panel: Arc<PanelState>,
+    mut onshape_focused_rx: watch::Receiver<bool>,
 ) {
     tokio::spawn(async move {
         let mut app = app_rx.borrow().clone();
         let mut profiles = profiles_rx.borrow().clone();
-        let mut sink = profiles.for_app(&app).motion;
+        let mut onshape_focused = *onshape_focused_rx.borrow();
+        let mut sink = effective_sink(onshape_focused, &app, &profiles);
         let _ = sink_tx.send(sink);
 
         // The runtime toggles, seeded from the config and never persisted back. Declared
@@ -1132,7 +1161,7 @@ fn spawn_router(
                     if new_app == app {
                         continue;
                     }
-                    let new_sink = profiles.for_app(&new_app).motion;
+                    let new_sink = effective_sink(onshape_focused, &new_app, &profiles);
                     end_gesture_on_switch(sink, new_sink, &io);
                     // Every synthetic key press must have a matching release, including
                     // when focus changes mid-press — release everything unconditionally
@@ -1152,7 +1181,7 @@ fn spawn_router(
                         break;
                     }
                     profiles = profiles_rx.borrow_and_update().clone();
-                    let new_sink = profiles.for_app(&app).motion;
+                    let new_sink = effective_sink(onshape_focused, &app, &profiles);
                     end_gesture_on_switch(sink, new_sink, &io);
                     sink = new_sink;
                     shaper.set_settings(profiles.shaping_for(&app, sink));
@@ -1161,11 +1190,27 @@ fn spawn_router(
                         render_focus_panel(handle, &app, &profiles, sink, driver_state, None);
                     }
                 }
+                changed = onshape_focused_rx.changed() => {
+                    if changed.is_err() {
+                        break;
+                    }
+                    onshape_focused = *onshape_focused_rx.borrow_and_update();
+                    let new_sink = effective_sink(onshape_focused, &app, &profiles);
+                    if new_sink != sink {
+                        end_gesture_on_switch(sink, new_sink, &io);
+                        sink = new_sink;
+                        shaper.set_settings(profiles.shaping_for(&app, sink));
+                        let _ = sink_tx.send(sink);
+                        if let Some(handle) = &panel.handle {
+                            render_focus_panel(handle, &app, &profiles, sink, driver_state, None);
+                        }
+                    }
+                }
                 ev = events.recv() => {
                     match ev {
                         Ok(DeviceEvent::Motion { x, y, z, rx, ry, rz }) => {
                             let motion_ev = DeviceEvent::Motion { x, y, z, rx, ry, rz };
-                            if route_motion(&app, &profiles, &motion_ev) == MotionRoute::Spnav {
+                            if route_motion(sink, &motion_ev) == MotionRoute::Spnav {
                                 let axes = shaper.shape(x, y, z, rx, ry, rz);
                                 let [cx, cy, cz, crx, cry, crz] = axes_to_counts(&axes);
                                 io.send(RouterJob::SpnavMotion([cx, cy, cz, crx, cry, crz, 16]));
@@ -1175,7 +1220,7 @@ fn spawn_router(
                             // either today — see `MotionSink`'s doc comment.
                         }
                         Ok(DeviceEvent::Disconnected) => {
-                            if route_motion(&app, &profiles, &DeviceEvent::Disconnected) == MotionRoute::Spnav {
+                            if route_motion(sink, &DeviceEvent::Disconnected) == MotionRoute::Spnav {
                                 io.send(RouterJob::SpnavMotion([0, 0, 0, 0, 0, 0, 0]));
                             }
                         }
@@ -1191,6 +1236,20 @@ fn spawn_router(
                                     shaper.set_state(driver_state);
                                     if let Some(handle) = &panel.handle {
                                         render_focus_panel(handle, &app, &profiles, sink, driver_state, None);
+                                    }
+                                }
+                                // With the spnav sink active and nothing claiming this slot
+                                // (no keystroke/command/driver binding), pass the raw button
+                                // through to libspnav clients — the same pass-through a real
+                                // spacenavd gives Blender/FreeCAD. An explicit profile entry
+                                // takes the slot over instead (handled by `route_button`).
+                                if sink == MotionSink::Spnav
+                                    && resolve_driver_action(&app, &profiles, &slot).is_none()
+                                    && resolve_button_action(&app, &profiles, &slot).is_none()
+                                {
+                                    let index = v3dk as i32 - 14;
+                                    if index >= 0 {
+                                        io.send(RouterJob::SpnavButton { index, pressed });
                                     }
                                 }
                             }
@@ -1524,6 +1583,10 @@ async fn cmd_serve(dir: Option<PathBuf>, log: Option<PathBuf>, port: u16, motion
 
     let (sink_tx, sink_rx) = watch::channel(MotionSink::Uinput);
     let (driver_tx, driver_rx) = watch::channel(DriverState::default());
+    // True whenever some browser tab holds Onshape's WAMP focus. Published by `drive` (via
+    // `update_process_focus`) and read by the router to force the Onshape sink regardless of
+    // which OS window is focused — the compositor-independent half of Onshape support.
+    let (onshape_focused_tx, onshape_focused_rx) = watch::channel(false);
     let router_io = spawn_router_io(spnav::default_socket_path());
     spawn_router(
         motion_tx.subscribe(),
@@ -1533,6 +1596,7 @@ async fn cmd_serve(dir: Option<PathBuf>, log: Option<PathBuf>, port: u16, motion
         driver_tx,
         router_io.clone(),
         panel.clone(),
+        onshape_focused_rx,
     );
     let router_ctx = RouterContext {
         app: app_focus_rx,
@@ -1594,10 +1658,11 @@ async fn cmd_serve(dir: Option<PathBuf>, log: Option<PathBuf>, port: u16, motion
         let motion_rx = motion_tx.subscribe();
         let log_path = log_path.clone();
         let focus = focus.clone();
+            let onshape_focused_tx = onshape_focused_tx.clone();
         let panel = panel.clone();
         let router = router_ctx.clone();
         async move {
-            if let Err(e) = drive(ws, conn_id, motion_rx, log_path, focus, panel, min_emit_interval, router).await {
+            if let Err(e) = drive(ws, conn_id, motion_rx, log_path, focus, onshape_focused_tx, panel, min_emit_interval, router).await {
                 eprintln!("smnld: session ended: {e}");
             }
         }
@@ -2143,6 +2208,7 @@ async fn drive(
     mut motion: broadcast::Receiver<DeviceEvent>,
     log_path: Option<PathBuf>,
     focus: Arc<Mutex<Option<String>>>,
+    onshape_focused_tx: watch::Sender<bool>,
     panel: Arc<PanelState>,
     min_emit_interval: Duration,
     mut router: RouterContext,
@@ -2213,7 +2279,7 @@ async fn drive(
                                         to_send = guard.handle(msg);
                                         let has_focus = guard.focused_instance().is_some();
                                         drop(guard);
-                                        update_process_focus(&focus, &conn_id, has_focus).await;
+                                        update_process_focus(&focus, &onshape_focused_tx, &conn_id, has_focus).await;
                                         let holds_focus =
                                             focus.lock().await.as_deref() == Some(conn_id.as_str());
 
@@ -2456,13 +2522,30 @@ async fn drive(
 /// drive the camera. A connection that loses its own focus releases the claim
 /// only if it is the one currently holding it, so a stale release from a
 /// connection that never had process focus cannot clobber the real holder.
-async fn update_process_focus(focus: &Arc<Mutex<Option<String>>>, conn_id: &str, has_focus: bool) {
+async fn update_process_focus(
+    focus: &Arc<Mutex<Option<String>>>,
+    onshape_focused_tx: &watch::Sender<bool>,
+    conn_id: &str,
+    has_focus: bool,
+) {
     let mut holder = focus.lock().await;
     if has_focus {
         *holder = Some(conn_id.to_string());
     } else if holder.as_deref() == Some(conn_id) {
         *holder = None;
     }
+    // Tell the router whether *any* connection now holds Onshape focus, so it can force the
+    // Onshape sink independently of the OS compositor. `send_if_modified` avoids waking the
+    // router when the boolean did not actually change (e.g. a second focused tab).
+    let any_focused = holder.is_some();
+    onshape_focused_tx.send_if_modified(|cur| {
+        if *cur == any_focused {
+            false
+        } else {
+            *cur = any_focused;
+            true
+        }
+    });
 }
 
 /// If an undecodable frame at least looks like a CALL (`[2, callId, ...]`),
@@ -2888,13 +2971,18 @@ mod router_tests {
         DeviceEvent::Motion { x: 1, y: 0, z: 0, rx: 0, ry: 0, rz: 0 }
     }
 
+    /// The sink the starter profile resolves for a focused app of the given class, with no
+    /// Onshape WAMP focus in play — the input `route_motion` actually consumes now.
+    fn sink(class: &str) -> MotionSink {
+        Profiles::starter().for_app(&app(class)).motion
+    }
+
     // -- route_motion ------------------------------------------------------------------------
 
     #[test]
     fn bambustudio_yields_no_motion_action() {
-        let profiles = Profiles::starter();
         assert_eq!(
-            route_motion(&app("BambuStudio"), &profiles, &motion_ev()),
+            route_motion(sink("BambuStudio"), &motion_ev()),
             MotionRoute::Nothing,
             "BambuStudio opens the device itself; routing motion to it too would double every input"
         );
@@ -2902,29 +2990,26 @@ mod router_tests {
 
     #[test]
     fn blender_yields_spnav() {
-        let profiles = Profiles::starter();
-        assert_eq!(route_motion(&app("Blender"), &profiles, &motion_ev()), MotionRoute::Spnav);
+        assert_eq!(route_motion(sink("Blender"), &motion_ev()), MotionRoute::Spnav);
     }
 
     #[test]
     fn chrome_yields_onshape() {
-        let profiles = Profiles::starter();
-        assert_eq!(route_motion(&app("Google-chrome"), &profiles, &motion_ev()), MotionRoute::Onshape);
+        assert_eq!(route_motion(sink("Google-chrome"), &motion_ev()), MotionRoute::Onshape);
     }
 
     #[test]
     fn an_unknown_app_falls_back_to_the_default_profile() {
-        let profiles = Profiles::starter();
-        // `[default]` routes motion through `uinput`, which -- with no virtual-mouse mapping
-        // implemented -- means no motion action, same as `BambuStudio`'s explicit `none`.
-        assert_eq!(route_motion(&app("SomeRandomApp"), &profiles, &motion_ev()), MotionRoute::Nothing);
+        // The generic default is now `spnav`: an app nothing else matches is most likely a
+        // 6-DoF app the user just opened, and libspnav clients (Blender, FreeCAD, ...) should
+        // work without per-app configuration, exactly as they do against a real spacenavd.
+        assert_eq!(route_motion(sink("SomeRandomApp"), &motion_ev()), MotionRoute::Spnav);
     }
 
     #[test]
     fn a_disconnected_event_is_motion_shaped_too() {
-        let profiles = Profiles::starter();
         assert_eq!(
-            route_motion(&app("Blender"), &profiles, &DeviceEvent::Disconnected),
+            route_motion(sink("Blender"), &DeviceEvent::Disconnected),
             MotionRoute::Spnav,
             "a device unplug must route to the same sink a real motion sample would, so the \
              gesture-ending logic downstream sees a consistent picture"
@@ -2933,9 +3018,27 @@ mod router_tests {
 
     #[test]
     fn a_button_event_never_routes_as_motion() {
-        let profiles = Profiles::starter();
         let ev = DeviceEvent::Button { v3dk: 14, pressed: true };
-        assert_eq!(route_motion(&app("Blender"), &profiles, &ev), MotionRoute::Nothing);
+        assert_eq!(route_motion(sink("Blender"), &ev), MotionRoute::Nothing);
+    }
+
+    // -- effective_sink ----------------------------------------------------------------------
+
+    #[test]
+    fn onshape_wamp_focus_forces_the_onshape_sink_regardless_of_os_app() {
+        let profiles = Profiles::starter();
+        // A Blender window is OS-focused, but a browser tab holds Onshape's WAMP focus: the
+        // browser only asserts that while its Onshape tab is frontmost, so Onshape wins and
+        // Blender's spnav sink is suppressed — no double-drive, and no compositor needed.
+        assert_eq!(effective_sink(true, &app("Blender"), &profiles), MotionSink::Onshape);
+    }
+
+    #[test]
+    fn without_onshape_focus_the_os_apps_profile_decides() {
+        let profiles = Profiles::starter();
+        assert_eq!(effective_sink(false, &app("Blender"), &profiles), MotionSink::Spnav);
+        assert_eq!(effective_sink(false, &app("SomeRandomApp"), &profiles), MotionSink::Spnav);
+        assert_eq!(effective_sink(false, &app("BambuStudio"), &profiles), MotionSink::None);
     }
 
     // -- gesture_end_for_switch ----------------------------------------------------------------

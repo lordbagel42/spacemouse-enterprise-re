@@ -300,12 +300,14 @@ compositor reports focused. See
 [`docs/superpowers/specs/2026-08-17-per-application-driver-design.md`](../../docs/superpowers/specs/2026-08-17-per-application-driver-design.md)
 for the design this implements.
 
-**Focus tracking.** `serve` connects to Hyprland's `.socket2.sock` for push-based focus
-change events, falls back to polling `hyprctl activewindow -j` if the socket is not there,
-and degrades to a single fixed "no app focused" state if neither is available — a
-compositor other than Hyprland (or none at all) never keeps the daemon from starting, it
-just runs without per-application profiles. `smnld apps` reports which of the three is
-active.
+**Focus tracking.** `serve` picks the best available source, push-based first: Hyprland's
+`.socket2.sock`, then any wlroots compositor's `zwlr_foreign_toplevel_manager_v1` (sway,
+river, Wayfire, ...), then X11 / XWayland's `_NET_ACTIVE_WINDOW`, then polling `hyprctl`, and
+finally a single fixed "no app focused" state if none is reachable. An unsupported
+environment never keeps the daemon from starting; it just runs without per-application
+profiles. **Onshape does not depend on any of this** — its focus rides the WAMP session
+itself, so it works on every desktop regardless of focus tracking. `smnld apps` reports which
+source is active.
 
 **`profiles.toml`**, at `$XDG_CONFIG_HOME/smnld/profiles.toml`
 (`~/.config/smnld/profiles.toml` if unset), says what the SpaceMouse should do per
@@ -313,7 +315,7 @@ application, matched on window class:
 
 ```toml
 [default]
-motion = "uinput"          # harmless: no motion mapping unless keys are bound
+motion = "spnav"           # the generic 6-DoF default: any libspnav app (Blender, FreeCAD, ...) just works
 
 [app.Blender]
 motion = "spnav"
@@ -337,13 +339,17 @@ config directory that has none, and says so once.
 
 `motion` picks exactly one of four sinks — the router guarantees only one is ever active at
 a time, and switching applications ends a gesture in progress on the old sink cleanly first
-(Onshape's own `motion=false` path, or a zero-motion spnav packet) before the new one starts:
+(Onshape's own `motion=false` path, or a zero-motion spnav packet) before the new one starts.
+Onshape is special-cased: whenever a browser tab holds the WAMP focus it wins over whatever
+the OS-focused window would otherwise select, so the two never fight and no window-class
+allowlist is needed for it:
 
 - `"onshape"` — the WAMP session driving `cad.onshape.com`, exactly as described above.
-- `"spnav"` — an spnav-protocol Unix socket `serve` also opens at startup (see below), for
-  Blender and FreeCAD.
-- `"uinput"` — no motion mapping exists today; this is the harmless default for anything
-  with no native 6-DoF support and no spnav client, so buttons still work.
+- `"spnav"` — an spnav-protocol Unix socket `serve` opens at startup (see below), for Blender,
+  FreeCAD and anything else linked against libspnav. Puck buttons pass through too, unless a
+  profile binds the slot to something else. **This is the default sink** for any app without
+  its own entry, so an unconfigured 6-DoF app behaves as it would against a real spacenavd.
+- `"uinput"` — no motion mapping exists today; buttons bound to `key:` combos still work.
 - `"none"` — **deliberately nothing**, not even integration. This is what keeps BambuStudio
   and OrcaSlicer working correctly: both open the SpaceMouse Enterprise's HID device
   themselves via `hidapi`, so routing motion to them as well would double every input.
