@@ -7,6 +7,7 @@
 
 mod app;
 mod state;
+mod status;
 
 use eframe::egui;
 use nlserver::bindings::BindingsFile;

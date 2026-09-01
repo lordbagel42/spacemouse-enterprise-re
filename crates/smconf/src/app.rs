@@ -13,19 +13,28 @@
 
 use std::collections::HashMap;
 use std::path::PathBuf;
+use std::time::{Duration, Instant};
 
 use eframe::egui;
 use lcd::{IconStore, Layout, SLOTS_KEYS12};
 use nlserver::bindings::BindingsFile;
 use nlserver::catalogue::CatalogueStore;
+use nlserver::cert;
 
 use crate::state::{
     is_unverified_extended_slot, load_theme_choice, save_theme_choice, theme_choice_path,
     CommandBrowserState, ConfiguratorState, FillDefaultsOutcome, ThemeChoice,
 };
+use crate::status::{self, DriverStatus, Tone};
 
 /// Side length, in pixels, of a rasterised command icon in the command list.
 const ICON_PX: u32 = 22;
+
+/// How often the header re-checks whether the driver is up. Two seconds is well under the
+/// patience of anyone waiting to see "Driver running" flip on after pressing Start, and the
+/// check is cheap (two loopback binds, one file stat, and — only while stopped — one device
+/// open), so it costs nothing to keep the header honest.
+const PROBE_INTERVAL: Duration = Duration::from_secs(2);
 
 /// Expands the renderer's RGB24 output to RGBA8 for `egui::ColorImage`, alpha 255
 /// throughout. The preview must show exactly the daemon's pixels, so no colour channel is
@@ -38,6 +47,17 @@ fn expand_rgb_to_rgba(rgb: &[u8]) -> Vec<u8> {
     out
 }
 
+/// The colour a status chip's dot (and, when it wants attention, its label) is drawn in.
+/// Kept next to the app so the palette lives with the rest of the theme, while the *decision*
+/// of which tone a state deserves stays in `status.rs` where it is tested.
+fn tone_colour(tone: Tone) -> egui::Color32 {
+    match tone {
+        Tone::Good => egui::Color32::from_rgb(0x4C, 0xC0, 0x66),
+        Tone::Warn => egui::Color32::from_rgb(0xE0, 0xA8, 0x3C),
+        Tone::Bad => egui::Color32::from_rgb(0xE0, 0x6C, 0x6C),
+    }
+}
+
 /// The eframe application: wires [`ConfiguratorState`] to widgets, and owns the icon
 /// rasteriser plus the GPU textures the preview and command list reuse across frames.
 pub struct ConfiguratorApp {
@@ -48,6 +68,15 @@ pub struct ConfiguratorApp {
     preview_texture: Option<egui::TextureHandle>,
     icon_textures: HashMap<String, egui::TextureHandle>,
     status: Option<String>,
+    /// `smnld`'s data directory, where the local CA lives — probed for the header's chips.
+    data_dir: PathBuf,
+    /// The most recent driver snapshot the header draws from, refreshed every [`PROBE_INTERVAL`].
+    driver: DriverStatus,
+    /// When `driver` was last refreshed.
+    last_probe: Instant,
+    /// The dark theme and spacing are installed once, on the first frame (the only place we
+    /// are handed the `egui::Context`); this guards that from running every frame.
+    styled: bool,
 }
 
 impl ConfiguratorApp {
@@ -67,6 +96,9 @@ impl ConfiguratorApp {
         let mut state = ConfiguratorState::new(bindings_file, catalogues, action_sets);
         state.set_theme(load_theme_choice(&theme_path));
 
+        let data_dir = cert::data_dir();
+        let driver = status::probe(&data_dir);
+
         Self {
             state,
             icons,
@@ -74,7 +106,92 @@ impl ConfiguratorApp {
             preview_texture: None,
             icon_textures: HashMap::new(),
             status: poll_error,
+            data_dir,
+            driver,
+            last_probe: Instant::now(),
+            styled: false,
         }
+    }
+
+    /// Installs the dark theme, accent colour, rounded corners and roomier spacing that make
+    /// this look like a deliberate tool rather than raw egui defaults. Run once, from the
+    /// first `update`, since that is where the `egui::Context` first becomes available.
+    fn install_style(ctx: &egui::Context) {
+        use egui::{Color32, CornerRadius, Stroke};
+
+        let accent = Color32::from_rgb(0x3B, 0x9E, 0xFF);
+        let mut visuals = egui::Visuals::dark();
+        visuals.selection.bg_fill = Color32::from_rgb(0x21, 0x40, 0x5C);
+        visuals.selection.stroke = Stroke::new(1.0, accent);
+        visuals.hyperlink_color = accent;
+        visuals.panel_fill = Color32::from_rgb(0x15, 0x17, 0x1C);
+        visuals.window_fill = Color32::from_rgb(0x1B, 0x1E, 0x25);
+        visuals.faint_bg_color = Color32::from_rgb(0x20, 0x24, 0x2C);
+        visuals.extreme_bg_color = Color32::from_rgb(0x0E, 0x10, 0x14);
+
+        let radius = CornerRadius::same(6);
+        visuals.window_corner_radius = radius;
+        visuals.menu_corner_radius = radius;
+        for w in [
+            &mut visuals.widgets.noninteractive,
+            &mut visuals.widgets.inactive,
+            &mut visuals.widgets.hovered,
+            &mut visuals.widgets.active,
+            &mut visuals.widgets.open,
+        ] {
+            w.corner_radius = radius;
+        }
+        ctx.set_visuals(visuals);
+
+        let mut style = (*ctx.style()).clone();
+        style.spacing.item_spacing = egui::vec2(8.0, 8.0);
+        style.spacing.button_padding = egui::vec2(12.0, 7.0);
+        ctx.set_style(style);
+    }
+
+    /// The header's live "is it working" strip: a coloured chip per subsystem, and — only
+    /// when the driver is stopped — a button to start it. This is the single most important
+    /// thing the old configurator was missing: no way to tell the daemon wasn't even running.
+    fn show_status_bar(&mut self, ui: &mut egui::Ui) {
+        ui.add_space(6.0);
+        ui.horizontal(|ui| {
+            for chip in self.driver.chips() {
+                Self::draw_chip(ui, &chip);
+                ui.add_space(6.0);
+            }
+
+            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                if !self.driver.daemon_running
+                    && ui
+                        .button("▶  Start driver")
+                        .on_hover_text(
+                            "Start the smnld user service (or `smnld serve` if it isn't \
+                             installed as a service).",
+                        )
+                        .clicked()
+                {
+                    self.status = Some(status::start_driver());
+                    // Re-check promptly instead of waiting out the full interval, so the chip
+                    // flips to "running" as soon as the ports are up.
+                    self.last_probe = Instant::now()
+                        .checked_sub(PROBE_INTERVAL)
+                        .unwrap_or_else(Instant::now);
+                }
+            });
+        });
+        ui.add_space(6.0);
+    }
+
+    /// One status chip: a filled dot in the tone's colour, then the label — coloured too when
+    /// it wants attention, left default when all is well so a healthy header reads calm.
+    fn draw_chip(ui: &mut egui::Ui, chip: &status::Chip) {
+        let colour = tone_colour(chip.tone);
+        let (rect, _) = ui.allocate_exact_size(egui::vec2(11.0, 11.0), egui::Sense::hover());
+        ui.painter().circle_filled(rect.center(), 5.0, colour);
+        match chip.tone {
+            Tone::Good => ui.label(&chip.label),
+            Tone::Warn | Tone::Bad => ui.colored_label(colour, &chip.label),
+        };
     }
 
     fn show_header(&mut self, ui: &mut egui::Ui) {
@@ -89,10 +206,12 @@ impl ConfiguratorApp {
                             self.state.switch_action_set(&set);
                         }
                     }
-                });
+                })
+                .response
+                .on_hover_text("The Onshape bank these key bindings apply to (Part Studio, Assembly, …).");
 
             ui.separator();
-            ui.label("Theme:");
+            ui.label("Panel theme:");
             let current_theme = self.state.theme();
             egui::ComboBox::from_id_salt("smconf_theme")
                 .selected_text(current_theme.name())
@@ -102,13 +221,17 @@ impl ConfiguratorApp {
                             self.set_theme(choice);
                         }
                     }
-                });
-
-            if let Some(status) = self.status.clone() {
-                ui.separator();
-                ui.colored_label(egui::Color32::from_rgb(214, 90, 90), status);
-            }
+                })
+                .response
+                .on_hover_text("Colours for the device's physical LCD (shown in the preview below) — not this window.");
         });
+
+        // The save/poll error line, on its own row so it never crowds the toolbar and is
+        // impossible to miss when something failed to write.
+        if let Some(status) = self.status.clone() {
+            ui.add_space(2.0);
+            ui.colored_label(egui::Color32::from_rgb(0xE0, 0x6C, 0x6C), status);
+        }
     }
 
     /// Applies a new theme choice and persists it immediately, so a running (or
@@ -344,18 +467,34 @@ impl ConfiguratorApp {
 
 impl eframe::App for ConfiguratorApp {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
+        if !self.styled {
+            Self::install_style(ctx);
+            self.styled = true;
+        }
+
+        // Keep the header's chips honest without a busy-loop: re-probe on a timer, and ask
+        // egui to wake us when the timer is next due even if the user isn't interacting.
+        if self.last_probe.elapsed() >= PROBE_INTERVAL {
+            self.driver = status::probe(&self.data_dir);
+            self.last_probe = Instant::now();
+        }
+        ctx.request_repaint_after(PROBE_INTERVAL);
+
         if let Some(msg) = self.state.poll_bindings() {
             self.status = Some(msg);
         }
 
+        egui::TopBottomPanel::top("smconf_status").show(ctx, |ui| self.show_status_bar(ui));
         egui::TopBottomPanel::top("smconf_header").show(ctx, |ui| self.show_header(ui));
         egui::TopBottomPanel::bottom("smconf_preview")
-            .resizable(false)
-            .exact_height(330.0)
+            .resizable(true)
+            .default_height(330.0)
+            .min_height(180.0)
             .show(ctx, |ui| self.show_preview(ui));
         egui::SidePanel::left("smconf_slots")
-            .resizable(false)
+            .resizable(true)
             .default_width(620.0)
+            .min_width(420.0)
             .show(ctx, |ui| self.show_slot_grid(ui));
         egui::CentralPanel::default().show(ctx, |ui| self.show_command_browser(ui));
     }
