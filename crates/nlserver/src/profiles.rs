@@ -30,7 +30,7 @@ use std::collections::BTreeMap;
 use std::path::PathBuf;
 
 use crate::error::{Error, Result};
-use crate::shaping::{AxisSet, DriverAction, DriverState, ShapingSettings};
+use crate::shaping::{Axis, AxisScales, AxisSet, DriverAction, DriverState, ShapingSettings, AXIS_ORDER};
 use crate::focus::FocusedApp;
 
 /// Which motion sink — if any — receives the device's translation/rotation reports while an
@@ -87,6 +87,10 @@ pub enum ButtonAction {
     Command(String),
     /// Types a keyboard combination (e.g. `"ctrl+c"`, `"alt+Tab"`) via `uinput`.
     Key(String),
+    /// Types a sequence of keyboard combinations in order, each a full press-and-release
+    /// "tap", firing once when the button goes down — the Linux equivalent of a Windows
+    /// `<MacroTable>` `KeyStroke` sequence. Written `macro:ctrl+c; ctrl+v`.
+    Macro(Vec<String>),
     /// Sends a navlib `events.keyPress` code — the physical button semantics Onshape (and the
     /// real 3Dconnexion driver) know about, independent of any keyboard.
     V3dk(u16),
@@ -107,6 +111,7 @@ impl ButtonAction {
         match self {
             ButtonAction::Command(id) => format!("cmd:{id}"),
             ButtonAction::Key(combo) => format!("key:{combo}"),
+            ButtonAction::Macro(combos) => format!("macro:{}", combos.join("; ")),
             ButtonAction::V3dk(n) => format!("v3dk:{n}"),
             ButtonAction::Driver(a) => format!("driver:{}", a.as_toml_str()),
             ButtonAction::None => "none".to_string(),
@@ -161,6 +166,13 @@ pub fn parse_button_action(s: &str) -> ButtonAction {
             Err(_) => ButtonAction::Key(rest.to_string()),
         };
     }
+    if let Some(rest) = s.strip_prefix("macro:") {
+        // A `;`-separated sequence of combos, each tapped in order on press. Empty entries
+        // (a stray or trailing `;`) are dropped; a macro with no combos at all is nothing.
+        let combos: Vec<String> =
+            rest.split(';').map(|c| c.trim().to_string()).filter(|c| !c.is_empty()).collect();
+        return if combos.is_empty() { ButtonAction::None } else { ButtonAction::Macro(combos) };
+    }
     if let Some(name) = s.strip_prefix("driver:") {
         return match DriverAction::from_toml_str(name) {
             Some(a) => ButtonAction::Driver(a),
@@ -191,6 +203,7 @@ pub struct ShapingOverride {
     pub deadzone: Option<f64>,
     pub invert: Option<AxisSet>,
     pub disabled: Option<AxisSet>,
+    pub scale: Option<AxisScales>,
 }
 
 impl ShapingOverride {
@@ -215,6 +228,9 @@ impl ShapingOverride {
         }
         if let Some(v) = self.disabled {
             s.disabled = v;
+        }
+        if let Some(v) = self.scale {
+            s.scale = v;
         }
     }
 
@@ -268,6 +284,40 @@ impl ShapingOverride {
         Ok(Some(AxisSet::from_names(&names, &format!("{context}.{key}"))?))
     }
 
+    /// Parses a `scale = { rz = 1.68, ... }` sub-table into per-axis multipliers, defaulting
+    /// any axis it does not mention to 1.0. Unknown axis names, non-numbers, and values
+    /// outside `(0, 10]` are errors, not silent skips — the same strictness `number` and
+    /// `axis_set` use. Normalised to `None` when every axis ends up 1.0, so a round trip
+    /// through `to_toml_table` is byte-stable.
+    fn scales(table: &toml::value::Table, key: &str, context: &str) -> Result<Option<AxisScales>> {
+        let Some(v) = table.get(key) else {
+            return Ok(None);
+        };
+        let sub = v.as_table().ok_or_else(|| {
+            Error::Protocol(format!(
+                "profiles.toml: {context}.{key} must be a table of axis = multiplier"
+            ))
+        })?;
+        let mut scales = AxisScales::default();
+        for (name, val) in sub {
+            let ax = Axis::from_name(name).ok_or_else(|| {
+                Error::Protocol(format!(
+                    "profiles.toml: {context}.{key}: unknown axis \"{name}\" (expected tx, ty, tz, rx, ry, or rz)"
+                ))
+            })?;
+            let n = val.as_float().or_else(|| val.as_integer().map(|i| i as f64)).ok_or_else(|| {
+                Error::Protocol(format!("profiles.toml: {context}.{key}.{name} must be a number"))
+            })?;
+            if !n.is_finite() || n <= 0.0 || n > 10.0 {
+                return Err(Error::Protocol(format!(
+                    "profiles.toml: {context}.{key}.{name} is {n}, which is outside (0, 10]"
+                )));
+            }
+            scales.set(ax, n);
+        }
+        Ok((!scales.is_default()).then_some(scales))
+    }
+
     /// Parses the shaping fields out of `table`. Nested tables are ignored here: in
     /// `[shaping]` they are the per-sink overrides, handled by `Profiles::parse`.
     fn parse(table: &toml::value::Table, context: &str) -> Result<ShapingOverride> {
@@ -277,6 +327,7 @@ impl ShapingOverride {
             deadzone: Self::number(table, "deadzone", context, 0.0, true, 1.0, false)?,
             invert: Self::axis_set(table, "invert", context)?,
             disabled: Self::axis_set(table, "disabled", context)?,
+            scale: Self::scales(table, "scale", context)?,
         })
     }
 
@@ -298,6 +349,18 @@ impl ShapingOverride {
                 let arr =
                     set.names().into_iter().map(|n| toml::Value::String(n.to_string())).collect();
                 t.insert(key.to_string(), toml::Value::Array(arr));
+            }
+        }
+        if let Some(scale) = self.scale {
+            if !scale.is_default() {
+                let mut st = toml::value::Table::new();
+                for ax in AXIS_ORDER {
+                    let v = scale.get(ax);
+                    if v != 1.0 {
+                        st.insert(ax.name().to_string(), toml::Value::Float(v));
+                    }
+                }
+                t.insert("scale".to_string(), toml::Value::Table(st));
             }
         }
         t
@@ -394,6 +457,8 @@ pub const STARTER_HEADER: &str = "\
 #   deadzone  0 <= n < 1      fraction of full scale treated as centre (default 0.08)
 #   invert    list of tx ty tz rx ry rz  -- axes to negate
 #   disabled  list of tx ty tz rx ry rz  -- axes to zero
+#   scale     { rz = 1.68, ... }         per-axis multiplier on top of speed (default 1.0);
+#                                         the Windows profile's per-axis Output Scale
 #   rotation_lock / dominant  startup state of the two toggles below
 #
 # The Rot key is bound by the driver itself and does NOT appear below:
@@ -407,6 +472,14 @@ pub const STARTER_HEADER: &str = "\
 #   driver:speed-down   speed trim /1.25 to 0.1
 # Bind them to any slot you like, e.g. `V3DK_5 = \"driver:dominant\"`. The trim is not
 # persisted; it resets to 1.0 on restart.
+#
+# A button slot (V3DK_1 ... V3DK_12, V3DK_FIT, V3DK_MENU, ...) takes one value:
+#   cmd:<id>            run an Onshape command (bare <id> also works, the old shape)
+#   key:<combo>         hold a keyboard combo while the button is down, e.g. key:ctrl+z
+#   macro:<a>; <b>      tap a sequence of combos once on press, e.g. macro:g; g
+#   v3dk:<n>            send a raw navlib button code (e.g. v3dk:31 = Fit)
+#   driver:<action>     move driver state (see above)
+#   none                do nothing
 ";
 
 /// One application's (or the default's) configuration: where motion goes, and what each
@@ -556,9 +629,13 @@ impl Profiles {
             driver_defaults.dominant = bool_field(t, "dominant", "[shaping]")?.unwrap_or(false);
 
             // Nested tables are per-sink overrides. Validating the name here means a typo'd
-            // sink is reported rather than silently never applying to anything.
+            // sink is reported rather than silently never applying to anything. `scale` is a
+            // reserved field name (the per-axis multiplier table), not a sink — skip it.
             for (name, v) in t {
                 let Some(sub) = v.as_table() else { continue };
+                if name == "scale" {
+                    continue;
+                }
                 MotionSink::from_toml_str(name)?;
                 shaping_by_sink.insert(
                     name.clone(),
@@ -758,6 +835,27 @@ mod tests {
     #[test]
     fn parses_v3dk_code() {
         assert_eq!(parse_button_action("v3dk:31"), ButtonAction::V3dk(31));
+    }
+
+    #[test]
+    fn parses_macro_sequence() {
+        assert_eq!(
+            parse_button_action("macro:ctrl+c; ctrl+v"),
+            ButtonAction::Macro(vec!["ctrl+c".to_string(), "ctrl+v".to_string()]),
+        );
+        // A single-combo macro is still a macro (a one-tap sequence), distinct from `key:`
+        // which holds until release.
+        assert_eq!(parse_button_action("macro:g"), ButtonAction::Macro(vec!["g".to_string()]));
+        // Stray and trailing separators drop empty entries; an all-empty macro is nothing.
+        assert_eq!(parse_button_action("macro: a ;; b ;"), ButtonAction::Macro(vec!["a".to_string(), "b".to_string()]));
+        assert_eq!(parse_button_action("macro:"), ButtonAction::None);
+        assert_eq!(parse_button_action("macro: ; "), ButtonAction::None);
+    }
+
+    #[test]
+    fn a_macro_round_trips_through_to_toml_str() {
+        let action = parse_button_action("macro:ctrl+c; ctrl+v");
+        assert_eq!(parse_button_action(&action.to_toml_str()), action);
     }
 
     #[test]
@@ -985,6 +1083,42 @@ speed = 0.7
         let s = p.shaping_for(&app("A"), MotionSink::Uinput);
         assert!(s.invert.has(Axis::Ty) && !s.invert.has(Axis::Tx));
         assert!(s.disabled.has(Axis::Rz) && s.disabled.has(Axis::Tz));
+    }
+
+    #[test]
+    fn per_axis_scale_parses_and_defaults_unlisted_axes_to_one() {
+        let p = Profiles::parse("[shaping]\nscale = { rz = 1.68, tx = 0.5 }\n").unwrap();
+        let s = p.shaping_for(&app("A"), MotionSink::Uinput);
+        assert_eq!(s.scale.get(Axis::Rz), 1.68);
+        assert_eq!(s.scale.get(Axis::Tx), 0.5);
+        assert_eq!(s.scale.get(Axis::Ry), 1.0, "an unlisted axis stays 1.0");
+    }
+
+    #[test]
+    fn a_scale_table_is_not_mistaken_for_a_sink_override() {
+        // `scale` is a table under [shaping], the same shape as a `[shaping.<sink>]` section,
+        // so the sink loop must skip it rather than reject it as an unknown motion sink.
+        assert!(
+            Profiles::parse("[shaping]\nscale = { rz = 1.68 }\n").is_ok(),
+            "scale must not be read as a sink name"
+        );
+    }
+
+    #[test]
+    fn scale_round_trips_and_an_all_one_scale_normalises_away() {
+        let p = Profiles::parse("[shaping]\nscale = { rz = 1.68 }\n").unwrap();
+        let reparsed = Profiles::parse(&p.to_toml()).expect("scale must round-trip");
+        assert_eq!(p, reparsed);
+        // An explicit all-1.0 scale means "no scaling" and must not survive as a set field,
+        // or a round trip through to_toml (which omits it) would not be byte-stable.
+        let none = Profiles::parse("[shaping]\nscale = { tx = 1.0 }\n").unwrap();
+        assert!(none.shaping_for(&app("A"), MotionSink::Uinput).scale.is_default());
+    }
+
+    #[test]
+    fn a_bad_scale_value_is_an_error_naming_the_axis() {
+        assert!(Profiles::parse("[shaping]\nscale = { rz = 0.0 }\n").is_err(), "0 is out of range");
+        assert!(Profiles::parse("[shaping]\nscale = { nope = 2.0 }\n").is_err(), "unknown axis");
     }
 
     #[test]

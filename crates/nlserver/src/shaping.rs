@@ -132,6 +132,56 @@ impl AxisSet {
     }
 }
 
+/// A per-axis multiplier applied on top of the global speed — the Linux equivalent of the
+/// Windows profile's per-`<Axis>` `<Output><Scale>` (e.g. `Rz` at 1.68 while the rest stay
+/// 1.0). Default 1.0 on every axis, so a config that sets none feels exactly as it did before
+/// this existed. Floats rather than an `AxisSet`'s bools, because a scale is a magnitude.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct AxisScales {
+    tx: f64,
+    ty: f64,
+    tz: f64,
+    rx: f64,
+    ry: f64,
+    rz: f64,
+}
+
+impl Default for AxisScales {
+    fn default() -> Self {
+        Self { tx: 1.0, ty: 1.0, tz: 1.0, rx: 1.0, ry: 1.0, rz: 1.0 }
+    }
+}
+
+impl AxisScales {
+    pub fn get(&self, ax: Axis) -> f64 {
+        match ax {
+            Axis::Tx => self.tx,
+            Axis::Ty => self.ty,
+            Axis::Tz => self.tz,
+            Axis::Rx => self.rx,
+            Axis::Ry => self.ry,
+            Axis::Rz => self.rz,
+        }
+    }
+
+    pub fn set(&mut self, ax: Axis, v: f64) {
+        match ax {
+            Axis::Tx => self.tx = v,
+            Axis::Ty => self.ty = v,
+            Axis::Tz => self.tz = v,
+            Axis::Rx => self.rx = v,
+            Axis::Ry => self.ry = v,
+            Axis::Rz => self.rz = v,
+        }
+    }
+
+    /// True when every axis is still 1.0 — used to keep an all-default scale out of a written
+    /// config file, exactly as `AxisSet::is_empty` keeps an empty set out.
+    pub fn is_default(&self) -> bool {
+        AXIS_ORDER.into_iter().all(|a| self.get(a) == 1.0)
+    }
+}
+
 /// How the cap feels: the fully resolved settings for one (application, sink) pair.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct ShapingSettings {
@@ -140,6 +190,7 @@ pub struct ShapingSettings {
     pub deadzone: f64,
     pub invert: AxisSet,
     pub disabled: AxisSet,
+    pub scale: AxisScales,
 }
 
 impl Default for ShapingSettings {
@@ -153,6 +204,7 @@ impl Default for ShapingSettings {
             deadzone: DEADZONE,
             invert: AxisSet::default(),
             disabled: AxisSet::default(),
+            scale: AxisScales::default(),
         }
     }
 }
@@ -331,12 +383,15 @@ impl Shaper {
         }
 
         // 7. Speed, LAST. Anywhere earlier and it would change which axis dominant picked,
-        // and change the deadzone's effective width.
+        // and change the deadzone's effective width. The global gain (config speed × the
+        // runtime trim) and the per-axis scale multiply together here — the Windows model of
+        // an overall scale times each axis's own `<Output><Scale>`.
         let gain = self.settings.speed * self.state.speed_trim;
-        if gain != 1.0 {
+        let scale = self.settings.scale;
+        if gain != 1.0 || !scale.is_default() {
             for ax in AXIS_ORDER {
                 let v = ax.get(&axes);
-                ax.set(&mut axes, v * gain);
+                ax.set(&mut axes, v * gain * scale.get(ax));
             }
         }
 
@@ -628,5 +683,28 @@ mod tests {
         let mut sh = with(settings, DriverState::default());
         let a = sh.shape(175, 0, 0, 0, 0, 0);
         assert!((a.tx - 0.5).abs() < 1e-3, "expected linear half, got {}", a.tx);
+    }
+
+    #[test]
+    fn per_axis_scale_multiplies_only_that_axis() {
+        // The Windows model: overall speed times each axis's own scale. Rz at 1.68 (the
+        // harvested Onshape profile's value) must come out 1.68x tx for the same deflection.
+        let mut scale = AxisScales::default();
+        scale.set(Axis::Rz, 1.68);
+        let settings = ShapingSettings { scale, ..ShapingSettings::default() };
+        let mut sh = with(settings, DriverState::default());
+        let a = sh.shape(300, 0, 0, 0, 0, 300);
+        assert!((a.rz.abs() / a.tx.abs() - 1.68).abs() < 1e-9, "rz should be 1.68x tx: {a:?}");
+    }
+
+    #[test]
+    fn per_axis_scale_composes_with_global_speed() {
+        let mut scale = AxisScales::default();
+        scale.set(Axis::Tx, 2.0);
+        let settings = ShapingSettings { speed: 3.0, scale, ..ShapingSettings::default() };
+        let mut sh = with(settings, DriverState::default());
+        let plain = Shaper::with_defaults().shape(200, 0, 0, 0, 0, 0);
+        let a = sh.shape(200, 0, 0, 0, 0, 0);
+        assert!((a.tx - plain.tx * 3.0 * 2.0).abs() < 1e-9, "tx should be speed x scale: {a:?}");
     }
 }

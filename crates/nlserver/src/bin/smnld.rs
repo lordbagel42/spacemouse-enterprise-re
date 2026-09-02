@@ -804,6 +804,30 @@ fn resolve_driver_action(
     }
 }
 
+/// The `period_ms` to stamp on an spnav motion packet: the real time since the previous
+/// spnav sample, clamped to a sane band. libspnav clients (Blender's `ndof.dt`, ...) scale
+/// each event by this, so a fixed lie (the old hardcoded 16 ms) makes motion jitter whenever
+/// samples arrive unevenly — exactly what a real `spacenavd` avoids by reporting true timing.
+/// The first sample of a burst has no predecessor and gets [`SPNAV_NOMINAL_PERIOD_MS`]; a
+/// long gap (a stall, or the burst's first move after idle) is capped so one late packet
+/// cannot ask the client to integrate a giant step.
+fn spnav_period_ms(previous: Option<Instant>, now: Instant) -> i32 {
+    match previous {
+        None => SPNAV_NOMINAL_PERIOD_MS,
+        Some(prev) => {
+            let ms = now.saturating_duration_since(prev).as_millis();
+            (ms as i32).clamp(1, SPNAV_MAX_PERIOD_MS)
+        }
+    }
+}
+
+/// Nominal spnav frame period (~62 Hz, the device's on-change report rate) used for the first
+/// sample of a burst, before there are two timestamps to measure between.
+const SPNAV_NOMINAL_PERIOD_MS: i32 = 16;
+/// Ceiling on a measured spnav period: past this a client should treat the burst as paused
+/// rather than integrate one enormous step. Three nominal frames.
+const SPNAV_MAX_PERIOD_MS: i32 = 48;
+
 /// How often the router's IO thread accepts new spnav connections and drops dead ones,
 /// independent of whether any motion sample has arrived recently — Blender can open the
 /// socket at any time, not just while the puck happens to be moving.
@@ -985,6 +1009,7 @@ fn render_focus_panel(
                 Some(ButtonAction::Command(id)) => id.clone(),
                 Some(ButtonAction::V3dk(n)) => format!("v3dk:{n}"),
                 Some(ButtonAction::Key(combo)) => combo.clone(),
+                Some(ButtonAction::Macro(combos)) => combos.join("; "),
                 Some(ButtonAction::Driver(a)) => a.as_toml_str().to_string(),
                 Some(ButtonAction::None) | None => String::new(),
             };
@@ -1095,17 +1120,33 @@ fn route_button(
     }
 
     if pressed {
-        let Some(ButtonAction::Key(combo_str)) = resolve_button_action(app, profiles, slot) else {
-            return;
-        };
-        match uinput::parse_combo(&combo_str) {
-            Ok(combo) => {
-                io.send(RouterJob::KeyPress(combo.clone()));
-                held.insert(slot.to_string(), combo);
+        match resolve_button_action(app, profiles, slot) {
+            Some(ButtonAction::Key(combo_str)) => match uinput::parse_combo(&combo_str) {
+                Ok(combo) => {
+                    io.send(RouterJob::KeyPress(combo.clone()));
+                    held.insert(slot.to_string(), combo);
+                }
+                Err(e) => eprintln!(
+                    "smnld: profiles.toml: bad key combination {combo_str:?} for {slot}: {e}"
+                ),
+            },
+            Some(ButtonAction::Macro(combos)) => {
+                // Fire once, on press: tap each combo (down then straight back up) in order.
+                // Nothing goes into `held`, so the matching release below is a no-op — a macro
+                // is a sequence of taps, not a chord to hold.
+                for combo_str in &combos {
+                    match uinput::parse_combo(combo_str) {
+                        Ok(combo) => {
+                            io.send(RouterJob::KeyPress(combo.clone()));
+                            io.send(RouterJob::KeyRelease(combo));
+                        }
+                        Err(e) => eprintln!(
+                            "smnld: profiles.toml: bad key combination {combo_str:?} in macro for {slot}: {e}"
+                        ),
+                    }
+                }
             }
-            Err(e) => eprintln!(
-                "smnld: profiles.toml: bad key combination {combo_str:?} for {slot}: {e}"
-            ),
+            _ => {}
         }
     } else if let Some(combo) = held.remove(slot) {
         io.send(RouterJob::KeyRelease(combo));
@@ -1150,6 +1191,9 @@ fn spawn_router(
         // slot -> the exact combo currently held for it, so a release always lets go of
         // exactly what was pressed — see `route_button`.
         let mut held: HashMap<String, uinput::Combo> = HashMap::new();
+        // When the previous spnav motion packet went out, so the next one can carry the real
+        // elapsed period instead of a fixed guess. `None` between bursts.
+        let mut last_spnav_sample: Option<Instant> = None;
 
         loop {
             tokio::select! {
@@ -1213,7 +1257,10 @@ fn spawn_router(
                             if route_motion(sink, &motion_ev) == MotionRoute::Spnav {
                                 let axes = shaper.shape(x, y, z, rx, ry, rz);
                                 let [cx, cy, cz, crx, cry, crz] = axes_to_counts(&axes);
-                                io.send(RouterJob::SpnavMotion([cx, cy, cz, crx, cry, crz, 16]));
+                                let now = Instant::now();
+                                let period = spnav_period_ms(last_spnav_sample, now);
+                                last_spnav_sample = Some(now);
+                                io.send(RouterJob::SpnavMotion([cx, cy, cz, crx, cry, crz, period]));
                             }
                             // Onshape: `drive()` shapes and forwards it on its own
                             // connection. Uinput and None: no motion behaviour exists for
@@ -1223,6 +1270,8 @@ fn spawn_router(
                             if route_motion(sink, &DeviceEvent::Disconnected) == MotionRoute::Spnav {
                                 io.send(RouterJob::SpnavMotion([0, 0, 0, 0, 0, 0, 0]));
                             }
+                            // The burst is over; the next sample starts fresh timing.
+                            last_spnav_sample = None;
                         }
                         Ok(DeviceEvent::Button { v3dk, pressed }) => {
                             if let Some(slot) = v3dk_slot_name(v3dk) {
@@ -2353,7 +2402,7 @@ async fn drive(
                                 let profile_action = resolve_button_action(&app_now, &profiles_now, &slot);
                                 let bindings_snapshot = panel.bindings.lock().await.current().clone();
                                 to_send = match profile_action {
-                                    Some(ButtonAction::Key(_)) | Some(ButtonAction::None) => Vec::new(),
+                                    Some(ButtonAction::Key(_)) | Some(ButtonAction::Macro(_)) | Some(ButtonAction::None) => Vec::new(),
                                     // The router owns driver state and has already acted on
                                     // this press. Acting here too would toggle twice per
                                     // press and net to nothing — the same shape of bug as
@@ -2408,7 +2457,7 @@ async fn drive(
                                 let profile_action = resolve_button_action(&app_now, &profiles_now, &slot);
                                 let bindings_snapshot = panel.bindings.lock().await.current().clone();
                                 to_send = match profile_action {
-                                    Some(ButtonAction::Key(_)) | Some(ButtonAction::None) => Vec::new(),
+                                    Some(ButtonAction::Key(_)) | Some(ButtonAction::Macro(_)) | Some(ButtonAction::None) => Vec::new(),
                                     // The router owns driver state and has already acted on
                                     // this press. Acting here too would toggle twice per
                                     // press and net to nothing — the same shape of bug as
@@ -3013,6 +3062,32 @@ mod router_tests {
             MotionRoute::Spnav,
             "a device unplug must route to the same sink a real motion sample would, so the \
              gesture-ending logic downstream sees a consistent picture"
+        );
+    }
+
+    // -- spnav_period_ms ---------------------------------------------------------------------
+
+    #[test]
+    fn spnav_period_is_nominal_for_the_first_sample_of_a_burst() {
+        assert_eq!(spnav_period_ms(None, Instant::now()), SPNAV_NOMINAL_PERIOD_MS);
+    }
+
+    #[test]
+    fn spnav_period_reports_the_real_gap_between_samples() {
+        let t0 = Instant::now();
+        let t1 = t0 + Duration::from_millis(16);
+        assert_eq!(spnav_period_ms(Some(t0), t1), 16);
+    }
+
+    #[test]
+    fn spnav_period_clamps_a_sub_millisecond_gap_up_and_a_long_stall_down() {
+        let t0 = Instant::now();
+        // Two samples in the same instant must still advance the client by at least 1 ms.
+        assert_eq!(spnav_period_ms(Some(t0), t0), 1);
+        // A long stall is capped so one late packet cannot integrate a giant step.
+        assert_eq!(
+            spnav_period_ms(Some(t0), t0 + Duration::from_millis(500)),
+            SPNAV_MAX_PERIOD_MS
         );
     }
 

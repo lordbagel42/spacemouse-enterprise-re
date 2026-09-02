@@ -402,10 +402,10 @@ live `smnld serve`.
 
 ## Shaping — how the cap feels
 
-Speed, response curve, deadzone, per-axis enable and invert, dominant-axis mode and the
-rotation lock. One shaping stage sits before the sink split, so every sink gets the same
-treatment — before this, Blender received raw counts with no deadzone at all, and Onshape's
-feel was three constants you could only change by rebuilding. See
+Speed, response curve, deadzone, per-axis enable, invert and **per-axis scale**, dominant-axis
+mode and the rotation lock. One shaping stage sits before the sink split, so every sink gets
+the same treatment — before this, Blender received raw counts with no deadzone at all, and
+Onshape's feel was three constants you could only change by rebuilding. See
 [`docs/superpowers/specs/2026-08-20-motion-shaping-design.md`](../../docs/superpowers/specs/2026-08-20-motion-shaping-design.md)
 for the design.
 
@@ -416,6 +416,7 @@ curve = 1.5
 deadzone = 0.08
 invert = []               # e.g. ["ty", "rz"]
 disabled = []
+scale = { rz = 1.68 }     # per-axis multiplier on top of speed (Windows' per-axis Output Scale)
 rotation_lock = false     # startup state of the Rot toggle
 dominant = false          # startup state of the Dom toggle
 
@@ -541,9 +542,9 @@ Named so nothing is assumed:
 - Onshape Drawings, which is a separate application identity with its own profile.
 - Discovery on the WebSocket port. The real server answers it on both; we answer on 8181
   only, which is where the client asks first.
-- **Shaping:** per-axis *speed*. Axes get enable and invert; magnitude is one number for all
-  six. 3Dconnexion's Advanced Settings has a slider per axis, and this is six more fields
-  whenever something actually needs it.
+- A settings GUI in `smconf` for the shaping fields above (speed/curve/deadzone/invert/
+  disabled/scale and the two toggles). They are all editable in `profiles.toml` by hand today;
+  `smconf` still only edits button bindings and the panel theme.
 - **Shaping:** motion to the `uinput` sink — the cap as a mouse or scroll wheel.
   `motion = "uinput"` still means buttons only.
 
