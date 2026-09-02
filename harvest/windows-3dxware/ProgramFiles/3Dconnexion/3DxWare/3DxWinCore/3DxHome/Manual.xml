@@ -1,0 +1,66 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<Applet
+	xmlns=""
+	FileFormatVersion="1.0"
+	ThisFileVersion="1.0">
+  <en-US>
+    <Label>Manuals</Label>
+    <Icon>3DxHome_BTN_Manual_std.png</Icon>
+    <IconSelected>3DxHome_BTN_Manual_over.png</IconSelected>
+	<IconPressed>3DxHome_BTN_Manual_pressed.png</IconPressed>
+    <ToolTip></ToolTip>
+    <Command>3DxManuals.exe</Command>
+    <PathReg>
+      <Key>HKEY_LOCAL_MACHINE\SOFTWARE\3Dconnexion\3DxWare</Key>
+      <Value>Home Directory</Value>
+    </PathReg>
+  </en-US>
+  <de-DE>
+    <Label>Benutzerhandbuchen</Label>
+    <Icon>3DxHome_BTN_Manual_std.png</Icon>
+    <IconSelected>3DxHome_BTN_Manual_over.png</IconSelected>
+	<IconPressed>3DxHome_BTN_Manual_pressed.png</IconPressed>
+    <ToolTip></ToolTip>
+    <Command>3DxManuals.exe</Command>
+    <PathReg>
+      <Key>HKEY_LOCAL_MACHINE\SOFTWARE\3Dconnexion\3DxWare</Key>
+      <Value>Home Directory</Value>
+    </PathReg>
+  </de-DE>
+  <fr-FR>
+    <Label>Manuels</Label>
+    <Icon>3DxHome_BTN_Manual_std.png</Icon>
+    <IconSelected>3DxHome_BTN_Manual_over.png</IconSelected>
+	<IconPressed>3DxHome_BTN_Manual_pressed.png</IconPressed>
+    <ToolTip></ToolTip>
+    <Command>3DxManuals.exe</Command>
+    <PathReg>
+      <Key>HKEY_LOCAL_MACHINE\SOFTWARE\3Dconnexion\3DxWare</Key>
+      <Value>Home Directory</Value>
+    </PathReg>
+  </fr-FR>
+  <zh-CN>
+    <Label>手册</Label>
+    <Icon>3DxHome_BTN_Manual_std.png</Icon>
+    <IconSelected>3DxHome_BTN_Manual_over.png</IconSelected>
+	<IconPressed>3DxHome_BTN_Manual_pressed.png</IconPressed>
+    <ToolTip></ToolTip>
+    <Command>3DxManuals.exe</Command>
+    <PathReg>
+      <Key>HKEY_LOCAL_MACHINE\SOFTWARE\3Dconnexion\3DxWare</Key>
+      <Value>Home Directory</Value>
+    </PathReg>
+  </zh-CN>
+  <ja-JP>
+    <Label>マニュアル</Label>
+    <Icon>3DxHome_BTN_Manual_std.png</Icon>
+    <IconSelected>3DxHome_BTN_Manual_over.png</IconSelected>
+	<IconPressed>3DxHome_BTN_Manual_pressed.png</IconPressed>
+    <ToolTip></ToolTip>
+    <Command>3DxManuals.exe</Command>
+    <PathReg>
+      <Key>HKEY_LOCAL_MACHINE\SOFTWARE\3Dconnexion\3DxWare</Key>
+      <Value>Home Directory</Value>
+    </PathReg>
+  </ja-JP>
+</Applet>

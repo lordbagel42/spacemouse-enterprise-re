@@ -1,0 +1,51 @@
+;
+; WinUSB_DFU.inf
+;
+; Installs WinUSB for 3Dconnexion devices in DFU mode.
+;
+
+[Version]
+Signature = "$Windows NT$"
+Class     = USBDevice
+ClassGUID = {88BAE032-5A81-49f0-BC3D-A4FF138216D6}
+Provider = %ManufacturerName%
+CatalogFile=winusb_dfu.cat
+PnpLockDown=1
+DriverVer = 10/04/2023,2.0.2.20476
+
+
+; ========== Manufacturer/Models sections ===========
+
+[Manufacturer]
+%ManufacturerName% = Standard,NTamd64
+
+[Standard.NTamd64]
+%VID_03EB_PID_2FF3.DeviceDesc%=USB_Install, USB\VID_03EB&PID_2FF3
+%VID_03EB_PID_2FF4.DeviceDesc%=USB_Install, USB\VID_03EB&PID_2FF4
+
+
+; =================== Installation ===================
+
+[USB_Install]
+Include=winusb.inf
+Needs=WINUSB.NT
+
+[USB_Install.Services]
+Include=winusb.inf
+Needs=WINUSB.NT.Services
+
+[USB_Install.HW]
+AddReg=Dev_AddReg
+
+[Dev_AddReg]
+HKR,,FriendlyName,,%DeviceName%
+HKR,,DeviceInterfaceGUIDs,0x10000,"{$devinterfaceGuidRegistryFormat$}"
+
+
+; =================== Strings ===================
+
+[Strings]
+ManufacturerName="3Dconnexion"
+DeviceName="3Dconnexion DFU Device"
+VID_03EB_PID_2FF3.DeviceDesc = "ATmega16U4 DFU"
+VID_03EB_PID_2FF4.DeviceDesc = "ATmega32U4 DFU"

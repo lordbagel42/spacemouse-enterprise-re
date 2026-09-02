@@ -1,0 +1,391 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+(c) Copyright 3Dconnexion. All rights reserved. 
+-->
+<AppCfg  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Default="true" CfgFormatVersion="1.3" ThisFileVersion="1.14">
+  <CfgProperties>
+    <ID>ID_STR_ADOBEREADER</ID>
+    <Name>STR_ADOBEREADER</Name>
+    <InheritsFromID>ID_Default_Cfg</InheritsFromID>
+  </CfgProperties>
+  <AppInfo>
+    <Signature>
+      <Name>STR_ADOBEREADER</Name>
+      <ExecutableName>AcroRd32\.exe</ExecutableName>
+      <ExecutableName>Acrobat.exe</ExecutableName>
+      <Transport>S80</Transport>
+      <SiOpenAppName>Adobe Reader</SiOpenAppName>
+      <Hints>
+        <Uses3DxInput />
+      </Hints>
+    </Signature>
+    <Options>
+      <IgnoreMouseWheelInertia>false</IgnoreMouseWheelInertia>
+      <SendDeviceChangeEvent>false</SendDeviceChangeEvent>
+      <UseSiOpenAppName>true</UseSiOpenAppName>
+      <MultipleDeviceAware>false</MultipleDeviceAware>
+    </Options>
+  </AppInfo>
+  <AuthorInfo>
+    <DriverVersion>17.6.1</DriverVersion>
+    <Created>
+      <Tool>3DxService.exe</Tool>
+      <Version>17.5.5</Version>
+      <Date>2017:11:2:28:10:58:11:745</Date>
+      <User>3DxCfgAdmin</User>
+    </Created>
+    <LastChange>
+      <Tool>XMLCfgEditor.exe</Tool>
+      <Version>17.6.1</Version>
+      <Date>5/26/2023 10:24:25 AM UTC</Date>
+      <User>jwick</User>
+    </LastChange>
+  </AuthorInfo>
+  <Settings>
+    <ResponseCurve>1.7</ResponseCurve>
+    <ScaleX>4.00</ScaleX>
+    <ScaleY>4.00</ScaleY>
+    <ScaleZ>4.00</ScaleZ>
+    <ScaleRx>4.00</ScaleRx>
+    <ScaleRy>4.00</ScaleRy>
+    <ScaleRz>4.00</ScaleRz>
+  </Settings>
+  <ButtonActions>
+    <ButtonAction Type="App" xsi:type="ButtonAction_App">
+      <ID>App_PassToApplication</ID>
+      <Name>STR_APP_PASSTOAPPLICATION</Name>
+    </ButtonAction>
+    <ButtonAction Type="App" xsi:type="ButtonAction_App">
+      <ID>App_ResetYourView</ID>
+      <Name>STR_APP_RESETYOURVIEW</Name>
+    </ButtonAction>
+    <ButtonAction Type="App" xsi:type="ButtonAction_App">
+      <ID>App_ShowYourGUI</ID>
+      <Name>STR_APP_SHOWYOURGUI</Name>
+    </ButtonAction>
+    <ButtonAction Type="App" xsi:type="ButtonAction_App">
+      <ID>App_ShowYourPopupMenu</ID>
+      <Name>STR_APP_SHOWYOURPOPUPMENU</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_AdobeReader_FitPage</ID>
+      <Name>STR_ADOBEREADER_FITPAGE</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_Firefox_Find</ID>
+      <Name>STR_ADOBEREADER_SEARCH</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_AdobeReader_Fullscreen</ID>
+      <Name>STR_ADOBEREADER_FULLSCREEN</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_Adobe_FirstPage</ID>
+      <Name>STR_ADOBE_FIRSTPAGE</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_Adobe_LastPage</ID>
+      <Name>STR_ADOBE_LASTPAGE</Name>
+    </ButtonAction>
+	<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_MNU_RotateCW</ID>
+      <Name>Clockwise</Name>
+	  <AppCmdID xml:space="preserve">MNU_RotateCW</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_MNU_PrevPage</ID>
+      <Name>Previous Page</Name>
+	  <AppCmdID xml:space="preserve">MNU_PrevPage</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_MNU_NextPage</ID>
+      <Name>Next Page</Name>
+      <AppCmdID xml:space="preserve">MNU_NextPage</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_TLB_Select</ID>
+      <Name>Select Tool</Name>
+      <AppCmdID xml:space="preserve">TLB_Select</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_TLB_Hand</ID>
+      <Name>Hand Tool</Name>
+      <AppCmdID xml:space="preserve">TLB_Hand</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_TLB_Annots:Tool:Highlight</ID>
+      <Name>Highlight Text Tool</Name>
+      <AppCmdID xml:space="preserve">TLB_Annots:Tool:Highlight</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_TLB_Annots:Tool:FreeTextCallout</ID>
+      <Name>Callout Tool</Name>
+      <AppCmdID xml:space="preserve">TLB_Annots:Tool:FreeTextCallout</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_TLB_ContinuousFitWidth</ID>
+      <Name>Fit to Width Scrolling</Name>
+	  <AppCmdID xml:space="preserve">TLB_ContinuousFitWidth</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_MNU_ActualSize</ID>
+      <Name>Actual Size</Name>
+	  <AppCmdID xml:space="preserve">MNU_ActualSize</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_TLB_OnePageFitPage</ID>
+      <Name>Fit One Full Page</Name>
+	  <AppCmdID xml:space="preserve">TLB_OnePageFitPage</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_MNU_FullScreenMode</ID>
+      <Name>Full Screen Mode</Name>
+	  <AppCmdID xml:space="preserve">MNU_FullScreenMode</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_MNU_Find</ID>
+      <Name>Find</Name>
+	  <AppCmdID xml:space="preserve">MNU_Find</AppCmdID>
+    </ButtonAction>
+  </ButtonActions>
+  <Menus>
+    <Executable>3DxPieMenus.exe</Executable>
+    <Menu Type="Radial">
+      <ID>MenuRM1</ID>
+      <Name>CadMouse</Name>
+      <GesturesEnabled>true</GesturesEnabled>
+      <Style>FourButton</Style>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_1</ActionID>
+        </Input>
+        <Output>
+          <ActionID>KB_Home</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_2</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_AdobeReader_Fullscreen</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_3</ActionID>
+        </Input>
+        <Output>
+          <ActionID>KB_End</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_4</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_Firefox_Find</ActionID>
+        </Output>
+      </Button>
+    </Menu>
+  </Menus>
+  <Devices>
+    <Device>
+      <ID>ID_Standard_3D_Mouse</ID>
+      <Name>Standard 3D Mouse</Name>
+       
+      <ButtonBank Default="true">
+        <ID>Default</ID>
+        <Name>STR_DEFAULT_BUTTONBANK</Name>
+        <InheritsFromID/>
+        <Button>
+          <Input>
+            <ActionID>V3DK_MENU</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Driver_ShowDriverGUI</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_FIT</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_AdobeReader_FitPage</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_1</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Driver_Toggle_3DxNumPad</ActionID>
+          </Output>
+        </Button>
+      </ButtonBank>
+    </Device>
+    <Device>
+      <ID>ID_Standard_2D_Mouse</ID>
+      <Name>Standard 2D Mouse</Name>
+      <AlternateButtonBank>ID_SharedButtonBank</AlternateButtonBank>
+      <UseAlternateButtonBank>false</UseAlternateButtonBank>
+      <ButtonBank Default="true">
+        <ID>Default</ID>
+        <Name>STR_DEFAULT_BUTTONBANK</Name>
+        <InheritsFromID/>
+        <Button>
+          <Input>
+            <ActionID>V2DK_FORWARD</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_Adobe_FirstPage</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V2DK_BACKWARD</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_Adobe_LastPage</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V2DK_RADIALMENU</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Base_RadialMenu_CommonTools</ActionID>
+          </Output>
+        </Button>
+      </ButtonBank>
+    </Device>
+    <Device>
+      <ID>ID_ProductID_C629</ID>
+      <Name>SpacePilot PRO</Name>
+      <ButtonBank Default="true">
+        <ID>Default</ID>
+        <Name>STR_DEFAULT_BUTTONBANK</Name>
+        <InheritsFromID/>
+        <Button>
+          <Input>
+            <ActionID>V3DK_2</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Base_RadialMenu_CommonTools</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_FIT</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_AdobeReader_FitPage</ActionID>
+          </Output>
+        </Button>
+      </ButtonBank>
+    </Device>
+	<Device>
+      <ID>ID_Standard_Keyboard</ID>
+      <ButtonBank Default="true">
+        <ID>Default</ID>
+        <Name>STR_DEFAULT_BUTTONBANK</Name>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F1</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_TLB_Select</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F2</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_TLB_Hand</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F3</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_TLB_Annots:Tool:Highlight</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F4</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_TLB_Annots:Tool:FreeTextCallout</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F5</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_MNU_RotateCW</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F6</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_TLB_ContinuousFitWidth</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F7</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_MNU_ActualSize</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F8</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_TLB_OnePageFitPage</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F9</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_MNU_PrevPage</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F10</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_MNU_NextPage</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F11</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_MNU_FullScreenMode</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F12</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_MNU_Find</ActionID>
+          </Output>
+        </Button>
+      </ButtonBank>
+    </Device>
+  </Devices>
+</AppCfg>

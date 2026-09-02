@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright (c) 3Dconnexion. All rights reserved. $Revision$ -->
+<ApplicationPackage>
+    <Components Description="2026 parts">
+        <RuntimeRequirements OS="Win64" Platform="NAVMAN|NAVSIM" SeriesMin="Nw23" SeriesMax="Nw23" />
+        <ComponentEntry AppType="ManagedPlugin" ModuleName="./Contents/v23/3DxNavisworks.dll" />
+    </Components>
+
+    <Components Description="2025 parts">
+        <RuntimeRequirements OS="Win64" Platform="NAVMAN|NAVSIM" SeriesMin="Nw22" SeriesMax="Nw22" />
+        <ComponentEntry AppType="ManagedPlugin" ModuleName="./Contents/v22/3DxNavisworks.dll" />
+    </Components>
+
+    <Components Description="2024 parts">
+        <RuntimeRequirements OS="Win64" Platform="NAVMAN|NAVSIM" SeriesMin="Nw21" SeriesMax="Nw21" />
+        <ComponentEntry AppType="ManagedPlugin" ModuleName="./Contents/v21/3DxNavisworks.dll" />
+    </Components>
+
+    <Components Description="2023 parts">
+        <RuntimeRequirements OS="Win64" Platform="NAVMAN|NAVSIM" SeriesMin="Nw20" SeriesMax="Nw20" />
+        <ComponentEntry AppType="ManagedPlugin" ModuleName="./Contents/v20/3DxNavisworks.dll" />
+    </Components>
+
+    <Components Description="2022 parts">
+        <RuntimeRequirements OS="Win64" Platform="NAVMAN|NAVSIM" SeriesMin="Nw19" SeriesMax="Nw19" />
+        <ComponentEntry AppType="ManagedPlugin" ModuleName="./Contents/v19/3DxNavisworks.dll" />
+    </Components>
+
+    <Components Description="2021 parts">
+        <RuntimeRequirements OS="Win64" Platform="NAVMAN|NAVSIM" SeriesMin="Nw18" SeriesMax="Nw18" />
+        <ComponentEntry AppType="ManagedPlugin" ModuleName="./Contents/v18/3DxNavisworks.dll" />
+    </Components>
+
+    <Components Description="2020 parts">
+        <RuntimeRequirements OS="Win64" Platform="NAVMAN|NAVSIM" SeriesMin="Nw17" SeriesMax="Nw17" />
+        <ComponentEntry AppType="ManagedPlugin" ModuleName="./Contents/v17/3DxNavisworks.dll" />
+    </Components>
+</ApplicationPackage>

@@ -1,0 +1,792 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<News xmlns="" NewsFormatVersion="1.0" ThisFileVersion="1.9">
+
+	<!-- HISTORY
+		25-Feb-2022: Added FirmwareUpgrade ProductNews elements for KBP and NPP
+		01-Feb-2024: Added FirmwareUpgrade ProductNews elements for CMW, CMPW, CMPW-L, CMCW 
+		18-Mar-2025: [WIN-1932] Increment fw CMW, CMPW, CMPWL, CMCW to 1.22.
+	-->
+
+	<!-- Default News items -->
+	<!-- Run even without web access & ProductNews disabled -->
+	<!-- Shown when driver logging is enabled.  Writing this file has a negative impact on driver performance. -->
+	<ProductNews>
+		<GUID>FEECE87B-66BA-49EC-B993-113968F48109</GUID>  <!-- LogMessage GUID -->
+		<Description>Logging Enabled Warning</Description>
+		<Author>3Dx Product Mgt</Author>
+		<Conditions>
+			<Show>
+				<LoggingEnabled/>
+			</Show>
+			<DoNotShow>
+				<ExternalUseOnly/>
+			</DoNotShow>
+		</Conditions>
+
+		<!-- Content -->
+		<Audio>Normal</Audio>
+		<Template>IconTitleContentImageButton</Template>
+		<ToastGroup>LogMessages</ToastGroup>
+		<Title>STR_NOTIFICATION_LogMessage_Title</Title>
+		<Content>STR_NOTIFICATION_LogMessage_Content</Content>
+		<Icon>{3DxWinCoreDir}images\Notifications\WhiteOnTransparent.png</Icon>
+		<DefaultAction type="Activation">
+			<Activation>disableLogMessages</Activation>
+		</DefaultAction>
+		<Button>
+			<Label>STR_NOTIFICATION_LogMessage_DisableLogging</Label>
+			<Action type="Activation">
+				<Activation>disableLogMessages</Activation>
+			</Action>
+		</Button>
+		<Button>
+			<Label>STR_NOTIFICATION_Dismiss</Label>
+			<Action type="Activation">
+				<Activation>dismiss</Activation>
+			</Action>
+		</Button>
+	</ProductNews>
+
+	<!-- Shown if the driver crashes -->
+	<ProductNews>
+		<GUID>34108076-4EB0-4F7B-ACCC-0C17F8EEF5BF</GUID>  <!-- DriverCrash GUID -->
+		<Description>Driver Crash Message</Description>
+		<Author>3Dx Product Mgt</Author>
+		<Conditions>
+			<Show>
+				<DriverCrash/>
+			</Show>
+			<DoNotShow>
+				<ExternalUseOnly/>
+			</DoNotShow>
+		</Conditions>
+
+		<!-- Content -->
+		<Audio>Normal</Audio>
+		<Template>IconTitleContentImageButton</Template>
+		<ToastGroup>DriverCrash</ToastGroup>
+		<Title>STR_NOTIFICATION_DriverCrash_Title</Title>
+		<Content>STR_NOTIFICATION_DriverCrash_Content</Content>
+		<Icon>{3DxWinCoreDir}images\Notifications\WhiteOnTransparent.png</Icon>
+		<DefaultAction type="OpenURL">
+			<URL>HTTP://www.3dconnexion.com/service/technical-support.html?source=CrashNotification&amp;driver_version={InstalledVersion}</URL>
+		</DefaultAction>
+		<Button>
+			<Label>STR_NOTIFICATION_TechSupport</Label>
+			<Action type="OpenURL">
+				<URL>HTTP://www.3dconnexion.com/service/technical-support.html?source=CrashNotification&amp;driver_version={InstalledVersion}</URL>
+			</Action>
+		</Button>
+		<Button>
+			<Label>STR_NOTIFICATION_Dismiss</Label>
+			<Action type="Activation">
+				<Activation>dismiss</Activation>
+			</Action>
+		</Button>
+	</ProductNews>
+	
+	<!-- 
+	   Shown if the driver detects that an application that is trying to connect to it is running at a different UAC level.
+	   Chances are the application and driver will not be able to communicate due to security limitations.
+	  -->
+	<ProductNews>
+		<GUID>56601701-DD61-41CE-9E80-D164112184B9</GUID>  <!-- UACConflict GUID -->
+		<Description>UAC Conflict Message</Description>
+		<Author>3Dx Product Mgt</Author>
+		<Conditions>
+			<Show>
+				<UACConflict/>
+			</Show>
+			<DoNotShow>
+				<ExternalUseOnly/>
+			</DoNotShow>
+		</Conditions>
+
+		<!-- Content -->
+		<Audio>Normal</Audio>
+		<Template>IconTitleContentImageButton</Template>
+		<ToastGroup>UACConflict</ToastGroup>
+		<Title>STR_NOTIFICATION_UACConflict_Title</Title>
+		<Content>STR_NOTIFICATION_UACConflict_Content</Content>
+		<Icon>{3DxWinCoreDir}images\Notifications\WhiteOnTransparent.png</Icon>
+	</ProductNews>
+
+	<!-- Shown when a wireless device's battery level falls below the warning threshold. -->
+	<ProductNews>
+		<GUID>D6B99C35-3175-4818-B2A7-A6BE787723C4</GUID>  <!-- LowBattery GUID -->
+		<Description>Low Battery Level Message</Description>
+		<Author>3Dx Product Mgt</Author>
+		<Conditions>
+			<Show>
+				<LowBattery/>
+			</Show>
+			<DoNotShow>
+				<ExternalUseOnly/>
+			</DoNotShow>
+		</Conditions>
+
+		<!-- Content -->
+		<Audio>Normal</Audio>
+		<Template>IconTitleContentImageButton</Template>
+		<ToastGroup>LowBattery</ToastGroup>
+		<Icon>{3DxWinCoreDir}images\Notifications\3Dx_Battery-Warning.png</Icon>
+		<Title>STR_NOTIFICATION_LowBattery_Title</Title>
+		<Content>STR_NOTIFICATION_LowBattery_Content</Content>
+	</ProductNews>
+	
+	<!-- Shown if a SWUpdate is available (generic, no details) -->
+	<ProductNews>
+		<GUID>052832D8-FE44-4CD2-B975-180064F0C4D2</GUID>  <!-- SWUPDATE_PRODUCTNEWS_GUID -->
+		<ClassGUID>32EBA2C2-7BDF-485F-AB60-16C150E48392</ClassGUID>  <!-- SWUPDATE CLASS GUID -->
+		<Description>SWUpdate available (no details)</Description>
+		<Author>3Dx Product Mgt</Author>
+		<Conditions>
+			<Show>
+				<SWUpdate/>
+			</Show>
+			<DoNotShow>
+				<ExternalUseOnly/>
+			</DoNotShow>
+		</Conditions>
+
+		<!-- Content -->
+		<Audio>Normal</Audio>
+		<Template>IconTitleContentImageButton</Template>
+		<ToastGroup>SWUpdate</ToastGroup>
+		<Title>STR_NOTIFICATION_SWUpdate_Title</Title>
+		<Content>STR_NOTIFICATION_SWUpdate_Content</Content>
+		<Icon>{3DxWinCoreDir}images\Notifications\WhiteOnTransparent.png</Icon>
+		<DefaultAction type="OpenURL">
+			<URL>STR_NOTIFICATION_SWUpdate_URL</URL>  <!-- not normally from the StringTable, but it does work -->
+		</DefaultAction>
+		<Button>
+			<Label>STR_NOTIFICATION_DownloadDriver</Label>
+			<Action type="OpenURL">
+				<URL>STR_NOTIFICATION_SWUpdate_URL</URL>  <!-- not normally from the StringTable, but it does work -->
+			</Action>
+		</Button>
+		<Button>
+			<Label>STR_NOTIFICATION_Dismiss</Label>
+			<Action type="Activation">
+				<Activation>dismiss</Activation>
+			</Action>
+		</Button>
+	</ProductNews>
+
+
+	<!-- Shown if the driver detects a device that it does not support, but it can find a version that does support it -->
+	<ProductNews>
+		<GUID>9E685C43-F0A1-46D3-8554-B4D6554CBAA3</GUID>
+		<ClassGUID>22DCE0B9-846C-49AF-B8B0-E75ECB043308</ClassGUID>  <!-- NEW3DXDEVICE_UPGRADEAVAILABLE_PRODUCTNEWS_CLASSGUID -->
+		<Description>New 3Dx Device Upgrade Available</Description>
+		<Author>3Dx Product Mgt</Author>
+		<Conditions>
+			<Show>
+				<New3DxDeviceUpgradeAvailable/>
+			</Show>
+			<DoNotShow>
+				<ExternalUseOnly/>
+			</DoNotShow>
+		</Conditions>
+
+		<!-- Content -->
+		<Audio>Normal</Audio>
+		<Template>IconTitleContentImageButton</Template>
+		<ToastGroup>New3DxDevice</ToastGroup>
+		<Title>STR_NOTIFICATION_New3DxDevice_Title</Title>
+		<Content>STR_NOTIFICATION_New3DxDevice_Content_Upgrade</Content>
+		<Icon>{3DxWinCoreDir}images\Notifications\WhiteOnTransparent.png</Icon>
+		<DefaultAction type="OpenURL">
+			<URL>http://www.3dconnexion.com/service/drivers.html?source=New3DxDeviceNotification&amp;DevName={DevName}</URL>
+		</DefaultAction>
+		<Button>
+			<Label>STR_NOTIFICATION_DownloadDriver</Label>
+			<Action type="OpenURL">
+				<URL>http://www.3dconnexion.com/service/drivers.html?source=New3DxDeviceNotification&amp;DevName={DevName}</URL>
+			</Action>
+		</Button>
+		<Button>
+			<Label>STR_NOTIFICATION_Dismiss</Label>
+			<Action type="Activation">
+				<Activation>dismiss</Activation>
+			</Action>
+		</Button>
+	</ProductNews>
+
+	<!-- Shown if the driver detects a device that it does not support, but it can not find a version that does support it -->
+	<ProductNews>
+		<GUID>1836ED3F-BB31-4C69-9BD8-8EFD22AD7002</GUID>
+		<ClassGUID>19A19074-4031-4E99-8E9D-928CECB44A03</ClassGUID><!-- NEW3DXDEVICE_NOUPGRADEAVAILABLE_PRODUCTNEWS_CLASSGUID -->
+		<Description>New 3Dx Device No Upgrade</Description>
+		<Author>3Dx Product Mgt</Author>
+		<Conditions>
+			<Show>
+				<New3DxDeviceNoUpgradeAvailable/>
+			</Show>
+			<DoNotShow>
+				<ExternalUseOnly/>
+			</DoNotShow>
+		</Conditions>
+
+		<!-- Content -->
+		<Audio>Normal</Audio>
+		<Template>IconTitleContentImageButton</Template>
+		<ToastGroup>New3DxDevice</ToastGroup>
+		<Title>STR_NOTIFICATION_New3DxDevice_Title</Title>
+		<Content>STR_NOTIFICATION_New3DxDevice_Content_NoUpgrade</Content>
+		<Icon>{3DxWinCoreDir}images\Notifications\WhiteOnTransparent.png</Icon>
+		<DefaultAction type="OpenURL">
+			<URL>HTTP://www.3dconnexion.com/service/technical-support.html?source=New3DxDeviceNotification&amp;DevName={DevName}</URL>
+		</DefaultAction>
+		<Button>
+			<Label>STR_NOTIFICATION_TechSupport</Label>
+			<Action type="OpenURL">
+				<URL>HTTP://www.3dconnexion.com/service/technical-support.html?source=New3DxDeviceNotification&amp;DevName={DevName}</URL>
+			</Action>
+		</Button>
+		<Button>
+			<Label>STR_NOTIFICATION_Dismiss</Label>
+			<Action type="Activation">
+				<Activation>dismiss</Activation>
+			</Action>
+		</Button>
+	</ProductNews>
+
+	<!-- Shown if the driver detects a device that is no longer supported at all -->
+	<ProductNews>
+		<GUID>35C60DDD-9EDC-49D5-A389-628E8217509E</GUID>
+		<ClassGUID>070790D7-6619-42FF-832D-55E63E94B9B8</ClassGUID><!-- NOLONGERRECOGNIZED_PRODUCTNEWS_CLASSGUID -->
+		<Description>No Longer Recognized Device Message</Description>
+		<Author>3Dx Product Mgt</Author>
+		<Conditions>
+			<Show>
+				<NoLongerRecognizedDevice/>
+			</Show>
+			<DoNotShow>
+				<ExternalUseOnly/>
+			</DoNotShow>
+		</Conditions>
+
+		<!-- Content -->
+		<Audio>Normal</Audio>
+		<Template>IconTitleContentImageButton</Template>
+		<ToastGroup>NoLongerRecognized</ToastGroup>
+		<Title>STR_NOTIFICATION_NoLongerRecognized_Title</Title>
+		<Content>STR_NOTIFICATION_NoLongerRecognized_Content</Content>
+		<Icon>{3DxWinCoreDir}images\Notifications\WhiteOnTransparent.png</Icon>
+		<DefaultAction type="OpenURL">
+			<URL>HTTP://www.3dconnexion.com/service/technical-support.html?source=NoLongerRecognized&amp;DevName={DevName}</URL>
+		</DefaultAction>
+		<Button>
+			<Label>STR_NOTIFICATION_TechSupport</Label>
+			<Action type="OpenURL">
+				<URL>HTTP://www.3dconnexion.com/service/technical-support.html?source=NoLongerRecognized&amp;DevName={DevName}</URL>
+			</Action>
+		</Button>
+		<Button>
+			<Label>STR_NOTIFICATION_Dismiss</Label>
+			<Action type="Activation">
+				<Activation>dismiss</Activation>
+			</Action>
+		</Button>
+	</ProductNews>
+
+	<!-- Shown if the driver detects a hardware fault in a device -->
+	<ProductNews>
+		<GUID>A2926FB7-35A2-4E6D-AE93-4CA66423BE4E</GUID>
+		<ClassGUID>370D3294-9596-4F59-8D6E-21C97106570A</ClassGUID><!-- HARDWAREFAULT_PRODUCTNEWS_CLASSGUID -->
+		<Description>Hardware Fault Detected Message</Description>
+		<Author>3Dx Product Mgt</Author>
+		<Conditions>
+			<Show>
+				<HardwareFault/>
+			</Show>
+			<DoNotShow>
+				<ExternalUseOnly/>
+			</DoNotShow>
+		</Conditions>
+
+		<!-- Content -->
+		<Audio>Normal</Audio>
+		<Template>IconTitleContentImageButton</Template>
+		<ToastGroup>NoLongerRecognized</ToastGroup>
+		<Title>STR_NOTIFICATION_HardwareFault_Title</Title>
+		<Content>STR_NOTIFICATION_HardwareFault_Content</Content>
+		<Icon>{3DxWinCoreDir}images\Notifications\WhiteOnTransparent.png</Icon>
+		<DefaultAction type="OpenURL">
+			<URL>HTTP://www.3dconnexion.com/service/technical-support.html?source=HardwareFault&amp;DevName={DevName}&amp;Fault={Fault}</URL>
+		</DefaultAction>
+		<Button>
+			<Label>STR_NOTIFICATION_TechSupport</Label>
+			<Action type="OpenURL">
+				<URL>HTTP://www.3dconnexion.com/service/technical-support.html?source=HardwareFault&amp;DevName={DevName}&amp;Fault={Fault}</URL>
+			</Action>
+		</Button>
+		<Button>
+			<Label>STR_NOTIFICATION_Dismiss</Label>
+			<Action type="Activation">
+				<Activation>dismiss</Activation>
+			</Action>
+		</Button>
+	</ProductNews>
+
+	<!-- Shown if the driver finds an invalid cfg file -->
+	<ProductNews>
+		<GUID>B7B2B99E-FB54-443F-85AA-75C3CD3738EF</GUID>		
+		<ClassGUID>6B75F8CA-AC1A-45E8-AD88-3EA088DCFCBC</ClassGUID><!-- INVALIDCFG_PRODUCTNEWS_CLASSGUID -->
+		<Description>Invalid File Found Message</Description>
+		<Author>3Dx Product Mgt</Author>
+		<Conditions>
+			<Show>
+				<InvalidCfgFile/>
+			</Show>
+			<DoNotShow>
+				<ExternalUseOnly/>
+			</DoNotShow>
+		</Conditions>
+
+		<!-- Content -->
+		<Audio>Normal</Audio>
+		<Template>IconTitleContentImageButton</Template>
+		<ToastGroup>InvalidCfg</ToastGroup>
+		<Title>STR_NOTIFICATION_InvalidFile_Title</Title>
+		<Content>STR_NOTIFICATION_InvalidFile_Content</Content>
+		<Icon>{3DxWinCoreDir}images\Notifications\WhiteOnTransparent.png</Icon>
+		<DefaultAction type="OpenURL">
+			<URL>HTTP://www.3dconnexion.com/service/technical-support.html?source=InvalidFile&amp;FileName={InvalidFileName}</URL>
+		</DefaultAction>
+		<Button>
+			<Label>STR_NOTIFICATION_TechSupport</Label>
+			<Action type="OpenURL">
+				<URL>HTTP://www.3dconnexion.com/service/technical-support.html?source=InvalidFile&amp;FileName={InvalidFileName}</URL>
+			</Action>
+		</Button>
+		<Button>
+			<Label>STR_NOTIFICATION_Dismiss</Label>
+			<Action type="Activation">
+				<Activation>dismiss</Activation>
+			</Action>
+		</Button>
+	</ProductNews>
+
+    <!-- Ask libdfu.dll about all C664 KBPs -->
+	<ProductNews>
+		<GUID>D556AA8B-4ADF-49E5-940C-3818D2827DDD</GUID>  <!-- Specific to KBP C664 -->
+		<ClassGUID>49B69F8F-37C4-4C22-A65A-9CD45E081B97</ClassGUID>  <!-- FW Upgrade Class -->
+		<Description>KBP C664 Firmware Upgrade</Description>
+		<Author>3Dx HW Dev</Author>
+		<Conditions>
+			<Show>
+				<!-- positive conditions.  Must match all of these.  Logical AND -->
+				<Device>
+				    <Conditions>
+					    <Show>
+						    <DriverFWCache/>
+							<InstalledDevice>C664</InstalledDevice>
+							<FirmwareVersion Comparison="LessThan" Source="DriverFWCache"/>
+						</Show>
+					</Conditions>
+				</Device>
+			</Show>
+			<DoNotShow>
+			  <!-- <ShowOnce/> -->
+			</DoNotShow>
+		</Conditions>
+
+		<!-- Content -->
+		<Template>FirmwareUpgrade</Template>
+		<Audio>Normal</Audio>
+		
+		<Icon>{3DxWinCoreDir}images\Notifications\WhiteOnTransparent.png</Icon>
+		<Title>STR_NOTIFICATION_FirmwareUpgrade_Title</Title>
+		<Content>STR_NOTIFICATION_FirmwareUpgrade_Content_DevName</Content>
+		<Image>{3DxWinCoreDir}images/C664_Head.png</Image>
+		<DefaultAction type="FirmwareUpgrade">
+			<Activation>firmwareUpgrade</Activation>
+			<WorkingDir>{3DxWinCoreDir}</WorkingDir>
+			<Exe>3DxDFU.exe</Exe>
+			<Args>-pid {ProductID} -culture {CultureName}</Args>
+		</DefaultAction>
+		<Button>
+			<Label>STR_NOTIFICATION_UpgradeFirmware</Label>
+			<Action type="FirmwareUpgrade">
+				<Activation>firmwareUpgrade</Activation>
+				<WorkingDir>{3DxWinCoreDir}</WorkingDir>
+				<Exe>3DxDFU.exe</Exe>
+				<Args>-pid {ProductID} -culture {CultureName}</Args>
+			</Action>
+		</Button>
+		<Button>
+			<Label>STR_NOTIFICATION_Dismiss</Label>
+			<Action type="Activation">
+				<Activation>dismiss</Activation>
+			</Action>
+		</Button>
+	</ProductNews>
+
+	<!-- Upgrade all KBP C668 with < 2.01 to latest firmware -->
+	<ProductNews>
+		<GUID>EDB1F3D0-D973-48BA-982A-5A91C8A4CBD8</GUID>  <!-- Specific to KBP -->
+		<ClassGUID>49B69F8F-37C4-4C22-A65A-9CD45E081B97</ClassGUID>  <!-- FW Upgrade Class -->
+		<Description>KBP 2.01 Firmware Upgrade</Description>
+		<Author>3Dx HW Dev</Author>
+		<Conditions>
+			<Show>
+				<!-- positive conditions.  Must match all of these.  Logical AND -->
+				<Device>
+				    <Conditions>
+					    <Show>
+						    <DriverFWCache/>
+							<InstalledDevice>C668</InstalledDevice>
+							<FirmwareVersion Comparison="LessThan">2.01</FirmwareVersion>
+						</Show>
+					</Conditions>
+				</Device>
+			</Show>
+			<DoNotShow>
+			  <!-- <ShowOnce/> -->
+			</DoNotShow>
+		</Conditions>
+
+		<!-- Content -->
+		<Template>FirmwareUpgrade</Template>
+		<Audio>Normal</Audio>
+		
+		<Icon>{3DxWinCoreDir}images\Notifications\WhiteOnTransparent.png</Icon>
+		<Title>STR_NOTIFICATION_FirmwareUpgrade_Title</Title>
+		<Content>STR_NOTIFICATION_FirmwareUpgrade_Content_DevName</Content>
+		<Image>{3DxWinCoreDir}images/C664_Head.png</Image>
+		<DefaultAction type="FirmwareUpgrade">
+			<Activation>firmwareUpgrade</Activation>
+			<WorkingDir>{3DxWinCoreDir}</WorkingDir>
+			<Exe>3DxDFU.exe</Exe>
+			<Args>-pid {ProductID} -culture {CultureName}</Args>
+		</DefaultAction>
+		<Button>
+			<Label>STR_NOTIFICATION_UpgradeFirmware</Label>
+			<Action type="FirmwareUpgrade">
+				<Activation>firmwareUpgrade</Activation>
+				<WorkingDir>{3DxWinCoreDir}</WorkingDir>
+				<Exe>3DxDFU.exe</Exe>
+				<Args>-pid {ProductID} -culture {CultureName}</Args>
+			</Action>
+		</Button>
+		<Button>
+			<Label>STR_NOTIFICATION_Dismiss</Label>
+			<Action type="Activation">
+				<Activation>dismiss</Activation>
+			</Action>
+		</Button>
+	</ProductNews>
+
+	<!-- Shown if the driver detects that a required plugin is not installed -->
+	<ProductNews>
+		<GUID>D8FBD6B1-6885-4651-8359-C7E0C147AF5D</GUID>  <!-- Generic PluginWarning  -->
+		<ClassGUID>D91C55F0-BBCE-4B7E-87AB-FD43717F5FEF</ClassGUID>  <!-- PluginWarning Class -->
+		<Description>Plugin Warning Message</Description>
+		<Author>3Dx Product Mgt</Author>
+		<Conditions>
+			<Show>
+				<PluginWarning/>
+			</Show>
+			<DoNotShow>
+				<ExternalUseOnly/>
+			</DoNotShow>
+		</Conditions>
+
+		<!-- Content -->
+		<Audio>Normal</Audio>
+		<Template>IconTitleContentImageButton</Template>
+		<ToastGroup>PluginWarning</ToastGroup>
+		<Title>STR_NOTIFICATION_PluginWarning_Title</Title>
+		<Content>STR_NOTIFICATION_PluginWarning_Content</Content>
+		<Icon>{3DxWinCoreDir}images\Notifications\WhiteOnTransparent.png</Icon>
+		<DefaultAction type="ActionURL">
+			<!-- The URL is provided by code in the ActionURL arg which comes from the cfg file -->
+		</DefaultAction>
+		<Button>
+			<Label>STR_NOTIFICATION_PluginWarning_Action</Label>
+			<Action type="ActionURL">
+				<!-- The URL is provided by code in the ActionURL arg which comes from the cfg file -->
+			</Action>
+		</Button>
+		<Button>
+			<Label>STR_NOTIFICATION_Dismiss</Label>
+			<Action type="Activation">
+				<Activation>dismiss</Activation>
+			</Action>
+		</Button>
+	</ProductNews>
+	
+    <!-- Upgrade NPP for FW versions 2.02 and older -->
+	<ProductNews>
+		<GUID>690F77D5-B420-40F8-99DF-8620D06CA972</GUID>  <!-- Specific to NPP -->
+		<ClassGUID>49B69F8F-37C4-4C22-A65A-9CD45E081B97</ClassGUID>  <!-- FW Upgrade Class -->
+		<Description>NPP 2.02 Firmware Upgrade</Description>
+		<Author>3Dx HW Dev</Author>
+		<Conditions>
+			<Show>
+				<!-- positive conditions.  Must match all of these.  Logical AND -->
+				<Device>
+				    <Conditions>
+					    <Show>
+						    <DriverFWCache/>
+							<InstalledDevice>C665</InstalledDevice>
+							<FirmwareVersion Comparison="LessThanEqual">2.02</FirmwareVersion>
+						</Show>
+					</Conditions>
+				</Device>
+			</Show>
+			<DoNotShow>
+			  <!-- <ShowOnce/> -->
+			</DoNotShow>
+		</Conditions>
+
+		<!-- Content -->
+		<Template>FirmwareUpgrade</Template>
+		<Audio>Normal</Audio>
+		
+		<Icon>{3DxWinCoreDir}images\Notifications\WhiteOnTransparent.png</Icon>
+		<Title>STR_NOTIFICATION_FirmwareUpgrade_Title</Title>
+		<Content>STR_NOTIFICATION_FirmwareUpgrade_Content_DevName</Content>
+		<Image>{3DxWinCoreDir}images/C665_Head.png</Image>
+		<DefaultAction type="FirmwareUpgrade">
+			<Activation>firmwareUpgrade</Activation>
+			<WorkingDir>{3DxWinCoreDir}</WorkingDir>
+			<Exe>3DxDFU.exe</Exe>
+			<Args>-pid {ProductID} -culture {CultureName}</Args>
+		</DefaultAction>
+		<Button>
+			<Label>STR_NOTIFICATION_UpgradeFirmware</Label>
+			<Action type="FirmwareUpgrade">
+				<Activation>firmwareUpgrade</Activation>
+				<WorkingDir>{3DxWinCoreDir}</WorkingDir>
+				<Exe>3DxDFU.exe</Exe>
+				<Args>-pid {ProductID} -culture {CultureName}</Args>
+			</Action>
+		</Button>
+		<Button>
+			<Label>STR_NOTIFICATION_Dismiss</Label>
+			<Action type="Activation">
+				<Activation>dismiss</Activation>
+			</Action>
+		</Button>
+	</ProductNews>
+
+	<!-- Upgrade CMCW C658 firmware if FW version <= 1.22 -->
+	<ProductNews>
+		<GUID>EB7BCC32-0668-45AA-BDA2-00953792CFCF</GUID>  <!-- Specific to this ProductNews instance -->
+		<ClassGUID>49B69F8F-37C4-4C22-A65A-9CD45E081B97</ClassGUID>  <!-- FW Upgrade Class -->
+		<Description>CMCW Firmware Upgrade</Description>
+		<Author>3Dx HW Dev</Author>
+		<Conditions>
+			<Show>
+				<Device>
+				    <Conditions>
+					    <Show>
+						  <DriverFWCache/>
+						  <InstalledDevice>C658</InstalledDevice>
+						  <FirmwareVersion Comparison="LessThanEqual">1.22</FirmwareVersion>
+						</Show>
+					</Conditions>
+				</Device>
+			</Show>
+			<DoNotShow>
+			  <!-- <ShowOnce/> -->
+			</DoNotShow>
+		</Conditions>
+
+		<!-- Content -->
+		<Template>FirmwareUpgrade</Template>
+		<Audio>Normal</Audio>
+		
+		<Icon>{3DxWinCoreDir}images\Notifications\WhiteOnTransparent.png</Icon>
+		<Title>STR_NOTIFICATION_FirmwareUpgrade_Title</Title>
+		<Content>STR_NOTIFICATION_FirmwareUpgrade_Content_DevName</Content>
+		<Image>{3DxWinCoreDir}images/C658_Head.png</Image>
+		<DefaultAction type="FirmwareUpgrade">
+			<Activation>firmwareUpgrade</Activation>
+			<WorkingDir>{3DxWinCoreDir}</WorkingDir>
+			<Exe>3DxDFU.exe</Exe>
+			<Args>-pid {ProductID} -culture {CultureName}</Args>
+		</DefaultAction>
+		<Button>
+			<Label>STR_NOTIFICATION_UpgradeFirmware</Label>
+			<Action type="FirmwareUpgrade">
+				<Activation>firmwareUpgrade</Activation>
+				<WorkingDir>{3DxWinCoreDir}</WorkingDir>
+				<Exe>3DxDFU.exe</Exe>
+				<Args>-pid {ProductID} -culture {CultureName}</Args>
+			</Action>
+		</Button>
+		<Button>
+			<Label>STR_NOTIFICATION_Dismiss</Label>
+			<Action type="Activation">
+				<Activation>dismiss</Activation>
+			</Action>
+		</Button>
+	</ProductNews>
+
+	<!-- Upgrade CMW C651 firmware if FW version <= 1.22 -->
+	<ProductNews>
+		<GUID>21059AA1-2269-42AD-821C-D58F9288D672</GUID>  <!-- Specific to this ProductNews instance -->
+		<ClassGUID>49B69F8F-37C4-4C22-A65A-9CD45E081B97</ClassGUID>  <!-- FW Upgrade Class -->
+		<Description>CMW Firmware Upgrade</Description>
+		<Author>3Dx HW Dev</Author>
+		<Conditions>
+			<Show>
+				<Device>
+				    <Conditions>
+					    <Show>
+						  <DriverFWCache/>
+						  <InstalledDevice>C651</InstalledDevice>
+						  <FirmwareVersion Comparison="LessThanEqual">1.22</FirmwareVersion>
+						</Show>
+					</Conditions>
+				</Device>
+			</Show>
+			<DoNotShow>
+			  <!-- <ShowOnce/> -->
+			</DoNotShow>
+		</Conditions>
+
+		<!-- Content -->
+		<Template>FirmwareUpgrade</Template>
+		<Audio>Normal</Audio>
+		
+		<Icon>{3DxWinCoreDir}images\Notifications\WhiteOnTransparent.png</Icon>
+		<Title>STR_NOTIFICATION_FirmwareUpgrade_Title</Title>
+		<Content>STR_NOTIFICATION_FirmwareUpgrade_Content_DevName</Content>
+		<Image>{3DxWinCoreDir}images/CMW_Head.png</Image>
+		<DefaultAction type="FirmwareUpgrade">
+			<Activation>firmwareUpgrade</Activation>
+			<WorkingDir>{3DxWinCoreDir}</WorkingDir>
+			<Exe>3DxDFU.exe</Exe>
+			<Args>-pid {ProductID} -culture {CultureName}</Args>
+		</DefaultAction>
+		<Button>
+			<Label>STR_NOTIFICATION_UpgradeFirmware</Label>
+			<Action type="FirmwareUpgrade">
+				<Activation>firmwareUpgrade</Activation>
+				<WorkingDir>{3DxWinCoreDir}</WorkingDir>
+				<Exe>3DxDFU.exe</Exe>
+				<Args>-pid {ProductID} -culture {CultureName}</Args>
+			</Action>
+		</Button>
+		<Button>
+			<Label>STR_NOTIFICATION_Dismiss</Label>
+			<Action type="Activation">
+				<Activation>dismiss</Activation>
+			</Action>
+		</Button>
+	</ProductNews>
+
+	<!-- Upgrade CMPW C654 firmware if FW version <= 1.22 -->
+	<ProductNews>
+		<GUID>2347E686-B4C8-4B93-9F7D-D68448DF3816</GUID>  <!-- Specific to this ProductNews instance -->
+		<ClassGUID>49B69F8F-37C4-4C22-A65A-9CD45E081B97</ClassGUID>  <!-- FW Upgrade Class -->
+		<Description>CMPW Firmware Upgrade</Description>
+		<Author>3Dx HW Dev</Author>
+		<Conditions>
+			<Show>
+				<Device>
+				    <Conditions>
+					    <Show>
+						  <DriverFWCache/>
+						  <InstalledDevice>C654</InstalledDevice>
+						  <FirmwareVersion Comparison="LessThanEqual">1.22</FirmwareVersion>
+						</Show>
+					</Conditions>
+				</Device>
+			</Show>
+			<DoNotShow>
+			  <!-- <ShowOnce/> -->
+			</DoNotShow>
+		</Conditions>
+
+		<!-- Content -->
+		<Template>FirmwareUpgrade</Template>
+		<Audio>Normal</Audio>
+		
+		<Icon>{3DxWinCoreDir}images\Notifications\WhiteOnTransparent.png</Icon>
+		<Title>STR_NOTIFICATION_FirmwareUpgrade_Title</Title>
+		<Content>STR_NOTIFICATION_FirmwareUpgrade_Content_DevName</Content>
+		<Image>{3DxWinCoreDir}images/C654_Head.png</Image>
+		<DefaultAction type="FirmwareUpgrade">
+			<Activation>firmwareUpgrade</Activation>
+			<WorkingDir>{3DxWinCoreDir}</WorkingDir>
+			<Exe>3DxDFU.exe</Exe>
+			<Args>-pid {ProductID} -culture {CultureName}</Args>
+		</DefaultAction>
+		<Button>
+			<Label>STR_NOTIFICATION_UpgradeFirmware</Label>
+			<Action type="FirmwareUpgrade">
+				<Activation>firmwareUpgrade</Activation>
+				<WorkingDir>{3DxWinCoreDir}</WorkingDir>
+				<Exe>3DxDFU.exe</Exe>
+				<Args>-pid {ProductID} -culture {CultureName}</Args>
+			</Action>
+		</Button>
+		<Button>
+			<Label>STR_NOTIFICATION_Dismiss</Label>
+			<Action type="Activation">
+				<Activation>dismiss</Activation>
+			</Action>
+		</Button>
+	</ProductNews>
+
+	<!-- Upgrade CMPW-L C657 firmware if FW version <= 1.22 -->
+	<ProductNews>
+		<GUID>44CE9100-5E20-4A6A-85C9-DB00623E07D8</GUID>  <!-- Specific to this ProductNews instance -->
+		<ClassGUID>49B69F8F-37C4-4C22-A65A-9CD45E081B97</ClassGUID>  <!-- FW Upgrade Class -->
+		<Description>CMPW-L Firmware Upgrade</Description>
+		<Author>3Dx HW Dev</Author>
+		<Conditions>
+			<Show>
+				<Device>
+				    <Conditions>
+					    <Show>
+						  <DriverFWCache/>
+						  <InstalledDevice>C657</InstalledDevice>
+						  <FirmwareVersion Comparison="LessThanEqual">1.22</FirmwareVersion>
+						</Show>
+					</Conditions>
+				</Device>
+			</Show>
+			<DoNotShow>
+			  <!-- <ShowOnce/> -->
+			</DoNotShow>
+		</Conditions>
+
+		<!-- Content -->
+		<Template>FirmwareUpgrade</Template>
+		<Audio>Normal</Audio>
+		
+		<Icon>{3DxWinCoreDir}images\Notifications\WhiteOnTransparent.png</Icon>
+		<Title>STR_NOTIFICATION_FirmwareUpgrade_Title</Title>
+		<Content>STR_NOTIFICATION_FirmwareUpgrade_Content_DevName</Content>
+		<Image>{3DxWinCoreDir}images/C657_Head.png</Image>
+		<DefaultAction type="FirmwareUpgrade">
+			<Activation>firmwareUpgrade</Activation>
+			<WorkingDir>{3DxWinCoreDir}</WorkingDir>
+			<Exe>3DxDFU.exe</Exe>
+			<Args>-pid {ProductID} -culture {CultureName}</Args>
+		</DefaultAction>
+		<Button>
+			<Label>STR_NOTIFICATION_UpgradeFirmware</Label>
+			<Action type="FirmwareUpgrade">
+				<Activation>firmwareUpgrade</Activation>
+				<WorkingDir>{3DxWinCoreDir}</WorkingDir>
+				<Exe>3DxDFU.exe</Exe>
+				<Args>-pid {ProductID} -culture {CultureName}</Args>
+			</Action>
+		</Button>
+		<Button>
+			<Label>STR_NOTIFICATION_Dismiss</Label>
+			<Action type="Activation">
+				<Activation>dismiss</Activation>
+			</Action>
+		</Button>
+	</ProductNews>
+
+</News>

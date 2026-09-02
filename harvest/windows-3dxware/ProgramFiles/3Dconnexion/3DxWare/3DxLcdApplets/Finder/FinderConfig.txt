@@ -1,0 +1,15 @@
+client_list_background="client_list_background.png"
+client_list_header="client_list_header.png"
+client_list_font_face="Arial"
+client_list_font_RGB=204 204 204
+client_list_font_height=10
+client_list_scrollbar_base="vscroll_base.png"
+client_list_scrollbar_thumbtop="vscroll_thumb_top.png"
+client_list_scrollbar_thumbmid="vscroll_thumb_mid.png"
+client_list_scrollbar_thumbbottom="vscroll_thumb_bottom.png"
+client_list_scrollbar_hilite="vscroll_hilite.png"
+client_list_display_header_text=false
+client_list_draw_text_shadow=false
+client_list_icon_offset=36
+client_list_text_offset=36
+client_list_item_height=40

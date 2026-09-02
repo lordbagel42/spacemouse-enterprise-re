@@ -1,0 +1,4068 @@
+<html>
+
+<!--
+3DxDiag is a diagnostic tool to perform operations commonly performed manually by tech support.
+It is much more consistent to have a program do this.
+
+V0.5.3: Reg entry collection (into zip file only), StatusLine.
+V0.3: Two pages combined in one file:  
+    noUI page: (default) most controls are hidden.  All tasks are run.
+      UI page: (requires -UI cmd line arg).  Full interface.
+     
+	
+New tasks can be added as needed.
+To extend, add 3 Tasks, three controls in the table and add the invocation to onLoad and ExecuteAllCheckedTasks
+
+For each task/app, there is:
+	1) an Init function that does whatever preparatory work can be done, such as looking to see if the app is installed.
+	2) a function that Resets the field status when the Run CheckBox is changed.
+	3) a function that performs the tests and sets the results
+
+	Visually, each task/app has (in a table row):
+	1) two CheckBoxes that show whether to run the test and if results were returned
+	2) a human readable status
+	
+There is a Summary, which is a pretty parsed summary of the results that will be sent to 3Dx.
+
+At the bottom is a button to send the results to 3Dx tech support.
+
+There are also some Utility functions available.  E.g., Restart the Driver
+
+***
+*** If a function is not returning anything, chances are it is crashing because you forgot to Dim a variable.
+***
+-->
+
+<head>
+<title>3Dconnexion Diagnostic Tool</title>
+<HTA:APPLICATION 
+     APPLICATIONNAME="3DxDiag"
+     ID="TDxDiagHTA"
+     SCROLL="yes"
+     SINGLEINSTANCE="yes"
+     WINDOWSTATE="minimize"
+     NAVIGABLE="yes"
+>
+<style>
+table, th, td {
+    border: 1px solid black;
+    border-collapse: collapse;
+}
+th, td {
+    padding: 3px;
+	text-align: center
+}
+th {
+    text-align: center;
+}
+</style>
+<style type="text/css">
+ body,td,th { font-family:Tahoma }
+.head { font-size:110%; font-weight:bold }
+.panel {
+  background-color: white;
+  border: solid 1px black;
+  height: 410px;
+  padding: 5px;
+  position: relative;
+  width: 400px;
+  z-index: 0;
+}
+.tabs {
+  border-collapse: collapse;
+  color: black;
+  cursor: pointer;
+  cursor: hand;
+  font-family: Tahoma;
+  font-size: 9pt;
+  font-weight: bold;
+  margin-top: 4px;
+  padding: 6px 4px 0px 20px;
+  position: relative;
+  text-align: center;
+  text-decoration: none;
+  z-index: 1;
+}
+.tabs0 {
+  background-color: wheat;
+  border: solid 1px black;
+}
+.tabs1 {
+  background-color: white;
+  border-color: black black white black;
+  border-style: solid solid solid solid;
+  border-width: 1px 1px 1px 1px;
+}
+</style>
+
+</head>
+
+<!-- 
+see https://technet.microsoft.com/en-us/library/ee692768.aspx
+-->
+
+
+<script language="VBScript">
+
+	option explicit
+
+	' Global Variables
+	Dim TDxDiagOut_InitXML
+	Const INDENTAMOUNT = 3
+	Const HKLM = &H80000002 'HKEY_LOCAL_MACHINE 
+	Const HKEY_CLASSES_ROOT   = &H80000000
+	Const HKEY_CURRENT_USER   = &H80000001
+	Const HKEY_LOCAL_MACHINE  = &H80000002
+	Const HKEY_USERS          = &H80000003
+    Dim LogLevel
+
+    ' Common data shared between UI and noUI pages (can't duplicate the IDs)
+    Dim FilenameValue, RawFilenameValue
+    Dim IncludeDmpFilesValue
+    Dim PlatformWarningValue
+	Dim IncludeRegistryValue
+	Dim RunSilent
+	
+	On Error Resume Next
+	
+	<!-- ********************************************************************** -->
+	<!-- *************** 3DxWare ********************************************** -->
+	<!-- ********************************************************************** -->
+    Dim TDxWare_Run_Val
+    Sub SetTDxWare_Run(newVal)
+        TDxWare_Run_Val = newVal
+        TDxWare_Run_CheckBox.Checked = newVal
+    End Sub
+	Sub Task_Init3DxWare
+		<!-- See if 3DxWare is installed -->
+		TDxWare_Run_CheckBox.Checked = false <!-- Check Run if it is installed -->
+		TDxWare_Results_CheckBox.Checked = false <!-- Always reset -->
+		TDxWare_Results_TextArea.Value = "" <!-- Could say if 3DxWare is not installed -->
+	End Sub
+	Sub Task_TDxWare_ResetStatus
+		<!-- Reset Results CB -->
+        TDxWare_Run_Val = TDxWare_Run_CheckBox.Checked 
+		TDxWare_Results_CheckBox.Checked = false
+		TDxWare_Results_TextArea.Value = ""
+	End Sub
+	Sub Task_Run3DxWare
+		TDxWare_Results_CheckBox.Checked = true
+		<!--TDxWare_Results_TextArea.Value = "3DxWare version x.y.z found" & vbCrLf & "3DxWinCore Version " & Get3DxWinCoreVersion -->
+		Dim WinCoreVersion, WinCoreLocation
+		WinCoreVersion = Get3DxWinCoreVersion
+		WinCoreLocation = Get3DxWinCoreLocation
+		TDxWare_Results_TextArea.Value = "3DxWinCore Version " & WinCoreVersion & vbCrLf & "3DxWinCore Location " & WinCoreLocation
+		'TDxDiagOut_InitXML = TDxDiagOut_InitXML & "<TDxWare><TDxWinCoreVersion hideInPP='true'>" & WinCoreVersion & "</TDxWinCoreVersion><achild><name>childname</name></achild></TDxWare>"
+		TDxDiagOut_InitXML = TDxDiagOut_InitXML & "<TDxWare><WinCore><Version>" & WinCoreVersion & "</Version><Location>" & WinCoreLocation & "</Location></WinCore></TDxWare>"
+	End Sub
+	Function Get3DxWinCoreVersion
+		Dim oWshShell
+		Set oWshShell = CreateObject("WScript.Shell")
+		
+		Err.Clear
+		On Error Resume Next
+		Get3DxWinCoreVersion = oWshShell.RegRead("HKLM\SOFTWARE\3Dconnexion\3DxWare\Version")
+		If Err.Number <> 0 Then
+			' Probably 3DxWinCore is not installed
+			Get3DxWinCoreVersion = "3DxWinCore Not Installed"
+			Err.Clear
+		End If	
+	End Function
+	Function Get3DxWinCoreLocation
+		Dim oWshShell
+		Set oWshShell = CreateObject("WScript.Shell")
+		
+		Err.Clear
+		On Error Resume Next
+		Get3DxWinCoreLocation = oWshShell.RegRead("HKLM\SOFTWARE\3Dconnexion\3DxWare\Home Directory")
+		If Err.Number <> 0 Then
+			' Probably 3DxWinCore is not installed
+			Get3DxWinCoreLocation = "3DxWinCore Not Installed"
+			Err.Clear
+		End If				
+	End Function
+	
+
+
+	
+	<!-- ********************************************************************** -->
+	<!-- *************** Log File ********************************************** -->
+	<!-- ********************************************************************** -->
+    Dim LogFile_Run_Val
+    Sub SetLogFile_Run(newVal)
+        LogFile_Run_Val = newVal
+		LogFile_Run_CheckBox.Checked = newVal
+    End Sub
+	Sub Task_InitLogFile
+		<!-- See if LogFile is installed enabled -->
+		LogFile_Run_CheckBox.Checked = TDxWare_Run_CheckBox.Checked <!-- Check Run if 3DxWare is installed -->
+		LogFile_Results_CheckBox.Checked = false  <!-- Always reset -->
+		LogFile_Results_TextArea.Value = "" <!-- Should say if the LogFile is not enabled -->
+	End Sub
+	Sub Task_LogFile_ResetStatus
+		<!-- Reset Results CB -->
+        LogFile_Run_Val = LogFile_Run_CheckBox.Checked 
+		LogFile_Results_CheckBox.Checked = false
+		LogFile_Results_TextArea.Value = ""
+	End Sub
+	Sub Task_RunLogFile
+		LogFile_Results_TextArea.Value = LogFileStatus()
+	End Sub
+	Function LogFileStatus
+		Dim oWshShell, HomeDir, defGlobalXmlFilename, xmlDoc, defLogLevel, AppData, userGlobalXmlFilename, userLogLevel, strOut
+		Set oWshShell = CreateObject("WScript.Shell")
+
+		' TODO: need to handle no Global.xml files (in AD nor PF)
+		
+		Err.Clear
+		On Error Resume Next
+		HomeDir = oWshShell.RegRead("HKLM\SOFTWARE\3Dconnexion\3DxWare\Home Directory")
+		If Err.Number <> 0 Then
+			' Probably 3DxWinCore is not installed
+			LogFileStatus = "3DxWinCore Not Installed"
+			Err.Clear
+		End If		
+		
+		defGlobalXmlFilename = HomeDir & "Cfg\Global.xml"
+		Set xmlDoc = CreateObject("MSXML2.DOMDocument")
+		xmlDoc.load(defGlobalXmlFilename)
+		If xmlDoc.ParseError <> 0 Then
+			strOut = "0x" & Hex(xmlDoc.ParseError) & ": " & xmlDoc.ParseError.Reason
+		else
+			Set defLogLevel = xmlDoc.SelectSingleNode("/Global/Settings/LogLevel")
+			LogLevel = defLogLevel.Text	
+		end if
+		
+		AppData = oWshShell.ExpandEnvironmentStrings("%APPDATA%")
+		userGlobalXmlFilename = AppData & "\3Dconnexion\3DxWare\Cfg\Global.xml"
+		xmlDoc.load(userGlobalXmlFilename)
+		If xmlDoc.ParseError <> 0 Then
+			strOut = "0x" & Hex(xmlDoc.ParseError) & ": " & xmlDoc.ParseError.Reason
+		else
+			Set userLogLevel = xmlDoc.SelectSingleNode("/Global/Settings/LogLevel")
+			If Not userLogLevel Is Nothing Then
+				LogLevel = userLogLevel.Text
+			end if
+		End If
+
+		if (LogLevel = "0") then
+			LogFile_Results_CheckBox.Checked = false
+            HighlightText(LogFile_Results_TextArea)
+			strOut = "The log file is not enabled"
+            noUILogFileDisabledString.InnerHtml = StrOut
+            HighlightText(noUILogFileDisabledString)
+		else
+			LogFile_Results_CheckBox.Checked = true
+            UnhighlightText(LogFile_Results_TextArea)
+			strOut = "The log file is enabled (" & LogLevel & ")"
+		end if
+		TDxDiagOut_InitXML = TDxDiagOut_InitXML & "<LogLevel>" & LogLevel & "</LogLevel>" & vbCrLf
+		LogFileStatus = strOut
+	End Function
+
+
+	
+	<!-- ********************************************************************** -->
+	<!-- *************** Driver Processes ************************************** -->
+	<!-- ********************************************************************** -->
+    Dim DriverProcesses_Run_Val
+    Sub SetDriverProcesses_Run(newVal)
+        DriverProcesses_Run_Val = newVal
+		DriverProcesses_Run_CheckBox.Checked = newVal
+    End Sub
+	Sub Task_InitDriverProcesses
+		<!-- See if all driver Processes are running -->
+		DriverProcesses_Run_CheckBox.Checked = TDxWare_Run_CheckBox.Checked <!-- Check Run if 3DxWare is installed -->
+		DriverProcesses_Results_CheckBox.Checked = false  <!-- Always reset -->
+		DriverProcesses_Results_TextArea.Value = "" <!-- Should say if 3DxWinCore is not installed -->
+	End Sub
+	Sub Task_DriverProcesses_ResetStatus
+		<!-- Reset Results CB -->
+        DriverProcesses_Run_Val = DriverProcesses_Run_CheckBox.Checked
+		DriverProcesses_Results_CheckBox.Checked = false
+		DriverProcesses_Results_TextArea.Value = ""
+	End Sub
+	Sub Task_RunDriverProcesses
+		DriverProcesses_Results_TextArea.Value = DriverProcessesStatus()
+	End Sub
+	Function DriverProcessesStatus
+		' Lists status of all 3DxWare support processes:
+		'    3DxService, Mgl3DCtlrRPCService, 3dxnlserver, 3dxpiemenus, 3DxProfileServer, 3DxVirtualLCD
+		'    This list could be version specific, but the superset is fine
+		' This form, at least, is not so easy to parse.  Just log the full line
+		' The CSV output is: Image Name, PID, Session Name, Session#, Mem Usage
+        '
+        ' I do not know if this finds duplicate processes.  E.g., we have seen a problem with duplicate 3DxProfileServers running
+		
+		Dim strMessage, strScript, strStdErr, strStdOut
+		Dim oExec, oWshShell, intErrorLevel
+		Dim ComSpec, LocalAppData, AppData, ProgramData
+		Dim TDxServiceName, TDxServiceStatus, TDxServicePID
+		Dim TDxNLServerName, TDxNLServerStatus, TDxNLServerPID
+		Dim TDxPieMenusName, TDxPieMenusStatus, TDxPieMenusPID
+		Dim TDxVirtualLCDName, TDxVirtualLCDStatus, TDxVirtualLCDPID
+		Dim TDxProfileServerName, TDxProfileServerStatus, TDxProfileServerPID
+		Dim Mgl3DCtlrRPCServiceName, Mgl3DCtlrRPCServiceStatus, Mgl3DCtlrRPCServicePID
+		
+        ' This doesn't work
+        '	Structure TDxProc
+        '		Dim XmlName
+        '		Dim Name
+        '		Dim Status
+        '		Dim PID
+        '		  
+        '		Public Sub New(strXmlName As String, strName As String, strStatus As String, strPid As String)
+        '		    XmlName = strXmlName
+        '		    Name = strName
+        '			Status = strStatus
+        '			PID = strPid
+        '		End Sub
+        '		  
+        '	End Structure 
+        '
+        '		Dim Procs() As TDxProc = { _
+        '		  New TDxProc("TDxService", "3DxService.exe", "Not running", "0"), _
+        '		  New TDxProc("TDxNLServer", "3dxnlserver.exe", "Not running", "0"), _
+        '		  New TDxProc("TDxPieMenus", "3dxpiemenus.exe", "Not running", "0"), _
+        '		  New TDxProc("TDxVirtualLCD", "3DxVirtualLCD.exe", "Not running", "0"), _
+        '		  New TDxProc("TDxProfileServer", "3DxProfileServer.exe", "Not running", "0"), _
+        '		  New TDxProc("Mgl3DCtlrRPCService", "Mgl3DCtlrRPCService.exe", "Not running", "0"), _
+        '		  }
+        '		  
+        '		  For Each proc in Procs
+        '		     Dim x: x=proc.Name
+        '			 MsgBox x
+        '		  Next
+
+	    TDxServiceName="3DxService.exe"
+		TDxServiceStatus="Not running"
+		TDxServicePID="0"
+		
+		TDxNLServerName="3dxnlserver.exe"
+		TDxNLServerStatus="Not running"
+		TDxNLServerPID="0"
+		
+		TDxPieMenusName="3dxpiemenus.exe" 
+		TDxPieMenusStatus="Not running"
+		TDxPieMenusPID="0"
+		
+		TDxVirtualLCDName="3dxVirtualLCD.exe" 
+		TDxVirtualLCDStatus="Not running"
+		TDxVirtualLCDPID="0"
+		
+		TDxProfileServerName="3DxProfileServer.exe"
+		TDxProfileServerStatus="Not running"
+		TDxProfileServerPID="0"
+		
+		Mgl3DCtlrRPCServiceName="Mgl3DCtlrRPCService.exe"
+		Mgl3DCtlrRPCServiceStatus="Not running"
+		Mgl3DCtlrRPCServicePID="0"
+		
+		Set oWshShell = CreateObject("WScript.Shell")
+		ComSpec = oWshShell.ExpandEnvironmentStrings("%comspec%")
+
+		TDxDiagOut_InitXML = TDxDiagOut_InitXML & "<DriverProcesses>"
+
+		intErrorLevel = 0
+		//strScript = ComSpec & " /C echo %temp%"
+		strScript = ComSpec & " /C tasklist /nh /fo csv"
+
+		Err.Clear
+		On Error Resume Next
+		Set oExec = oWshShell.Exec (strScript)
+		If (Err.Number <> 0) Then
+		  strMessage = "Error: " & Err.Description
+		  intErrorLevel = 1
+		Else
+		  Do While oExec.Status = 0
+			Do While Not oExec.StdOut.AtEndOfStream
+			  Dim line, CSVArray, imageName, pid, sessionName, sessionNum, memoryUsage, memoryUsage2
+			  line = oExec.StdOut.ReadLine
+			  CSVArray = Split(line,",")
+			  imageName = Replace(CSVArray(0), chr(34), "")
+			  pid =  Replace(CSVArray(1), chr(34), "")
+			  sessionName = Replace(CSVArray(2), chr(34), "")
+			  sessionNum = Replace(CSVArray(3), chr(34), "")
+			  memoryUsage = CSVArray(4)
+			  memoryUsage2 = ""
+			  memoryUsage2 = CSVArray(5)
+			  memoryUsage = memoryUsage & memoryUsage2
+			  memoryUsage = Replace(memoryUsage, chr(34), "")
+
+			  if UCase(imageName) = UCase(TDxServiceName) then
+			    TDxServiceStatus = imageName
+			    TDxServicePID = pid
+	  			strStdOut = strStdOut & imageName  & vbTab & "PID:" & pid & vbCrLf
+			  end if
+			  if UCase(imageName) = UCase(TDxNLServerName) then
+			    TDxNLServerStatus = imageName
+			    TDxNLServerPID = pid
+	  			strStdOut = strStdOut & imageName  & vbTab & "PID:" & pid & vbCrLf
+			  end if
+			  if UCase(imageName) = UCase(TDxPieMenusName) then
+			    TDxPieMenusStatus = imageName
+			    TDxPieMenusPID = pid
+	  			strStdOut = strStdOut & imageName  & vbTab & "PID:" & pid & vbCrLf
+			  end if
+			  if UCase(imageName) = UCase(TDxProfileServerName) then
+			    TDxProfileServerStatus = imageName
+			    TDxProfileServerPID = pid
+	  			strStdOut = strStdOut & imageName  & vbTab & "PID:" & pid & vbCrLf
+			  end if
+			  if UCase(imageName) = UCase(TDxVirtualLCDName) then
+			    TDxVirtualLCDStatus = imageName
+			    TDxVirtualLCDPID = pid
+	  			strStdOut = strStdOut & imageName  & vbTab & "PID:" & pid & vbCrLf
+			  end if
+			  if UCase(imageName) = UCase(Mgl3DCtlrRPCServiceName) then
+			    Mgl3DCtlrRPCServiceStatus = imageName
+			    Mgl3DCtlrRPCServicePID = pid
+	  			strStdOut = strStdOut & imageName  & vbTab & "PID:" & pid & vbCrLf
+			  end if
+			Loop
+			Do While Not oExec.StdErr.AtEndOfStream
+			  strStdErr = strStdErr & oExec.StdErr.ReadLine & vbCrLf
+	  		  TDxDiagOut_InitXML = TDxDiagOut_InitXML & "<Error>" & oExec.StdErr.ReadLine & "</Error>"
+			Loop
+		  Loop
+		  
+		  ' Dump the status of all the processes
+		  TDxDiagOut_InitXML = TDxDiagOut_InitXML & "<TDxService>" _
+											  & "<ImageName>" & TDxServiceStatus & "</ImageName>" _
+											  & "<PID>" & TDxServicePID & "</PID>" _
+											  & "</TDxService>"
+		  TDxDiagOut_InitXML = TDxDiagOut_InitXML & "<TDxNLServer>" _
+											  & "<ImageName>" & TDxNLServerStatus & "</ImageName>" _
+											  & "<PID>" & TDxNLServerPID & "</PID>" _
+											  & "</TDxNLServer>"
+		  TDxDiagOut_InitXML = TDxDiagOut_InitXML & "<TDxPieMenus>" _
+											  & "<ImageName>" & TDxPieMenusStatus & "</ImageName>" _
+											  & "<PID>" & TDxPieMenusPID & "</PID>" _
+											  & "</TDxPieMenus>"
+		  TDxDiagOut_InitXML = TDxDiagOut_InitXML & "<TDxProfileServer>" _
+											  & "<ImageName>" & TDxProfileServerStatus & "</ImageName>" _
+											  & "<PID>" & TDxProfileServerPID & "</PID>" _
+											  & "</TDxProfileServer>"
+		  TDxDiagOut_InitXML = TDxDiagOut_InitXML & "<TDxVirtualLCD>" _
+											  & "<ImageName>" & TDxVirtualLCDStatus & "</ImageName>" _
+											  & "<PID>" & TDxVirtualLCDPID & "</PID>" _
+											  & "</TDxVirtualLCD>"
+		  TDxDiagOut_InitXML = TDxDiagOut_InitXML & "<Mgl3DCtlrRPCService>" _
+											  & "<ImageName>" & Mgl3DCtlrRPCServiceStatus & "</ImageName>" _
+											  & "<PID>" & Mgl3DCtlrRPCServicePID & "</PID>" _
+											  & "</Mgl3DCtlrRPCService>"
+
+		  intErrorLevel = oExec.ExitCode
+		  strMessage = strStdOut & strStdErr
+		End If
+		DriverProcesses_Results_TextArea.Value = strMessage
+
+		TDxDiagOut_InitXML = TDxDiagOut_InitXML & "</DriverProcesses>"
+		
+		DriverProcessesStatus = strMessage
+
+	End Function
+
+
+	
+		
+	<!-- ********************************************************************** -->
+	<!-- *************** Registry ********************************************** -->
+	<!-- ********************************************************************** -->
+    Dim Reg_Run_Val
+    Sub SetReg_Run(newVal)
+        Reg_Run_Val = newVal
+		Reg_Run_CheckBox.Checked = newVal
+		IncludeRegistryValue = newVal
+    End Sub
+	Sub Task_InitReg
+		<!-- Collect related Registry entries -->
+		Reg_Run_CheckBox.Checked = false
+		Reg_Results_CheckBox.Checked = false  <!-- Always reset -->
+		Reg_Results_TextArea.Value = ""
+	End Sub
+	Sub Task_Reg_ResetStatus
+		<!-- Reset Results CB -->
+        Reg_Run_Val = Reg_Run_CheckBox.Checked
+		Reg_Results_CheckBox.Checked = false
+		Reg_Results_TextArea.Value = ""
+	End Sub
+	Sub Task_RunReg
+		Reg_Results_TextArea.Value = RegStatus()
+	End Sub
+	Function RegStatus
+        ' It would be ideal if I could just simply do this:
+		'	reg export Hkey_current_user\software\3dconnexion 3DxDiag_hkcu.txt
+		'	reg export Hkey_local_machine\software\3dconnexion 3DxDiag_hklm.txt
+		
+        ' This does not work.  But the reg entries are dumped to files in ZipUpAllFiles.
+        ' They just aren't included in the XML output file, nor summary.  That is what
+        ' this function does.
+
+		' If the opt-out CheckBox is checked, write this.  It explains why there is no registry info
+		Dim outStr
+		if (IncludeRegistryValue = false) then
+			outStr = "Opt-out"
+			' (This relies on the DumpRegistry below being commented out because it doesn't work)
+		else
+			outStr = "Captured in Zip file"
+		end if
+			
+		TDxDiagOut_InitXML = TDxDiagOut_InitXML & "<Registry>"
+
+		Err.Clear
+		On Error Resume Next
+		'outStr = DumpRegistry ("HKEY_CURRENT_USER\Software\3Dconnexion")
+
+		Err.Clear
+		'outStr = outStr & DumpRegistry ("HKEY_LOCAL_MACHINE\Software\3Dconnexion")
+
+		TDxDiagOut_InitXML = TDxDiagOut_InitXML & outStr & "</Registry>"
+
+		RegStatus = outStr
+		
+'		Dim intErrorLevel
+'		Dim results
+'		Dim oWshShell, ComSpec, strMessage
+'		Set oWshShell = CreateObject("WScript.Shell")
+'		ComSpec = oWshShell.ExpandEnvironmentStrings("%comspec%")
+'		intErrorLevel = 0
+'		Dim Key, script
+'		RegStatus = RegStatus & DumpRegistry ("HKEY_LOCAL_MACHINE\Software\3Dconnexion")
+'		script = ComSpec & " /C reg query " & Key
+
+'		RegStatus = RegStatus & script & vbCrLf
+'		Err.Clear
+'		On Error Resume Next
+'		Set oExec = oWshShell.Exec (script)
+'		RegStatus = RegStatus & " " & Key 
+'		If (Err.Number <> 0) Then
+'		  strMessage = " Error: " & Err.Description
+'		  intErrorLevel = 1
+'		  RegStatus = RegStatus & strMessage
+'		Else
+'		  RegStatus = RegStatus & " no err "
+'		  Do While oExec.Status = 0
+'			Do While Not oExec.StdOut.AtEndOfStream
+'			  results = oExec.StdOut.ReadLine
+'			  RegStatus = RegStatus & results & vbCrLf
+'			  TDxDiagOut_InitXML = "<" & Key & ">" & oExec.StdOut.ReadLine & "</" & Key & ">" & vbCrLf
+'			Loop
+'			Do While Not oExec.StdErr.AtEndOfStream
+'			  strStdErr = strStdErr & oExec.StdErr.ReadLine & vbCrLf
+'			  RegStatus = RegStatus &  "<Error>" & oExec.StdErr.ReadLine & "</Error>"
+'	  		  TDxDiagOut_InitXML = TDxDiagOut_InitXML & "<Error>" & oExec.StdErr.ReadLine & "</Error>"
+'			Loop
+'		  Loop
+'		  intErrorLevel = oExec.ExitCode
+'		  strMessage = strStdOut & strStdErr
+'		End If
+'
+'		
+'		Key = "HKEY_CURRENT_USER\Software\3Dconnexion"
+'		script = ComSpec & " /C reg query " & Key
+'		Err.Clear
+'		On Error Resume Next
+'		Set oExec = oWshShell.Exec (script)
+'		RegStatus = RegStatus & Key & " "
+'		If (Err.Number <> 0) Then
+'		  strMessage = "Error: " & Err.Description
+'		  intErrorLevel = 1
+'		  RegStatus = RegStatus & strMessage
+'		Else
+'		  Do While oExec.Status = 0
+'			Do While Not oExec.StdOut.AtEndOfStream
+'			  results = oExec.StdOut.ReadLine
+'			  RegStatus = RegStatus & results & vbCrLf
+'			  TDxDiagOut_InitXML = "<" & Key & ">" & oExec.StdOut.ReadLine & "</" & Key & ">" & vbCrLf
+'			Loop
+'			Do While Not oExec.StdErr.AtEndOfStream
+'			  strStdErr = strStdErr & oExec.StdErr.ReadLine & vbCrLf
+'			  RegStatus = RegStatus & "<Error>" & oExec.StdErr.ReadLine & "</Error>"
+'	  		  TDxDiagOut_InitXML = TDxDiagOut_InitXML & "<Error>" & oExec.StdErr.ReadLine & "</Error>"
+'			Loop
+'		  Loop
+'		  intErrorLevel = oExec.ExitCode
+'		  strMessage = strStdOut & strStdErr
+'		End If
+
+'		TDxDiagOut_InitXML = TDxDiagOut_InitXML & "</Registry>"
+	End Function
+
+
+	
+	
+		
+	<!-- ********************************************************************** -->
+	<!-- *************** Pnputil ********************************************** -->
+	<!-- ********************************************************************** -->
+    Dim Pnputil_Run_Val
+    Sub SetPnputil_Run(newVal)
+		Pnputil_Run_Val = newVal
+		Pnputil_Run_CheckBox.Checked = newVal
+    End Sub
+	Sub Task_InitPnputil
+		<!-- Collect pnputil -->
+		Pnputil_Run_CheckBox.Checked = false
+		Pnputil_Results_CheckBox.Checked = false  <!-- Always reset -->
+		Pnputil_Results_TextArea.Value = ""
+	End Sub
+	Sub Task_Pnputil_ResetStatus
+		<!-- Reset Results CB -->
+        Pnputil_Run_Val = Pnputil_Run_CheckBox.Checked
+		Pnputil_Results_CheckBox.Checked = false
+		Pnputil_Results_TextArea.Value = ""
+	End Sub
+	Sub Task_RunPnputil
+		Pnputil_Results_TextArea.Value = PnputilStatus()
+	End Sub
+	Function PnputilStatus
+		Dim strOut
+
+		Err.Clear
+		On Error Resume Next
+		
+		strOut = RunPnputil()
+		TDxDiagOut_InitXML = TDxDiagOut_InitXML & "<Pnputil>" & HTML_Encode(strOut) & "</Pnputil>" & vbCrLf
+		Pnputil_Results_CheckBox.Checked = true
+		PnputilStatus = strOut
+	End Function
+	Function RunPnputil
+		<!-- Run Pnputil to get list of installed drivers  -->
+		
+		Dim strMessage, strScript, strStdErr, strStdOut
+		Dim oExec, oWshShell, intErrorLevel
+		Dim ComSpec, SystemRootDir, System32Dir, PnputilExe
+
+		Set oWshShell = CreateObject("WScript.Shell")
+		ComSpec = oWshShell.ExpandEnvironmentStrings("%comspec%")
+		SystemRootDir = oWshShell.ExpandEnvironmentStrings("%SystemRoot%")
+		System32Dir = SystemRootDir & "\system32"'
+		PnputilExe = System32Dir & "\pnputil.exe"
+		
+		intErrorLevel = 0
+		
+		' If this doesn't run, the user is probably running this in a 32-bit mshta host
+		' It will say something like "pnputil.exe is not an internal or external command"
+		strScript = ComSpec & " /C " & PnputilExe & " /enum-drivers"
+		
+		On Error Resume Next
+		Set oExec = oWshShell.Exec (strScript)
+		If (Err.Number <> 0) Then
+		  strMessage = "Error: " & Err.Description
+		  intErrorLevel = 1
+		Else
+		  Do While oExec.Status = 0
+			Do While Not oExec.StdOut.AtEndOfStream
+			  strStdOut = strStdOut & oExec.StdOut.ReadLine & vbCrLf
+			Loop
+			Do While Not oExec.StdErr.AtEndOfStream
+			  strStdErr = strStdErr & oExec.StdErr.ReadLine & vbCrLf
+			Loop
+			' WScript.Sleep 0
+		  Loop
+		  intErrorLevel = oExec.ExitCode
+		  <!--strMessage = strStdOut & strStdErr & CStr(intErrorLevel)-->
+		  strMessage = strStdOut & strStdErr
+		End If
+		RunPnputil = strMessage
+	End Function
+
+
+	
+	
+		
+	<!-- ********************************************************************** -->
+	<!-- *************** Installation Logs ************************************ -->
+	<!-- ********************************************************************** -->
+    Dim InstallationLogs_Run_Val
+    Sub SetInstallationLogs_Run(newVal)
+		InstallationLogs_Run_Val = newVal
+		InstallationLogs_Run_CheckBox.Checked = newVal
+    End Sub
+	Sub Task_InitInstallationLogs
+		<!-- Collect InstallationLogs -->
+		InstallationLogs_Run_CheckBox.Checked = false
+		InstallationLogs_Results_CheckBox.Checked = false  <!-- Always reset -->
+		InstallationLogs_Results_TextArea.Value = ""
+	End Sub
+	Sub Task_InstallationLogs_ResetStatus
+		<!-- Reset Results CB -->
+        InstallationLogs_Run_Val = InstallationLogs_Run_CheckBox.Checked
+		InstallationLogs_Results_CheckBox.Checked = false
+		InstallationLogs_Results_TextArea.Value = ""
+	End Sub
+	Sub Task_RunInstallationLogs
+		InstallationLogs_Results_TextArea.Value = InstallationLogsStatus()
+	End Sub
+	Function InstallationLogsStatus
+		Dim strOut
+
+		Err.Clear
+		On Error Resume Next
+		
+		strOut = RunInstallationLogs()
+		InstallationLogs_Results_CheckBox.Checked = true
+		InstallationLogsStatus = strOut
+	End Function
+	Function RunInstallationLogs
+		<!-- Collect Installation Log Files -->
+		Dim oWshShell, tmpDir
+		Set oWshShell = CreateObject("WScript.Shell")
+		tmpDir = oWshShell.ExpandEnvironmentStrings( "%temp%" )
+		TDxDiagOut_InitXML = TDxDiagOut_InitXML & "<InstallationLogs>"
+		RunInstallationLogs = ShowFilesAndSubFolderFiles(tmpDir & "\3Dconnexion\Installation")
+		TDxDiagOut_InitXML = TDxDiagOut_InitXML & "</InstallationLogs>"
+	End Function
+
+
+
+
+	<!-- ********************************************************************** -->
+	<!-- *************** Driver Verifier ********************************************** -->
+	<!-- ********************************************************************** -->
+	Dim DriverVerifier_Run_Val
+    Sub SetDriverVerifier_Run(newVal)
+		DriverVerifier_Run_Val = newVal
+		DriverVerifier_Run_CheckBox.Checked = newVal
+    End Sub
+	Sub Task_InitDriverVerifier
+		<!-- Run DriverVerifier -->
+		DriverVerifier_Run_CheckBox.Checked = false
+		DriverVerifier_Results_CheckBox.Checked = false  <!-- Always reset -->
+		DriverVerifier_Results_TextArea.Value = ""
+	End Sub
+	Sub Task_DriverVerifier_ResetStatus
+		<!-- Reset Results CB -->
+        DriverVerifier_Run_Val = DriverVerifier_Run_CheckBox.Checked
+		DriverVerifier_Results_CheckBox.Checked = false
+		DriverVerifier_Results_TextArea.Value = ""
+	End Sub
+	Sub Task_RunDriverVerifier
+		DriverVerifier_Results_TextArea.Value = DriverVerifierStatus()
+	End Sub
+	Function DriverVerifierStatus
+		Dim strOut
+		Err.Clear
+		On Error Resume Next
+		strOut = RunDriverVerifier()
+		TDxDiagOut_InitXML = TDxDiagOut_InitXML & "<DriverVerifier>" & HTML_Encode(strOut) & "</DriverVerifier>" & vbCrLf
+		DriverVerifier_Results_CheckBox.Checked = true
+		DriverVerifierStatus = strOut
+	End Function
+	Function RunDriverVerifier
+		<!-- Run Driver Verifier  -->
+		Dim strMessage, strScript, strStdErr, strStdOut
+		Dim oExec, oWshShell, intErrorLevel
+		Dim ComSpec, SystemRootDir, System32Dir, Exe
+		Set oWshShell = CreateObject("WScript.Shell")
+		ComSpec = oWshShell.ExpandEnvironmentStrings("%comspec%")
+		SystemRootDir = oWshShell.ExpandEnvironmentStrings("%SystemRoot%")
+		System32Dir = SystemRootDir & "\system32"'
+		Exe = System32Dir & "\verifier.exe"
+		intErrorLevel = 0
+		
+		' If this doesn't run, the user is probably running this in a 32-bit mshta host
+		' It will say something like "xyz.exe is not an internal or external command"
+		strScript = ComSpec & " /C " & Exe & " /querysettings"
+		
+		' TODO:  Isn't there already a RunExe function that does this?
+		
+		On Error Resume Next
+		Set oExec = oWshShell.Exec (strScript)
+		If (Err.Number <> 0) Then
+		  strMessage = "Error: " & Err.Description
+		  intErrorLevel = 1
+		Else
+		  Do While oExec.Status = 0
+			Do While Not oExec.StdOut.AtEndOfStream
+			  strStdOut = strStdOut & oExec.StdOut.ReadLine & vbCrLf
+			Loop
+			Do While Not oExec.StdErr.AtEndOfStream
+			  strStdErr = strStdErr & oExec.StdErr.ReadLine & vbCrLf
+			Loop
+			' WScript.Sleep 0
+		  Loop
+		  intErrorLevel = oExec.ExitCode
+		  <!--strMessage = strStdOut & strStdErr & CStr(intErrorLevel)-->
+		  strMessage = strStdOut & strStdErr
+		End If
+		RunDriverVerifier = strMessage
+	End Function
+
+	
+
+
+	
+		
+	<!-- ********************************************************************** -->
+	<!-- *************** ListAllAttached3DxDevices ********************************************** -->
+	<!-- ********************************************************************** -->
+    Dim ListAllAttached3DxDevices_Run_Val
+    Sub SetListAllAttached3DxDevices_Run(newVal)
+        ListAllAttached3DxDevices_Run_Val = newVal
+        ListAllAttached3DxDevices_Run_CheckBox.checked = newVal
+    End Sub
+	Sub Task_InitListAllAttached3DxDevices
+		<!-- ListAllAttached3DxDevices -->
+		ListAllAttached3DxDevices_Run_CheckBox.Checked = false
+		ListAllAttached3DxDevices_Results_CheckBox.Checked = false  <!-- Always reset -->
+		ListAllAttached3DxDevices_Results_TextArea.Value = ""
+	End Sub
+	Sub Task_ListAllAttached3DxDevices_ResetStatus
+		<!-- Reset Results CB -->
+        ListAllAttached3DxDevices_Run_Val = ListAllAttached3DxDevices_Run_CheckBox.Checked
+		ListAllAttached3DxDevices_Results_CheckBox.Checked = false
+		ListAllAttached3DxDevices_Results_TextArea.Value = ""
+	End Sub
+	Sub Task_RunListAllAttached3DxDevices
+		ListAllAttached3DxDevices_Results_CheckBox.Checked = true
+		Dim fullDevList
+		fullDevList	= RunHIDDevList_DLL()
+		'ListAllAttached3DxDevices_Results_TextArea.Value = fullDevList
+		ListAllAttached3DxDevices_Results_TextArea.Value = PrettyDevList(fullDevList)
+	End Sub
+	Function RunHIDDevList
+		<!-- Run 3DxDevList to get list of devices  -->
+		
+		Dim strMessage, strScript, strStdErr, strStdOut
+		Dim oExec, oWshShell, intErrorLevel
+		Dim ComSpec, LocalAppData, AppData, ProgramData
+
+		Set oWshShell = CreateObject("WScript.Shell")
+		ComSpec = oWshShell.ExpandEnvironmentStrings("%comspec%")
+
+		intErrorLevel = 0
+		strScript = ComSpec & " /C .\HIDDevList"
+
+		On Error Resume Next
+		Set oExec = oWshShell.Exec (strScript)
+		If (Err.Number <> 0) Then
+		  strMessage = "Error: " & Err.Description
+		  intErrorLevel = 1
+		Else
+		  Do While oExec.Status = 0
+			Do While Not oExec.StdOut.AtEndOfStream
+			  strStdOut = strStdOut & oExec.StdOut.ReadLine & vbCrLf
+			Loop
+			Do While Not oExec.StdErr.AtEndOfStream
+			  strStdErr = strStdErr & oExec.StdErr.ReadLine & vbCrLf
+			Loop
+			' WScript.Sleep 0
+		  Loop
+		  intErrorLevel = oExec.ExitCode
+		  <!--strMessage = strStdOut & strStdErr & CStr(intErrorLevel)-->
+		  strMessage = strStdOut & strStdErr
+		End If
+		RunHIDDevList = strMessage
+	End Function
+	Function RunHIDDevList_DLL
+		<!-- Run 3DxDevList to get list of devices  -->
+		
+		Dim strMessage, strScript, strStdErr, strStdOut
+		Dim oExec, oWshShell, intErrorLevel
+		Dim SystemRootDir, System32Dir
+
+		Set oWshShell = CreateObject("WScript.Shell")
+		SystemRootDir = oWshShell.ExpandEnvironmentStrings("%SystemRoot%")
+		System32Dir = SystemRootDir & "\system32"'
+
+		intErrorLevel = 0
+		strScript = System32Dir & "\RunDLL32.exe .\3DxDiagDLL.dll,HIDDevList"
+
+		On Error Resume Next
+		Set oExec = oWshShell.Exec (strScript)
+		If (Err.Number <> 0) Then
+		  strMessage = "Error: " & Err.Description
+		  intErrorLevel = 1
+		Else
+		  Do While oExec.Status = 0
+			Do While Not oExec.StdOut.AtEndOfStream
+			  strStdOut = strStdOut & oExec.StdOut.ReadLine & vbCrLf
+			Loop
+			Do While Not oExec.StdErr.AtEndOfStream
+			  strStdErr = strStdErr & oExec.StdErr.ReadLine & vbCrLf
+			Loop
+			' WScript.Sleep 0
+		  Loop
+		  intErrorLevel = oExec.ExitCode
+		  <!--strMessage = strStdOut & strStdErr & CStr(intErrorLevel)-->
+		  strMessage = strStdOut & strStdErr
+		End If
+		RunHIDDevList_DLL = strMessage
+	End Function
+		
+
+
+		
+	<!-- ********************************************************************** -->
+	<!-- *************** ListAllApplications ********************************************** -->
+	<!-- ********************************************************************** -->
+    Dim ListAllApplications_Run_Val
+    Sub SetListAllApplications_Run(newVal)
+        ListAllApplications_Run_Val = newVal
+		ListAllApplications_Run_CheckBox.Checked = newVal
+    End Sub
+	Sub Task_InitListAllApplications
+		<!-- ListAllApplications -->
+		ListAllApplications_Run_CheckBox.Checked = false
+		ListAllApplications_Results_CheckBox.Checked = false  <!-- Always reset -->
+		ListAllApplications_Results_TextArea.Value = ""
+	End Sub
+	Sub Task_ListAllApplications_ResetStatus
+		<!-- Reset Results CB -->
+        ListAllApplications_Run_Val = ListAllApplications_Run_CheckBox.Checked
+		ListAllApplications_Results_CheckBox.Checked = false
+		ListAllApplications_Results_TextArea.Value = ""
+	End Sub
+	Sub Task_RunListAllApplications
+		ListAllApplications_Results_CheckBox.Checked = true
+		ListAllApplications_Results_TextArea.Value = ListAllInstalledApplications()
+	End Sub
+	Function ListAllInstalledApplications
+		' https://gallery.technet.microsoft.com/scriptcenter/8035d5a9-dc92-436d-a60c-67d381da15a3
+		Const HKLM = &H80000002 'HKEY_LOCAL_MACHINE 
+		Dim strComputer, strKey, strEntry1a, strEntry1b, strEntry2, strEntry3, strEntry4, strEntry5
+		Dim strSubkey, arrSubKeys, strValue1, strValue2, intValue3, intValue4, intValue5
+		Dim objReg, intRet1, ListOut
+		
+		TDxDiagOut_InitXML = TDxDiagOut_InitXML & "<ListAllInstalledApplications>"
+		
+		strComputer = "." 
+		strKey = "SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\" 
+		strEntry1a = "DisplayName" 
+		strEntry1b = "QuietDisplayName" 
+		strEntry2 = "InstallDate" 
+		strEntry3 = "VersionMajor" 
+		strEntry4 = "VersionMinor" 
+		strEntry5 = "EstimatedSize" 
+		Dim bOpenApplicationElement
+
+		'ListOut = "Error getting list of installed applications"
+		
+		Set objReg = GetObject("winmgmts://" & strComputer & "/root/default:StdRegProv") 
+
+		' x84 Uninstall keys
+		objReg.EnumKey HKLM, strKey, arrSubkeys 
+		'ListOut = "Installed Applications" & VbCrLf 
+		TDxDiagOut_InitXML = TDxDiagOut_InitXML & "<Comment>SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\</Comment>"
+		For Each strSubkey In arrSubkeys 
+		  bOpenApplicationElement = false
+		  intRet1 = objReg.GetStringValue(HKLM, strKey & strSubkey, strEntry1a, strValue1) 
+		  If intRet1 <> 0 Then 
+			objReg.GetStringValue HKLM, strKey & strSubkey, strEntry1b, strValue1 
+		  End If 
+		  If strValue1 <> "" Then 
+			'ListOut = ListOut & "Display Name: " & strValue1 & " "
+			if (bOpenApplicationElement = false) then
+				TDxDiagOut_InitXML = TDxDiagOut_InitXML & "<Application>"
+				bOpenApplicationElement = true
+			end if
+			TDxDiagOut_InitXML = TDxDiagOut_InitXML & "<DisplayName>" & HTML_Encode(strValue1) & "</DisplayName>"
+		  End If 
+		  objReg.GetStringValue HKLM, strKey & strSubkey, strEntry2, strValue2 
+		  If strValue2 <> "" Then 
+			'ListOut = ListOut & "Install Date: " & strValue2 & " " 
+			if (bOpenApplicationElement = false) then
+				TDxDiagOut_InitXML = TDxDiagOut_InitXML & "<Application>"
+				bOpenApplicationElement = true
+			end if
+			TDxDiagOut_InitXML = TDxDiagOut_InitXML & "<InstallDate>" & strValue2 & "</InstallDate>"
+		  End If 
+		  objReg.GetDWORDValue HKLM, strKey & strSubkey, strEntry3, intValue3 
+		  objReg.GetDWORDValue HKLM, strKey & strSubkey, strEntry4, intValue4 
+		  If intValue3 <> "" Then 
+			 'ListOut = ListOut & "Version: " & intValue3 & "." & intValue4  & " "
+			if (bOpenApplicationElement = false) then
+				TDxDiagOut_InitXML = TDxDiagOut_InitXML & "<Application>"
+				bOpenApplicationElement = true
+			end if
+			 TDxDiagOut_InitXML = TDxDiagOut_InitXML & "<Version>" & intValue3 & "." & intValue4 & "</Version>"
+		  End If 
+		  objReg.GetDWORDValue HKLM, strKey & strSubkey, strEntry5, intValue5 
+		  If intValue5 <> "" Then 
+			'ListOut = ListOut & "Estimated Size: " & Round(intValue5/1024, 3) & " megabytes" & vbCrLf
+			if (bOpenApplicationElement = false) then
+				TDxDiagOut_InitXML = TDxDiagOut_InitXML & "<Application>"
+				bOpenApplicationElement = true
+			end if
+			TDxDiagOut_InitXML = TDxDiagOut_InitXML & "<EstimatedSize>" & Round(intValue5/1024, 3) & "</EstimatedSize>"
+		  End If 
+		  if (bOpenApplicationElement = true) then
+			TDxDiagOut_InitXML = TDxDiagOut_InitXML & "</Application>"
+			bOpenApplicationElement = false
+		  end if
+		Next 
+		
+        ' Also the x64 Uninstall entries
+		'Dim AppLine
+		strKey = "SOFTWARE\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\" 
+		objReg.EnumKey HKLM, strKey, arrSubkeys 
+		'ListOut = "Installed Applications" & VbCrLf 
+		TDxDiagOut_InitXML = TDxDiagOut_InitXML & "<Comment>SOFTWARE\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\</Comment>"
+		For Each strSubkey In arrSubkeys 
+		  bOpenApplicationElement = false
+		  'AppLine = ""
+		  intRet1 = objReg.GetStringValue(HKLM, strKey & strSubkey, strEntry1a, strValue1) 
+		  If intRet1 <> 0 Then 
+			objReg.GetStringValue HKLM, strKey & strSubkey, strEntry1b, strValue1 
+		  End If 
+		  If strValue1 <> "" Then 
+			'ListOut = ListOut & "Display Name: " & strValue1 & " "
+			if (bOpenApplicationElement = false) then
+				TDxDiagOut_InitXML = TDxDiagOut_InitXML & "<Application>"
+				'AppLine = AppLine & "<Application>"
+				bOpenApplicationElement = true
+			end if
+			TDxDiagOut_InitXML = TDxDiagOut_InitXML & "<DisplayName>" & HTML_Encode(strValue1) & "</DisplayName>"
+			'AppLine = AppLine & "<DisplayName>" & HTML_Encode(strValue1) & "</DisplayName>"
+		  End If 
+		  objReg.GetStringValue HKLM, strKey & strSubkey, strEntry2, strValue2 
+		  If strValue2 <> "" Then 
+			'ListOut = ListOut & "Install Date: " & strValue2 & " " 
+			if (bOpenApplicationElement = false) then
+				TDxDiagOut_InitXML = TDxDiagOut_InitXML & "<Application>"
+				'AppLine = AppLine & "<Application>"
+				bOpenApplicationElement = true
+			end if
+			TDxDiagOut_InitXML = TDxDiagOut_InitXML & "<InstallDate>" & strValue2 & "</InstallDate>"
+			'AppLine = AppLine & "<InstallDate>" & strValue2 & "</InstallDate>"
+		  End If 
+		  objReg.GetDWORDValue HKLM, strKey & strSubkey, strEntry3, intValue3 
+		  objReg.GetDWORDValue HKLM, strKey & strSubkey, strEntry4, intValue4 
+		  If intValue3 <> "" Then 
+			 'ListOut = ListOut & "Version: " & intValue3 & "." & intValue4  & " "
+			if (bOpenApplicationElement = false) then
+				TDxDiagOut_InitXML = TDxDiagOut_InitXML & "<Application>"
+				'AppLine = AppLine & "<Application>"
+				bOpenApplicationElement = true
+			end if
+			 TDxDiagOut_InitXML = TDxDiagOut_InitXML & "<Version>" & intValue3 & "." & intValue4 & "</Version>"
+			 'AppLine = AppLine & "<Version>" & intValue3 & "." & intValue4 & "</Version>"
+		  End If 
+		  objReg.GetDWORDValue HKLM, strKey & strSubkey, strEntry5, intValue5 
+		  If intValue5 <> "" Then 
+			'ListOut = ListOut & "Estimated Size: " & Round(intValue5/1024, 3) & " megabytes" & vbCrLf
+			if (bOpenApplicationElement = false) then
+				TDxDiagOut_InitXML = TDxDiagOut_InitXML & "<Application>"
+				'AppLine = AppLine & "<Application>"
+				bOpenApplicationElement = true
+			end if
+			TDxDiagOut_InitXML = TDxDiagOut_InitXML & "<EstimatedSize>" & Round(intValue5/1024, 3) & "</EstimatedSize>"
+			'AppLine = AppLine & "<EstimatedSize>" & Round(intValue5/1024, 3) & "</EstimatedSize>"
+		  End If 
+		  if (bOpenApplicationElement = true) then
+			TDxDiagOut_InitXML = TDxDiagOut_InitXML & "</Application>"
+			'AppLine = AppLine & "</Application>"
+			bOpenApplicationElement = false
+		  end if
+		  'MsgBox "AppLine is " & AppLine
+		Next 
+			
+		TDxDiagOut_InitXML = TDxDiagOut_InitXML & "</ListAllInstalledApplications>"
+
+		ListAllInstalledApplications = ListOut
+	End Function
+		
+
+
+		
+	<!-- ********************************************************************** -->
+	<!-- *************** ListAllRunningApplications ********************************************** -->
+	<!-- ********************************************************************** -->
+    Dim ListAllRunningApplications_Run_Val
+    Sub SetListAllRunningApplications_Run(newVal)
+        ListAllRunningApplications_Run_Val = newVal
+		ListAllRunningApplications_Run_CheckBox.Checked = newVal
+    End Sub
+	Sub Task_InitListAllRunningApplications
+		<!-- ListAllRunningApplications -->
+		ListAllRunningApplications_Run_CheckBox.Checked = false
+		ListAllRunningApplications_Results_CheckBox.Checked = false  <!-- Always reset -->
+		ListAllRunningApplications_Results_TextArea.Value = ""
+	End Sub
+	Sub Task_ListAllRunningApplications_ResetStatus
+		<!-- Reset Results CB -->
+        ListAllRunningApplications_Run_Val = ListAllRunningApplications_Run_CheckBox.Checked
+        ListAllRunningApplications_Run_Val = ListAllRunningApplications_Run_CheckBox.Checked
+		ListAllRunningApplications_Results_CheckBox.Checked = false
+		ListAllRunningApplications_Results_TextArea.Value = ""
+	End Sub
+	Sub Task_RunListAllRunningApplications
+		ListAllRunningApplications_Results_CheckBox.Checked = true
+		ListAllRunningApplications_Results_TextArea.Value = ListAllRunningApplications()
+	End Sub
+	Function ListAllRunningApplications
+		<!-- Lists all running applications (like TaskMgr)  -->
+		<!-- This form, at least, is not so easy to parse.  Just log every line -->
+		<!-- The CSV output is: Image Name, PID, Session Name, Session#, Mem Usage -->
+		
+		Dim strMessage, strScript, strStdErr, strStdOut
+		Dim oExec, oWshShell, intErrorLevel
+		Dim ComSpec, LocalAppData, AppData, ProgramData
+
+		Set oWshShell = CreateObject("WScript.Shell")
+		ComSpec = oWshShell.ExpandEnvironmentStrings("%comspec%")
+
+		TDxDiagOut_InitXML = TDxDiagOut_InitXML & "<ListAllRunningApplications>"
+
+		intErrorLevel = 0
+		//strScript = ComSpec & " /C echo %temp%"
+		strScript = ComSpec & " /C tasklist /nh /fo csv"
+
+		Err.Clear
+		On Error Resume Next
+		Set oExec = oWshShell.Exec (strScript)
+		If (Err.Number <> 0) Then
+		  strMessage = "Error: " & Err.Description
+		  intErrorLevel = 1
+		Else
+		  Do While oExec.Status = 0
+			Do While Not oExec.StdOut.AtEndOfStream
+			  Dim line, CSVArray, imageName, pid, sessionName, sessionNum, memoryUsage, memoryUsage2
+			  line = oExec.StdOut.ReadLine
+			  CSVArray = Split(line,",")
+			  imageName = Replace(CSVArray(0), chr(34), "")
+			  pid =  Replace(CSVArray(1), chr(34), "")
+			  sessionName = Replace(CSVArray(2), chr(34), "")
+			  sessionNum = Replace(CSVArray(3), chr(34), "")
+			  memoryUsage = CSVArray(4)
+			  memoryUsage2 = ""
+			  memoryUsage2 = CSVArray(5)
+			  memoryUsage = memoryUsage & memoryUsage2
+			  memoryUsage = Replace(memoryUsage, chr(34), "")
+			  strStdOut = strStdOut & imageName  & vbTab & "PID:" & pid & vbCrLf
+	  		  TDxDiagOut_InitXML = TDxDiagOut_InitXML & "<Task>" _
+													  & "<ImageName>" & HTML_Encode(imageName) & "</ImageName>" _
+													  & "<PID>" & pid & "</PID>" _
+													  & "<SessionName>" & sessionName & "</SessionName>" _
+													  & "<SessionNum>" & sessionNum & "</SessionNum>" _
+													  & "<MemoryUsage>" & memoryUsage & "</MemoryUsage>" _
+													  & "</Task>"
+			Loop
+			Do While Not oExec.StdErr.AtEndOfStream
+			  strStdErr = strStdErr & oExec.StdErr.ReadLine & vbCrLf
+	  		  TDxDiagOut_InitXML = TDxDiagOut_InitXML & "<Error>" & oExec.StdErr.ReadLine & "</Error>"
+			Loop
+		  Loop
+		  intErrorLevel = oExec.ExitCode
+		  strMessage = strStdOut & strStdErr
+		End If
+		ListAllRunningApplications_Results_TextArea.Value = strMessage
+
+		TDxDiagOut_InitXML = TDxDiagOut_InitXML & "</ListAllRunningApplications>"
+		
+		ListAllRunningApplications = strMessage
+
+	End Function
+
+		
+
+
+		
+	<!-- ********************************************************************** -->
+	<!-- *************** ListAllCfgFiles ********************************************** -->
+	<!-- ********************************************************************** -->
+    Dim ListAllCfgFiles_Run_Val
+    Sub SetListAllCfgFiles_Run(newVal)
+        ListAllCfgFiles_Run_Val = newVal
+		ListAllCfgFiles_Run_CheckBox.Checked = newVal
+    End Sub
+	Sub Task_InitListAllCfgFiles
+		<!-- ListAllCfgFiles -->
+		ListAllCfgFiles_Run_CheckBox.Checked = false
+		ListAllCfgFiles_Results_CheckBox.Checked = false  <!-- Always reset -->
+		ListAllCfgFiles_Results_TextArea.Value = ""
+	End Sub
+	Sub Task_ListAllCfgFiles_ResetStatus
+		<!-- Reset Results CB -->
+        ListAllCfgFiles_Run_Val = ListAllCfgFiles_Run_CheckBox.Checked
+		ListAllCfgFiles_Results_CheckBox.Checked = false
+		ListAllCfgFiles_Results_TextArea.Value = ""
+	End Sub
+	Sub Task_RunListAllCfgFiles
+		ListAllCfgFiles_Results_CheckBox.Checked = true
+		ListAllCfgFiles_Results_TextArea.Value = ListAllCfgFiles()
+	End Sub
+	Function ListAllCfgFiles
+		'
+		' TBD: Could filter on .xml or even read the files to see if they are cfg files
+		'
+		Dim oWshShell, homeDir, appData, programData, strFileList
+		Set oWshShell = CreateObject("WScript.Shell")
+		appData = oWshShell.ExpandEnvironmentStrings("%APPDATA%")
+		programData = oWshShell.ExpandEnvironmentStrings("%PROGRAMDATA%")
+				
+		Err.Clear
+		On Error Resume Next
+		homeDir = oWshShell.RegRead("HKLM\SOFTWARE\3Dconnexion\3DxWare\Home Directory")
+		If Err.Number <> 0 Then
+			' Probably 3DxWinCore is not installed
+			ListAllCfgFiles = "3DxWinCore Not Installed"
+			Err.Clear
+		End If		
+
+		TDxDiagOut_InitXML = TDxDiagOut_InitXML & "<ListAllCfgFiles>"
+		strFileList = strFileList & ShowFiles(homeDir & "\Cfg")
+		strFileList = strFileList & ShowFiles(appData & "\3Dconnexion\3DxWare\Cfg")
+		strFileList = strFileList & ShowFiles(programData & "\3Dconnexion\3DxWare\Cfg")
+		TDxDiagOut_InitXML = TDxDiagOut_InitXML & "</ListAllCfgFiles>"
+		ListAllCfgFiles = strFileList
+	End Function
+
+
+	
+	
+	<!-- ********************************************************************** -->
+	<!-- *************** ListAllAppDataFiles ********************************************** -->
+	<!-- ********************************************************************** -->
+    Dim ListAllAppDataFiles_Run_Val
+    Sub SetListAllAppDataFiles_Run(newVal)
+        ListAllAppDataFiles_Run_Val = newVal
+		ListAllAppDataFiles_Run_CheckBox.Checked = newVal
+    End Sub
+	Sub Task_InitListAllAppDataFiles
+		<!-- ListAllAppDataFiles -->
+		ListAllAppDataFiles_Run_CheckBox.Checked = false
+		ListAllAppDataFiles_Results_CheckBox.Checked = false  <!-- Always reset -->
+		ListAllAppDataFiles_Results_TextArea.Value = ""
+	End Sub
+	Sub Task_ListAllAppDataFiles_ResetStatus
+		<!-- Reset Results CB -->
+        ListAllAppDataFiles_Run_Val = ListAllAppDataFiles_Run_CheckBox.Checked 
+		ListAllAppDataFiles_Results_CheckBox.Checked = false
+		ListAllAppDataFiles_Results_TextArea.Value = ""
+	End Sub
+	Sub Task_RunListAllAppDataFiles
+		ListAllAppDataFiles_Results_CheckBox.Checked = true
+		ListAllAppDataFiles_Results_TextArea.Value = ListAllAppDataFiles()
+	End Sub
+	Function ListAllAppDataFiles
+		Dim oWshShell, appData
+		Set oWshShell = CreateObject("WScript.Shell")
+		appData = oWshShell.ExpandEnvironmentStrings( "%APPDATA%" )
+		TDxDiagOut_InitXML = TDxDiagOut_InitXML & "<ListAllAppDataFiles>"
+		ListAllAppDataFiles = ShowFilesAndSubFolderFiles(appData & "\3Dconnexion")
+		TDxDiagOut_InitXML = TDxDiagOut_InitXML & "</ListAllAppDataFiles>"
+	End Function
+
+		
+
+
+		
+	<!-- ********************************************************************** -->
+	<!-- *************** ListAllLocalAppDataFiles ********************************************** -->
+	<!-- ********************************************************************** -->
+    Dim ListAllLocalAppDataFiles_Run_Val
+    Sub SetListAllLocalAppDataFiles_Run(newVal)
+        ListAllLocalAppDataFiles_Run_Val = newVal
+		ListAllLocalAppDataFiles_Run_CheckBox.Checked = newVal
+    End Sub
+	Sub Task_InitListAllLocalAppDataFiles
+		<!-- ListAllLocalAppDataFiles -->
+		ListAllLocalAppDataFiles_Run_CheckBox.Checked = false
+		ListAllLocalAppDataFiles_Results_CheckBox.Checked = false  <!-- Always reset -->
+		ListAllLocalAppDataFiles_Results_TextArea.Value = ""
+	End Sub
+	Sub Task_ListAllLocalAppDataFiles_ResetStatus
+		<!-- Reset Results CB -->
+        ListAllLocalAppDataFiles_Run_Val = ListAllLocalAppDataFiles_Run_CheckBox.Checked
+		ListAllLocalAppDataFiles_Results_CheckBox.Checked = false
+		ListAllLocalAppDataFiles_Results_TextArea.Value = ""
+	End Sub
+	Sub Task_RunListAllLocalAppDataFiles
+		ListAllLocalAppDataFiles_Results_CheckBox.Checked = true
+		ListAllLocalAppDataFiles_Results_TextArea.Value = ListAllLocalAppDataFiles()
+	End Sub
+	Function ListAllLocalAppDataFiles
+		Dim oWshShell, localAppData
+		Set oWshShell = CreateObject("WScript.Shell")
+		localAppData = oWshShell.ExpandEnvironmentStrings( "%LOCALAPPDATA%" )
+		TDxDiagOut_InitXML = TDxDiagOut_InitXML & "<ListAllLocalAppDataFiles>"
+		ListAllLocalAppDataFiles = ShowFilesAndSubFolderFiles(localAppData & "\3Dconnexion")
+		TDxDiagOut_InitXML = TDxDiagOut_InitXML & "</ListAllLocalAppDataFiles>"
+	End Function
+
+		
+
+   	<!-- ********************************************************************** -->
+	<!-- *************** ListAllProgramDataFiles ****************************** -->
+	<!-- ********************************************************************** -->
+    Dim ListAllProgramDataFiles_Run_Val
+    Sub SetListAllProgramDataFiles_Run(newVal)
+        ListAllProgramDataFiles_Run_Val = newVal
+		ListAllProgramDataFiles_Run_CheckBox.Checked = newVal
+    End Sub
+	Sub Task_InitListAllProgramDataFiles
+		<!-- ListAllProgramDataFiles -->
+		ListAllProgramDataFiles_Run_CheckBox.Checked = false
+		ListAllProgramDataFiles_Results_CheckBox.Checked = false  <!-- Always reset -->
+		ListAllProgramDataFiles_Results_TextArea.Value = ""
+	End Sub
+	Sub Task_ListAllProgramDataFiles_ResetStatus
+		<!-- Reset Results CB -->
+        ListAllProgramDataFiles_Run_Val = ListAllProgramDataFiles_Run_CheckBox.Checked
+		ListAllProgramDataFiles_Results_CheckBox.Checked = false
+		ListAllProgramDataFiles_Results_TextArea.Value = ""
+	End Sub
+	Sub Task_RunListAllProgramDataFiles
+		ListAllProgramDataFiles_Results_CheckBox.Checked = true
+		ListAllProgramDataFiles_Results_TextArea.Value = ListAllProgramDataFiles()
+	End Sub
+	Function ListAllProgramDataFiles
+		Dim oWshShell, programData
+		Set oWshShell = CreateObject("WScript.Shell")
+		programData = oWshShell.ExpandEnvironmentStrings( "%PROGRAMDATA%" )
+		TDxDiagOut_InitXML = TDxDiagOut_InitXML & "<ListAllProgramDataFiles>"
+		ListAllProgramDataFiles = ShowFilesAndSubFolderFiles(programData & "\3Dconnexion")
+		TDxDiagOut_InitXML = TDxDiagOut_InitXML & "</ListAllProgramDataFiles>"
+	End Function
+
+
+		
+	<!-- ********************************************************************** -->
+	<!-- *************** Solidworks ******************************************* -->
+	<!-- ********************************************************************** -->
+    Dim Solidworks_Run_Val
+    Sub SetSolidworks_Run(newVal)
+        Solidworks_Run_Val = newVal
+		Solidworks_Run_CheckBox.Checked = newVal
+    End Sub
+'	Sub Task_InitSolidworks
+'		<!-- See if Solidworks is installed -->
+'		Solidworks_Run_CheckBox.Checked = false  <!-- Check Run if it is installed -->
+'		Solidworks_Results_CheckBox.Checked = false <!-- Always reset -->
+'		Solidworks_Results_TextArea.Value = "" <!-- Could say if SW is not installed -->
+'	End Sub
+'	Sub Task_Solidworks_ResetStatus
+'		<!-- Reset Results CB -->
+'       Solidworks_Run_Val = Solidworks_Run_CheckBox.Checked
+'		Solidworks_Results_CheckBox.Checked = false
+'		Solidworks_Results_TextArea.Value = ""
+'	End Sub
+'	Sub Task_RunSolidworks
+'		Solidworks_Results_CheckBox.Checked = true
+'		Solidworks_Results_TextArea.Value = SolidworksStatus()
+'	End Sub
+'	Function SolidworksStatus
+'		Dim oWshShell, SWVersion, SWLocation, AddInAdded, AddInHomeDir, AddInVersion, strOut, AddInStatus
+'		Set oWshShell = CreateObject("WScript.Shell")
+'
+'	    TDxDiagOut_InitXML = TDxDiagOut_InitXML & "<Solidworks>"
+'		
+'		' Solidworks status
+'		SWVersion = "1.2.3.4.5"
+'		SWLocation = "somewhere"
+'		AddInAdded = true
+'		strOut = strOut & "SolidWorks" & vbCrLf _
+'						& "   Version " & SWVersion  & vbCrLf _
+'						& "   Location " & SWLocation & vbCrLf
+'    
+'		AddInAdded = FindRegValueUnder(HKLM, "SOFTWARE\SolidWorks\AddIns\", "Title", "3Dcontrol", "Description")
+'		'strOut = strOut & AddInAdded & vbCrLf
+'		if (Len(AddInAdded) > 0) then
+'			strOut = strOut & "   3Dconnexion AddIn Added" & vbCrLf
+'			AddInStatus = "Added to Solidworks"
+'		else
+'			strOut = strOut & "   3Dconnexion AddIn NOT Added" & vbCrLf
+'			AddInStatus = "NOT Added to Solidworks"
+'		end if
+'		TDxDiagOut_InitXML = TDxDiagOut_InitXML & "<Application>" _
+'							& "<Version>" & SWVersion & "</Version>" _
+'							& "<Location>" & SWLocation & "</Location>" _
+'							& "<AddInStatus>" & AddInStatus & "</AddInStatus>" _
+'							& "</Application>"
+'		
+'		' AddIn status
+'		Err.Clear
+'		On Error Resume Next
+'
+'		AddInHomeDir = oWshShell.RegRead("HKLM\SOFTWARE\3Dconnexion\3Dconnexion Add-In for SolidWorks\Home Directory")
+'		If Err.Number <> 0 Then
+'			' Probably 3DxWinCore is not installed
+'			SolidworksStatus = "3DxSolidworks Not Installed"
+'			Err.Clear
+'		Else
+'			AddInVersion = oWshShell.RegRead("HKLM\SOFTWARE\3Dconnexion\3Dconnexion Add-In for SolidWorks\Version")
+'			strOut = strOut & "3Dconnexion Add-In for SolidWorks" & vbCrLf _
+'							& "   Version " & AddInVersion & vbCrLf _
+'							& "   Location " & AddInHomeDir & vbCrLf
+'			TDxDiagOut_InitXML = TDxDiagOut_InitXML & "<AddIn>" _
+'							   & "<Name>" & AddInAdded & "</Name>" _
+'							   & "<Version>" & AddInVersion & "</Version>" _
+'							   & "<Location>" & AddInHomeDir & "</Location>" _
+'							   & "</AddIn>"
+'			TDxDiagOut_InitXML = TDxDiagOut_InitXML & "</Solidworks>"
+'			SolidworksStatus = strOut
+'		End If
+'	End Function
+
+		
+
+
+		
+	'<!-- ********************************************************************** -->
+	'<!-- *************** CATIA ************************************************ -->
+	'<!-- ********************************************************************** -->
+    Dim CATIA_Run_Val
+    Sub SetCATIA_Run(newVal)
+        CATIA_Run_Val = newVal
+		CATIA_Run_CheckBox.Checked = newVal
+    End Sub
+
+'	Sub Task_InitCATIA
+'		<!-- See if CATIA is installed -->
+'		CATIA_Run_CheckBox.Checked = false  <!-- Check Run if it is installed -->
+'		CATIA_Results_CheckBox.Checked = false <!-- Always reset -->
+'		CATIA_Results_TextArea.Value = "" <!-- Could say if SW is not installed -->
+'	End Sub
+'	Sub Task_CATIA_ResetStatus
+'		<!-- Reset Results CB -->
+'       CATIA_Run_Val = CATIA_Run_CheckBox.Checked
+'		CATIA_Results_CheckBox.Checked = false
+'		CATIA_Results_TextArea.Value = ""
+'	End Sub
+'	Sub Task_RunCATIA
+'		CATIA_Results_CheckBox.Checked = true
+'		CATIA_Results_TextArea.Value = "CATIA version x.y.z found" & vbCrLf & "3DxCATIA plugin version x.y.z found"
+'	End Sub
+		
+
+
+		
+	<!-- ********************************************************************** -->
+	<!-- *************** Creo  ************************************************ -->
+	<!-- ********************************************************************** -->
+    Dim Creo_Run_Val
+    Sub SetCreo_Run(newVal)
+        Creo_Run_Val = newVal
+		Creo_Run_CheckBox.Checked = newVal
+    End Sub
+'	Sub Task_InitCreo
+'		<!-- See if Creo is installed -->
+'		Creo_Run_CheckBox.Checked = false  <!-- Check Run if it is installed -->
+'		Creo_Results_CheckBox.Checked = false <!-- Always reset -->
+'		Creo_Results_TextArea.Value = "" <!-- Could say if SW is not installed -->
+'	End Sub
+'	Sub Task_Creo_ResetStatus
+'		<!-- Reset Results CB -->
+'       Creo_Run_Val = Creo_Run_CheckBox.Checked 
+'		Creo_Results_CheckBox.Checked = false
+'		Creo_Results_TextArea.Value = ""
+'	End Sub
+'	Sub Task_RunCreo
+'		Creo_Results_CheckBox.Checked = true
+'		Creo_Results_TextArea.Value = "Creo version x.y.z found" & vbCrLf & "3DxProE plugin version x.y.z found"
+'	End Sub
+
+
+	
+	
+	<!-- ------------------------------------------------------------------------------ -->
+	<!-- ***************** Window_onLoadPriv ****************************************** -->
+	<!-- ********* Not Window_onLoad because that is called behind my back ************ -->
+	<!-- ************** (Add a line for every Task/App) ******************************* -->
+	<!-- ------------------------------------------------------------------------------ -->
+	Sub Window_onLoadPriv
+		Dim oWshShell, tempDir, s3DxDiagOutFilename, objFSO
+        Dim UIPage
+        UIPage = False
+
+    	'MsgBox "in Window_onLoadPriv: " & TDxDiagHTA.commandLine
+	    
+        IncludeDmpFilesValue = noUIIncludeDmpFiles.Checked
+        IncludeRegistryValue = true
+		RunSilent = false
+
+        'cmd line args:
+        '    -UI -show the full UI
+        '
+        Dim arrCommands, i
+        arrCommands = Split(TDxDiagHTA.commandLine, chr(32))
+        For i = 0 to (Ubound(arrCommands)) Step 1
+            'Msgbox arrCommands(i)
+            if arrCommands(i) = "-UI" then
+                document.getElementById("UI").style.display="block"
+                document.getElementById("noUI").style.display="none"
+    		    IncludeDmpFilesValue = IncludeDmpFiles.Checked
+                window.focus
+    		    window.resizeTo 2000,750
+    		    window.moveTo (screen.availWidth/2)-500, 0
+                UIPage = true
+            end if
+			if arrCommands(i) = "-file" then
+				' Save the arg in ZipFilename.  Could also create a global for it
+				ZipFilename.value = arrCommands(i+1)
+				'MsgBox " -file " & ZipFilename.value
+			end if
+			if arrCommands(i) = "-silent" then
+				'MsgBox "-silent setting RunSilent = true"
+                document.getElementById("UI").style.display="none"
+                document.getElementById("noUI").style.display="none"
+                window.focus
+    		    window.resizeTo 10, 10
+    		    window.moveTo 0, 0
+				RunSilent = true
+			end if
+        Next
+
+
+        if UIPage = false Then
+            window.focus
+   		    window.moveTo (screen.availWidth/2)-500, 0
+
+            ' For nonUI version, run everything
+            Task_CheckAll_Val(true)
+			
+			' Uncheck registry collection by default
+			noUIIncludeRegistry.Checked = false
+			IncludeRegistryValue = false
+            Task_RunLogFile
+            
+            If (RunSilent <> True) Then
+    			window.resizeTo 1400,750
+    		End If
+    		
+        end if
+
+		Set oWshShell = CreateObject("WScript.Shell")
+   		Set objFSO=CreateObject("Scripting.FileSystemObject")
+		UserName.InnerHtml = oWshShell.ExpandEnvironmentStrings( "%USERNAME%" )
+		ComputerName.InnerHtml = oWshShell.ExpandEnvironmentStrings( "%COMPUTERNAME%" )
+		DateString.InnerHTML = date() & " " & time()
+		OSString.InnerHTML = GetOSVersion
+		UUIDString.InnerHTML = GetUUID
+		PlatformString.InnerHTML = GetPlatform
+
+		tempDir = oWshShell.ExpandEnvironmentStrings("%temp%")
+        tempDir = tempDir & "\3Dconnexion"
+        If not objFSO.FolderExists(tempDir) Then
+    		objFSO.CreateFolder(tempDir)
+        End If
+        tempDir = tempDir & "\3DxDiag"
+        If not objFSO.FolderExists(tempDir) Then
+    		objFSO.CreateFolder(tempDir)
+        End If
+		s3DxDiagOutFilename = tempDir & "\3DxDiagOut.xml"
+		
+		<!-- *** Add a line for every task/app *** -->
+		Task_Init3DxWare
+		Task_InitLogFile
+		Task_InitDriverProcesses
+		Task_InitPnputil
+		Task_InitInstallationLogs
+		Task_InitDriverVerifier
+		Task_InitReg
+		Task_InitListAllAttached3DxDevices
+		Task_InitListAllRunningApplications
+		Task_InitListAllApplications
+		Task_InitListAllCfgFiles
+		Task_InitListAllAppDataFiles
+		Task_InitListAllLocalAppDataFiles
+		Task_InitListAllProgramDataFiles
+'		Task_InitSolidworks
+'		Task_InitCATIA
+'		Task_InitCreo
+
+		' For silent mode (3DxUpload), immediately run everything, then exit		
+		if RunSilent = true Then
+		    noUICollectSystemInfo
+		    'MsgBox "Window_onLoadPriv: RunSilent: after noUICollectSystemInfo"
+			OnClose()
+		end if
+		
+	End Sub
+
+
+   	<!-- --------------------------------------------------------------------------------------- -->
+	<!-- ********************** Task_CheckAll ************************************************** -->
+	<!-- ************** (Add a line for every *Run_CheckBox) *********************************** -->
+	<!-- --------------------------------------------------------------------------------------- -->
+	Sub Task_CheckAll
+        ' There is only one CheckAll CheckBox.  It is only on the UI page.
+		Task_CheckAll_Val(CheckAll_Button.checked)
+	End Sub
+
+   	<!-- --------------------------------------------------------------------------------------- -->
+	<!-- ********************** Task_CheckAll_Val ********************************************** -->
+	<!-- --------------------------------------------------------------------------------------- -->
+	Sub Task_CheckAll_Val(newVal)
+        Task_CheckAll_Hardware(newVal)
+    	Task_CheckAll_Installation(newVal)
+		Task_CheckAll_System(newVal)
+        Task_CheckAll_Driver(newVal)
+        Task_CheckAll_Applications(newVal)
+	End Sub
+
+
+
+	<!-- --------------------------------------------------------------------------------------- -->
+	<!-- ********************** Task_CheckAll_Hardware ***************************************** -->
+	<!-- ************** (Add a line for every Task/App) **************************************** -->
+	<!-- --------------------------------------------------------------------------------------- -->
+	Sub Task_CheckAll_Hardware_CB()
+        Task_CheckAll_Hardware(CheckAll_Button_Hardware.checked)
+	End Sub
+	Sub Task_CheckAll_Hardware(newVal)
+		CheckAll_Button_Hardware.checked = newVal
+		SetListAllAttached3DxDevices_Run(newVal)
+	End Sub
+
+	<!-- --------------------------------------------------------------------------------------- -->
+	<!-- ********************** Task_CheckAll_Installation ************************************* -->
+	<!-- ************** (Add a line for every Task/App) **************************************** -->
+	<!-- --------------------------------------------------------------------------------------- -->
+	Sub Task_CheckAll_Installation_CB()
+        Task_CheckAll_Installation(CheckAll_Button_Installation.checked)
+	End Sub
+	Sub Task_CheckAll_Installation(newVal)
+		CheckAll_Button_Installation.checked = newVal
+		SetPnputil_Run(newVal)
+		SetInstallationLogs_Run(newVal)
+	End Sub
+
+	<!-- --------------------------------------------------------------------------------------- -->
+	<!-- ********************** Task_CheckAll_System ******************************************* -->
+	<!-- ************** (Add a line for every Task/App) **************************************** -->
+	<!-- --------------------------------------------------------------------------------------- -->
+	Sub Task_CheckAll_System_CB()
+        Task_CheckAll_System(CheckAll_Button_System.checked)
+	End Sub
+	Sub Task_CheckAll_System(newVal)
+		CheckAll_Button_System.checked = newVal
+		SetDriverVerifier_Run(newVal)
+	End Sub
+
+	<!-- --------------------------------------------------------------------------------------- -->
+	<!-- ********************** Task_CheckAll_Driver ******************************************* -->
+	<!-- ************** (Add a line for every Task/App) **************************************** -->
+	<!-- --------------------------------------------------------------------------------------- -->
+	Sub Task_CheckAll_Driver_CB()
+        Task_CheckAll_Driver(CheckAll_Button_Driver.checked)
+    End Sub
+	Sub Task_CheckAll_Driver(newVal)
+		CheckAll_Button_Driver.checked = newVal
+		SetTDxWare_Run(newVal)
+		SetLogFile_Run(newVal)
+		SetDriverProcesses_Run(newVal)
+		SetReg_Run(newVal)
+		SetListAllRunningApplications_Run(newVal)
+		SetListAllApplications_Run(newVal)
+		SetListAllCfgFiles_Run(newVal)
+		SetListAllAppDataFiles_Run(newVal)
+		SetListAllLocalAppDataFiles_Run(newVal)
+		SetListAllProgramDataFiles_Run(newVal)
+	End Sub
+
+	<!-- --------------------------------------------------------------------------------------- -->
+	<!-- ********************** Task_CheckAll_Applications ************************************* -->
+	<!-- ************** (Add a line for every Task/App) **************************************** -->
+	<!-- --------------------------------------------------------------------------------------- -->
+	Sub Task_CheckAll_Applications_CB()
+        Task_CheckAll_Applications(CheckAll_Button_Applications.checked)
+	End Sub
+	Sub Task_CheckAll_Applications(newVal)
+		CheckAll_Button_Applications.checked = newVal
+'		SetListAllApplications_Run(newVal)
+		SetSolidworks_Run(newVal)
+		SetCATIA_Run(newVal)
+		SetCreo_Run(newVal)
+	End Sub
+
+	
+	<!-- --------------------------------------------------------------------------------------- -->
+	<!-- ***************** SwitchToResetDriverSettingsPage ************************************* -->
+	<!-- --------------------------------------------------------------------------------------- -->
+	Sub SwitchToResetDriverSettingsPage
+       ' Prefill RDSTextArea
+       RDSTestResetDriverStateSub()
+       document.getElementById("ResetDriverSettings").style.display="block"
+       document.getElementById("noUI").style.display="none"
+    End Sub
+	<!-- -------------------------------------------------------------- -->
+	<!-- ***************** RDS_OK ************************************* -->
+	<!-- -------------------------------------------------------------- -->
+	Sub RDS_OK
+       ' Perform reset
+       ResetDriverStateSub()
+       document.getElementById("ResetDriverSettings").style.display="none"
+       document.getElementById("noUI").style.display="block"
+    End Sub
+	<!-- -------------------------------------------------------------- -->
+	<!-- ***************** RDS_Cancel ********************************* -->
+	<!-- -------------------------------------------------------------- -->
+	Sub RDS_Cancel
+       ' Just switch back w/o doing anything
+       document.getElementById("ResetDriverSettings").style.display="none"
+       document.getElementById("noUI").style.display="block"
+    End Sub
+
+
+    	
+	<!-- --------------------------------------------------------------------------------------- -->
+	<!-- ***************** SwitchToResetConfigurationsPage ************************************** -->
+	<!-- --------------------------------------------------------------------------------------- -->
+	Sub SwitchToResetConfigurationsPage
+       ' Prefill RCfgTextArea
+       RCfgTestDeleteUserCfgFilesSub()
+       document.getElementById("ResetConfigurations").style.display="block"
+       document.getElementById("noUI").style.display="none"
+    End Sub
+	<!-- -------------------------------------------------------------- -->
+	<!-- ***************** RCfg_OK ************************************* -->
+	<!-- -------------------------------------------------------------- -->
+	Sub RCfg_OK
+       ' Perform reset
+       DeleteUserCfgFilesSub()
+       document.getElementById("ResetConfigurations").style.display="none"
+       document.getElementById("noUI").style.display="block"
+    End Sub
+	<!-- -------------------------------------------------------------- -->
+	<!-- ***************** RCfg_Cancel ********************************* -->
+	<!-- -------------------------------------------------------------- -->
+	Sub RCfg_Cancel
+       ' Just switch back w/o doing anything
+       document.getElementById("ResetConfigurations").style.display="none"
+       document.getElementById("noUI").style.display="block"
+    End Sub
+
+
+
+	<!-- --------------------------------------------------------------------------------------- -->
+	<!-- ***************** ExecuteAllCheckedTasks ********************************************** -->
+	<!-- ************** (Add a line for every Task/App) **************************************** -->
+	<!-- --------------------------------------------------------------------------------------- -->
+	Sub ExecuteAllCheckedTasks
+	    'MsgBox "ExecuteAllCheckedTasks"
+        SetStatusLine "Writing TDxDiagOut"
+		SummaryArea.Value = ""
+		TDxDiagOut_InitXML = "<?xml version='1.0' encoding='UTF-8' standalone='no'?><TDxDiagOut xmlns='' FileFormatVersion='1.0' ThisFileVersion='1.0'>"
+
+		' Add UserInfo
+		'		- Depending on whether they entered their email address & ticket number this may not up-to-date
+		'		- Those fields may have to updated later when they press Send (and the zip file would have to be remade)
+		TDxDiagOut_InitXml = TDxDiagOut_InitXML & "<UserInfo>"_
+						&"<UserName>" & UserName.InnerHtml & "</UserName>"_
+						&"<ComputerName>" & ComputerName.InnerHtml & "</ComputerName>"_
+						&"<OSVersion>" & OSString.InnerHTML & "</OSVersion>"_
+						&"<Platform>" & PlatformString.InnerHTML & "</Platform>"_
+						&"<UUID>" & UUIDString.InnerHTML & "</UUID>"_
+						&"<Date>" & DateString.InnerHTML & "</Date>"_
+						&"<Email>" & EmailTextbox.Value & "</Email>"_
+						&"<SupportTicket>" & SupportTicketTextbox.Value & "</SupportTicket>"_
+						&"</UserInfo>"
+		
+		<!--  ***  3DxWare  *** -->
+		if (TDxWare_Run_Val = true) then
+			Task_Run3DxWare
+		end if
+		
+		<!--  ***  LogFile  *** -->
+		if (LogFile_Run_Val = true) then
+			Task_RunLogFile
+		end if
+		
+		<!--  ***  DriverProcesses  *** -->
+		if (DriverProcesses_Run_Val = true) then
+			Task_RunDriverProcesses
+		end if
+		
+		<!--  ***  Registry  *** -->
+		if (Reg_Run_Val = true) then
+			Task_RunReg
+		end if
+		
+		<!--  ***  Pnputil  *** -->
+		if (Pnputil_Run_Val = true) then
+			Task_RunPnputil
+		end if
+		
+		<!--  ***  InstallationLogs  *** -->
+		if (InstallationLogs_Run_Val = true) then
+			Task_RunInstallationLogs
+		end if
+		
+		<!--  ***  DriverVerifier  *** -->
+		if (DriverVerifier_Run_Val = true) then
+			Task_RunDriverVerifier
+		end if
+		
+		<!--  ***  ListAllAttached3DxDevices  *** -->
+		if (ListAllAttached3DxDevices_Run_Val = true) then
+			Task_RunListAllAttached3DxDevices
+		end if
+		
+		<!--  ***  ListAllRunningApplications  *** -->
+		if (ListAllRunningApplications_Run_Val = true) then
+			Task_RunListAllRunningApplications
+		end if
+		
+		<!--  ***  ListAllApplications  *** -->
+		if (ListAllApplications_Run_Val = true) then
+			Task_RunListAllApplications
+		end if
+		
+		<!--  ***  ListAllCfgFiles  *** -->
+		if (ListAllCfgFiles_Run_Val = true) then
+			Task_RunListAllCfgFiles
+		end if
+		
+		<!--  ***  ListAllAppDataFiles  *** -->
+		if (ListAllAppDataFiles_Run_Val = true) then
+			Task_RunListAllAppDataFiles
+		end if
+		
+		<!--  ***  ListAllLocalAppDataFiles  *** -->
+		if (ListAllLocalAppDataFiles_Run_Val = true) then
+			Task_RunListAllLocalAppDataFiles
+		end if
+		
+		<!--  ***  ListAllProgramDataFiles  *** -->
+		if (ListAllProgramDataFiles_Run_Val = true) then
+			Task_RunListAllProgramDataFiles
+		end if
+		
+		<!--  ***  Solidworks  *** -->
+'		if (Solidworks_Run_Val = true) then
+'			Task_RunSolidworks
+'		end if
+		
+		<!--  ***  CATIA  *** -->
+'		if (CATIA_Run_Val = true) then
+'			Task_RunCATIA
+'		end if
+		
+		<!--  ***  Creo  *** -->
+'		if (Creo_Run_Val = true) then
+'			Task_RunCreo
+'		end if
+		
+		if (Len(FilenameValue) = 0) then
+			Dim oWshShell, tempDir, objFSO
+			Set oWshShell = CreateObject("WScript.Shell")
+			tempDir = oWshShell.ExpandEnvironmentStrings("%temp%")	
+            tempDir = tempDir & "\3Dconnexion"
+    		Set objFSO=CreateObject("Scripting.FileSystemObject")        
+            If not objFSO.FolderExists(tempDir) Then
+    		    objFSO.CreateFolder(tempDir)
+            End If
+            tempDir = tempDir & "\3DxDiag"
+    		Set objFSO=CreateObject("Scripting.FileSystemObject")        
+            If not objFSO.FolderExists(tempDir) Then
+    		    objFSO.CreateFolder(tempDir)
+            End If
+			SetFilenameValue(tempDir & "\3DxDiagOut.xml")
+		end if
+		
+		TDxDiagOut_InitXML = TDxDiagOut_InitXML + "</TDxDiagOut>"
+
+        AnalysisArea.Value = RunAnalysis()
+        noUIAnalysisArea.Value = AnalysisArea.Value
+
+		Write3DxDiagOut
+
+		' Instead, react to setting the Filename field by PrettyPrinting the file?
+		SummaryArea.Value = PrettyPrint(FileNameValue)
+        
+
+		ZipUpAllFiles(ZipFilename.value)
+    
+	End Sub
+
+    Sub noUICollectSystemInfo
+        ' For the noUI version, run the tasks then immediately open the file dir (WIN-5)
+		'MsgBox "noUICollectSystemInfo"
+        ExecuteAllCheckedTasks
+        If (RunSilent <> True) Then
+        	OpenDirectorySub
+        End if
+
+        ' Clean up some files.  It can't be done until now because 3DxDiag.xml must exist for OpenDirectorySub to work
+        Dim fso
+    	Set fso = CreateObject("Scripting.FileSystemObject")
+        fso.DeleteFile(FilenameValue)
+        fso.DeleteFile(RawFilenameValue)
+    End Sub
+	
+	
+	<!-- ********************************************************************* -->
+	<!-- ***************** Misc ********************************************** -->
+	<!-- ********************************************************************* -->
+
+	'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+	Function noUIIncludeDmpFilesOnClick
+		IncludeDmpFilesValue = noUIIncludeDmpFiles.Checked
+	End Function
+
+	'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+	Function IncludeDmpFilesOnClick
+		IncludeDmpFilesValue = IncludeDmpFiles.Checked
+	End Function
+
+	'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+	Function noUIIncludeRegistryOnClick
+		IncludeRegistryValue = noUIIncludeRegistry.Checked
+	End Function
+
+	'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+	Function IncludeRegistryOnClick
+		IncludeRegistryValue = IncludeRegistry.Checked
+	End Function
+
+	'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+	Sub SendEmail(theFileName)
+	Dim objOutlook, objMail
+		Set objOutlook = CreateObject("Outlook.Application")
+		Set objMail = objOutlook.CreateItem(0)
+		objMail.To = SupportEmail.Value
+		objMail.cc = EmailTextbox.Value
+		objMail.Subject = "3DxDiag Results Support Ticket " & SupportTicketTextbox.Value
+		objMail.Body = "3DxDiag results attached from user " & EmailTextbox.Value
+		objMail.Attachments.Add(theFileName)
+		objMail.Send 
+		' objOutlook.Quit ' This would close their active Outlook session
+		Set objMail = Nothing
+		Set objOutlook = Nothing
+	End Sub
+
+	'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+	Sub EmailResultsSub
+		SendEmail(ZipFilename.Value)
+	End Sub
+
+	
+	'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+	Sub Write3DxDiagOut
+		'Dim initXml
+		'initXml = "<?xml version=""1.0"" encoding=""UTF-8"" standalone=""no""?><_3DxDiagOut xmlns="""" FileFormatVersion=""1.0"" ThisFileVersion=""1.0"">" _
+		'& "<UserInfo><Username/><OSVersion/></UserInfo>" _
+		'& "</_3DxDiagOut>"
+		'DeleteUserCfgFilesTextArea.Value = "Write3DxDiagOut: " & TDxDiagOut_InitXML
+
+		' Also write the raw XML to a file, in case there are XML errors that will prevent the XML file from being written
+		' The only reason to ensure that it is a valid XML file is because I read it for PrettyPrinting.
+		Dim objFSO, objFile
+		RawFilenameValue = Replace(FilenameValue, ".xml", ".txt")
+		Set objFSO=CreateObject("Scripting.FileSystemObject")
+		Set objFile = objFSO.CreateTextFile(RawFilenameValue, True, True)
+		'MsgBox " str len is " & Len(TDxDiagOut_InitXML)
+		On Error Resume Next
+		objFile.Write TDxDiagOut_InitXML
+		'MsgBox "Err is " & Err.Number & Err.Description
+		If Err.Number <> 0 Then
+			Msg = "Error # " & Str(Err.Number) & " was generated by " _
+				& Err.Source & Chr(13) & Err.Description
+			MsgBox Msg, , "Error", Err.Helpfile, Err.HelpContext
+		End If	
+		objFile.Close
+
+		' Write the XML file
+		Dim doc
+		Set doc = CreateObject("MSXML2.DOMDocument")
+		doc.loadXML(TDxDiagOut_InitXML)
+		doc.Save FilenameValue
+
+	End Sub
+
+	
+	'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+	' ----------------------------------------------
+	' https://stackoverflow.com/questions/19414611/zipping-files-from-different-folders-preserving-the-directory-structure
+	'Recursively creates a folder path
+	'Based on script from:
+	'http://www.techcoil.com/blog/handy-vbscript-functions-for-dealing-with-zip-files-and-folders/
+	Function fnCreatePath( folderUrl )
+		Dim objFSO
+		Set objFSO = CreateObject("Scripting.FileSystemObject")		
+		folderUrl = objFSO.GetAbsolutePathName(folderUrl)     
+		If (Not objFSO.folderExists(objFSO.GetParentFolderName(folderUrl))) then
+			' Call CreateFolder recursively to create the parent folder
+			fnCreatePath(objFSO.GetParentFolderName(folderUrl))
+		End If
+		' Create the current folder if the parent exists
+		If (Not objFSO.FolderExists(folderUrl)) then
+			objFSO.CreateFolder(folderUrl)
+		End If
+	End Function
+
+	'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+    Sub sbWait(iMilliSeconds)
+        ' http://thescriptingfrog.blogspot.com/2012/03/how-to-add-sleep-function-to-hta.html
+        ' I'm not sure this works
+        Dim oShell : Set oShell = CreateObject("WScript.Shell")
+        oShell.run "cmd /c ping localhost -n 1 -w " & iMilliSeconds, 0, True
+    End Sub
+	
+	'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+	Sub ExportDetails(RegFileBaseName, RegDir)
+		Dim inputFileName, outputFileName
+		inputFilename = RegDir & RegFileBaseName & ".txt"
+		outputFilename = RegDir & RegFileBaseName & "_exports.txt"
+		ExportRegEntries inputFileName, outputFileName, RegDir
+	End Sub
+	
+	'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+	Sub ExportRegEntries (inputFileName, outputFileName, RegDir)
+	' Export all the reg entries that are in inputFileName and append all the exports into outputFileName
+	Const ForReading=1, ForAppending=8
+	Dim fso
+    Set fso = CreateObject("Scripting.FileSystemObject")
+
+    If Not fso.FileExists( inputFileName ) Then
+        Exit Sub
+    End If
+
+    If fso.GetFile( inputFileName ).Size < 1 Then 
+        Exit Sub
+    End If 
+
+	Dim inputFile
+
+    Set inputFile = fso.OpenTextFile( inputFileName, ForReading )
+
+	Dim lineIn, lineOut
+
+    lineIn  = inputFile.ReadLine()
+
+	Dim oWshShell
+	Set oWshShell = CreateObject("WScript.Shell")
+	
+	Dim tmpFile
+	tmpFile = RegDir & "tmpFile.txt"
+
+    Do While Not inputFile.AtEndOfStream
+		lineIn = inputFile.ReadLine
+		if Left(lineIn,1) = "H" then
+			'MsgBox "Dumping " & lineIn
+			if fso.FileExists(tmpFile) then
+				'MsgBox "deleting " & tmpFile
+				fso.DeleteFile(tmpFile)
+			end if
+
+			' Lots of double quotes to escape the reg entry name
+			lineIn = """" & lineIn & """"
+			oWshShell.Run "cmd /c reg export " & lineIn & " " & tmpFile & " /y", 0, True
+			
+			' The cmd may not be done by the time this goes to the next statement
+			'MsgBox "Exported " & lineIn
+			
+			if fso.FileExists(outputFileName) Then
+				'MsgBox "appending " & tmpFile & " to " & outputFileName
+				oWshShell.Run "cmd /c copy /Y " & outputFileName & "+" & tmpFile & " " & outputFileName, 0, True
+			Else
+				'MsgBox "copying to " & outputFileName
+				oWshShell.Run "cmd /c copy /Y " & tmpFile & " " & outputFileName, 0, True
+			End If
+		end if
+    Loop
+
+    inputFile.Close
+
+	End Sub
+
+	''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+	' This will expand REG_MULTI_SZ/REG_BINARY entries so they are readable, instead of the hex format.  But it isn't recursive like /export is.
+	' Need a PrettyPrinting function for Reg _export files.
+	Function DumpRegEntry (keyPath)
+		const HKLM = &H80000002
+
+		dim outStr
+		dim reg
+		dim valueNames, types
+		dim value
+		dim i, j
+
+		outStr = keyPath & VbCrLf
+		'MsgBox "DumpRegEntry " & keyPath
+		keyPath = Right(keyPath, Len(keyPath)-InStr(keyPath,"\"))
+		'MsgBox "DumpRegEntry stripped keypath " & keyPath
+		
+		set reg = getObject( "Winmgmts:root\default:StdRegProv" )
+
+		  if reg.enumValues( HKLM, keyPath, valueNames, types ) = 0 then
+			if isArray( valueNames ) then
+			  for i = 0 to UBound( types )
+				'msgBox( valueNames(i) & " is of type " & types(i) )
+				Select Case types(i)
+					Case 1
+						'REG_SZ
+						reg.getStringValue HKLM, keyPath, valueNames(i), value
+						'msgBox( valueNames(i) & " (REG_SZ): " & value )
+						outStr = outStr & valueNames(i) & " (REG_SZ): " & value
+					
+					Case 2
+					'REG_EXPAND_SZ
+						reg.getExpandedStringValue HKLM, keyPath, valueNames(i), value
+						'msgBox( valueNames(i) & " (REG_EXPAND_SZ): " & value )
+						outStr = outStr & valueNames(i) & " (REG_EXPAND_SZ): " & value
+					
+					Case 3
+					'REG_BINARY
+						reg.getBinaryValue HKLM, keyPath, valueNames(i), value
+						outStr = outStr & valueNames(i) & " (REG_BINARY): "
+						for j=lBound(value) to uBound(value)
+							'msgBox( valueNames(i) & " (REG_BINARY): " & value(j) )
+							outStr = outStr & value(j) & " "
+						next
+					
+					Case 4
+					'REG_DWORD
+						reg.getDWORDValue HKLM, keyPath, valueNames(i), value
+						'msgBox( valueNames(i) & " (REG_DWORD): " & value )
+						outStr = outStr & valueNames(i) & " (REG_DWORD): " & value
+					
+					Case 7
+					'REG_MULTI_SZ
+						Dim arrValues
+						reg.getMultiStringValue HKLM, keyPath, valueNames(i), arrValues
+						outStr = outStr & valueNames(i) & " (REG_MULTI_SZ): "
+						for each value in arrValues
+							'msgBox( valueNames(i) & " (REG_MULTI_SZ): " & value )
+							outStr = outStr & value
+						next
+					
+					Case 11
+					'REG_QWORD
+						reg.getQWORDStringValue HKLM, keyPath, valueNames(i), value
+						'msgBox( valueNames(i) & " (REG_QWORD): " & value )
+						outStr = outStr & valueNames(i) & " (REG_QWORD): " & value
+					
+				End Select
+				outStr = outStr & VbCrLf
+				
+			  next
+			end if
+		  end if
+		  'MsgBox "DumpRegEntry: " & outStr
+		  DumpRegEntry = outStr
+	End Function
+
+
+	'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+	Sub SaveRegEntries(RegDir, RegFileBaseName, QueryString)
+        SetStatusLine "Adding " & RegFileBaseName & " files"
+		Dim OutputFilename, oWshShell
+		Set oWshShell = CreateObject("WScript.Shell")
+		OutputFilename=RegDir & RegFileBaseName & ".txt"
+		oWshShell.run "cmd /c reg query " & QueryString & " > " & OutputFilename, 0, True
+		ExportDetails RegFileBaseName, RegDir 
+	End Sub
+
+    Sub SetStatusLine(StatusStr)
+	   ' This might also want to write a log file
+       noUIStatusLine.InnerHtml = StatusStr
+       StatusLine.InnerHtml = StatusStr
+    End Sub
+
+	'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+	Sub ZipUpAllFiles(CopyToFile)
+		' https://stackoverflow.com/questions/30211/can-windows-built-in-zip-compression-be-scripted
+		' Zip up the 
+		'	3DxDiagOut.xml
+		'	%AppData%/3Dconnexion
+		'	%LocalAppData%/3Dconnexion
+		'	%ProgramData%/3Dconnexion
+		'	%TEMP%/3DxService.dmp
+		'	%TEMP%/3Dconnexion/Installation
+		'   %LocalAppData%\CrashDumps\3D*.dmp
+		
+        SetStatusLine "ZipUpAllFiles"
+		'MsgBox "ZipUpAllFiles"
+
+		Dim fso, winShell, MyTarget, MySource, file, oApp, oWshShell, TempDir, LocalAppdata, Appdata, ProgramData, RealTempDir
+		Dim Temp3DxDiagZip, Temp3DxDiagDir, SystemRootDir, InfDir, LADCrashDumpsDir, timeStamp, DumpFileName, InstallationLogsDir
+
+		Set fso = CreateObject("Scripting.FileSystemObject")
+		Set oApp = createObject("shell.application")
+
+		Set oWshShell = CreateObject("WScript.Shell")
+		TempDir = oWshShell.ExpandEnvironmentStrings("%temp%")
+		RealTempDir = TempDir
+        ' Put all the files in a further subdirectory to make it easier for TechSupport to find them
+        TempDir = TempDir & "\3Dconnexion"
+    	Set fso=CreateObject("Scripting.FileSystemObject")        
+        If not fso.FolderExists(TempDir) Then
+    		fso.CreateFolder(TempDir)
+        End If
+        TempDir = TempDir & "\3DxDiag"
+    	Set fso=CreateObject("Scripting.FileSystemObject")        
+        If not fso.FolderExists(TempDir) Then
+    		fso.CreateFolder(TempDir)
+        End If
+
+		LocalAppData = oWshShell.ExpandEnvironmentStrings("%LOCALAPPDATA%")
+		AppData = oWshShell.ExpandEnvironmentStrings("%APPDATA%")
+		ProgramData = oWshShell.ExpandEnvironmentStrings("%PROGRAMDATA%")
+		SystemRootDir = oWshShell.ExpandEnvironmentStrings("%SystemRoot%")
+		InfDir = SystemRootDir & "\INF"
+
+        DumpFileName = RealTempDir & "\3DxService.dmp"
+    
+        <!-- Add a timestamp to the name -->
+        timeStamp = replace(FormatDateTime(Now(),0),"/","")
+        timeStamp = replace(timeStamp,":","")
+        timeStamp = replace(timeStamp," ","_")
+        Temp3DxDiagZip = TempDir & "\3DxDiag_" & timeStamp & ".zip"
+
+		Temp3DxDiagDir = TempDir & "\3DxDiag"
+		LADCrashDumpsDir = LocalAppData & "\CrashDumps"
+				
+		if fso.FolderExists(Temp3DxDiagDir) then
+			fso.DeleteFolder(Temp3DxDiagDir)
+		end if
+		fnCreatePath(Temp3DxDiagDir)
+
+		' Copy all the files into a temp dir to preserve the AD vs LAD structure
+
+		'3DxDiagOut.xml
+        SetStatusLine "Adding 3DxDiagOut.xml"
+		'oApp.NameSpace(Temp3DxDiagZip).CopyHere FilenameValue
+		oApp.NameSpace(Temp3DxDiagDir).CopyHere FilenameValue
+		
+		'3DxDiagOut.txt
+        SetStatusLine "Adding 3DxDiagOut.txt"
+		RawFilenameValue = Replace(FilenameValue, ".xml", ".txt")
+		oApp.NameSpace(Temp3DxDiagDir).CopyHere RawFilenameValue
+				
+		'Installation log files
+		'INF logs
+        SetStatusLine "Adding Windows INF files"
+		fnCreatePath(Temp3DxDiagDir & "\Windows_INF\")
+		'oApp.NameSpace(Temp3DxDiagDir & "\Windows_INF\").CopyHere InfDir & "\setupapi.dev.log"
+		'oApp.NameSpace(Temp3DxDiagDir & "\Windows_INF\").CopyHere InfDir & "\setupapi.app.log"
+		oApp.NameSpace(Temp3DxDiagDir & "\Windows_INF\").CopyHere InfDir & "\setupapi.*.log"
+
+		'3DxWare Installation Logs (may be empty)
+        SetStatusLine "Adding 3DxWare Installation log files"
+		InstallationLogsDir = RealTempDir & "\3Dconnexion\Installation"
+		if fso.FolderExists(InstallationLogsDir) then
+	        Set items = oApp.NameSpace(InstallationLogsDir).Items
+            if (items.Count <> 0) then
+				fnCreatePath(Temp3DxDiagDir & "\InstallationLogs\")
+				oApp.NameSpace(Temp3DxDiagDir & "\InstallationLogs\").CopyHere InstallationLogsDir & "\*.*"
+	        end if
+	    end if		
+		
+		'It still copies all the cfg files even if it didn't run the task.
+ 		'Could see if the Tasks were run (e.g. check ListAllCfgFiles_Run_CheckBox.Checked) and only copy the non-cfg files
+
+        Dim items		
+		'%LocalAppData%\3Dconnexion (may be empty)
+		if (ListAllLocalAppDataFiles_Run_Val = true) then
+            SetStatusLine "Adding LocalAppData files"
+            if fso.FolderExists(LocalAppData & "\3Dconnexion") then
+                Set items = oApp.NameSpace(LocalAppData & "\3Dconnexion\").Items
+                if (items.Count <> 0) then
+			        fnCreatePath(Temp3DxDiagDir & "\LocalAppData\")
+			        oApp.NameSpace(Temp3DxDiagDir & "\LocalAppData\").CopyHere oApp.NameSpace(LocalAppData & "\3Dconnexion\").Items
+                end if
+            end if
+		end if
+
+		'%ProgramData%\3Dconnexion (may be empty)
+		if (ListAllProgramDataFiles_Run_Val = true) then
+            SetStatusLine "Adding ProgramData files"
+            if fso.FolderExists(ProgramData & "\3Dconnexion") then
+                Set items = oApp.NameSpace(ProgramData & "\3Dconnexion\").Items
+                if (items.Count <> 0) then
+			        fnCreatePath(Temp3DxDiagDir & "\ProgramData\")
+			        oApp.NameSpace(Temp3DxDiagDir & "\ProgramData\").CopyHere oApp.NameSpace(ProgramData & "\3Dconnexion\").Items
+                end if
+            end if
+		end if
+
+		'%AppData%\3Dconnexion
+		if (ListAllAppDataFiles_Run_Val = true) then
+            SetStatusLine "Adding AppData files"
+			fnCreatePath(Temp3DxDiagDir & "\AppData\")
+			oApp.NameSpace(Temp3DxDiagDir & "\AppData\").CopyHere oApp.NameSpace(AppData & "\3Dconnexion\").Items
+		end if
+
+		'Dmp files (Different (better?) approach.  Try to fill the dir, then delete it if it nothing got copied into it.)
+		if (IncludeDmpFilesValue = true) then
+            SetStatusLine "Adding Dmp files"
+			fnCreatePath(Temp3DxDiagDir & "\Dmps\")
+			
+			' 3DxService created minidump location
+			oApp.NameSpace(Temp3DxDiagDir & "\Dmps\").CopyHere DumpFileName
+			
+			'Relevant files from %LOCALAPPDATA%\CrashDumps (3Dxprofileserver & ?)
+			oApp.NameSpace(Temp3DxDiagDir & "\Dmps\").CopyHere LADCrashDumpsDir & "\3D*.dmp"
+
+			'Relevant files from %systemroot% & \minidumps
+			'oApp.NameSpace(Temp3DxDiagDir & "\Dmps\").CopyHere SystemRootDir & "\*.dmp"
+			oApp.NameSpace(Temp3DxDiagDir & "\Dmps\").CopyHere SystemRootDir & "\minidump\*.dmp"
+
+            ' Delete this dir if nothing is in it.  It causes the CopyHere (zip) to fail.
+            if oApp.NameSpace(Temp3DxDiagDir & "\Dmps\").Items.Count = 0 then
+                'MsgBox "nothing in Dmps.  Deleting it."
+        	    fso.DeleteFolder(Temp3DxDiagDir & "\Dmps")
+            end if
+		end if
+
+		if (Reg_Run_Val = true) then
+			' Registry entries
+			'
+			if (IncludeRegistryValue = true) then
+				Dim RegDir, OutputFilename
+				RegDir = Temp3DxDiagDir & "\Registry\"
+				fnCreatePath(RegDir)
+				
+				SetStatusLine "Adding HKCU files"
+				OutputFilename=RegDir & "hkcu.txt"
+				oWshShell.run "cmd /c reg export Hkey_current_user\software\3dconnexion " & OutputFilename, 0, True
+				SetStatusLine "Adding HKLM files"
+				OutputFilename=RegDir & "hklm.txt"
+				oWshShell.run "cmd /c reg export Hkey_local_machine\software\3dconnexion " & OutputFilename, 0, True
+				
+				SaveRegEntries RegDir, "DriverUpdates_256F", "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\DriverSearching\DriverUpdates /s /f VID_256f"
+				'DumpRegEntry "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\DriverSearching\DriverUpdates\{132f543b-1e84-591b-ac15-f371808094d5}"
+				SaveRegEntries RegDir, "DriverUpdates_046d", "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\DriverSearching\DriverUpdates /s /f VID_046d"
+				
+				' DriverDatabase 256f & 046d
+				SaveRegEntries RegDir, "DriverDatabase_256F", "HKLM\SYSTEM\DriverDatabase /s /f VID_256f"
+				SaveRegEntries RegDir, "DriverDatabase_046d", "HKLM\SYSTEM\DriverDatabase /s /f VID_046d"
+
+				' DriverDatabase 3Dx
+				SaveRegEntries RegDir, "DriverDatabase_3Dx", "HKLM\SYSTEM\DriverDatabase /s /f 3Dx"
+
+				' DIFx/DriverStore 3Dx
+				SaveRegEntries RegDir, "DIFx_DriverStore_3Dx", "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\DIFx\DriverStore /s /f 3Dx"
+
+				' DIFxApp/Components 3Dx
+				SaveRegEntries RegDir, "DIFxApp_3Dx", "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\DIFxApp /s /f 3Dx"
+
+				' Enum HID/USB
+				SaveRegEntries RegDir, "Enum_256f", "HKLM\SYSTEM\CurrentControlSet\Enum /s /f VID_256f"
+				SaveRegEntries RegDir, "Enum_046d", "HKLM\SYSTEM\CurrentControlSet\Enum /s /f VID_046d"
+
+				' DeviceContainers
+				SaveRegEntries RegDir, "DeviceContainers_256F", "HKLM\SYSTEM\CurrentControlSet\Control\DeviceContainers /s /f VID_256f"
+				SaveRegEntries RegDir, "DeviceContainers_046d", "HKLM\SYSTEM\CurrentControlSet\Control\DeviceContainers /s /f VID_046d"
+
+				' DeviceClasses
+				SaveRegEntries RegDir, "DeviceClasses_256F", "HKLM\SYSTEM\CurrentControlSet\Control\DeviceClasses /s /f VID_256f"
+				SaveRegEntries RegDir, "DeviceClasses_046d", "HKLM\SYSTEM\CurrentControlSet\Control\DeviceClasses /s /f VID_046d"
+
+				' 3DxProfileServer
+				'SaveRegEntries RegDir, "3DxProfileServer_CLSID", "HKLM\SOFTWARE\Classes\CLSID /s /f 3DxProfileServer"
+				'SaveRegEntries RegDir, "3DxProfileServer_TypeLib", "HKLM\SOFTWARE\Classes\TypeLib /s /f 3DxProfileServer"
+				'SaveRegEntries RegDir, "3DxProfileServer_WOWTypeLib", "HKLM\SOFTWARE\Classes\WOW6432Node\TypeLib /s /f 3DxProfileServer"
+				'SaveRegEntries RegDir, "3DxProfileServer_WOWClassesTypeLib", "HKLM\SOFTWARE\WOW6432Node\Classes\TypeLib /s /f 3DxProfileServer"
+				
+				' This one takes a long time.  Can probably do a more targeted search.
+				'SaveRegEntries RegDir, "3DxProfileServer_InstallerUserData", "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Installer\UserData /s /f 3DxProfileServer"
+			end if
+		end if
+		
+
+		'Write to Zip File
+				
+		'create a new clean zip archive
+		Set file = fso.CreateTextFile(Temp3DxDiagZip, True)
+		file.write("PK" & chr(5) & chr(6) & string(18,chr(0)))
+		file.close
+		
+        SetStatusLine "Writing Zip file"
+		oApp.NameSpace(Temp3DxDiagZip).CopyHere oApp.NameSpace(Temp3DxDiagDir).Items
+
+        ' Delete the files that are now in the zip file.
+        ' CopyHere is async so can't just wait to get here.
+        ' Wait until the number of items in the target matches the source.
+		' This only tests the count in the top level directory.  It might be still copying children.
+        Do Until oApp.NameSpace(Temp3DxDiagDir).Items.Count <= oApp.NameSpace(Temp3DxDiagZip).Items.Count
+        	'MsgBox "waiting for zip file"
+            sbWait 500 'I think this wait doesn't work
+        Loop
+		
+        'MsgBox "Zip file is complete.  Deleting " & Temp3DxDiagDir & VbCrLf & " OK to continue"
+
+
+		'The -file arg prefills the ZipFilename input field.  That is passed here as an arg because apparently that is the only way to change from a string to a Variant, which apparently CopyFile wants...  Terrible language...
+		if (CopyToFile <> "") Then
+		   fso.CopyFile Temp3DxDiagZip, CopyToFile, true
+		   fso.DeleteFile(Temp3DxDiagZip)
+		Else
+			ZipFilename.Value = Temp3DxDiagZip
+		End if
+		
+		
+        SetStatusLine "Cleaning up tmp files"
+    	fso.DeleteFolder(Temp3DxDiagDir)
+
+        ' Since this is captured in the zip file, delete it.  Could delete others too.
+        if (IncludeDmpFilesValue = true) then
+            if (fso.FileExists(DumpFileName)) then
+                 SetStatusLine "Deleting 3DxService.dmp"
+                fso.DeleteFile(RealTempDir & "\3DxService.dmp")
+            end if
+        end if
+
+        ' Clear StatusLine		
+        SetStatusLine ""
+
+	End Sub
+	
+	
+	'  TODO: there should only be one function that gets the filelist/text.
+    '        The various users should display it one place or the other and/or delete files.
+	'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+	Sub TestResetDriverStateSub
+		<!-- Shows all the files that will be deleted by ResetDriverStateSub  -->
+		
+		Dim strMessage, strScript, strStdErr, strStdOut, PDstrMessage
+		Dim oExec, oWshShell, intErrorLevel
+		Dim ComSpec, LocalAppData, AppData, ProgramData
+
+		Set fso = CreateObject("Scripting.FileSystemObject")
+		Set oWshShell = CreateObject("WScript.Shell")
+		ComSpec = oWshShell.ExpandEnvironmentStrings("%comspec%")
+		LocalAppData = oWshShell.ExpandEnvironmentStrings("%LOCALAPPDATA%")
+		AppData = oWshShell.ExpandEnvironmentStrings("%APPDATA%")
+		ProgramData = oWshShell.ExpandEnvironmentStrings("%PROGRAMDATA%")
+
+		intErrorLevel = 0
+		//strScript = ComSpec & " /C echo %temp%"
+		strScript = ComSpec & " /C dir /s ""%localappdata%\3Dconnexion"""
+
+		On Error Resume Next
+		Set oExec = oWshShell.Exec (strScript)
+		If (Err.Number <> 0) Then
+		  strMessage = "Error: " & Err.Description
+		  intErrorLevel = 1
+		Else
+		  Do While oExec.Status = 0
+			Do While Not oExec.StdOut.AtEndOfStream
+			  strStdOut = strStdOut & oExec.StdOut.ReadLine & vbCrLf
+			Loop
+			Do While Not oExec.StdErr.AtEndOfStream
+			  strStdErr = strStdErr & oExec.StdErr.ReadLine & vbCrLf
+			Loop
+		  Loop
+		  intErrorLevel = oExec.ExitCode
+		  'strMessage = "Would Delete These Files" & vbCrLf & vbCrLf & strStdOut & strStdErr ' & CStr(intErrorLevel)
+		  strMessage = strStdOut & strStdErr
+		End If
+
+
+        If fso.FolderExists("%programdata%\3Dconnexion\3DxMSOffice") Then
+		    strScript = ComSpec & " /C dir /s ""%programData%\3Dconnexion\3DxMSOffice"""
+		    On Error Resume Next
+		    Set oExec = oWshShell.Exec (strScript)
+		    If (Err.Number <> 0) Then
+		      PDstrMessage = "Error: " & Err.Description
+		      intErrorLevel = 1
+		    Else
+		      Do While oExec.Status = 0
+			    Do While Not oExec.StdOut.AtEndOfStream
+			      strStdOut = strStdOut & oExec.StdOut.ReadLine & vbCrLf
+			    Loop
+			    Do While Not oExec.StdErr.AtEndOfStream
+			      strStdErr = strStdErr & oExec.StdErr.ReadLine & vbCrLf
+			    Loop
+		      Loop
+		      intErrorLevel = oExec.ExitCode
+		      PDstrMessage = vbCrLf & vbCrLf & strStdOut & strStdErr
+		    End If
+        End If
+
+        strMessage = "Would Delete These Files" & vbCrLf & vbCrLf & strMessage & PDstrMessage
+		
+		' dmp files
+		TempDir = oWshShell.ExpandEnvironmentStrings("%TEMP%")
+		DumpFileName = TempDir & "\3DxService.dmp"
+		if fso.FileExists(DumpFileName) then
+			strMessage = strMessage & DumpFileName
+		end if
+
+        ResetDriverStatusTextArea.Value = strMessage
+
+	End Sub	
+	'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+	''''''''''''' ResetDriverSettings (noUI) version ''''''''''''''''''''''''''''''''''''
+	'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+	Sub RDSTestResetDriverStateSub
+		<!-- Shows all the files that will be deleted by ResetDriverStateSub  -->
+		
+		Dim strMessage, strScript, strStdErr, strStdOut
+		Dim oExec, oWshShell, intErrorLevel
+		Dim ComSpec, LocalAppData, AppData, ProgramData
+
+		Set oWshShell = CreateObject("WScript.Shell")
+		ComSpec = oWshShell.ExpandEnvironmentStrings("%comspec%")
+		LocalAppData = oWshShell.ExpandEnvironmentStrings("%LOCALAPPDATA%")
+		AppData = oWshShell.ExpandEnvironmentStrings("%APPDATA%")
+		ProgramData = oWshShell.ExpandEnvironmentStrings("%PROGRAMDATA%")
+
+		intErrorLevel = 0
+		//strScript = ComSpec & " /C echo %temp%"
+
+        <!-- %LOCALAPPDATA% -->
+		strScript = ComSpec & " /C dir /s ""%localappdata%\3Dconnexion"""
+
+		On Error Resume Next
+		Set oExec = oWshShell.Exec (strScript)
+		If (Err.Number <> 0) Then
+		  strMessage = "Error: " & Err.Description
+		  intErrorLevel = 1
+		Else
+		  Do While oExec.Status = 0
+			Do While Not oExec.StdOut.AtEndOfStream
+			  strStdOut = strStdOut & oExec.StdOut.ReadLine & vbCrLf
+			Loop
+			Do While Not oExec.StdErr.AtEndOfStream
+			  strStdErr = strStdErr & oExec.StdErr.ReadLine & vbCrLf
+			Loop
+		  Loop
+		  intErrorLevel = oExec.ExitCode
+		  strMessage = strStdOut & strStdErr
+		End If
+
+
+        <!-- %PROGRAMDATA% -->
+        If fso.FolderExists("%programdata%\3Dconnexion\3DxMSOffice") Then
+		    strScript = ComSpec & " /C dir /s ""%programdata%\3Dconnexion\3DxMSOffice"""
+
+		    On Error Resume Next
+		    Set oExec = oWshShell.Exec (strScript)
+		    If (Err.Number <> 0) Then
+		      strMessage = "Error: " & Err.Description
+		      intErrorLevel = 1
+		    Else
+		      Do While oExec.Status = 0
+			    Do While Not oExec.StdOut.AtEndOfStream
+			      strStdOut = strStdOut & oExec.StdOut.ReadLine & vbCrLf
+			    Loop
+			    Do While Not oExec.StdErr.AtEndOfStream
+			      strStdErr = strStdErr & oExec.StdErr.ReadLine & vbCrLf
+			    Loop
+		      Loop
+		      intErrorLevel = oExec.ExitCode
+		      strMessage = strMessage & strStdOut & strStdErr
+		    End If
+        End If
+		
+		' dmp files
+		Set fso = CreateObject("Scripting.FileSystemObject")
+		TempDir = oWshShell.ExpandEnvironmentStrings("%TEMP%")
+		DumpFileName = TempDir & "\3DxService.dmp"
+		if fso.FileExists(DumpFileName) then
+			strMessage = strMessage & DumpFileName
+		end if
+
+		RDSTextArea.Value = strMessage
+	End Sub
+	'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+	Sub ResetDriverStateSub
+		<!-- Delete all the driver temporary state files (LocalAppData)  -->
+		<!-- Also dmp files.                                             -->
+		<!-- Not %AppData% files                                         -->
+		<!-- Some %ProgramData% files                                    -->
+		
+		Dim strMessage, strScript, strStdErr, strStdOut
+		Dim oExec, oWshShell, intErrorLevel
+		Dim ComSpec, LocalAppData, AppData, ProgramData
+		Dim fso, folder
+		Dim f, name
+		
+		Set oWshShell = CreateObject("WScript.Shell")
+		LocalAppData = oWshShell.ExpandEnvironmentStrings("%LOCALAPPDATA%")
+		ProgramData = oWshShell.ExpandEnvironmentStrings("%PROGRAMDATA%")
+		
+		Set fso = CreateObject("Scripting.FileSystemObject")
+
+        <!-- ****************************** -->
+        <!-- LOCALAPPDATA/3Dconnexion files -->
+        <!-- ****************************** -->
+		Set folder = fso.GetFolder(LocalAppData & "\3Dconnexion")
+
+		' delete all files in root folder
+		for each f in folder.Files
+		   On Error Resume Next
+		   name = f.name
+		   f.Delete True
+		   If Err Then
+			 strMessage = strMessage &  "Error deleting " & Name & " - " & Err.Description & vbCrLf
+		   Else
+			 strMessage = strMessage & "Deleted " & Name & vbCrLf
+		   End If
+		   On Error GoTo 0
+		Next
+
+		' delete all subfolders and files
+		For Each f In folder.SubFolders
+		   On Error Resume Next
+		   name = f.name
+		   f.Delete True
+		   If Err Then
+			 strMessage = strMessage & "Error deleting " & Name & " - " & Err.Description & vbCrLf
+		   Else
+			 strMessage = strMessage & "Deleted " & Name & vbCrLf
+		   End If
+		   On Error GoTo 0
+		Next
+
+
+        <!-- ************************************ -->
+        <!-- Select PROGRAMDATA/3Dconnexion files -->
+        <!-- ************************************ -->
+        If fso.FolderExists(ProgramData & "\3Dconnexion\3DxMSOffice") Then
+   		    Set folder = fso.GetFolder(ProgramData & "\3Dconnexion\3DxMSOffice")
+
+		    ' delete all files in root folder
+		    for each f in folder.Files
+		       On Error Resume Next
+		       name = f.name
+		       f.Delete True
+		       If Err Then
+			     strMessage = strMessage &  "Error deleting " & Name & " - " & Err.Description & vbCrLf
+		       Else
+			     strMessage = strMessage & "Deleted " & Name & vbCrLf
+		       End If
+		       On Error GoTo 0
+		    Next
+
+		    ' delete all subfolders and files
+		    For Each f In folder.SubFolders
+		       On Error Resume Next
+		       name = f.name
+		       f.Delete True
+		       If Err Then
+			     strMessage = strMessage & "Error deleting " & Name & " - " & Err.Description & vbCrLf
+		       Else
+			     strMessage = strMessage & "Deleted " & Name & vbCrLf
+		       End If
+		       On Error GoTo 0
+		    Next
+        End If
+
+		
+		' Delete dmp files
+		Set fso = CreateObject("Scripting.FileSystemObject")
+		Dim TempDir, DumpFileName
+		' Might be able to use %temp%\3DxService.dmp instead of looking up %TEMP%, %LOCALAPPDATA%, %APPDATA% etc
+        ' And there are other dmp files (CrashDump dir)
+		TempDir = oWshShell.ExpandEnvironmentStrings("%TEMP%")
+		DumpFileName = TempDir & "\3DxService.dmp"
+		if fso.FileExists(DumpFileName) then
+			fso.DeleteFile(DumpFileName)
+			strMessage = strMessage & "Deleted " & DumpFileName & vbCrLf
+		end if
+		
+		ResetDriverStatusTextArea.Value = strMessage
+		
+	End Sub
+
+
+	'  TODO: there should only be one function that gets the filelist/text.
+    '        The various users should display it one place or the other and/or delete files.
+	'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+	Sub TestDeleteUserCfgFilesSub
+		<!-- Show which user cfg files will be deleted -->
+		
+		Dim strMessage, strScript, strStdErr, strStdOut
+		Dim oExec, oWshShell, intErrorLevel
+		Dim ComSpec, LocalAppData, AppData
+
+		Set oWshShell = CreateObject("WScript.Shell")
+		ComSpec = oWshShell.ExpandEnvironmentStrings("%comspec%")
+		AppData = oWshShell.ExpandEnvironmentStrings("%APPDATA%")
+
+		intErrorLevel = 0
+		//strScript = ComSpec & " /C echo %temp%"
+		strScript = ComSpec & " /C dir /s ""%appdata%\3Dconnexion\3DxWare\Cfg"""
+
+		On Error Resume Next
+		Set oExec = oWshShell.Exec (strScript)
+		If (Err.Number <> 0) Then
+		  strMessage = "Error: " & Err.Description
+		  intErrorLevel = 1
+		Else
+		  Do While oExec.Status = 0
+			Do While Not oExec.StdOut.AtEndOfStream
+			  strStdOut = strStdOut & oExec.StdOut.ReadLine & vbCrLf
+			Loop
+			Do While Not oExec.StdErr.AtEndOfStream
+			  strStdErr = strStdErr & oExec.StdErr.ReadLine & vbCrLf
+			Loop
+		  Loop
+		  intErrorLevel = oExec.ExitCode
+		  strMessage = "Would delete these files" & vbCrLf & vbCrLf & strStdOut & strStdErr ' & CStr(intErrorLevel)
+		End If
+		DeleteUserCfgFilesTextArea.Value = strMessage
+
+	End Sub
+	'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+	''''''''''Reset Configuration (noUI) version ''''''''''''''''''''''''''''''''''''''''
+	'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+	Sub RCfgTestDeleteUserCfgFilesSub
+		<!-- Show which user cfg files will be deleted -->
+		
+		Dim strMessage, strScript, strStdErr, strStdOut
+		Dim oExec, oWshShell, intErrorLevel
+		Dim ComSpec, LocalAppData, AppData
+
+		Set oWshShell = CreateObject("WScript.Shell")
+		ComSpec = oWshShell.ExpandEnvironmentStrings("%comspec%")
+		AppData = oWshShell.ExpandEnvironmentStrings("%APPDATA%")
+		'AppData = "C:\Users\test test\AppData\Roaming"
+		'MsgBox "AppData is " & AppData
+
+		' Not using AppData.  Use %appdata%.  It does suffer from the same problem with spaces.  Enclose in "".
+
+		intErrorLevel = 0
+		//strScript = ComSpec & " /C echo %temp%"
+		strScript = ComSpec & " /C dir /s ""%appdata%\3Dconnexion\3DxWare\Cfg"""
+		' (also works) strScript = ComSpec & " /C dir /s " & """" & AppData & "\3Dconnexion\3DxWare\Cfg"""""
+
+		On Error Resume Next
+		Set oExec = oWshShell.Exec (strScript)
+		If (Err.Number <> 0) Then
+		  strMessage = "Error: " & Err.Description
+		  intErrorLevel = 1
+		Else
+		  Do While oExec.Status = 0
+			Do While Not oExec.StdOut.AtEndOfStream
+			  strStdOut = strStdOut & oExec.StdOut.ReadLine & vbCrLf
+			Loop
+			Do While Not oExec.StdErr.AtEndOfStream
+			  strStdErr = strStdErr & oExec.StdErr.ReadLine & vbCrLf
+			Loop
+		  Loop
+		  intErrorLevel = oExec.ExitCode
+		  strMessage = strStdOut & strStdErr ' & CStr(intErrorLevel)
+		End If
+		RCfgTextArea.Value = strMessage
+	End Sub	
+	'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+	Sub DeleteUserCfgFilesSub
+		<!-- Delete all user cfg files -->
+		
+		Dim strMessage, strScript, strStdErr, strStdOut
+		Dim oExec, oWshShell, intErrorLevel
+		Dim ComSpec, LocalAppData, AppData
+		Dim fso, folder
+		Dim f, name
+
+		Set oWshShell = CreateObject("WScript.Shell")
+		AppData = oWshShell.ExpandEnvironmentStrings("%APPDATA%")
+
+		Set fso = CreateObject("Scripting.FileSystemObject")
+		Set folder = fso.GetFolder(AppData & "\3Dconnexion\3DxWare\Cfg")
+
+		' delete all files in root folder
+		for each f in folder.Files
+		   On Error Resume Next
+		   name = f.name
+		   f.Delete True
+		   If Err Then
+			 strMessage = strMessage &  "Error deleting " & Name & " - " & Err.Description & vbCrLf
+		   Else
+			 strMessage = strMessage & "Deleted " & Name & vbCrLf
+		   End If
+		   On Error GoTo 0
+		Next
+
+		' delete all subfolders and files
+		For Each f In folder.SubFolders
+		   On Error Resume Next
+		   name = f.name
+		   f.Delete True
+		   If Err Then
+			 strMessage = strMessage & "Error deleting " & Name & " - " & Err.Description & vbCrLf
+		   Else
+			 strMessage = strMessage & "Deleted " & Name & vbCrLf
+		   End If
+		   On Error GoTo 0
+		Next
+		
+        DeleteUserCfgFilesTextArea.Value = strMessage
+	End Sub
+	
+	''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+	Function HTML_Encode(byVal string)
+	  Dim tmp, i 
+	  tmp = string
+	  For i = 160 to 255
+		tmp = Replace(tmp, chr(i), "&#" & i & ";")
+	  Next
+	  tmp = Replace(tmp, chr(34), "&quot;")
+	  tmp = Replace(tmp, chr(39), "&apos;")
+	  tmp = Replace(tmp, chr(60), "&lt;")
+	  tmp = Replace(tmp, chr(62), "&gt;")
+	  tmp = Replace(tmp, chr(38), "&amp;")
+	  'tmp = Replace(tmp, chr(32), "&nbsp;")
+	  HTML_Encode = tmp
+	End Function
+
+
+	''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+	Function HTML_Decode(byVal encodedstring)
+	  Dim tmp, i
+	  tmp = encodedstring
+	  tmp = Replace(tmp, "&quot;", chr(34) )
+	  tmp = Replace(tmp, "&apos;", chr(39))
+	  tmp = Replace(tmp, "&lt;"  , chr(60) )
+	  tmp = Replace(tmp, "&gt;"  , chr(62) )
+	  tmp = Replace(tmp, "&amp;" , chr(38) )
+	  tmp = Replace(tmp, "&nbsp;", chr(32) )
+	  For i = 160 to 255
+		tmp = Replace(tmp, "&#" & i & ";", chr(i))
+	  Next
+	  HTML_Decode = tmp
+	End Function
+ 
+	'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+	Function PrettyDevList(devList)
+		<!-- return the device name and location per line -->
+		<!-- https://technet.microsoft.com/en-us/library/2008.02.heyscriptingguy.aspx?pr=PuzzleAnswer -->
+		
+		' TBD: HIDDevList chould also include Usage, UsagePage
+
+		
+		Dim xmlDevList, doc, nodes, node, shortDevList
+	    xmlDevList = "<?xml version=""1.0""?>" & devList
+		<!-- xmlDevList = "<?xml version=""1.0""?><DevList><Device><Name>Universal Receiver</Name><VendorID>256f</VendorID><ProductID>c652</ProductID><FirmwareVersion>257</FirmwareVersion></Device><Device><Name>SpaceMouse Enterprise</Name><VendorID>256f</VendorID><ProductID>c633</ProductID><FirmwareVersion>1090</FirmwareVersion></Device></DevList>"-->
+		Set doc = CreateObject("MSXML2.DOMDocument")
+		doc.loadXML(xmlDevList)
+		
+		TDxDiagOut_InitXML = TDxDiagOut_InitXML & "<ListAllAttached3DxDevices>"
+
+		Set nodes = doc.selectNodes("/DevList/Device")
+		<!--Set nodes = doc.getElementsByTagName("Name") -->
+
+'        if nodes.length = 0 then
+'            MsgBox "no Device elements"
+'        MsgBox xmlDevList
+'        else
+'            MsgBox "some Device elements"
+'        end if
+
+		shortDevList = ""
+		For Each node In nodes
+			Dim nameNode, locationNode, vendorIDNode, productIDNode, firmwareVersionNode
+			Set nameNode = node.SelectSingleNode("Name")
+			Set vendorIDNode = node.SelectSingleNode("VendorID")
+			Set productIDNode = node.SelectSingleNode("ProductID")
+			Set firmwareVersionNode = node.SelectSingleNode("FirmwareVersion")
+			Set locationNode = node.SelectSingleNode("Location")
+			<!--shortDevList = shortDevList & node.text & vbCrLf -->
+			shortDevList = shortDevList & NameNode.text & " - " & locationNode.Text & vbCrLf
+			TDxDiagOut_InitXML = TDxDiagOut_InitXML & "<Device>"_
+						& "<Name>" & NameNode.text & "</Name>"_
+						& "<ProductID>" & productIDNode.text & "</ProductID>"_
+						& "<VendorID>" & vendorIDNode.text & "</VendorID>"_
+						& "<FirmwareVersion>" & firmwareVersionNode.text & "</FirmwareVersion>"_
+						& "<Location>" & HTML_Encode(locationNode.Text) & "</Location>"
+
+            Dim driverInfoNodes, driverInfoNode
+		    Set driverInfoNodes = node.selectNodes("DriverInfo")
+'            if driverInfoNodes.length = 0 then
+'                MsgBox "no DriverInfo elements"
+'            else
+'                MsgBox "some DriverInfo elements"
+'            end if
+		    For Each driverInfoNode In driverInfoNodes
+                Dim descriptionNode, driverDateNode, driverTypeNode, driverVersionNode
+                Dim mfgNameNode, providerNameNode, statusNode, problemNumberNode, installStateNode
+                Dim driverStoreNameNode, infFileNameNode, DrvDescriptionNode
+                Set descriptionNode = driverInfoNode.SelectSingleNode("Description")
+                Set driverDateNode = driverInfoNode.SelectSingleNode("DriverDate")
+                Set driverTypeNode = driverInfoNode.SelectSingleNode("DriverType")
+                Set driverVersionNode = driverInfoNode.SelectSingleNode("DriverVersion")
+                Set mfgNameNode = driverInfoNode.SelectSingleNode("MfgName")
+                Set providerNameNode = driverInfoNode.SelectSingleNode("ProviderName")
+                Set statusNode = driverInfoNode.SelectSingleNode("Status")
+                Set problemNumberNode = driverInfoNode.SelectSingleNode("ProblemNumber")
+                Set installStateNode = driverInfoNode.SelectSingleNode("InstallState")
+                Set driverStoreNameNode = driverInfoNode.SelectSingleNode("DriverStoreName")
+                Set infFileNameNode = driverInfoNode.SelectSingleNode("InfFileName")
+                Set drvDescriptionNode = driverInfoNode.SelectSingleNode("DrvDescription")
+			    TDxDiagOut_InitXML = TDxDiagOut_InitXML & "<DriverInfo>"_
+						& "<Description>" & descriptionNode.text & "</Description>"_
+						& "<DriverDate>" & driverDateNode.text & "</DriverDate>"_
+						& "<DriverType>" & driverTypeNode.text & "</DriverType>"_
+						& "<DriverVersion>" & driverVersionNode.text & "</DriverVersion>"_
+						& "<MfgName>" & mfgNameNode.Text & "</MfgName>"_
+						& "<ProviderName>" & providerNameNode.Text & "</ProviderName>"_
+						& "<Status>" & statusNode.Text & "</Status>"_
+						& "<ProblemNumber>" & problemNumberNode.Text & "</ProblemNumber>"_
+						& "<InstallState>" & installStateNode.Text & "</InstallState>"_
+						& "<DriverStoreName>" & driverStoreNameNode.Text & "</DriverStoreName>"_
+						& "<InfFileName>" & infFileNameNode.Text & "</InfFileName>"_
+						& "<DrvDescription>" & drvDescriptionNode.Text & "</DrvDescription>"_
+                        & "</DriverInfo>"
+            Next
+
+			TDxDiagOut_InitXML = TDxDiagOut_InitXML & "</Device>"
+		Next
+		TDxDiagOut_InitXML = TDxDiagOut_InitXML & "</ListAllAttached3DxDevices>"
+
+	   PrettyDevList = shortDevList
+	End Function
+
+	
+	''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+	Function InsertSpaces(indentLevel)
+		Dim st, i
+		st = ""
+		for i = 1 to indentLevel
+			st = st & " "
+		next
+		InsertSpaces = st
+	End Function
+
+	
+	'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+	Function PrettyPrintNode(ByVal indentLevel, parentnode, grandparentNode)
+		' Recurse into all children printing Name: Value for all elements w/o skippPP=true
+		Dim childNode, PPout
+		'PPout = "indentLevel is " & indentLevel & vbCrLf
+		if (parentnode.hasChildNodes) then
+			Dim subIndentLevel, parentName
+			parentName = parentNode.NodeName & vbCrLf
+			For Each childNode In parentnode.childNodes
+				if (childNode.hasChildNodes) then
+					PPout = PPout & InsertSpaces(indentLevel) & parentName & PrettyPrintNode(indentLevel+INDENTAMOUNT, childNode, parentNode)
+				else
+					PPout = PPout & InsertSpaces(indentLevel) & parentNode.NodeName & " " & PrettyPrintNode(0, childNode, parentNode)
+				end if
+				parentName = vbCrLf
+			Next
+		else
+			' Leaf: append the value and a crlf
+			if (parentNode.text = "") then
+				PPout = PPout
+			else
+				PPout = PPout & parentNode.text
+			end if
+		end if
+		
+		PrettyPrintNode = PPout
+	End Function
+	
+	
+	'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+	Function PrettyPrint(xml_filename)
+		<!-- return the filtered contents of 3DxDiagOut.xml -->
+		<!-- https://technet.microsoft.com/en-us/library/2008.02.heyscriptingguy.aspx?pr=PuzzleAnswer -->
+		Dim xmlDoc, indentLevel, node, nodes, i
+		Set xmlDoc = CreateObject("MSXML2.DOMDocument")
+		xmlDoc.setProperty "SelectionLanguage", "XPath"
+		xmlDoc.load(xml_filename)
+		
+		indentLevel = 0
+'		set nodes = xmlDoc.selectNodes("//*")
+'		for i = 0 to nodes.length - 1
+'			ResetDriverStatusTextArea.Value = ResetDriverStatusTextArea.Value & nodes(i).nodeName & ": " & nodes(i).text & vbCrLf
+'		next
+		
+'		For Each node In xmlDoc.SelectNodes("//TDxDiagOut")
+'			ResetDriverStatusTextArea.Value = ResetDriverStatusTextArea.Value & vbCrLf & node.nodeName & vbCrLf
+'			if (node.getAttribute("hideInPP") = "true") then
+'				ResetDriverStatusTextArea.Value = ResetDriverStatusTextArea.Value & " hideVal is true - stop processing" & vbCrLf
+'			else
+'				ResetDriverStatusTextArea.Value = ResetDriverStatusTextArea.Value & " hideVal is NOT true - continue to process - cycle through childNodes" & vbCrLf
+'				Dim childNode
+'				For Each childNode In node.childNodes
+'					ResetDriverStatusTextArea.Value = ResetDriverStatusTextArea.Value & childNode.nodeName & ": " & childNode.text & vbCrLf
+'				Next
+'			end if
+'		Next
+		
+		Dim PPout
+		For Each node In xmlDoc.SelectNodes("//TDxDiagOut")
+			if (node.hasChildNodes) then
+				'PPout = PPout & node.nodeName & vbCrLf
+				PPout = PPout & PrettyPrintNode(indentLevel, node, node)
+			else
+				PPout = PPout & node.nodeName &" has no children" & vbCrLf
+			end if			
+		Next
+		PrettyPrint = PPout
+	End Function
+
+    Function GetElementFromXmlString(xmlString)
+        Dim doc
+        'set doc = CreateObject("Msxml2.DOMDocument.6.0")
+        set doc = CreateObject("Msxml2.DOMDocument")
+        doc.async = False
+        doc.preserveWhiteSpace= False
+        doc.loadXML(xmlString)
+        Set GetElementFromXmlString = doc.documentElement
+    End Function
+
+	'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+	Function RunAnalysis()
+        <!-- Look for problems.  Such as known conflicts with some anti-virus applications that are installed -->
+        '
+        ' 25-Feb-2020:    Add all Trend Micro products (now have issues with "Trend Micro Maximum Security")
+        ' Initial tests:  VMware User Environment Manager, Trend Micro's Vulnerability Protection Agent
+        '
+
+		Dim xmlDoc, indentLevel, node, nodes, i
+		Set xmlDoc = CreateObject("MSXML2.DOMDocument")
+		xmlDoc.setProperty "SelectionLanguage", "XPath"
+		xmlDoc.loadXml(TDxDiagOut_InitXML)
+		
+		Dim WarningsXML
+		Dim PPout
+		Dim specificWarningsXML
+		specificWarningsXML=""
+        WarningsXML = "<Warnings>"
+
+        ' Global LogLevel.  Probably should get from TDxDiagOut_XML instead.
+        ' It won't be set to anything unless Task_RunLogFile is run.  It's an option in -UI mode.  It's automatic in -noUI mode
+        if (LogLevel = "0") then
+            specificWarningsXML = specificWarningsXML + "<Warning>Driver logging is not enabled.  It should be enabled to provide information to diagnose the problem.</Warning>" & vbCrLF
+            PPout = PPout + "Driver logging is not enabled.  It should be enabled to provide information to diagnose the problem."  & vbCrLF
+        end if
+
+        ' Check for installed applications that have conflicts
+		For Each node In xmlDoc.SelectNodes("//TDxDiagOut/ListAllInstalledApplications/Application/DisplayName")
+
+            ' There may be conflicts with the VMware User Environment Manager (flexhook64.dll)
+            if InStr(node.text, "VMware User Environment Manager") > 0 then
+                specificWarningsXML = specificWarningsXML + "<Warning>" & node.text & " is installed.  There are potential conflicts." & "</Warning>" & vbCrLf
+                PPout = PPout & node.text & " is installed.  There are potential conflicts." & vbCrLf
+            end if
+
+            if InStr(node.text, "Trend Micro") > 0 then
+                specificWarningsXML = specificWarningsXML + "<Warning>" & node.text & " is installed.  There are potential conflicts." & "</Warning>" & vbCrLf
+                PPout = PPout & node.text & " is installed.  There are potential conflicts." & vbCrLf
+            end if
+
+            if InStr(node.text, "Vulnerability Protection Agent") > 0 then
+                specificWarningsXML = specificWarningsXML + "<Warning>" & node.text & " is installed.  There are potential conflicts." & "</Warning>" & vbCrLf
+                PPout = PPout & node.text & " is installed.  There are potential conflicts." & vbCrLf
+            end if
+
+            if InStr(node.text, "PowerToys") > 0 then
+                specificWarningsXML = specificWarningsXML + "<Warning>" & node.text & " is installed.  There are potential conflicts." & "</Warning>" & vbCrLf
+                PPout = PPout & node.text & " is installed.  There are potential conflicts." & vbCrLf
+            end if
+
+'            if InStr(node.text, "Lenovo") > 0 then
+'                specificWarningsXML = specificWarningsXML + "<Warning>" & node.text & " is installed.  There are potential conflicts." & "</Warning>" & vbCrLf
+'                PPout = PPout & node.text & " is installed.  There are potential conflicts." & vbCrLf
+'            end if
+
+		Next
+		
+		if Len(specificWarningsXML) > 0 then
+			WarningsXML = "<Warnings>" & specificWarningsXML & "</Warnings>"
+		else
+			WarningsXML = "<Warnings><Warning>No Specific Warnings</Warning></Warnings>"
+			PPout="No Specific Warnings"
+		end if
+
+        ' https://stackoverflow.com/questions/4328907/add-child-entry-to-a-specific-node-in-xml-file-in-vbscipt
+        Dim newElement
+        Set newElement = GetElementFromXmlString(WarningsXML)
+        ' get the first child node of type=Element under the document root element in
+        ' doc1.  This is not the same as  doc1.documentElement.firstChild.  There can
+        ' be text nodes, etc.
+        Dim node1
+        Set node1 = xmlDoc.documentElement.selectSingleNode("./*[position()=1]")
+
+        ' append the element to the node
+        node1.appendChild(newElement)
+
+        ' Update the TDxDiagOut XML string that will be written to the file
+        TDxDiagOut_InitXML = xmlDoc.xml
+
+'        Dim WarningsOut
+'		For Each node In xmlDoc.SelectNodes("//TDxDiagOut/Warnings/Warning")
+'            WarningsOut = WarningsOut & node.text & vbCrLf
+'		Next
+
+        RunAnalysis = PPout
+	End Function
+
+	
+	'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+	Function RunExe(name, args, wait)
+		<!-- Run an executable with args  -->
+		
+		Dim strMessage, strScript, strStdErr, strStdOut
+		Dim oExec, oWshShell, intErrorLevel
+		Dim ComSpec, LocalAppData, AppData
+
+		Set oWshShell = CreateObject("WScript.Shell")
+
+		if (Len(wait) = 0) then
+			strScript = name & " " & args
+			oWshShell.Exec strScript
+			RunExe = strScript
+		else
+			strScript = name & " " & args
+
+			intErrorLevel = 0
+
+			Err.Clear
+			On Error Resume Next
+			Set oExec = oWshShell.Exec (strScript)
+			If (Err.Number <> 0) Then
+			  strMessage = "Error: " & Err.Description
+			  intErrorLevel = 1
+			Else
+			  Do While oExec.Status = 0
+				Do While Not oExec.StdOut.AtEndOfStream
+				  strStdOut = strStdOut & oExec.StdOut.ReadLine & vbCrLf
+				Loop
+				Do While Not oExec.StdErr.AtEndOfStream
+				  strStdErr = strStdErr & oExec.StdErr.ReadLine & vbCrLf
+				Loop
+				' WScript.Sleep 0
+			  Loop
+			  intErrorLevel = oExec.ExitCode
+			  <!--strMessage = strStdOut & strStdErr & CStr(intErrorLevel)-->
+			  strMessage = strStdOut & strStdErr
+			End If
+			RunExe = strMessage
+		end if
+
+	End Function
+	
+	
+	
+	
+	'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+	Sub EnableLoggingSub
+		Dim oWshShell, HomeDir, defGlobalXmlFilename, xmlDoc, defLogLevel, logLevel, AppData, userGlobalXmlFilename
+		Set oWshShell = CreateObject("WScript.Shell")
+		
+		Err.Clear
+		On Error Resume Next
+		HomeDir = oWshShell.RegRead("HKLM\SOFTWARE\3Dconnexion\3DxWare\Home Directory")
+		If Err.Number <> 0 Then
+			' Probably 3DxWinCore is not installed
+			MsgBox "3DxWinCore Not Installed"
+			Err.Clear
+		Else
+			defGlobalXmlFilename = HomeDir & "Cfg/Global.xml"
+			Set xmlDoc = CreateObject("MSXML2.DOMDocument")
+			xmlDoc.load(defGlobalXmlFilename)
+			Set defLogLevel = xmlDoc.SelectSingleNode("/Global/Settings/MyLogLevel")
+			logLevel = defLogLevel.Text
+			
+			AppData = oWshShell.ExpandEnvironmentStrings("%APPDATA%")
+			userGlobalXmlFilename = AppData & "/3Dconnexion/3DxWare/Cfg/Global.xml"
+			If xmlDoc.load(userGlobalXmlFilename) Then
+				Dim userLogLevel
+				Set userLogLevel = xmlDoc.SelectSingleNode("/Global/Settings/LogLevel")
+				userLogLevel.Text = logLevel
+			Else
+				' If there is an error loading it, it may not exist. Stream it
+				Dim initXml
+				initXml = "<?xml version=""1.0"" encoding=""utf-8""?><Global Default=""false"" xmlns=""""><Settings><LogLevel>" & logLevel & "</LogLevel></Settings></Global>"
+				xmlDoc.loadXml(initXml)
+			End If
+			
+			xmlDoc.Save userGlobalXmlFilename
+            noUILogFileDisabledString.innerHTML = ""
+		End If		
+	End Sub
+	
+	
+	'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+	Sub RestartDriverSub
+		Dim oWshShell, HomeDir, sResult
+		Set oWshShell = CreateObject("WScript.Shell")
+		
+		Err.Clear
+		On Error Resume Next
+		HomeDir = oWshShell.RegRead("HKLM\SOFTWARE\3Dconnexion\3DxWare\Home Directory")
+		If Err.Number <> 0 Then
+			' Probably 3DxWinCore is not installed
+			MsgBox "3DxWinCore Not Installed"
+			Err.Clear
+		Else
+			sResult = RunExe(HomeDir & "3DxService.exe", "-quiet -shutdown", "wait")
+			sResult = RunExe(HomeDir & "3DxService.exe", "", "")
+		End If		
+	End Sub
+	
+	
+	'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+	Function PickFolder(sStartPath)
+		Dim shell, oFldr
+		Set shell = CreateObject("Shell.Application")
+		Set oFldr = shell.BrowseForFolder(0, "Choose a folder:" _
+			, &H0001 + &H0004 + &H0010 + &H0020 + &H0040, sStartPath)
+		'See MSDN "BROWSEINFO structure" for constants
+		If (Not oFldr Is Nothing) Then
+			PickFolder = oFldr.Self.Path
+		Else
+			PickFolder = ""
+		End If
+		Set shell = Nothing
+		Set oFldr = Nothing
+	End Function
+
+	
+	'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+	Sub Select3DxDiagFileSub
+		Dim oWshShell, tempDir, folder
+		Set oWshShell = CreateObject("WScript.Shell")
+		tempDir = oWshShell.ExpandEnvironmentStrings("%temp%")
+		
+		''folder = PickFolder(tempDir) ' this limits them only to the TEMP dir.  They can't navigate anywhere else.
+		'folder = PickFolder("")
+		SetFilenameValue(folder & "\3DxDiagOut.xml")
+		
+		' Much better way.  Allows them to pick a file, not just a folder
+		' TBD: Does not open this StartPath, nor only list .xml files
+		Dim Filter, StartPath, Caption
+		Filter = "*.xml"
+		StartPath = "%TEMP%"
+		StartPath = tempDir
+		Caption = "Choose a 3DxDiag Output XML File"
+		SetFilenameValue( Dlg.openfiledlg(CStr(Filter) , CStr(StartPath), CStr(Filter),CStr(Caption)))
+		SummaryArea.Value = PrettyPrint(FilenameValue)
+	End Sub
+	
+	
+	'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+	Sub OpenDirectorySub()
+    	Dim objFSO, objFolder, objFile, colFiles, strFileList
+		Set objFSO = CreateObject("Scripting.FileSystemObject")
+		Set objFolder = objFSO.GetFile(FilenameValue)
+        'MsgBox(objFolder.ParentFolder)
+		Dim oWshShell, winDir
+		Set oWshShell = CreateObject("WScript.Shell")
+		winDir = oWshShell.ExpandEnvironmentStrings("%windir%")
+        oWshShell.Run winDir & "\explorer.exe " & objFolder.ParentFolder        
+    End Sub
+	
+	
+	'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+    Sub SetFilenameValue(newVal)
+        FilenameValue = newVal
+        Filename.Value = FilenameValue
+        noUIFilename.Value = FilenameValue
+    End Sub
+
+	Sub OnFilenameChangedSub
+        SetFilenameValue(Filename.Value)
+		SummaryArea.Value = "FileNameValue is now " & FileNameValue
+		SummaryArea.Value = PrettyPrint(FileNameValue)
+	End Sub
+	Sub noUIOnFilenameChangedSub
+        SetFilenameValue(noUIFilename.Value)
+		SummaryArea.Value = "FileNameValue is now " & FileNameValue
+		SummaryArea.Value = PrettyPrint(FileNameValue)
+	End Sub
+	
+    Sub HighlightText(oField)
+      oField.style.color="#ff0000"
+      oField.style.fontWeight="bold"
+    End Sub
+	
+    Sub UnhighlightText(oField)
+      oField.style.color="#000000"
+      oField.style.fontWeight="normal"
+    End Sub
+	
+	'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+    Function GetOSVersion
+		Dim strComputer, objWMIService, colOperatingSystems, objOperatingSystem, osString
+		strComputer = "."
+		Set objWMIService = GetObject("winmgmts:\\" & strComputer &  "\root\cimv2")
+
+		Set colOperatingSystems = objWMIService.ExecQuery _
+		   ("Select * from Win32_OperatingSystem")
+
+		For Each objOperatingSystem in colOperatingSystems
+		   osString = objOperatingSystem.Caption & " " & _
+			   objOperatingSystem.Version
+		Next
+		GetOSVersion = osString
+    End Function
+	
+
+	Function GetPlatform
+		Dim platform
+		platform = window.navigator.platform
+		if platform = "Win32" then
+            PlatformWarningValue = " 3DxDiag.hta must be run under a 64-bit host (c:\Windows\System32\mshta.exe) to function properly. Run 3DxDiag.bat instead."
+			'platform = platform & " (" & window.document.location.pathname & " must be run under a 64-bit host (c:\Windows\System32\mshta.exe) to function properly)"
+			platform = platform & PlatformWarningValue
+			HighlightText(platformString)
+
+            noUIPlatformString.InnerHTML=PlatformWarningValue
+            HighlightText(noUIPlatformString)
+			
+			' Maybe I can restart it with the 64-bit host.
+			' But this does not work because system32 is redirected to a 32-bit dir since this is a 32-bit host.  Which is the whole problem.
+			' And then it is stuck in an infinite loop, constantly running itself and seeing the problem, and running itself, and ...
+			'Dim sResult
+			'Dim oWshShell, SystemRootDir
+			'Set oWshShell = CreateObject("WScript.Shell")
+			'SystemRootDir = oWshShell.ExpandEnvironmentStrings("%SystemRoot%")
+			'sResult = RunExe(SystemRootDir & "\System32\mshta.exe", window.document.location.pathname, "wait")
+			'Self.Close()
+		end if
+		GetPlatform = platform
+	End Function
+
+	'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+	' The computer UUID is saved in the the WER failure reports.  This is a way of connecting
+	' end-users to their reported crash dumps.
+    Function GetUUID
+		Dim strScript, strStdOut, strUUID
+		Dim oWshShell, oExec, ComSpec
+
+		Set oWshShell = CreateObject("WScript.Shell")
+		ComSpec = oWshShell.ExpandEnvironmentStrings("%comspec%")
+
+		'strScript = ComSpec & " /C wmic csproduct get name,identifyingnumber,uuid"
+		strScript = ComSpec & " /C wmic csproduct get uuid"
+
+		On Error Resume Next
+		Set oExec = oWshShell.Exec (strScript)
+		If (Err.Number <> 0) Then
+		  strStdOut = "GetUUID: Error: " & Err.Description
+		Else
+		  Do While Not oExec.StdOut.AtEndOfStream
+			strStdOut = strStdOut & oExec.StdOut.ReadLine & vbCrLf
+		  Loop
+		End If
+
+		GetUUID = strStdOut
+    End Function
+	
+	
+	'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+    Sub GetServicePackVersion
+		strComputer = "."
+		Set objWMIService = GetObject("winmgmts:\\" & strComputer & "\root\cimv2")
+
+		Set colOperatingSystems = objWMIService.ExecQuery _
+			("Select * from Win32_OperatingSystem")
+
+		For Each objOperatingSystem in colOperatingSystems
+			DataArea.InnerHTML = objOperatingSystem.ServicePackMajorVersion  _
+				& "." & objOperatingSystem.ServicePackMinorVersion
+		Next
+	End Sub
+
+
+	
+	
+	
+	
+	'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+	' E.g., FindRegValueUnder(&H80000002 (HKLM), "SOFTWARE\SolidWorks\AddIns\", "Title", "3Dcontrol", "Description")
+	'
+	Function FindRegValueUnder(hive, underKey, valueMatchName, valueMatchValue, returnValueName)
+		' https://gallery.technet.microsoft.com/scriptcenter/8035d5a9-dc92-436d-a60c-67d381da15a3
+		Dim strComputer, strSubkey, arrSubKeys, value, intRet1, objReg, strOut
+		
+		strComputer = "." 
+
+		Set objReg = GetObject("winmgmts://" & strComputer & "/root/default:StdRegProv") 
+		objReg.EnumKey hive, underKey, arrSubkeys 
+		'strOut = strOut & "before loop" & vbCrLf
+		For Each strSubkey In arrSubkeys 
+			'strOut = strOut & "in loop, strSubKey is " & strSubKey & vbCrLf
+			intRet1 = objReg.GetStringValue(hive, underKey & strSubkey, valueMatchName, value) 
+			'strOut = strOut & " value is " & value & vbCrLf
+			If value <> "" Then 
+				'strOut = strOut & " NO error from GetStringValue(" & underKey & strSubKey & "," & valueMatchName & ") value is " & value & vbCrLf
+				intRet1 = objReg.GetStringValue(hive, underKey & strSubkey, valueMatchName, value)
+				If value = valueMatchValue Then
+					' Correct subkey, look for returnValueName
+					'strOut = strOut & " value " & value & " matches " & valueMatchValue & vbCrLf
+					intRet1 = objReg.GetStringValue(hive, underKey & strSubkey, returnValueName, value)
+					If value <> "" Then
+						'strOut = strOut & " GOT returnValueName(" & returnValueName & ": " & value & " (should be early exiting function)" & vbCrLf
+						FindRegValueUnder = strOut & value
+						Exit Function
+					Else	
+						'strOut = strOut & " error from GetStringValue(" & underKey & strSubKey & "," & returnValueName & ")" & vbCrLf
+					End If
+				Else
+					'strOut = strOut & " error from GetStringValue(" & underKey & strSubKey & "," & returnValueName & ")" & vbCrLf
+				End If
+			Else
+				'strOut = strOut & " error from GetStringValue(" & underKey & strSubKey & "," & valueMatchName & ")" & vbCrLf
+			End If 
+		Next 
+		
+		FindRegValueUnder = strOut
+	End Function
+
+	
+	
+	''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+	Function ShowFiles(strFolder)
+		Dim objFSO, objFolder, objFile, colFiles, strFileList
+		Set objFSO = CreateObject("Scripting.FileSystemObject")
+		Set objFolder = objFSO.GetFolder(strFolder)
+		'strFileList = strFileList & objFolder.Path & vbCrLf
+		Set colFiles = objFolder.Files
+		For Each objFile In colFiles
+			strFileList = strFileList & objFile.Path & vbCrLf
+			TDxDiagOut_InitXML = TDxDiagOut_InitXML & "<FileName>" & objFile.Path & "</FileName>"
+		Next
+
+		ShowFiles = strFileList
+	End Function
+
+	
+
+	''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+	Function ShowFilesAndSubFolderFiles(strFolder)
+		Dim objFSO, objFolder, objFile, colFiles, strFileList
+		Set objFSO = CreateObject("Scripting.FileSystemObject")
+        if objFSO.FolderExists(strFolder) then
+		    Set objFolder = objFSO.GetFolder(strFolder)
+		    'strFileList = strFileList & objFolder.Path & vbCrLf
+		    Set colFiles = objFolder.Files
+		    For Each objFile In colFiles
+			    strFileList = strFileList & objFile.Path & vbCrLf
+			    TDxDiagOut_InitXML = TDxDiagOut_InitXML & "<FileName>" & HTML_Encode(objFile.Path) & "</FileName>"
+		    Next
+
+		    strFileList = strFileList & ShowSubFolders(objFolder)
+        else
+            strFileList = "No files"
+        end if
+		ShowFilesAndSubFolderFiles = strFileList
+	End Function
+
+	
+	''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+	Function ShowSubFolders(objFolder)
+		Dim colFolders, objSubFolder, objFile, strFileList, colFiles
+		Set colFolders = objFolder.SubFolders
+		For Each objSubFolder In colFolders
+			'strFileList = strFileList & objSubFolder.Path & vbCrLf
+			Set colFiles = objSubFolder.Files
+			For Each objFile In colFiles
+				strFileList = strFileList &  objFile.Path & vbCrLf
+				TDxDiagOut_InitXML = TDxDiagOut_InitXML & "<FileName>" & HTML_Encode(objFile.Path) & "</FileName>"
+			Next
+			strFileList = strFileList & ShowSubFolders(objSubFolder)
+		Next
+		ShowSubFolders = strFileList
+	End Function
+
+	
+
+	
+	'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+	Function DumpRegistry(key)
+		Dim intErrorLevel
+		Dim oWshShell, ComSpec, strMessage, strStdErr, strStdOut
+		Set oWshShell = CreateObject("WScript.Shell")
+
+        ' this works but would be very annoying to use.  its not recursive
+        'Dim val
+        'val = oWshShell.RegRead("HKLM\Software\3Dconnexion\3DxWare\Home Directory")
+        'MsgBox val
+
+		ComSpec = oWshShell.ExpandEnvironmentStrings("%comspec%")
+		intErrorLevel = 0
+		Dim script
+		'script = ComSpec & " /C reg query " & key
+
+		strMessage = "DumpRegistry(" & key & ")" & vbcrlf
+		Err.Clear
+		On Error Resume Next
+
+        Dim strFile
+        strFile = oWshShell.CurrentDirectory & "\3DxDiag_reg.txt"
+        script = ComSpec & " /C reg export " & key & " " & strFile
+
+		''''''''' Always get Error 500 (?ERROR_USER_PROFILE_LOAD?) ???? '''''''''''''''
+'		Set oExec = oWshShell.Exec (script)    		
+'		If (Err.Number <> 0) Then
+'		  strMessage = strMessage & " Error: " & Err.Number & vbCrLf
+'		  intErrorLevel = 1
+'		Else
+'		  Do While oExec.Status = 0
+'			Do While Not oExec.StdOut.AtEndOfStream
+'			  strStdOut = strStdOut & oExec.StdOut.ReadLine
+'			Loop
+'			Do While Not oExec.StdErr.AtEndOfStream
+'			  strStdErr = strStdErr & oExec.StdErr.ReadLine & vbCrLf
+'			Loop
+'		  Loop
+'		  intErrorLevel = oExec.ExitCode
+'		  strMessage = strStdOut & strStdErr
+'		End If
+
+        ' This doesn't work either.  It doesn't open the file.  
+        ' It doesn't seem to be a timing issue.  It also doesn't work if I don't 
+        ' write the file above but use the one from a previous run.
+        ' ???
+        Dim objFSO, objFile, readFile
+        objFSO = CreateObject("Scripting.FileSystemObject")
+        objFile = objFSO.GetFile(strFile)
+        if (objFile.Size > 0) then
+            set readFile = objFile.OpenAsTextStream(ForReading, false)
+            if (readFile <> NULL) then
+                MsgBox "DumpRegistry readfile is NOT null"
+            else
+                MsgBox "DumpRegistry readfile is null"
+            end if
+            strMessage = readFile.ReadAll
+            MsgBox strMessage
+            readFile.Close
+        else
+            MsgBox "DumpRegistry File size is 0"
+            strMessage = "didnt open the file"
+        end if
+
+        
+
+		'strMessage = strMessage & " DumpRegistry: Exiting " & vbcrlf
+		DumpRegistry = strMessage
+	   
+	End Function
+
+    Sub OnClose()
+        self.close()
+    End Sub
+		
+</script>
+
+
+<!-- ********  The tab switching *******-->
+<script type="text/javascript">
+self.moveTo(0,0);
+self.resizeTo(800,600);
+var panels = new Array("","panel1","panel2","panel3","panel4","panel5","panel6");
+function panel(tab) {
+    for (i=1; i<panels.length; i++) {
+        if (i == tab) {
+            document.getElementById("tab"+i).className = "tabs tabs1";
+            document.getElementById("panel"+i).style.display = "block";
+        } else {
+            document.getElementById("tab"+i).className = "tabs tabs0";
+            document.getElementById("panel"+i).style.display = "none";
+        }
+    }
+}
+</script>
+
+
+
+
+<!--  *******************************************************************************-->
+<!--  *******************************************************************************-->
+<!--  *******************************************************************************-->
+<!--  ******************  This is the visual HTML (what the user sees) **************-->
+<!--  *******************************************************************************-->
+<!--  *******************************************************************************-->
+<!--  *******************************************************************************-->
+
+
+<body  bgcolor="#fafafa"; STYLE="font:14 pt tahoma; color:black; padding:20px;" onload="Window_onLoadPriv">
+
+  <!--
+    Choosing between different pages
+    https://stackoverflow.com/questions/8211128/multiple-distinct-pages-in-one-html-file
+  -->
+
+
+  <!--  ********************************************************-->
+  <!--  ********************************************************-->
+  <!--  ******************  NO UI (default) page  **************-->
+  <!--  ********************************************************-->
+  <!--  ********************************************************-->
+  <div id="noUI"; style="text-align:center"; style="display:block">
+    <div style="text-align:center;">
+        <b>
+        <span>3Dconnexion Diagnostic Tool</span><br>
+        <span>v0.7.0</span><p>
+        </b>
+        <br>
+        <span id = "noUIPlatformString"></span>
+        <br>
+        <span id = "noUILogFileDisabledString">
+        </span>
+		<br>
+        <!--<input type="button" name="NoUIEnableLogging" value="Enable Logging" onClick="EnableLoggingSub" style="font-size:40px; width:100%; height: 100px" >-->
+        <input type="button" name="NoUIEnableLogging" value="Enable Logging" onClick="EnableLoggingSub" style="font-size:16px">
+    </div>
+
+    <!-- <a href="Test.hta">Go to Test page</a><br/><br/> -->
+
+    <p>
+    <br/>
+    <div style="text-align:left">
+        System Information<br>
+        <hr />
+        <br />
+        <input type="checkbox" name="noUIIncludeRegistry" checked=true onclick="noUIIncludeRegistryOnClick"> Include registry entries (might take a long time to collect)<br><br>
+        <input type="checkbox" name="noUIIncludeDmpFiles" checked=true onclick="noUIIncludeDmpFilesOnClick"> Include dmp files<br><br>
+        <input type="button" name="noUIExecuteTests" value="Collect System Information..." onClick="noUICollectSystemInfo" style="font-size:16px; width:300px">
+        <p>
+        <input type="hidden" name="noUIFilename" size=100 onChange="noUIOnFilenameChangedSub" onPaste="OnFilenameChangedSub"></input>
+
+        <!-- StatusLine -->
+        <div id="noUIStatusLine" style="font-size:9pt"; style="font-weight:normal"; style="color=#000000">
+        </div>
+        <!--
+		<br>
+        <input id = noUIRunbutton type = "button" name = "directoryButton"   value = " Open this directory...  "   onClick ="OpenDirectorySub">
+        <br />
+        -->
+    </div>
+
+    <p>
+    <br/>
+    <br/>
+    <!--  Analyze the results.  There are some things we can prediagnose  -->
+    <div style="text-align:left">
+        Automated Analysis<br>
+        <hr/>
+        <br/>
+        <textarea name="noUIAnalysisArea" rows=5 cols=150></textarea>
+    </div>
+
+    <p>
+    <br/>
+    <br/>
+    <p>
+    <div style="text-align:left">
+        Reset<br>
+        <hr />
+        <br />
+        <input type="button" name="noUIResetDriverSettings" value="Reset Driver Settings..." onClick="SwitchToResetDriverSettingsPage" style="font-size:16px; width:300px">
+        <p>
+        <input type="button" name="noUIResetConfiguration" value="Reset Configuration..." onClick="SwitchToResetConfigurationsPage" style="font-size:16px; width:300px">
+        <p>
+    </div>
+
+    <div style="text-align:right">
+        <input type="button" name="noUIClose" value="Close" onClick="OnClose" style="font-size:16px">
+    </div>
+
+  </div>
+
+
+
+  <!--  ********************************************************-->
+  <!--  ************  Reset Driver Settings page  **************-->
+  <!--  ********************************************************-->
+  <div id="ResetDriverSettings"; style="text-align:center"; style="display:none">
+    Reset the driver's state
+      <br><br>
+    <div style="text-align:left">
+        <br>
+        <span>The following files will be deleted</span><br><br>
+        <textarea name="RDSTextArea" rows=25 cols=67></textarea><p>
+        <br>
+    </div>
+
+    <div style="text-align:right">
+        <input type="button" name="RDSOKButton" value="Delete Files" onClick="RDS_OK" style="font-size:16px">
+        &nbsp;
+        <input type="button" name="RDSCancelButton" value="Exit Without Deleting Files" onClick="RDS_Cancel" style="font-size:16px">
+    </div>
+  </div>
+
+  <!--  ********************************************************-->
+  <!--  ************  Reset Configurations page  **************-->
+  <!--  ********************************************************-->
+  <div id="ResetConfigurations"; style="text-align:center"; style="display:none">
+    Reset the user's customized application settings
+      <br><br>
+    <div style="text-align:left">
+        <br>
+        <span>The following files will be deleted</span><br><br>
+        <textarea name="RCfgTextArea" rows=25 cols=67></textarea><p>
+        <br>
+    </div>
+    <div style="text-align:right">
+        <input type="button" name="RCfgOKButton" value="Delete Files" onClick="RCfg_OK" style="font-size:16px">
+        &nbsp;
+        <input type="button" name="RCfgCancelButton" value="Exit Without Deleting Files" onClick="RCfg_Cancel" style="font-size:16px">
+    </div>
+  </div>
+
+
+
+  <!--  ****************************************************-->
+  <!--  ****************************************************-->
+  <!--  ******************  Page with full UI **************-->
+  <!--  ****************************************************-->
+  <!--  ****************************************************-->
+  <div id="UI"; style="text-align:center"; style="display:none">
+
+    <!-- Top section about version, user info, email, etc -->
+    <div style="text-align:center">
+      <b>
+      <span>3Dconnexion Diagnostic Tool</span><br>
+      <span>v0.7.0</span><p>
+      </b>
+      <span>This tool collects information about your current system related to 3DxWare.  
+          <br>We use the results to diagnose the issues you are having.  
+          </span><p>
+      <hr>
+      <p>
+      UserName: <span id = "UserName"></span>
+      <br>
+      ComputerName: <span id = "ComputerName"></span>
+      <br>
+      Date: <span id = "DateString"></span>
+      <br>
+      OS: <span id = "OSString"></span>
+      <br>
+      Platform: <span id = "PlatformString"></span>
+      <br>
+      Computer (MID): <span id = "UUIDString">unknown</span>
+      <p>
+      <!-- The value "enter email address" will cause the email to fail if they fail to enter a 
+         valid email address yet inadvertently hit the email button.
+         This way we don't get too much junk email.
+      -->
+      Your email for our response <input type="text" name="EmailTextbox" size="30" value="enter email address">
+      <p>
+      3Dx Support Ticket Number <input type="text" name="SupportTicketTextbox" size="30" value="enter ticket number">
+      <p>
+      3Dx Support Email Address <input type="text" name="SupportEmail" size="30" value="support@3Dconnexion.com">
+      <p>
+    </div>
+
+    <p>
+    <hr>
+    <p>
+
+    <!-- CheckBox to enable/disable all tasks in every tab -->
+    <input type="checkbox" name="CheckAll_Button" onClick="Task_CheckAll"> Run Every Task in Every Tab (Can Take a While)
+    <p>
+
+    <!-- The tabs full of tasks -->
+    <table id="TasksTabs" align="center" border="0" cellpadding="0" cellspacing="0"
+    width="400">
+    <tr valign="top">
+      <td colspan="2">
+        &nbsp; <span class="tabs tabs1" id="tab1" onclick="panel(1)">Hardware</span>
+        &nbsp; <span class="tabs tabs0" id="tab2" onclick="panel(2)">Installation</span>
+        &nbsp; <span class="tabs tabs0" id="tab3" onclick="panel(3)">Driver</span>
+        &nbsp; <span class="tabs tabs0" id="tab4" onclick="panel(4)">Applications</span>
+        &nbsp; <span class="tabs tabs0" id="tab5" onclick="panel(5)">System Info</span>
+        &nbsp; <span class="tabs tabs0" id="tab6" onclick="panel(6)">System Modifications</span>
+
+	    <!-- HARDWARE TASKS -->
+        <div class="panel" id="panel1" style="display:block">
+            <table border="0" width="100%">
+            <tr valign="top">
+              <td>
+                <span class="head">Hardware Diagnostics</span>
+                <br>
+                Test Hardware without requiring nor interference from the 3DxWinCore driver
+			    <br><br>
+            <table border="0" width="100%">
+		    <!-- table to layout the tasks -->
+		      <tr>
+			    <th>Task</th>
+			    <th>Run</th>
+			    <th>Status</th> 
+			    <th>Results</th>
+		      </tr>
+		      <tr>
+			    <td></td>
+			    <td><input type="checkbox" name="CheckAll_Button_Hardware" onClick="Task_CheckAll_Hardware_CB"> All</td> 
+			    <td></td>
+			    <td></td>
+		      </tr>
+		      <tr>
+			    <td>List All Attached 3Dx Devices</td>
+			    <td><input type="checkbox" name="ListAllAttached3DxDevices_Run_CheckBox" onClick="Task_ListAllAttached3DxDevices_ResetStatus"></td> 
+			    <td><input type="checkbox" name="ListAllAttached3DxDevices_Results_CheckBox" checked=false disabled=true></td>
+			    <td><textarea name="ListAllAttached3DxDevices_Results_TextArea" rows=5 cols=130></textarea></td>
+		      </tr>
+            </table>
+              </td>
+            </tr>
+            </table>
+        </div>
+
+	    <!-- INSTALLATION TASKS -->
+        <div class="panel" id="panel2" style="display:none">
+            <table border="0" width="100%">
+		    <!-- table to layout the tasks -->
+		      <tr>
+			    <th>Task</th>
+			    <th>Run</th>
+			    <th>Status</th> 
+			    <th>Results</th>
+		      </tr>
+		      <tr>
+			    <td></td>
+			    <td><input type="checkbox" name="CheckAll_Button_Installation" onClick="Task_CheckAll_Installation_CB"> All</td> 
+			    <td></td>
+			    <td></td>
+		      </tr>
+		      <tr>
+			    <td>Pnputil</td>
+			    <td><input type="checkbox" name="Pnputil_Run_CheckBox" onClick="Task_Pnputil_ResetStatus"></td> 
+			    <td><input type="checkbox" name="Pnputil_Results_CheckBox" checked=false disabled=true></td>
+			    <td><textarea name="Pnputil_Results_TextArea" rows=15 cols=130></textarea></td>
+		      </tr>
+		      <tr>
+			    <td>Installation Logs</td>
+			    <td><input type="checkbox" name="InstallationLogs_Run_CheckBox" onClick="Task_InstallationLogs_ResetStatus"></td> 
+			    <td><input type="checkbox" name="InstallationLogs_Results_CheckBox" checked=false disabled=true></td>
+			    <td><textarea name="InstallationLogs_Results_TextArea" rows=5 cols=130></textarea></td>
+		      </tr>
+            </table>
+        </div>
+	
+	    <!-- DRIVER TASKS -->
+        <div class="panel" id="panel3" style="display:none">
+            <table border="0" width="100%">
+		    <!-- table to layout the tasks -->
+		      <tr>
+			    <th>Task</th>
+			    <th>Run</th>
+			    <th>Status</th> 
+			    <th>Results</th>
+		      </tr>
+		      <tr>
+			    <td></td>
+			    <td><input type="checkbox" name="CheckAll_Button_Driver" onClick="Task_CheckAll_Driver_CB"> All</td> 
+			    <td></td>
+			    <td></td>
+		      </tr>
+		      <tr>
+			    <td>3DxWare</td>
+			    <td><input type="checkbox" name="TDxWare_Run_CheckBox" onClick="Task_TDxWare_ResetStatus"></td> 
+			    <td><input type="checkbox" name="TDxWare_Results_CheckBox" checked=false disabled=true></td>
+			    <td><textarea name="TDxWare_Results_TextArea" rows=2 cols=130></textarea></td>
+		      </tr>
+		      <tr>
+			    <td>LogFile</td>
+			    <td><input type="checkbox" name="LogFile_Run_CheckBox" onClick="Task_LogFile_ResetStatus"></td> 
+			    <td><input type="checkbox" name="LogFile_Results_CheckBox" checked=false disabled=true></td>
+			    <td><textarea name="LogFile_Results_TextArea" rows=1 cols=130></textarea></td>
+		      </tr>
+		      <tr>
+			    <td>Driver Processes</td>
+			    <td><input type="checkbox" name="DriverProcesses_Run_CheckBox" onClick="Task_DriverProcesses_ResetStatus"></td> 
+			    <td><input type="checkbox" name="DriverProcesses_Results_CheckBox" checked=false disabled=true></td>
+			    <td><textarea name="DriverProcesses_Results_TextArea" rows=5 cols=130></textarea></td>
+		      </tr>
+		      <tr>
+			    <td>Registry Entries</td>
+			    <td><input type="checkbox" name="Reg_Run_CheckBox" onClick="Task_Reg_ResetStatus"></td> 
+			    <td><input type="checkbox" name="Reg_Results_CheckBox" checked=false disabled=true></td>
+			    <td><textarea name="Reg_Results_TextArea" rows=2 cols=130></textarea></td>
+		      </tr>
+		      <tr>
+			    <td>List All Installed Applications</td>
+			    <td><input type="checkbox" name="ListAllApplications_Run_CheckBox" onClick="Task_ListAllApplications_ResetStatus"></td> 
+			    <td><input type="checkbox" name="ListAllApplications_Results_CheckBox" checked=false disabled=true></td>
+			    <td><textarea name="ListAllApplications_Results_TextArea" rows=5 cols=130></textarea></td>
+		      </tr>
+		      <tr>
+			    <td>List All Cfg Files</td>
+			    <td><input type="checkbox" name="ListAllCfgFiles_Run_CheckBox" onClick="Task_ListAllCfgFiles_ResetStatus"></td> 
+			    <td><input type="checkbox" name="ListAllCfgFiles_Results_CheckBox" checked=false disabled=true></td>
+			    <td><textarea name="ListAllCfgFiles_Results_TextArea" rows=5 cols=130></textarea></td>
+		      </tr>
+		      <tr>
+			    <td>List All AppData Files</td>
+			    <td><input type="checkbox" name="ListAllAppDataFiles_Run_CheckBox" onClick="Task_ListAllAppDataFiles_ResetStatus"></td> 
+			    <td><input type="checkbox" name="ListAllAppDataFiles_Results_CheckBox" checked=false disabled=true></td>
+			    <td><textarea name="ListAllAppDataFiles_Results_TextArea" rows=5 cols=130></textarea></td>
+		      </tr>
+		      <tr>
+			    <td>List All LocalAppData Files</td>
+			    <td><input type="checkbox" name="ListAllLocalAppDataFiles_Run_CheckBox" onClick="Task_ListAllLocalAppDataFiles_ResetStatus"></td> 
+			    <td><input type="checkbox" name="ListAllLocalAppDataFiles_Results_CheckBox" checked=false disabled=true></td>
+			    <td><textarea name="ListAllLocalAppDataFiles_Results_TextArea" rows=5 cols=130></textarea></td>
+		      </tr>
+		      <tr>
+			    <td>List All ProgramData Files</td>
+			    <td><input type="checkbox" name="ListAllProgramDataFiles_Run_CheckBox" onClick="Task_ListAllProgramDataFiles_ResetStatus"></td> 
+			    <td><input type="checkbox" name="ListAllProgramDataFiles_Results_CheckBox" checked=false disabled=true></td>
+			    <td><textarea name="ListAllProgramDataFiles_Results_TextArea" rows=5 cols=130></textarea></td>
+		      </tr>
+		      <tr>
+			    <td>List All Running Applications</td>
+			    <td><input type="checkbox" name="ListAllRunningApplications_Run_CheckBox" onClick="Task_ListAllRunningApplications_ResetStatus"></td> 
+			    <td><input type="checkbox" name="ListAllRunningApplications_Results_CheckBox" checked=false disabled=true></td>
+			    <td><textarea name="ListAllRunningApplications_Results_TextArea" rows=5 cols=130></textarea></td>
+		      </tr>
+            </table>
+        </div>
+
+	    <!-- APPLICATION TASKS -->
+        <div class="panel" id="panel4" style="display:none">
+            <table border="0" width="100%">
+            <tr valign="top">
+              <td>
+                <span class="head">Application Testing</span>
+                <br><br>
+            <table border="0" width="100%">
+		    <!-- table to layout the tasks -->
+		      <tr>
+			    <th>Task</th>
+			    <th>Run</th>
+			    <th>Status</th> 
+			    <th>Results</th>
+		      </tr>
+		      <tr>
+			    <td></td>
+			    <td><input type="checkbox" name="CheckAll_Button_Applications" onClick="Task_CheckAll_Applications_CB"> All</td> 
+			    <td></td>
+			    <td></td>
+		      </tr>
+		      <tr>
+			    <td>Solidworks</td>
+			    <td><input type="checkbox" name="Solidworks_Run_CheckBox" onClick="Task_Solidworks_ResetStatus"></td> 
+			    <td><input type="checkbox" name="Solidworks_Results_CheckBox" checked=false disabled=true></td>
+			    <td><textarea name="Solidworks_Results_TextArea" rows=5 cols=130></textarea></td>
+		      </tr>
+		      <tr>
+			    <td>CATIA</td>
+			    <td><input type="checkbox" name="CATIA_Run_CheckBox" onClick="Task_CATIA_ResetStatus"></td> 
+			    <td><input type="checkbox" name="CATIA_Results_CheckBox" checked=false disabled=true></td>
+			    <td><textarea name="CATIA_Results_TextArea" rows=5 cols=130></textarea></td>
+		      </tr>
+		      <tr>
+			    <td>Creo Parametric</td>
+			    <td><input type="checkbox" name="Creo_Run_CheckBox" onClick="Task_Creo_ResetStatus"></td> 
+			    <td><input type="checkbox" name="Creo_Results_CheckBox" checked=false disabled=true></td>
+			    <td><textarea name="Creo_Results_TextArea" rows=5 cols=130></textarea></td>
+		      </tr>
+            </table>
+            </tr>
+            </table>
+        </div>	
+
+	    <!-- SYSTEM INFO TASKS -->
+        <div class="panel" id="panel5" style="display:none">
+            <table border="0" width="100%">
+            <tr valign="top">
+              <td>
+                <span class="head">System Information</span>
+                <br><br>
+            <table border="0" width="100%">
+		    <!-- table to layout the tasks -->
+		      <tr>
+			    <th>Task</th>
+			    <th>Run</th>
+			    <th>Status</th> 
+			    <th>Results</th>
+		      </tr>
+		      <tr>
+			    <td></td>
+			    <td><input type="checkbox" name="CheckAll_Button_System" onClick="Task_CheckAll_System_CB"> All</td> 
+			    <td></td>
+			    <td></td>
+		      </tr>
+		      <tr>
+			    <td>List Driver Verifier Settings</td>
+			    <td><input type="checkbox" name="DriverVerifier_Run_CheckBox" onClick="Task_DriverVerifier_ResetStatus"></td> 
+			    <td><input type="checkbox" name="DriverVerifier_Results_CheckBox" checked=false disabled=true></td>
+			    <td><textarea name="DriverVerifier_Results_TextArea" rows=5 cols=130></textarea></td>
+		      </tr>
+            </table>
+            </tr>
+            </table>
+        </div>
+
+	    <!-- SYSTEM CHANGES TASKS -->
+        <div class="panel" id="panel6" style="display:none">
+            <table border="0" width="100%">
+		    <div style="text-align:center">
+                <br>
+                <b>
+			    <span>These Make Changes to your FileSystem</span>
+                </b>
+			    </div>
+                <br>
+			    <hr>
+                <br>
+			    <p>
+			    <input type="button" name="ResetDriverState" value="Reset 3DxWinCore Driver State" onClick="ResetDriverStateSub">
+			    <input type="button" name="TestResetDriverState" value="Test Reset 3DxWinCore Driver State (only shows the files that will be deleted)" onClick="TestResetDriverStateSub">
+			    <br>
+			    <textarea name="ResetDriverStatusTextArea" rows=5 cols=130></textarea>
+
+			    <p>
+			    <hr>
+			    <p>
+                <br>
+
+			    <input type="button" name="DeleteUserCfgFiles" value="Delete All User Cfg Files (no recovery - no questions asked)" onClick="DeleteUserCfgFilesSub">
+			    <input type="button" name="TestDeleteUserCfgFiles" value="Test Delete All User Cfg Files (only shows the files that will be deleted)" onClick="TestDeleteUserCfgFilesSub">
+
+			    <br>
+			    <textarea name="DeleteUserCfgFilesTextArea" rows=5 cols=130></textarea>
+
+			    <p>
+			    <hr>
+			    <p>
+
+			    <input type="button" name="EnableLogging" value="Enable Logging" onClick="EnableLoggingSub">
+			    <input type="button" name="RestartDriver" value="Restart 3DxWinCore Driver" onClick="RestartDriverSub">
+			    </tr>
+            </table>
+        </div>
+	    </td>
+    </tr>
+    </table>
+
+    <p>
+
+    <input type="checkbox" name="IncludeDmpFiles" checked=true onclick="IncludeDmpFilesOnClick"> Include dmp Files in Zip File (might make the zip file too big to email)<br><br>
+    <input type="button" name="ExecuteTests" value="Execute Tasks" onClick="ExecuteAllCheckedTasks">
+        
+    <!-- StatusLine -->
+    <div id="StatusLine" style="font-size:9pt"; style="font-weight:normal"; style="color=#000000">
+    </div>
+
+    <p>
+
+    <hr>
+    <p>
+
+    <!--  The Summary is a pretty parsed display of the 3DxDiagOut.xml file -->
+    Summary<p>
+    <input id = runbutton type = "button" name = "fileButton"   value = " Open a different output (3DxDiagOut.xml) file ...  "   onClick ="Select3DxDiagFileSub">
+    <br>
+    <input type="text" name="Filename" size=100 onChange="OnFilenameChangedSub" onPaste="OnFilenameChangedSub"></input>
+    <input id = runbutton type = "button" name = "directoryButton"   value = " Open this directory...  "   onClick ="OpenDirectorySub">
+    <p>
+    <textarea name="SummaryArea" rows=25 cols=150></textarea><p>
+
+    <br>
+    <hr>
+    <br>
+    <br>
+    <p>
+
+    <!--  Analyze the results.  There are some things we can prediagnose  -->
+    Automated Analysis<p>
+    <textarea name="AnalysisArea" rows=15 cols=150></textarea><p>
+
+    <hr>
+    <br>
+    <br>
+
+
+    <input type="button" name="EmailResults" value="Email Results" onClick="EmailResultsSub">
+      <input type="text" name="ZipFilename" size=100 ></input>
+
+    <p>
+    <br>
+    <br>
+    <br>
+  </div>
+  <!-- End of full UI page -->
+
+<OBJECT id=Dlg
+ classid='CLSID:3050F4E1-98B5-11CF-BB82-00AA00BDCE0B'
+ width=0 height=0>
+</OBJECT>
+
+</body>

@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+(c) Copyright 3Dconnexion. All rights reserved. 
+$Revision$
+-->
+<AppDefCfg  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Default="true" CfgFormatVersion="1.3" ThisFileVersion="2.0">
+  <CfgProperties>
+    <ID>ID_Default_KMJ_Cfg</ID>
+    <Name>STR_DEFAULT_KMJ</Name>
+    <InheritsFromID>ID_Default_Cfg</InheritsFromID>
+    <Access>
+      <ReadOnly>true</ReadOnly>
+      <AllowInheritance>true</AllowInheritance>
+      <Hidden>false</Hidden>
+      <Ignore>false</Ignore>
+    </Access>
+    <Grab>None</Grab>
+  </CfgProperties>
+  <AppInfo>
+    <Signature>
+      <Transport>KMJ</Transport>
+    </Signature>
+    <Options>
+      <SendDeviceChangeEvent>false</SendDeviceChangeEvent>
+    </Options>
+  </AppInfo>
+  <AuthorInfo>
+    <DriverVersion>17.6.1</DriverVersion>
+    <Created>
+      <Tool>3DxService.exe</Tool>
+      <Version>17.5.5</Version>
+      <Date>2017:11:2:28:10:58:11:745</Date>
+      <User>3DxCfgAdmin</User>
+    </Created>
+    <LastChange>
+      <Tool>XMLCfgEditor.exe</Tool>
+      <Version>17.6.1</Version>
+      <Date>6/27/2019 9:51:04 AM UTC</Date>
+      <User>jwick</User>
+    </LastChange>
+  </AuthorInfo>
+  <Settings>
+    <ResponseCurve>1.0</ResponseCurve>
+  </Settings>
+
+  <ControlInfos>
+	<ControlInfo xsi:type="ControlInfo">
+		<ID>ID_Control_MuteSystemVolume</ID>
+		<Name>STR_CONTROL_MUTESYSTEMVOLUME</Name>
+		<Source>qrc:/qt/qml/src/content/Controls/MuteSystemVolume/MuteSystemVolume.qml</Source>
+		<Description>MuteSystemVolume</Description>
+		<RowSpan>1</RowSpan>
+		<ColumnSpan>1</ColumnSpan>
+	</ControlInfo>
+	<ControlInfo xsi:type="ControlInfo">
+		<ID>ID_Control_MediaControl</ID>
+		<Name>STR_CONTROL_MEDIACONTROL</Name>
+		<Source>qrc:/qt/qml/src/content/Controls/MediaControl/MediaControl.qml</Source>
+		<Description>Media Control</Description>
+		<RowSpan>2</RowSpan>
+		<ColumnSpan>2</ColumnSpan>
+	</ControlInfo>
+	<ControlInfo xsi:type="ControlInfo">
+		<ID>ID_Control_MuteMicrophone</ID>
+		<Name>STR_CONTROL_MUTEMICROPHONE</Name>
+		<Source>qrc:/qt/qml/src/content/Controls/MuteMicrophone/MuteMicrophone.qml</Source>
+		<Description>MuteMicrophone</Description>
+		<RowSpan>1</RowSpan>
+		<ColumnSpan>1</ColumnSpan>
+	</ControlInfo>
+	<ControlInfo xsi:type="ControlInfo">
+		<ID>ID_Control_Volume</ID>
+		<Name>STR_CONTROL_VOLUME</Name>
+		<Source>qrc:/qt/qml/src/content/Controls/Volume/Volume.qml</Source>
+		<Description>Volume</Description>
+		<RowSpan>2</RowSpan>
+		<ColumnSpan>1</ColumnSpan>
+	</ControlInfo>
+	<ControlInfo xsi:type="ControlInfo">
+		<ID>ID_Control_Symbols</ID>
+		<Name>STR_CONTROL_SYMBOLS</Name>
+		<Source>qrc:/qt/qml/src/content/Controls/Symbols/Symbols.qml</Source>
+		<Description>Symbols</Description>
+		<RowSpan>1</RowSpan>
+		<ColumnSpan>1</ColumnSpan>
+	</ControlInfo>
+	<ControlInfo xsi:type="ControlInfo">
+		<ID>ID_Control_LockScreen</ID>
+		<Name>STR_CONTROL_LOCKSCREEN</Name>
+		<Source>qrc:/qt/qml/src/content/Controls/LockScreen/LockScreen.qml</Source>
+		<Description>LockScreen</Description>
+		<RowSpan>1</RowSpan>
+		<ColumnSpan>1</ColumnSpan>
+	</ControlInfo>
+	<ControlInfo xsi:type="ControlInfo">
+		<ID>ID_Control_Excel</ID>
+		<Name>STR_CONTROL_EXCEL</Name>
+		<Source>qrc:/qt/qml/src/content/Controls/Excel/Excel.qml</Source>
+		<Description>Excel</Description>
+		<RowSpan>1</RowSpan>
+		<ColumnSpan>1</ColumnSpan>
+	</ControlInfo>
+	<ControlInfo xsi:type="ControlInfo">
+		<ID>ID_Control_Mail</ID>
+		<Name>STR_CONTROL_MAIL</Name>
+		<Source>qrc:/qt/qml/src/content/Controls/Mail/Mail.qml</Source>
+		<Description>Mail</Description>
+		<RowSpan>1</RowSpan>
+		<ColumnSpan>1</ColumnSpan>
+	</ControlInfo>
+	<ControlInfo xsi:type="ControlInfo">
+		<ID>ID_Control_Calendar</ID>
+		<Name>STR_CONTROL_CALENDAR</Name>
+		<Source>qrc:/qt/qml/src/content/Controls/Calendar/Calendar.qml</Source>
+		<Description>Calendar</Description>
+		<RowSpan>1</RowSpan>
+		<ColumnSpan>1</ColumnSpan>
+	</ControlInfo>
+	<ControlInfo xsi:type="ControlInfo">
+		<ID>ID_Control_Word</ID>
+		<Name>STR_CONTROL_WORD</Name>
+		<Source>qrc:/qt/qml/src/content/Controls/Word/Word.qml</Source>
+		<Description>Word</Description>
+		<RowSpan>1</RowSpan>
+		<ColumnSpan>1</ColumnSpan>
+	</ControlInfo>
+	<ControlInfo xsi:type="ControlInfo">
+		<ID>ID_Control_Camera</ID>
+		<Name>STR_CONTROL_CAMERA</Name>
+		<Source>qrc:/qt/qml/src/content/Controls/Camera/Camera.qml</Source>
+		<Description>Camera</Description>
+		<RowSpan>1</RowSpan>
+		<ColumnSpan>1</ColumnSpan>
+	</ControlInfo>
+	<ControlInfo xsi:type="ControlInfo">
+		<ID>ID_Control_TDxViewer</ID>
+		<Name>STR_CONTROL_TDXVIEWER</Name>
+		<Source>qrc:/qt/qml/src/content/Controls/TDxViewer/TDxViewer.qml</Source>
+		<Description>TDxViewer</Description>
+		<RowSpan>1</RowSpan>
+		<ColumnSpan>1</ColumnSpan>
+	</ControlInfo>
+	<ControlInfo xsi:type="ControlInfo">
+		<ID>ID_Control_ScreenShot</ID>
+		<Name>STR_CONTROL_SCREENSHOT</Name>
+		<Source>qrc:/qt/qml/src/content/Controls/ScreenShot/ScreenShot.qml</Source>
+		<Description>ScreenShot</Description>
+		<RowSpan>1</RowSpan>
+		<ColumnSpan>1</ColumnSpan>
+	</ControlInfo>
+	<ControlInfo xsi:type="ControlInfo">
+		<ID>ID_Control_Speed</ID>
+		<Name>STR_CONTROL_SPEED</Name>
+		<Source>qrc:/qt/qml/src/content/Controls/Speed/Speed.qml</Source>
+		<Description>Speed</Description>
+		<RowSpan>2</RowSpan>
+		<ColumnSpan>1</ColumnSpan>
+	</ControlInfo>
+	<ControlInfo xsi:type="ControlInfo">
+		<ID>ID_Control_BacklightIntensityDisplayBrightness</ID>
+		<Name>STR_CONTROL_BACKLIGHTINTENSITYDISPLAYBRIGHTNESS</Name>
+		<Source>qrc:/qt/qml/src/content/Controls/BacklightIntensityDisplayBrightness/BacklightIntensityDisplayBrightness.qml</Source>
+		<Description>BacklightIntensityDisplayBrightness</Description>
+		<RowSpan>2</RowSpan>
+		<ColumnSpan>2</ColumnSpan>
+	</ControlInfo>
+	<ControlInfo xsi:type="ControlInfo">
+		<ID>ID_Control_Numpad</ID>
+		<Name>STR_CONTROL_NUMPAD</Name>
+		<Source>qrc:/qt/qml/src/content/Controls/Numpad/Numpad.qml</Source>
+		<Description>Numpad</Description>
+		<RowSpan>1</RowSpan>
+		<ColumnSpan>1</ColumnSpan>
+	</ControlInfo>
+	<ControlInfo xsi:type="ControlInfo">
+		<ID>ID_Control_FileManager</ID>
+		<Name>STR_CONTROL_FILEMANAGER</Name>
+		<Source>qrc:/qt/qml/src/content/Controls/FileManager/FileManager.qml</Source>
+		<Description>FileManager</Description>
+		<RowSpan>1</RowSpan>
+		<ColumnSpan>1</ColumnSpan>
+	</ControlInfo>
+	<ControlInfo xsi:type="ControlInfo">
+		<ID>ID_Control_Fusion360_ViewModes</ID>
+		<Name>STR_CONTROL_FUSION360_VIEWMODES</Name>
+		<Source>qrc:/qt/qml/src/content/Controls/Fusion360/ViewModes.qml</Source>
+		<Description>ViewModes</Description>
+		<RowSpan>1</RowSpan>
+		<ColumnSpan>2</ColumnSpan>
+	</ControlInfo>
+	<ControlInfo xsi:type="ControlInfo">
+		<ID>ID_Control_PrevPlayPauseNext</ID>
+		<Name>STR_CONTROL_PREVPLAYPAUSENEXT</Name>
+		<Source>qrc:/qt/qml/src/content/Controls/PrevPlayPauseNext/PrevPlayPauseNext.qml</Source>
+		<Description>PrevPlayPauseNext</Description>
+		<RowSpan>1</RowSpan>
+		<ColumnSpan>1</ColumnSpan>
+	</ControlInfo>
+	<ControlInfo xsi:type="ControlInfo">
+		<ID>ID_Control_Fusion360_ComputeAll</ID>
+		<Name>STR_CONTROL_FUSION360_COMPUTEALL</Name>
+		<Source>qrc:/qt/qml/src/content/Controls/Fusion360/ComputeAll.qml</Source>
+		<Description>ComputeAll</Description>
+		<RowSpan>1</RowSpan>
+		<ColumnSpan>1</ColumnSpan>
+	</ControlInfo>
+</ControlInfos>
+
+
+  <Devices>
+    <Device>
+      <ID>ID_Standard_3D_Mouse</ID>
+      <Name>Standard 3D Mouse</Name>
+      <CurrentAxisBank>Default</CurrentAxisBank>
+      <AxisBank Default="true">
+        <ID>Default</ID>
+        <Name>STR_DEFAULT_BANK</Name>
+        <Axis>
+          <Enabled>false</Enabled>
+          <Input>
+            <ActionID>HIDMultiAxis_X</ActionID>
+            <Min>-512</Min>
+            <Max>511</Max>
+          </Input>
+          <Output>
+            <ActionID>HIDMultiAxis_X</ActionID>
+          </Output>
+        </Axis>
+        <Axis>
+          <Enabled>false</Enabled>
+          <Input>
+            <ActionID>HIDMultiAxis_Y</ActionID>
+            <Min>-512</Min>
+            <Max>511</Max>
+          </Input>
+          <Output>
+            <ActionID>HIDMultiAxis_Y</ActionID>
+          </Output>
+        </Axis>
+        <Axis>
+          <Enabled>false</Enabled>
+          <Input>
+            <ActionID>HIDMultiAxis_Z</ActionID>
+            <Min>-512</Min>
+            <Max>511</Max>
+          </Input>
+          <Output>
+            <ActionID>HIDMultiAxis_Z</ActionID>
+          </Output>
+        </Axis>
+        <Axis>
+          <Enabled>false</Enabled>
+          <Input>
+            <ActionID>HIDMultiAxis_Ry</ActionID>
+            <Min>-512</Min>
+            <Max>511</Max>
+          </Input>
+          <Output>
+            <ActionID>HIDMultiAxis_Ry</ActionID>
+          </Output>
+        </Axis>
+        <Axis>
+          <Enabled>false</Enabled>
+          <Input>
+            <ActionID>HIDMultiAxis_Rz</ActionID>
+            <Min>-512</Min>
+            <Max>511</Max>
+          </Input>
+          <Output>
+            <ActionID>HIDMultiAxis_Rz</ActionID>
+          </Output>
+        </Axis>
+        <Axis>
+          <Enabled>true</Enabled>
+          <Input>
+            <ActionID>HIDMultiAxis_Rx</ActionID>
+            <Min>-512</Min>
+            <Max>511</Max>
+          </Input>
+          <Output>
+            <ActionID>HIDMouse_Wheel</ActionID>
+            <Scale>1.00</Scale>
+            <Reversed>true</Reversed>
+          </Output>
+        </Axis>
+      </AxisBank>
+    </Device>
+    <Device>
+      <ID>ID_ProductID_C63C</ID>
+      <ButtonBank Default="true">
+        <ID>Default</ID>
+        <Name>STR_DEFAULT_BUTTONBANK</Name>
+        <InheritsFromID/>
+        <Button>
+          <Input>
+            <ActionID>V3DK_1</ActionID>
+          </Input>
+          <Output>
+            <ActionID>ControlCommand_ID_3DXLCD_TOGGLE_NUMPADAPP</ActionID>
+          </Output>
+        </Button>
+      </ButtonBank>
+    </Device>
+  </Devices>
+  <UI>
+    <ButtonFlyouts>
+      <Category Sort="false">
+        <ID>UI_3Dx</ID>
+        <Name>STR_UI_3DX</Name>
+        <ButtonAction>
+          <ID>Driver_Start_FileManager</ID>
+        </ButtonAction>
+        <ButtonAction>
+          <ID>Driver_Start_Browser</ID>
+        </ButtonAction>
+      </Category>
+    </ButtonFlyouts>
+  </UI>
+</AppDefCfg>

@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+Copyright (c) 3Dconnexion. All rights reserved. 
+-->
+<AppCfg xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Default="true" CfgFormatVersion="1.3" ThisFileVersion="3.0">
+	<CfgProperties>
+		<ID>ID_ZEISS_CALYPSO</ID>
+		<Name>ZEISS CALYPSO</Name>
+		<InheritsFromID>ID_Default_S80_V3DCMD_Cfg</InheritsFromID>
+	</CfgProperties>
+	<AppInfo>
+		<Signature>
+			<Name>ZEISS CALYPSO</Name>
+			<ExecutableName>acis35\.exe</ExecutableName>
+			<SiOpenAppName>acis35 Calypso</SiOpenAppName>
+		</Signature>
+		<Options>
+			<UseSiOpenAppName>true</UseSiOpenAppName>
+		</Options>
+	</AppInfo>
+	<AuthorInfo>
+		<DriverVersion>17.9.10.21980</DriverVersion>
+		<Created>
+			<Tool>3DxSmartUi</Tool>
+			<Version>1.2.25344.21802</Version>
+			<Date>2026:3:2:31:12:29:33:443</Date>
+			<User>879E4B96-5481-4B22-9B2A-828E57E8C6DC</User>
+		</Created>
+		<LastChange>
+			<Tool>3DxSmartUi</Tool>
+			<Version>1.2.25344.21802</Version>
+			<Date>2026:3:2:31:12:29:56:381</Date>
+			<User>879E4B96-5481-4B22-9B2A-828E57E8C6DC</User>
+		</LastChange>
+	</AuthorInfo>
+	<Settings>
+		<ResponseCurve>1.7</ResponseCurve>
+		<ScaleRx>5.20</ScaleRx>
+		<ScaleRy>5.20</ScaleRy>
+		<ScaleRz>5.20</ScaleRz>
+	</Settings>
+</AppCfg>

@@ -1,0 +1,157 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<AppCfg xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Default="true" CfgFormatVersion="1.3" ThisFileVersion="1.1" xml:space="preserve">
+  <CfgProperties>
+    <ID>ID_taskmgr</ID>
+    <Name>Task Manager</Name>
+    <InheritsFromID>ID_Default_KMJ_Cfg</InheritsFromID>
+  </CfgProperties>
+  <AppInfo>
+    <Signature>
+      <Name>Task Manager</Name>
+      <ExecutableName>taskmgr.exe</ExecutableName>
+	  <Transport>MWM</Transport>
+    </Signature>
+    <Options>
+	    <SyncSupport>
+          <Buttons>false</Buttons>
+        </SyncSupport>
+	    <EventFilter Type="DLL">
+          <ID>TaskManager_EventFilter</ID>
+          <Name>STR_TASKMGR_EVENTFILTER</Name>
+		  <Executable>WinApps.dll</Executable>
+          <Function Params="PIDSiSpwEvent">EventFilter_SiSpwEvent</Function>
+          <Arg />
+        </EventFilter>
+    </Options>
+  </AppInfo>
+  <AuthorInfo>
+    <DriverVersion>17.8.0.17992</DriverVersion>
+    <Created>
+      <Tool>3DxSmartUI.exe</Tool>
+      <Version>1.2.20353.17979</Version>
+      <Date>03/12/2021 11:07:09 PM UTC</Date>
+      <User>adedonno</User>
+    </Created>
+    <LastChange>
+      <Tool>3DxSmartUI.exe</Tool>
+      <Version>1.2.20353.17979</Version>
+      <Date>03/12/2021 11:07:09 PM UTC</Date>
+      <User>adedonno</User>
+    </LastChange>
+  </AuthorInfo>
+  <ButtonActions>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_2</ID>
+      <Name>Open...</Name>
+      <AppCmdID xml:space="preserve">2</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_8</ID>
+      <Name>New Window</Name>
+      <AppCmdID xml:space="preserve">8</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_3</ID>
+      <Name>Save</Name>
+      <AppCmdID xml:space="preserve">3</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_4</ID>
+      <Name>Save As...</Name>
+      <AppCmdID xml:space="preserve">4</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_21</ID>
+      <Name>Find...</Name>
+      <AppCmdID xml:space="preserve">21</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_22</ID>
+      <Name>Find Next</Name>
+      <AppCmdID xml:space="preserve">22</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_29</ID>
+      <Name>Find Previous</Name>
+      <AppCmdID xml:space="preserve">29</AppCmdID>
+    </ButtonAction>
+    <ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+      <ID>AppCommand_23</ID>
+      <Name>Replace...</Name>
+      <AppCmdID xml:space="preserve">23</AppCmdID>
+    </ButtonAction>
+  </ButtonActions>
+  <Devices>
+    <Device>
+      <ID>ID_Standard_Keyboard</ID>
+      <ButtonBank Default="true">
+        <ID>Default</ID>
+        <Name>STR_DEFAULT_BUTTONBANK</Name>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F1</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_2</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F2</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_8</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F3</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_3</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F4</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_4</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F5</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_21</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F6</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_22</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F7</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_29</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F8</ActionID>
+          </Input>
+          <Output>
+            <ActionID>AppCommand_23</ActionID>
+          </Output>
+        </Button>
+      </ButtonBank>
+    </Device>
+  </Devices>
+</AppCfg>

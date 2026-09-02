@@ -1,0 +1,45 @@
+// Copyright (C) 2003 - 2019 3Dconnexion
+//
+// The information in this file is provided for the exclusive use of the
+// licensees of 3Dconnexion. Such users have the right to use, modify,
+// and incorporate this code into other products for purposes authorized
+// by the 3Dconnexion license agreement, without fee.
+//
+// 3DCONNEXION DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE,
+// INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS, IN NO
+// EVENT SHALL 3DCONNEXION BE LIABLE FOR ANY SPECIAL, INDIRECT OR
+// CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE,
+// DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
+// TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
+// PERFORMANCE OF THIS SOFTWARE.
+//
+//  MODIFY THIS SCRIPT AT YOUR OWN RISK
+//
+//  Description:
+//  C3Dconnexion()
+//      Start the 3Dconnexion support. Must be called at Startup of Maya.
+//
+///////////////////////////////////////////////////////////////////////////////////////////////
+// History
+//
+// $Id$
+//
+//   V6.0.0 First 3Dconnexion Navlib version
+//          Loads the 3dxmaya plug-in - that's it.
+
+global string   $gsz3DxScriptVersion = "Version 6.0.0";
+
+////////////////////////////////////////////////////////////////////////////////////
+// C3Dconnexion
+////////////////////////////////////////////////////////////////////////////////////
+global proc C3Dconnexion()
+{
+    int $bPluginLoaded = `pluginInfo - query - loaded 3DxMaya`;
+    if (!$bPluginLoaded)
+    {
+        loadPlugin 3DxMaya;
+        $bPluginLoaded = `pluginInfo - query - loaded 3DxMaya`;
+        if (!$bPluginLoaded)
+            warning "No 3Dconnexion device found. Start 3DxWare and then restart Maya\n";
+    }
+}

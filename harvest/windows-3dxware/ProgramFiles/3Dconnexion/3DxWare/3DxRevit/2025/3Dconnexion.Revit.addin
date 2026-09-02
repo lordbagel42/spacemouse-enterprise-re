@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RevitAddIns>
+    <AddIn Type="Application">
+        <Name>3DxRevit</Name>
+        <Assembly>C:\Program Files\3Dconnexion\3DxWare\3DxRevit\2025\3DxRevit.dll</Assembly>
+        <AddInId>67027638-6193-4717-b69f-878ff30a580f</AddInId>
+        <FullClassName>TDx.Revit.Addin</FullClassName>
+        <VisibilityMode>AlwaysVisible</VisibilityMode>
+        <VendorId>3Dconnexion</VendorId>
+        <VendorDescription>3Dconnexion, www.3Dconnexion.com</VendorDescription>
+    </AddIn>
+</RevitAddIns>

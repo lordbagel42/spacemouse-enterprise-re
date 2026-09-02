@@ -1,0 +1,49 @@
+02:39:08.981: Dumping accessors
+	property "motion"	fnGet=false	fnPut=true	param=0x83fa6dc6
+	property "coordinateSystem"	fnGet=true	fnPut=false	param=0x83fa6dc6
+	property "events.keyPress"	fnGet=false	fnPut=true	param=0x83fa6dc6
+	property "events.keyRelease"	fnGet=false	fnPut=true	param=0x83fa6dc6
+	property "transaction"	fnGet=false	fnPut=true	param=0x83fa6dc6
+	property "frame.time"	fnGet=true	fnPut=false	param=0x83fa6dc6
+	property "frame.timingSource"	fnGet=true	fnPut=false	param=0x83fa6dc6
+	property "view.affine"	fnGet=true	fnPut=true	param=0x83fa6dc6
+	property "view.constructionPlane"	fnGet=true	fnPut=false	param=0x83fa6dc6
+	property "view.extents"	fnGet=true	fnPut=true	param=0x83fa6dc6
+	property "view.fov"	fnGet=true	fnPut=true	param=0x83fa6dc6
+	property "view.frustum"	fnGet=true	fnPut=false	param=0x83fa6dc6
+	property "view.perspective"	fnGet=true	fnPut=false	param=0x83fa6dc6
+	property "view.rotatable"	fnGet=true	fnPut=false	param=0x83fa6dc6
+	property "view.target"	fnGet=true	fnPut=true	param=0x83fa6dc6
+	property "view.focusDistance"	fnGet=true	fnPut=false	param=0x83fa6dc6
+	property "views.front"	fnGet=true	fnPut=false	param=0x83fa6dc6
+	property "pivot.position"	fnGet=true	fnPut=true	param=0x83fa6dc6
+	property "pivot.visible"	fnGet=false	fnPut=true	param=0x83fa6dc6
+	property "hit.lookfrom"	fnGet=false	fnPut=true	param=0x83fa6dc6
+	property "hit.direction"	fnGet=false	fnPut=true	param=0x83fa6dc6
+	property "hit.aperture"	fnGet=false	fnPut=true	param=0x83fa6dc6
+	property "hit.lookat"	fnGet=true	fnPut=false	param=0x83fa6dc6
+	property "hit.selectionOnly"	fnGet=false	fnPut=true	param=0x83fa6dc6
+	property "selection.affine"	fnGet=true	fnPut=true	param=0x83fa6dc6
+	property "selection.empty"	fnGet=true	fnPut=false	param=0x83fa6dc6
+	property "selection.extents"	fnGet=true	fnPut=false	param=0x83fa6dc6
+	property "model.extents"	fnGet=true	fnPut=false	param=0x83fa6dc6
+	property "model.floorPlane"	fnGet=true	fnPut=false	param=0x83fa6dc6
+	property "model.unitsToMeters"	fnGet=true	fnPut=false	param=0x83fa6dc6
+	property "pointer.position"	fnGet=true	fnPut=false	param=0x83fa6dc6
+	property "commands.activeCommand"	fnGet=false	fnPut=true	param=0x83fa6dc6
+	property "settings.changed"	fnGet=false	fnPut=true	param=0x83fa6dc6
+
+02:42:10.777: PutViewPerspective perspective=false
+02:42:10.781: putViewPerspective: No construction plane defined
+02:42:10.784: PutViewPerspective perspective=false
+02:42:10.787: putViewPerspective: No construction plane defined
+02:42:10.790: PutViewPerspective perspective=false
+02:42:10.793: putViewPerspective: No construction plane defined
+02:43:30.443: PutViewPerspective perspective=false
+02:43:30.445: putViewPerspective: No construction plane defined
+02:43:31.947: PutViewPerspective perspective=false
+02:43:31.950: putViewPerspective: No construction plane defined
+02:43:32.253: PutViewPerspective perspective=false
+02:43:32.256: putViewPerspective: No construction plane defined
+02:43:36.926: PutViewPerspective perspective=false
+02:43:36.932: putViewPerspective: No construction plane defined

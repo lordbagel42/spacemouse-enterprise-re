@@ -1,0 +1,5091 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+(c) Copyright 3Dconnexion. All rights reserved. 
+-->
+<AppCfg xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Default="true" CfgFormatVersion="1.3" ThisFileVersion="3.6">
+	<CfgProperties>
+		<ID>ID_STR_FUSION360FS</ID>
+		<Name>STR_FUSION360FS</Name>
+		<InheritsFromID>ID_Default_S80_Navlib_Cfg</InheritsFromID>
+	</CfgProperties>
+	<AppInfo>
+		<Signature>
+			<Name>STR_FUSION360FS</Name>
+			<ExecutableName>Fusion360.exe</ExecutableName>
+			<ExecutableName>Fusion.exe</ExecutableName>
+			<Transport>S80</Transport>
+			<SiOpenAppName>Fusion 360</SiOpenAppName>
+		</Signature>
+		<Options>
+			<UseSiOpenAppName>true</UseSiOpenAppName>
+		</Options>
+	</AppInfo>
+	<AuthorInfo>
+		<DriverVersion>17.8.0.18286</DriverVersion>
+		<Created>
+			<Tool>3DxService.exe</Tool>
+			<Version>17.8.0.18286</Version>
+			<Date>2021:4:4:8:16:5:44:150</Date>
+			<User>aquarta</User>
+		</Created>
+		<LastChange>
+			<Tool>XMLCfgEditor.exe</Tool>
+			<Version>17.6.1</Version>
+			<Date>5/26/2023 10:24:25 AM UTC</Date>
+			<User>jwick</User>
+		</LastChange>
+	</AuthorInfo>
+	<ButtonActions xmlns:driver_images="./images/3DxService/">
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_DrawPolyline</ID>
+			<Name>Line</Name>
+			<AppCmdID xml:space="preserve">DrawPolyline</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_ShapeRectangleTwoPoint</ID>
+			<Name>2-Point Rectangle</Name>
+			<AppCmdID xml:space="preserve">ShapeRectangleTwoPoint</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_CircleCenterRadius</ID>
+			<Name>Center Diameter Circle</Name>
+			<AppCmdID xml:space="preserve">CircleCenterRadius</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_DrawSpline</ID>
+			<Name>Fit Point Spline</Name>
+			<AppCmdID xml:space="preserve">DrawSpline</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_ArcThreePoint</ID>
+			<Name>3-Point Arc</Name>
+			<AppCmdID xml:space="preserve">ArcThreePoint</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_ShapeSlotCenterPoint</ID>
+			<Name>Center Point Slot</Name>
+			<AppCmdID xml:space="preserve">ShapeSlotCenterPoint</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_MirrorSketchCommand</ID>
+			<Name>Mirror</Name>
+			<AppCmdID xml:space="preserve">MirrorSketchCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_FilletSketchCmd</ID>
+			<Name>Fillet</Name>
+			<AppCmdID xml:space="preserve">FilletSketchCmd</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_ChamferSketchEqualDistance</ID>
+			<Name>Equal Distance Chamfer</Name>
+			<AppCmdID xml:space="preserve">ChamferSketchEqualDistance</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_TrimSketchCmd</ID>
+			<Name>Trim</Name>
+			<AppCmdID xml:space="preserve">TrimSketchCmd</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_Offset</ID>
+			<Name>Offset</Name>
+			<AppCmdID xml:space="preserve">Offset</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_FusionMoveCommand</ID>
+			<Name>Move/Copy</Name>
+			<AppCmdID xml:space="preserve">FusionMoveCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_Extrude</ID>
+			<Name>Extrude</Name>
+			<AppCmdID xml:space="preserve">Extrude</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_Revolve</ID>
+			<Name>Revolve</Name>
+			<AppCmdID xml:space="preserve">Revolve</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_FusionHoleCommand</ID>
+			<Name>Hole</Name>
+			<AppCmdID xml:space="preserve">FusionHoleCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_PatternRectangular</ID>
+			<Name>Rectangular Pattern</Name>
+			<AppCmdID xml:space="preserve">PatternRectangular</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_Sweep</ID>
+			<Name>Sweep</Name>
+			<AppCmdID xml:space="preserve">Sweep</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_SolidLoft</ID>
+			<Name>Loft</Name>
+			<AppCmdID xml:space="preserve">SolidLoft</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_FusionPressPullCommand</ID>
+			<Name>Press Pull</Name>
+			<AppCmdID xml:space="preserve">FusionPressPullCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_FusionFilletEdgesCommand</ID>
+			<Name>Fillet</Name>
+			<AppCmdID xml:space="preserve">FusionFilletEdgesCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_FusionShellBodyCommand</ID>
+			<Name>Shell</Name>
+			<AppCmdID xml:space="preserve">FusionShellBodyCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_FusionCombineCommand</ID>
+			<Name>Combine</Name>
+			<AppCmdID xml:space="preserve">FusionCombineCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_FusionCreateNewComponentCommand</ID>
+			<Name>New Component</Name>
+			<AppCmdID xml:space="preserve">FusionCreateNewComponentCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_WorkPlaneOffsetFromPlaneCommand</ID>
+			<Name>Offset Plane</Name>
+			<AppCmdID xml:space="preserve">WorkPlaneOffsetFromPlaneCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_FusionSurfacePatchCommand</ID>
+			<Name>Patch</Name>
+			<AppCmdID xml:space="preserve">FusionSurfacePatchCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_SurfaceExtrude</ID>
+			<Name>Extrude</Name>
+			<AppCmdID xml:space="preserve">SurfaceExtrude</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_SurfaceRevolve</ID>
+			<Name>Revolve</Name>
+			<AppCmdID xml:space="preserve">SurfaceRevolve</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_SurfaceSweep</ID>
+			<Name>Sweep</Name>
+			<AppCmdID xml:space="preserve">SurfaceSweep</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_SurfaceLoft</ID>
+			<Name>Loft</Name>
+			<AppCmdID xml:space="preserve">SurfaceLoft</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_FusionSurfaceStitchCommand</ID>
+			<Name>Stitch</Name>
+			<AppCmdID xml:space="preserve">FusionSurfaceStitchCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_FusionSurfaceUnStitchCommand</ID>
+			<Name>Unstitch</Name>
+			<AppCmdID xml:space="preserve">FusionSurfaceUnStitchCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_FusionSurfaceTrimCommand</ID>
+			<Name>Trim</Name>
+			<AppCmdID xml:space="preserve">FusionSurfaceTrimCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_FusionExtendCommand</ID>
+			<Name>Extend</Name>
+			<AppCmdID xml:space="preserve">FusionExtendCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_ParaMeshInsertAlignCommand</ID>
+			<Name>Insert Mesh</Name>
+			<AppCmdID xml:space="preserve">ParaMeshInsertAlignCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_ParaMeshTessellateCommand</ID>
+			<Name>Tessellate</Name>
+			<AppCmdID xml:space="preserve">ParaMeshTessellateCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_ParaMeshPlanarSectionCommand</ID>
+			<Name>Create Mesh Section Sketch</Name>
+			<AppCmdID xml:space="preserve">ParaMeshPlanarSectionCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_ParaMeshRepairCommand</ID>
+			<Name>Repair</Name>
+			<AppCmdID xml:space="preserve">ParaMeshRepairCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_ParaMeshCalculateFaceGroupsCommand</ID>
+			<Name>Generate Face Groups</Name>
+			<AppCmdID xml:space="preserve">ParaMeshCalculateFaceGroupsCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_ParaMeshMergeFaceGroupsCommand</ID>
+			<Name>Combine Face Groups</Name>
+			<AppCmdID xml:space="preserve">ParaMeshMergeFaceGroupsCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_ParaMeshRemeshCommand</ID>
+			<Name>Remesh</Name>
+			<AppCmdID xml:space="preserve">ParaMeshRemeshCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_ParaMeshPlaneCutCommand</ID>
+			<Name>Plane Cut</Name>
+			<AppCmdID xml:space="preserve">ParaMeshPlaneCutCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_ParaMeshHollowCommand</ID>
+			<Name>Shell</Name>
+			<AppCmdID xml:space="preserve">ParaMeshHollowCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_ParaMeshCombineCommand</ID>
+			<Name>Combine</Name>
+			<AppCmdID xml:space="preserve">ParaMeshCombineCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_SketchCreate</ID>
+			<Name>Create Sketch</Name>
+			<AppCmdID xml:space="preserve">SketchCreate</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_FusionSheetMetalFlangeCommand</ID>
+			<Name>Flange</Name>
+			<AppCmdID xml:space="preserve">FusionSheetMetalFlangeCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_FusionSheetMetalFlatPatternCmd</ID>
+			<Name>Create Flat Pattern</Name>
+			<AppCmdID xml:space="preserve">FusionSheetMetalFlatPatternCmd</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_SheetMetalBendCmd</ID>
+			<Name>Bend</Name>
+			<AppCmdID xml:space="preserve">SheetMetalBendCmd</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_FusionChamferCommand</ID>
+			<Name>Chamfer</Name>
+			<AppCmdID xml:space="preserve">FusionChamferCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_AlignCmd</ID>
+			<Name>Align</Name>
+			<AppCmdID xml:space="preserve">AlignCmd</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_JointAssembleCmdNew</ID>
+			<Name>Joint</Name>
+			<AppCmdID xml:space="preserve">JointAssembleCmdNew</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_FusionAddEditDecalCommand</ID>
+			<Name>Decal</Name>
+			<AppCmdID xml:space="preserve">FusionAddEditDecalCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_TextureMappingCommand</ID>
+			<Name>Texture Map Controls</Name>
+			<AppCmdID xml:space="preserve">TextureMappingCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_InCanvasRenderCommand</ID>
+			<Name>In-canvas Render</Name>
+			<AppCmdID xml:space="preserve">InCanvasRenderCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_InCanvasRenderSettingsCommand</ID>
+			<Name>In-canvas Render Settings</Name>
+			<AppCmdID xml:space="preserve">InCanvasRenderSettingsCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_SaveAsImageCommand</ID>
+			<Name>Capture Image...</Name>
+			<AppCmdID xml:space="preserve">SaveAsImageCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_A360RenderCommand</ID>
+			<Name>Render</Name>
+			<AppCmdID xml:space="preserve">A360RenderCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_PublisherCreateStoryboardCommand</ID>
+			<Name>New Storyboard</Name>
+			<AppCmdID xml:space="preserve">PublisherCreateStoryboardCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_PublisherMoveComponentsCommand</ID>
+			<Name>Transform Components</Name>
+			<AppCmdID xml:space="preserve">PublisherMoveComponentsCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_PublisherExplodeDirectChildrenCommand</ID>
+			<Name>Auto Explode: One Level</Name>
+			<AppCmdID xml:space="preserve">PublisherExplodeDirectChildrenCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_PublisherVisibilityToggleCmd</ID>
+			<Name>Show/Hide</Name>
+			<AppCmdID xml:space="preserve">PublisherVisibilityToggleCmd</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_PublisherRestoreHomeCommand</ID>
+			<Name>Restore Home</Name>
+			<AppCmdID xml:space="preserve">PublisherRestoreHomeCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_CalloutCommand</ID>
+			<Name>Create Callout</Name>
+			<AppCmdID xml:space="preserve">CalloutCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_PublisherToggleCameraRecordingCmd</ID>
+			<Name>View</Name>
+			<AppCmdID xml:space="preserve">PublisherToggleCameraRecordingCmd</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_IronAutomaticIPSGeneration</ID>
+			<Name>Automatic In-Process Stock Generation</Name>
+			<AppCmdID xml:space="preserve">IronAutomaticIPSGeneration</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_IronSetup</ID>
+			<Name>New Setup</Name>
+			<AppCmdID xml:space="preserve">IronSetup</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_IronNcProgram</ID>
+			<Name>Create NC Program</Name>
+			<AppCmdID xml:space="preserve">IronNcProgram</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_IronPattern</ID>
+			<Name>New Pattern</Name>
+			<AppCmdID xml:space="preserve">IronPattern</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_IronStrategy_face</ID>
+			<Name>Face</Name>
+			<AppCmdID xml:space="preserve">IronStrategy_face</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_IronStrategy_adaptive2d</ID>
+			<Name>2D Adaptive Clearing</Name>
+			<AppCmdID xml:space="preserve">IronStrategy_adaptive2d</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_IronStrategy_contour2d</ID>
+			<Name>2D Contour</Name>
+			<AppCmdID xml:space="preserve">IronStrategy_contour2d</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_IronStrategy_pocket2d</ID>
+			<Name>2D Pocket</Name>
+			<AppCmdID xml:space="preserve">IronStrategy_pocket2d</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_IronStrategy_adaptive</ID>
+			<Name>Adaptive Clearing</Name>
+			<AppCmdID xml:space="preserve">IronStrategy_adaptive</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_IronStrategy_steep_and_shallow</ID>
+			<Name>Steep and Shallow</Name>
+			<AppCmdID xml:space="preserve">IronStrategy_steep_and_shallow</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_IronStrategy_flat</ID>
+			<Name>Flat</Name>
+			<AppCmdID xml:space="preserve">IronStrategy_flat</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_IronStrategy_parallel_new</ID>
+			<Name>Parallel</Name>
+			<AppCmdID xml:space="preserve">IronStrategy_parallel_new</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_IronStrategy_turningFace</ID>
+			<Name>Turning Face</Name>
+			<AppCmdID xml:space="preserve">IronStrategy_turningFace</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_IronStrategy_turningProfileRoughing</ID>
+			<Name>Turning Profile Roughing</Name>
+			<AppCmdID xml:space="preserve">IronStrategy_turningProfileRoughing</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_IronStrategy_turningProfileFinishing</ID>
+			<Name>Turning Profile Finishing</Name>
+			<AppCmdID xml:space="preserve">IronStrategy_turningProfileFinishing</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_IronStrategy_turningProfileGroove</ID>
+			<Name>Turning Groove</Name>
+			<AppCmdID xml:space="preserve">IronStrategy_turningProfileGroove</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_IronStrategy_drill</ID>
+			<Name>Drill</Name>
+			<AppCmdID xml:space="preserve">IronStrategy_drill</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_IronHoleRecognition</ID>
+			<Name>Hole Recognition</Name>
+			<AppCmdID xml:space="preserve">IronHoleRecognition</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_IronSimulation</ID>
+			<Name>Simulate</Name>
+			<AppCmdID xml:space="preserve">IronSimulation</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_IronPostProcess</ID>
+			<Name>Post Process</Name>
+			<AppCmdID xml:space="preserve">IronPostProcess</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_MSFWmdCreateAggregationAssetWorkingModelCmd</ID>
+			<Name>Create Manufacturing Model</Name>
+			<AppCmdID xml:space="preserve">MSFWmdCreateAggregationAssetWorkingModelCmd</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_IronGenerateToolpath</ID>
+			<Name>Generate</Name>
+			<AppCmdID xml:space="preserve">IronGenerateToolpath</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_IronMachineLibrary</ID>
+			<Name>Machine Library</Name>
+			<AppCmdID xml:space="preserve">IronMachineLibrary</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_IronPostLibrary</ID>
+			<Name>Post Library</Name>
+			<AppCmdID xml:space="preserve">IronPostLibrary</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_IronTemplateLibrary</ID>
+			<Name>Template Library</Name>
+			<AppCmdID xml:space="preserve">IronTemplateLibrary</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_IronPrintSettingLibrary</ID>
+			<Name>Print Setting Library</Name>
+			<AppCmdID xml:space="preserve">IronPrintSettingLibrary</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_IronTaskManager</ID>
+			<Name>Task Manager</Name>
+			<AppCmdID xml:space="preserve">IronTaskManager</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_IronExportDefaults</ID>
+			<Name>Export Defaults</Name>
+			<AppCmdID xml:space="preserve">IronExportDefaults</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_IronImportDefaults</ID>
+			<Name>Import Defaults</Name>
+			<AppCmdID xml:space="preserve">IronImportDefaults</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_IronStrategy_probe</ID>
+			<Name>Probe WCS</Name>
+			<AppCmdID xml:space="preserve">IronStrategy_probe</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_IronStrategy_probe_geometry</ID>
+			<Name>Probe Geometry</Name>
+			<AppCmdID xml:space="preserve">IronStrategy_probe_geometry</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_IronStrategy_inspectSurface</ID>
+			<Name>Inspect Surface</Name>
+			<AppCmdID xml:space="preserve">IronStrategy_inspectSurface</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_IronCreateInspections</ID>
+			<Name>Create Manual Inspection</Name>
+			<AppCmdID xml:space="preserve">IronCreateInspections</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_IronRecordManualMeasure</ID>
+			<Name>Record Manual Inspection</Name>
+			<AppCmdID xml:space="preserve">IronRecordManualMeasure</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_IronToolLibrary</ID>
+			<Name>Tool Library</Name>
+			<AppCmdID xml:space="preserve">IronToolLibrary</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_MSFNestPrepareNestCmd</ID>
+			<Name>Create Nest Study</Name>
+			<AppCmdID xml:space="preserve">MSFNestPrepareNestCmd</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_MSF.MAGNestCalculateCmd.Generate</ID>
+			<Name>Generate</Name>
+			<AppCmdID xml:space="preserve">MSF.MAGNestCalculateCmd.Generate</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_IronStrategy_jet2d</ID>
+			<Name>2D Profile</Name>
+			<AppCmdID xml:space="preserve">IronStrategy_jet2d</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_IronSetupSheetSwitchboard</ID>
+			<Name>Setup Sheet</Name>
+			<AppCmdID xml:space="preserve">IronSetupSheetSwitchboard</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_FusionDrawingViewBaseCommand</ID>
+			<Name>Base View</Name>
+			<AppCmdID xml:space="preserve">FusionDrawingViewBaseCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_FusionDrawingViewProjectCommand</ID>
+			<Name>Projected View</Name>
+			<AppCmdID xml:space="preserve">FusionDrawingViewProjectCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_FusionDrawingViewSectionCommand</ID>
+			<Name>Section View</Name>
+			<AppCmdID xml:space="preserve">FusionDrawingViewSectionCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_FusionDrawingViewDetailCommand</ID>
+			<Name>Detail View</Name>
+			<AppCmdID xml:space="preserve">FusionDrawingViewDetailCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_FusionBrokenViewCommand</ID>
+			<Name>Break View</Name>
+			<AppCmdID xml:space="preserve">FusionBrokenViewCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_FusionDrawingSketchCommand</ID>
+			<Name>Create Sketch</Name>
+			<AppCmdID xml:space="preserve">FusionDrawingSketchCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_FusionDrawingMoveCmd</ID>
+			<Name>Move</Name>
+			<AppCmdID xml:space="preserve">FusionDrawingMoveCmd</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_FusionDrawingCenterlineCommand</ID>
+			<Name>Centerline</Name>
+			<AppCmdID xml:space="preserve">FusionDrawingCenterlineCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_FusionDrawingCentermarkCommand</ID>
+			<Name>Center Mark</Name>
+			<AppCmdID xml:space="preserve">FusionDrawingCentermarkCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_FusionDrawingCenterPatternCommand</ID>
+			<Name>Center Mark Pattern</Name>
+			<AppCmdID xml:space="preserve">FusionDrawingCenterPatternCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_FusionDrawingEdgeExtensionCmd</ID>
+			<Name>Edge Extension</Name>
+			<AppCmdID xml:space="preserve">FusionDrawingEdgeExtensionCmd</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_FusionDrawingSingleDimensionCmd</ID>
+			<Name>Dimension</Name>
+			<AppCmdID xml:space="preserve">FusionDrawingSingleDimensionCmd</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_IronStrategy_manual</ID>
+			<Name>Manual NC</Name>
+			<AppCmdID xml:space="preserve">IronStrategy_manual</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_TSplinePrimitiveBoxCommand</ID>
+			<Name>Box</Name>
+			<AppCmdID xml:space="preserve">TSplinePrimitiveBoxCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_TSplinePrimitivePlaneCommand</ID>
+			<Name>Plane</Name>
+			<AppCmdID xml:space="preserve">TSplinePrimitivePlaneCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_TSplinePrimitiveCylinderCommand</ID>
+			<Name>Cylinder</Name>
+			<AppCmdID xml:space="preserve">TSplinePrimitiveCylinderCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_TSplineAppendFaceCommand</ID>
+			<Name>Face</Name>
+			<AppCmdID xml:space="preserve">TSplineAppendFaceCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_TSplineEditCommand</ID>
+			<Name>Edit Form</Name>
+			<AppCmdID xml:space="preserve">TSplineEditCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_TSplineMergeEdgeCmd</ID>
+			<Name>Merge Edge</Name>
+			<AppCmdID xml:space="preserve">TSplineMergeEdgeCmd</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_TSplineBridgeSubDCmd</ID>
+			<Name>Bridge</Name>
+			<AppCmdID xml:space="preserve">TSplineBridgeSubDCmd</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_TSplineBevelEdgeCommand</ID>
+			<Name>Bevel Edge</Name>
+			<AppCmdID xml:space="preserve">TSplineBevelEdgeCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+			<ID>RadialMenu_MenuRM4</ID>
+			<Name>Design Solid</Name>
+			<Image>
+				<Source>[driver_images:HIDMouse_RadialMenu.png]</Source>
+			</Image>
+			<MenuID>MenuRM4</MenuID>
+		</ButtonAction>
+		<ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+			<ID>RadialMenu_MenuRM5</ID>
+			<Name>Design Surface</Name>
+			<Image>
+				<Source>[driver_images:HIDMouse_RadialMenu.png]</Source>
+			</Image>
+			<MenuID>MenuRM5</MenuID>
+		</ButtonAction>
+		<ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+			<ID>RadialMenu_MenuRM6</ID>
+			<Name>Design Mesh</Name>
+			<Image>
+				<Source>[driver_images:HIDMouse_RadialMenu.png]</Source>
+			</Image>
+			<MenuID>MenuRM6</MenuID>
+		</ButtonAction>
+		<ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+			<ID>RadialMenu_MenuRM7</ID>
+			<Name>Design Sheet Metal</Name>
+			<Image>
+				<Source>[driver_images:HIDMouse_RadialMenu.png]</Source>
+			</Image>
+			<MenuID>MenuRM7</MenuID>
+		</ButtonAction>
+		<ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+			<ID>RadialMenu_MenuRM8</ID>
+			<Name>Render</Name>
+			<Image>
+				<Source>[driver_images:HIDMouse_RadialMenu.png]</Source>
+			</Image>
+			<MenuID>MenuRM8</MenuID>
+		</ButtonAction>
+		<ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+			<ID>RadialMenu_MenuRM9</ID>
+			<Name>Animation</Name>
+			<Image>
+				<Source>[driver_images:HIDMouse_RadialMenu.png]</Source>
+			</Image>
+			<MenuID>MenuRM9</MenuID>
+		</ButtonAction>
+		<ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+			<ID>RadialMenu_MenuRM10</ID>
+			<Name>Manufacture Milling</Name>
+			<Image>
+				<Source>[driver_images:HIDMouse_RadialMenu.png]</Source>
+			</Image>
+			<MenuID>MenuRM10</MenuID>
+		</ButtonAction>
+		<ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+			<ID>RadialMenu_MenuRM11</ID>
+			<Name>Manufacture Turning</Name>
+			<Image>
+				<Source>[driver_images:HIDMouse_RadialMenu.png]</Source>
+			</Image>
+			<MenuID>MenuRM11</MenuID>
+		</ButtonAction>
+		<ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+			<ID>RadialMenu_MenuRM12</ID>
+			<Name>Manufacture Additive</Name>
+			<Image>
+				<Source>[driver_images:HIDMouse_RadialMenu.png]</Source>
+			</Image>
+			<MenuID>MenuRM12</MenuID>
+		</ButtonAction>
+		<ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+			<ID>RadialMenu_MenuRM13</ID>
+			<Name>Manufacture Inspection</Name>
+			<Image>
+				<Source>[driver_images:HIDMouse_RadialMenu.png]</Source>
+			</Image>
+			<MenuID>MenuRM13</MenuID>
+		</ButtonAction>
+		<ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+			<ID>RadialMenu_MenuRM14</ID>
+			<Name>Manufacture Fabrication</Name>
+			<Image>
+				<Source>[driver_images:HIDMouse_RadialMenu.png]</Source>
+			</Image>
+			<MenuID>MenuRM14</MenuID>
+		</ButtonAction>
+		<ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+			<ID>RadialMenu_MenuRM15</ID>
+			<Name>Manufacture Utilities</Name>
+			<Image>
+				<Source>[driver_images:HIDMouse_RadialMenu.png]</Source>
+			</Image>
+			<MenuID>MenuRM15</MenuID>
+		</ButtonAction>
+		<ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+			<ID>RadialMenu_MenuRM16</ID>
+			<Name>Drawing</Name>
+			<Image>
+				<Source>[driver_images:HIDMouse_RadialMenu.png]</Source>
+			</Image>
+			<MenuID>MenuRM16</MenuID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_IronStrategy_create_form_mill</ID>
+			<Name>Form Mill</Name>
+			<AppCmdID xml:space="preserve">IronStrategy_create_form_mill</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_MeasureCommand</ID>
+			<Name>Measure</Name>
+			<AppCmdID xml:space="preserve">MeasureCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_FusionAccessibilityAnalysisCommand</ID>
+			<Name>Accessibility Analysis</Name>
+			<AppCmdID xml:space="preserve">FusionAccessibilityAnalysisCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_FusionHalfSectionViewCommand</ID>
+			<Name>Section Analysis</Name>
+			<AppCmdID xml:space="preserve">FusionHalfSectionViewCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_ShapeRectangleCenter</ID>
+			<Name>Center Rectangle</Name>
+			<AppCmdID xml:space="preserve">ShapeRectangleCenter</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_CircleTwoPoint</ID>
+			<Name>2-Point Circle</Name>
+			<AppCmdID xml:space="preserve">CircleTwoPoint</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_SketchDimension</ID>
+			<Name>Sketch Dimension</Name>
+			<AppCmdID xml:space="preserve">SketchDimension</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_InterferenceCheckCommand</ID>
+			<Name>Interference</Name>
+			<AppCmdID xml:space="preserve">InterferenceCheckCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_FusionDraftAnalysisCommand</ID>
+			<Name>Draft Analysis</Name>
+			<AppCmdID xml:space="preserve">FusionDraftAnalysisCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_IronStrategy_pocket_new</ID>
+			<Name>Pocket Clearing</Name>
+			<AppCmdID xml:space="preserve">IronStrategy_pocket_new</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_IronStrategy_turningAdaptiveRoughing</ID>
+			<Name>Turning Adaptive Roughing</Name>
+			<AppCmdID xml:space="preserve">IronStrategy_turningAdaptiveRoughing</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_IronStrategy_turningChamfer</ID>
+			<Name>Turning Chamfer</Name>
+			<AppCmdID xml:space="preserve">IronStrategy_turningChamfer</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_IronStrategy_turningRoughing</ID>
+			<Name>Turning Profile</Name>
+			<AppCmdID xml:space="preserve">IronStrategy_turningRoughing</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_IronStrategy_turningThread</ID>
+			<Name>Turning Thread</Name>
+			<AppCmdID xml:space="preserve">IronStrategy_turningThread</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_PartAlignment_IronStrategy_inspectSurface</ID>
+			<Name>Inspect Surface</Name>
+			<AppCmdID xml:space="preserve">PartAlignment_IronStrategy_inspectSurface</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_PublisherAppearanceCommand</ID>
+			<Name>Appearance</Name>
+			<AppCmdID xml:space="preserve">PublisherAppearanceCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_PublisherExplodeAllPartsCommand</ID>
+			<Name>Auto Explode: All Levels</Name>
+			<AppCmdID xml:space="preserve">PublisherExplodeAllPartsCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_PublisherManualExplodeCommand</ID>
+			<Name>Manual Explode</Name>
+			<AppCmdID xml:space="preserve">PublisherManualExplodeCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_ExportVideoCommand</ID>
+			<Name>Publish Video</Name>
+			<AppCmdID xml:space="preserve">ExportVideoCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_AppearanceCommand</ID>
+			<Name>Appearance</Name>
+			<AppCmdID xml:space="preserve">AppearanceCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_PhysicalMaterialCommand</ID>
+			<Name>Physical Material</Name>
+			<AppCmdID xml:space="preserve">PhysicalMaterialCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_RenderingEnvCmd</ID>
+			<Name>Scene Settings</Name>
+			<AppCmdID xml:space="preserve">RenderingEnvCmd</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_FusionDrawingMTextCommand</ID>
+			<Name>Text</Name>
+			<AppCmdID xml:space="preserve">FusionDrawingMTextCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_FusionDrawingNoteCommand</ID>
+			<Name>Note</Name>
+			<AppCmdID xml:space="preserve">FusionDrawingNoteCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_FusionDrawingHoleThreadNoteLeaderCommand</ID>
+			<Name>Hole and Thread Note</Name>
+			<AppCmdID xml:space="preserve">FusionDrawingHoleThreadNoteLeaderCommand</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+			<ID>Rectangle</ID>
+			<Name>Rectangle</Name>
+		</ButtonAction>
+		<ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+			<ID>Circle</ID>
+			<Name>Circle</Name>
+		</ButtonAction>
+	</ButtonActions>
+	<Menus>
+		<Executable>3DxPieMenus.exe</Executable>
+		<Menu Type="Radial">
+			<ID>MenuRM4</ID>
+			<Name>Design Solid</Name>
+			<GesturesEnabled>true</GesturesEnabled>
+			<Style>FourButton</Style>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_1</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_Extrude</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_2</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_Revolve</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_3</ActionID>
+				</Input>
+				<Output>
+					<ActionID>Driver_ShowDriverGUI</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_4</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_FusionHoleCommand</ActionID>
+				</Output>
+			</Button>
+		</Menu>
+		<Menu Type="Radial">
+			<ID>MenuRM5</ID>
+			<Name>Design Surface</Name>
+			<GesturesEnabled>true</GesturesEnabled>
+			<Style>FourButton</Style>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_1</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_SurfaceExtrude</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_2</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_SurfaceRevolve</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_3</ActionID>
+				</Input>
+				<Output>
+					<ActionID>Driver_ShowDriverGUI</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_4</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_SurfaceSweep</ActionID>
+				</Output>
+			</Button>
+		</Menu>
+		<Menu Type="Radial">
+			<ID>MenuRM6</ID>
+			<Name>Design Mesh</Name>
+			<GesturesEnabled>true</GesturesEnabled>
+			<Style>FourButton</Style>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_1</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_ParaMeshInsertAlignCommand</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_2</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_ParaMeshTessellateCommand</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_3</ActionID>
+				</Input>
+				<Output>
+					<ActionID>Driver_ShowDriverGUI</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_4</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_ParaMeshRepairCommand</ActionID>
+				</Output>
+			</Button>
+		</Menu>
+		<Menu Type="Radial">
+			<ID>MenuRM7</ID>
+			<Name>Design Sheet Metal</Name>
+			<GesturesEnabled>true</GesturesEnabled>
+			<Style>FourButton</Style>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_1</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_Extrude</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_2</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_FusionSheetMetalFlangeCommand</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_3</ActionID>
+				</Input>
+				<Output>
+					<ActionID>Driver_ShowDriverGUI</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_4</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_FusionCreateNewComponentCommand</ActionID>
+				</Output>
+			</Button>
+		</Menu>
+		<Menu Type="Radial">
+			<ID>MenuRM8</ID>
+			<Name>Render</Name>
+			<GesturesEnabled>true</GesturesEnabled>
+			<Style>FourButton</Style>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_1</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_AppearanceCommand</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_2</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_RenderingEnvCmd</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_3</ActionID>
+				</Input>
+				<Output>
+					<ActionID>Driver_ShowDriverGUI</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_4</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_TextureMappingCommand</ActionID>
+				</Output>
+			</Button>
+		</Menu>
+		<Menu Type="Radial">
+			<ID>MenuRM9</ID>
+			<Name>Animation</Name>
+			<GesturesEnabled>true</GesturesEnabled>
+			<Style>FourButton</Style>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_1</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_PublisherCreateStoryboardCommand</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_2</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_PublisherMoveComponentsCommand</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_3</ActionID>
+				</Input>
+				<Output>
+					<ActionID>Driver_ShowDriverGUI</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_4</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_PublisherExplodeAllPartsCommand</ActionID>
+				</Output>
+			</Button>
+		</Menu>
+		<Menu Type="Radial">
+			<ID>MenuRM10</ID>
+			<Name>Manufacture Milling</Name>
+			<GesturesEnabled>true</GesturesEnabled>
+			<Style>FourButton</Style>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_1</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_IronSetup</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_2</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_IronNcProgram</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_3</ActionID>
+				</Input>
+				<Output>
+					<ActionID>Driver_ShowDriverGUI</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_4</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_IronStrategy_face</ActionID>
+				</Output>
+			</Button>
+		</Menu>
+		<Menu Type="Radial">
+			<ID>MenuRM11</ID>
+			<Name>Manufacture Turning</Name>
+			<GesturesEnabled>true</GesturesEnabled>
+			<Style>FourButton</Style>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_1</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_IronSetup</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_2</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_IronNcProgram</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_3</ActionID>
+				</Input>
+				<Output>
+					<ActionID>Driver_ShowDriverGUI</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_4</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_IronStrategy_turningFace</ActionID>
+				</Output>
+			</Button>
+		</Menu>
+		<Menu Type="Radial">
+			<ID>MenuRM12</ID>
+			<Name>Manufacture Additive</Name>
+			<GesturesEnabled>true</GesturesEnabled>
+			<Style>FourButton</Style>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_1</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_IronSetup</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_2</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_MSFWmdCreateAggregationAssetWorkingModelCmd</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_3</ActionID>
+				</Input>
+				<Output>
+					<ActionID>Driver_ShowDriverGUI</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_4</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_IronGenerateToolpath</ActionID>
+				</Output>
+			</Button>
+		</Menu>
+		<Menu Type="Radial">
+			<ID>MenuRM13</ID>
+			<Name>Manufacture Inspection</Name>
+			<GesturesEnabled>true</GesturesEnabled>
+			<Style>FourButton</Style>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_1</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_IronSetup</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_2</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_IronNcProgram</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_3</ActionID>
+				</Input>
+				<Output>
+					<ActionID>Driver_ShowDriverGUI</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_4</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_IronStrategy_probe</ActionID>
+				</Output>
+			</Button>
+		</Menu>
+		<Menu Type="Radial">
+			<ID>MenuRM14</ID>
+			<Name>Manufacture Fabrication</Name>
+			<GesturesEnabled>true</GesturesEnabled>
+			<Style>FourButton</Style>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_1</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_IronSetup</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_2</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_IronNcProgram</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_3</ActionID>
+				</Input>
+				<Output>
+					<ActionID>Driver_ShowDriverGUI</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_4</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_MSFNestPrepareNestCmd</ActionID>
+				</Output>
+			</Button>
+		</Menu>
+		<Menu Type="Radial">
+			<ID>MenuRM15</ID>
+			<Name>Manufacture Utilities</Name>
+			<GesturesEnabled>true</GesturesEnabled>
+			<Style>FourButton</Style>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_1</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_IronAutomaticIPSGeneration</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_2</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_IronToolLibrary</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_3</ActionID>
+				</Input>
+				<Output>
+					<ActionID>Driver_ShowDriverGUI</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_4</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_IronMachineLibrary</ActionID>
+				</Output>
+			</Button>
+		</Menu>
+		<Menu Type="Radial">
+			<ID>MenuRM16</ID>
+			<Name>Drawing</Name>
+			<GesturesEnabled>true</GesturesEnabled>
+			<Style>FourButton</Style>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_1</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_FusionDrawingViewBaseCommand</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_2</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_FusionDrawingViewProjectCommand</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_3</ActionID>
+				</Input>
+				<Output>
+					<ActionID>Driver_ShowDriverGUI</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_4</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_FusionDrawingViewSectionCommand</ActionID>
+				</Output>
+			</Button>
+		</Menu>
+	</Menus>
+	<ControlInfos>
+		<ControlInfo xsi:type="ControlInfo">
+			<ID>ID_Control_Numpad</ID>
+			<Name>STR_CONTROL_NUMPAD</Name>
+			<Source>qrc:/qt/qml/src/content/Controls/Numpad/Numpad.qml</Source>
+			<Description>Numpad</Description>
+			<RowSpan>1</RowSpan>
+			<ColumnSpan>1</ColumnSpan>
+		</ControlInfo>
+		<ControlInfo xsi:type="ControlInfo">
+			<ID>ID_Control_Fusion360_ViewModes</ID>
+			<Name>STR_CONTROL_FUSION360_VIEWMODES</Name>
+			<Source>qrc:/qt/qml/src/content/Controls/Fusion360/ViewModes.qml</Source>
+			<Description>ViewModes</Description>
+			<RowSpan>1</RowSpan>
+			<ColumnSpan>2</ColumnSpan>
+		</ControlInfo>
+		<ControlInfo xsi:type="ControlInfo">
+			<ID>ID_Control_Fusion360_Shaded</ID>
+			<Name>STR_CONTROL_FUSION360_SHADED</Name>
+			<Source>qrc:/qt/qml/src/content/Controls/Fusion360/Shaded.qml</Source>
+			<Description>Shaded</Description>
+			<RowSpan>1</RowSpan>
+			<ColumnSpan>1</ColumnSpan>
+		</ControlInfo>
+		<ControlInfo xsi:type="ControlInfo">
+			<ID>ID_Control_Fusion360_ShadedWithEdges</ID>
+			<Name>STR_CONTROL_FUSION360_SHADEDWITHEDGES</Name>
+			<Source>qrc:/qt/qml/src/content/Controls/Fusion360/ShadedWithEdges.qml</Source>
+			<Description>Shaded With Edges</Description>
+			<RowSpan>1</RowSpan>
+			<ColumnSpan>1</ColumnSpan>
+		</ControlInfo>
+		<ControlInfo xsi:type="ControlInfo">
+			<ID>ID_Control_Fusion360_Wireframe</ID>
+			<Name>STR_CONTROL_FUSION360_WIREFRAME</Name>
+			<Source>qrc:/qt/qml/src/content/Controls/Fusion360/Wireframe.qml</Source>
+			<Description>Wireframe</Description>
+			<RowSpan>1</RowSpan>
+			<ColumnSpan>1</ColumnSpan>
+		</ControlInfo>
+		<ControlInfo xsi:type="ControlInfo">
+			<ID>ID_Control_Fusion360_Window</ID>
+			<Name>STR_CONTROL_FUSION360_WINDOW</Name>
+			<Source>qrc:/qt/qml/src/content/Controls/Fusion360/Window.qml</Source>
+			<Description>Window</Description>
+			<RowSpan>1</RowSpan>
+			<ColumnSpan>1</ColumnSpan>
+		</ControlInfo>
+		<ControlInfo xsi:type="ControlInfo">
+			<ID>ID_Control_Fusion360_Freeform</ID>
+			<Name>STR_CONTROL_FUSION360_FREEFORM</Name>
+			<Source>qrc:/qt/qml/src/content/Controls/Fusion360/Freeform.qml</Source>
+			<Description>Freeform</Description>
+			<RowSpan>1</RowSpan>
+			<ColumnSpan>1</ColumnSpan>
+		</ControlInfo>
+		<ControlInfo xsi:type="ControlInfo">
+			<ID>ID_Control_Fusion360_Paint</ID>
+			<Name>STR_CONTROL_FUSION360_PAINT</Name>
+			<Source>qrc:/qt/qml/src/content/Controls/Fusion360/Paint.qml</Source>
+			<Description>Paint</Description>
+			<RowSpan>1</RowSpan>
+			<ColumnSpan>1</ColumnSpan>
+		</ControlInfo>
+		<ControlInfo xsi:type="ControlInfo">
+			<ID>ID_Control_Fusion360_Measure</ID>
+			<Name>STR_CONTROL_FUSION360_MEASURE</Name>
+			<Source>qrc:/qt/qml/src/content/Controls/Fusion360/Measure.qml</Source>
+			<Description>Measure</Description>
+			<RowSpan>1</RowSpan>
+			<ColumnSpan>1</ColumnSpan>
+		</ControlInfo>
+		<ControlInfo xsi:type="ControlInfo">
+			<ID>ID_Control_Fusion360_ComputeAll</ID>
+			<Name>STR_CONTROL_FUSION360_COMPUTEALL</Name>
+			<Source>qrc:/qt/qml/src/content/Controls/Fusion360/ComputeAll.qml</Source>
+			<Description>ComputeAll</Description>
+			<RowSpan>1</RowSpan>
+			<ColumnSpan>1</ColumnSpan>
+		</ControlInfo>
+		<ControlInfo xsi:type="ControlInfo">
+			<ID>ID_Control_Fusion360_ComponentColors</ID>
+			<Name>STR_CONTROL_FUSION360_COMPONENTCOLORS</Name>
+			<Source>qrc:/qt/qml/src/content/Controls/Fusion360/ComponentColors.qml</Source>
+			<Description>Component Colors</Description>
+			<RowSpan>1</RowSpan>
+			<ColumnSpan>1</ColumnSpan>
+		</ControlInfo>
+		<ControlInfo xsi:type="ControlInfo">
+			<ID>ID_Control_Fusion360_SectionView</ID>
+			<Name>STR_CONTROL_FUSION360_SECTIONVIEW</Name>
+			<Source>qrc:/qt/qml/src/content/Controls/Fusion360/SectionView.qml</Source>
+			<Description>Section View</Description>
+			<RowSpan>1</RowSpan>
+			<ColumnSpan>1</ColumnSpan>
+		</ControlInfo>
+		<ControlInfo xsi:type="ControlInfo">
+			<ID>ID_Control_Fusion360_ZebraAnalysis</ID>
+			<Name>STR_CONTROL_FUSION360_ZEBRAANALYSIS</Name>
+			<Source>qrc:/qt/qml/src/content/Controls/Fusion360/ZebraAnalysis.qml</Source>
+			<Description>Zebra Analysis</Description>
+			<RowSpan>1</RowSpan>
+			<ColumnSpan>1</ColumnSpan>
+		</ControlInfo>
+	</ControlInfos>
+	<Devices>
+		<Device>
+			<ID>ID_Standard_Keyboard</ID>
+			<Name>Standard keyboard</Name>
+			<ButtonBank>
+				<ID>FusionSolidEnvironmentSolidTab</ID>
+				<Name>Design SOLID</Name>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_Extrude</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F2</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_Revolve</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F3</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionHoleCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F4</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_PatternRectangular</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F5</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_Sweep</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F6</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_SolidLoft</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F7</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionPressPullCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F8</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionFilletEdgesCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F9</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionShellBodyCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F10</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionCombineCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F11</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionCreateNewComponentCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F12</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_WorkPlaneOffsetFromPlaneCommand</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+			<ButtonBank>
+				<ID>FusionSolidEnvironmentSketchTab</ID>
+				<Name>FusionSolidEnvironmentSketchTab</Name>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_DrawPolyline</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F2</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_ShapeRectangleTwoPoint</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F3</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_CircleCenterRadius</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F4</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_DrawSpline</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F5</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_ArcThreePoint</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F6</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_ShapeSlotCenterPoint</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F7</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_MirrorSketchCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F8</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FilletSketchCmd</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F9</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_ChamferSketchEqualDistance</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F10</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_TrimSketchCmd</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F11</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_Offset</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F12</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionMoveCommand</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+			<ButtonBank>
+				<ID>FusionSolidEnvironmentSurfaceTab</ID>
+				<Name>FusionSolidEnvironmentSurfaceTab</Name>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionSurfacePatchCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F2</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_SurfaceExtrude</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F3</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_SurfaceRevolve</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F4</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_SurfaceSweep</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F5</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_SurfaceLoft</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F6</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionSurfacePatchCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F7</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionSurfaceStitchCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F8</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionSurfaceUnStitchCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F9</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionSurfaceTrimCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F10</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionExtendCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F11</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionCreateNewComponentCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F12</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_WorkPlaneOffsetFromPlaneCommand</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+			<ButtonBank>
+				<ID>FusionSolidEnvironmentParaMeshOuterTab</ID>
+				<Name>FusionSolidEnvironmentParaMeshOuterTab</Name>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_ParaMeshInsertAlignCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F2</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_ParaMeshTessellateCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F3</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_ParaMeshPlanarSectionCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F4</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_ParaMeshRepairCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F5</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_ParaMeshCalculateFaceGroupsCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F6</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_ParaMeshMergeFaceGroupsCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F7</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_ParaMeshRemeshCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F8</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_ParaMeshPlaneCutCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F9</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_ParaMeshHollowCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F10</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_ParaMeshCombineCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F11</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionMoveCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F12</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_WorkPlaneOffsetFromPlaneCommand</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+			<ButtonBank>
+				<ID>FusionSolidEnvironmentSheetMetalTab</ID>
+				<Name>FusionSolidEnvironmentSheetMetalTab</Name>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionCreateNewComponentCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F2</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_SketchCreate</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F3</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionSheetMetalFlangeCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F4</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionSheetMetalFlatPatternCmd</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F5</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_Extrude</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F6</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_SheetMetalBendCmd</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F7</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionFilletEdgesCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F8</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionChamferCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F9</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionMoveCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F10</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_AlignCmd</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F11</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_JointAssembleCmdNew</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F12</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_WorkPlaneOffsetFromPlaneCommand</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+			<ButtonBank>
+				<ID>FusionSolidEnvironmentFormTab</ID>
+				<Name>FusionSolidEnvironmentFormTab</Name>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionCreateNewComponentCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F2</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_TSplinePrimitiveTorusCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F3</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_SketchCreate</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F4</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_TSplinePrimitiveBoxCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F5</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_TSplinePrimitivePlaneCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F6</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_TSplinePrimitiveCylinderCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F7</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_TSplineAppendFaceCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F8</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_TSplineEditCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F9</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_TSplineMergeEdgeCmd</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F10</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_TSplineBridgeSubDCmd</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F11</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_TSplineBevelEdgeCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F12</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_MeasureCommand</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+			<ButtonBank>
+				<ID>FusionRenderEnvironmentRenderTab</ID>
+				<Name>FusionRenderEnvironmentRenderTab</Name>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_AppearanceCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F2</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_RenderingEnvCmd</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F3</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionAddEditDecalCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F4</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_TextureMappingCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F5</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_InCanvasRenderCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F6</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_InCanvasRenderSettingsCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F7</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_SaveAsImageCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F8</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_A360RenderCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F9</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_PhysicalMaterialCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F10</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_TextureMappingCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F11</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Macro_Undo</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F12</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Macro_Redo</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+			<ButtonBank>
+				<ID>Publisher3DEnvironmentAnimation</ID>
+				<Name>Publisher3DEnvironmentAnimation</Name>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_PublisherCreateStoryboardCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F2</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_PublisherMoveComponentsCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F3</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_PublisherExplodeAllPartsCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F4</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_PublisherExplodeDirectChildrenCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F5</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_PublisherVisibilityToggleCmd</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F6</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_PublisherRestoreHomeCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F7</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_PublisherMoveComponentsCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F8</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_CalloutCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F9</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_PublisherToggleCameraRecordingCmd</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F10</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_ExportVideoCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F11</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Macro_Undo</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F12</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Macro_Redo</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+			<ButtonBank>
+				<ID>CAMEnvironmentMillingTab</ID>
+				<Name>CAMEnvironmentMillingTab</Name>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronSetup</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F2</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronNcProgram</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F3</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronPattern</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F4</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronStrategy_face</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F5</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronStrategy_adaptive2d</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F6</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronStrategy_contour2d</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F7</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronStrategy_pocket2d</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F8</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronStrategy_face</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F9</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronStrategy_adaptive</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F10</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronStrategy_steep_and_shallow</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F11</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronStrategy_flat</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F12</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronStrategy_parallel_new</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+			<ButtonBank>
+				<ID>CAMEnvironmentTurningTab</ID>
+				<Name>CAMEnvironmentTurningTab</Name>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronSetup</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F2</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronNcProgram</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F3</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronPattern</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F5</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronStrategy_turningFace</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F6</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronStrategy_turningProfileRoughing</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F7</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronStrategy_turningProfileFinishing</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F8</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronStrategy_turningProfileGroove</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F9</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronStrategy_drill</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F10</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronHoleRecognition</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F11</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronSimulation</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F12</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronPostProcess</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F4</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronStrategy_manual</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+			<ButtonBank>
+				<ID>CAMEnvironmentAdditiveTab</ID>
+				<Name>CAMEnvironmentAdditiveTab</Name>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronSetup</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F2</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_MSFWmdCreateAggregationAssetWorkingModelCmd</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F3</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronGenerateToolpath</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F4</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronSimulation</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F5</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronPostProcess</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F6</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronMachineLibrary</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F7</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronPostLibrary</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F8</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronTemplateLibrary</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F9</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronPrintSettingLibrary</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F11</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronExportDefaults</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F12</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronImportDefaults</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F10</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronTaskManager</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+			<ButtonBank>
+				<ID>CAMEnvironmentProbingTab</ID>
+				<Name>CAMEnvironmentProbingTab</Name>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronSetup</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F2</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronNcProgram</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F3</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronPattern</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F4</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronStrategy_probe</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F5</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronStrategy_probe_geometry</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F6</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronStrategy_inspectSurface</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F7</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronCreateInspections</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F8</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronRecordManualMeasure</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F9</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronSimulation</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F10</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronToolLibrary</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F11</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronMachineLibrary</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F12</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronPostLibrary</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+			<ButtonBank>
+				<ID>CAMEnvironmentFabricationTab</ID>
+				<Name>CAMEnvironmentFabricationTab</Name>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronSetup</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F2</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronNcProgram</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F3</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_MSFNestPrepareNestCmd</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F4</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_MSF.MAGNestCalculateCmd.Generate</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F5</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronPattern</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F6</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronStrategy_jet2d</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F7</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronSimulation</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F8</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronPostProcess</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F9</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronSetupSheetSwitchboard</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F10</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronPostProcess</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F11</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronToolLibrary</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F12</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronMachineLibrary</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+			<ButtonBank>
+				<ID>FusionDocumentationEnvironmentFusionDocTab</ID>
+				<Name>FusionDocumentationEnvironmentFusionDocTab</Name>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionDrawingViewBaseCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F2</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionDrawingViewProjectCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F3</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionDrawingViewSectionCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F4</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionDrawingViewDetailCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F5</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionBrokenViewCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F6</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionDrawingSketchCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F7</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionDrawingMoveCmd</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F8</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionDrawingCenterlineCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F9</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionDrawingCentermarkCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F10</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionDrawingCenterPatternCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F11</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionDrawingEdgeExtensionCmd</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F12</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionDrawingSingleDimensionCmd</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+			<ButtonBank>
+				<ID>CAMEnvironmentUtilitiesTab</ID>
+				<Name>CAMEnvironmentUtilitiesTab</Name>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronAutomaticIPSGeneration</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F2</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronToolLibrary</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F3</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronMachineLibrary</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F4</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronPostLibrary</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F5</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronTemplateLibrary</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F6</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronStrategy_create_form_mill</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F7</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronTaskManager</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F8</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionHalfSectionViewCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F9</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionAccessibilityAnalysisCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F10</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_MeasureCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F11</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronExportDefaults</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F12</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronImportDefaults</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+		</Device>
+		<Device>
+			<ID>ID_Standard_3D_Mouse</ID>
+			<Name>Standard 3D Mouse</Name>
+			<ButtonBank>
+				<ID>FusionSolidEnvironmentSolidTab</ID>
+				<Name>Design SOLID</Name>
+				<Button>
+					<Input>
+						<ActionID>V3DK_1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_Extrude</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_2</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_Revolve</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_3</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionHoleCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_4</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_PatternRectangular</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_5</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_Sweep</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_6</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_SolidLoft</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_7</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionPressPullCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_8</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionFilletEdgesCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_9</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionShellBodyCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_10</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionCombineCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_11</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionCreateNewComponentCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_12</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_WorkPlaneOffsetFromPlaneCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_MENU_1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>RadialMenu_MenuRM4</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+			<ButtonBank>
+				<ID>FusionSolidEnvironmentSketchTab</ID>
+				<Name>FusionSolidEnvironmentSketchTab</Name>
+				<Button>
+					<Input>
+						<ActionID>V3DK_1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_DrawPolyline</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_2</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_ShapeRectangleTwoPoint</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_3</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_CircleCenterRadius</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_4</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_DrawSpline</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_5</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_ArcThreePoint</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_6</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_ShapeSlotCenterPoint</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_7</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_MirrorSketchCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_8</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FilletSketchCmd</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_9</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_ChamferSketchEqualDistance</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_10</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_TrimSketchCmd</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_11</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_Offset</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_12</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionMoveCommand</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+			<ButtonBank>
+				<ID>FusionSolidEnvironmentSurfaceTab</ID>
+				<Name>FusionSolidEnvironmentSurfaceTab</Name>
+				<Button>
+					<Input>
+						<ActionID>V3DK_1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionSurfacePatchCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_2</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_SurfaceExtrude</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_3</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_SurfaceRevolve</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_4</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_SurfaceSweep</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_5</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_SurfaceLoft</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_6</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionSurfacePatchCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_7</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionSurfaceStitchCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_8</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionSurfaceUnStitchCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_9</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionSurfaceTrimCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_10</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionExtendCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_11</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionCreateNewComponentCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_12</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_WorkPlaneOffsetFromPlaneCommand</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+			<ButtonBank>
+				<ID>FusionSolidEnvironmentParaMeshOuterTab</ID>
+				<Name>FusionSolidEnvironmentParaMeshOuterTab</Name>
+				<Button>
+					<Input>
+						<ActionID>V3DK_1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_ParaMeshInsertAlignCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_2</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_ParaMeshTessellateCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_3</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_ParaMeshPlanarSectionCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_4</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_ParaMeshRepairCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_5</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_ParaMeshCalculateFaceGroupsCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_6</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_ParaMeshMergeFaceGroupsCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_7</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_ParaMeshRemeshCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_8</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_ParaMeshPlaneCutCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_9</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_ParaMeshHollowCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_10</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_ParaMeshCombineCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_11</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionMoveCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_12</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_WorkPlaneOffsetFromPlaneCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_MENU_1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>RadialMenu_MenuRM6</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+			<ButtonBank>
+				<ID>FusionSolidEnvironmentSheetMetalTab</ID>
+				<Name>FusionSolidEnvironmentSheetMetalTab</Name>
+				<Button>
+					<Input>
+						<ActionID>V3DK_1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionCreateNewComponentCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_2</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_SketchCreate</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_3</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionSheetMetalFlangeCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_4</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionSheetMetalFlatPatternCmd</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_5</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_Extrude</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_6</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_SheetMetalBendCmd</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_7</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionFilletEdgesCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_8</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionChamferCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_9</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionMoveCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_10</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_AlignCmd</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_11</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_JointAssembleCmdNew</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_12</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_WorkPlaneOffsetFromPlaneCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_MENU_1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>RadialMenu_MenuRM7</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+			<ButtonBank>
+				<ID>FusionSolidEnvironmentFormTab</ID>
+				<Name>FusionSolidEnvironmentFormTab</Name>
+				<Button>
+					<Input>
+						<ActionID>V3DK_1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionCreateNewComponentCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_2</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_TSplinePrimitiveTorusCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_3</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_SketchCreate</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_4</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_TSplinePrimitiveBoxCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_5</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_TSplinePrimitivePlaneCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_6</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_TSplinePrimitiveCylinderCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_7</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_TSplineAppendFaceCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_8</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_TSplineEditCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_9</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_TSplineMergeEdgeCmd</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_10</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_TSplineBridgeSubDCmd</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_11</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_TSplineBevelEdgeCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_12</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_MeasureCommand</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+			<ButtonBank>
+				<ID>FusionRenderEnvironmentRenderTab</ID>
+				<Name>FusionRenderEnvironmentRenderTab</Name>
+				<Button>
+					<Input>
+						<ActionID>V3DK_1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_AppearanceCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_2</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_RenderingEnvCmd</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_3</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionAddEditDecalCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_4</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_TextureMappingCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_5</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_InCanvasRenderCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_6</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_InCanvasRenderSettingsCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_7</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_SaveAsImageCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_8</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_A360RenderCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_9</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_PhysicalMaterialCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_10</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_TextureMappingCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_11</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Macro_Undo</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_12</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Macro_Redo</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_MENU_1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>RadialMenu_MenuRM8</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+			<ButtonBank>
+				<ID>Publisher3DEnvironmentAnimation</ID>
+				<Name>Publisher3DEnvironmentAnimation</Name>
+				<Button>
+					<Input>
+						<ActionID>V3DK_1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_PublisherCreateStoryboardCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_2</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_PublisherMoveComponentsCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_3</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_PublisherExplodeAllPartsCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_4</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_PublisherExplodeDirectChildrenCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_5</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_PublisherVisibilityToggleCmd</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_6</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_PublisherRestoreHomeCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_7</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_PublisherMoveComponentsCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_8</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_CalloutCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_9</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_PublisherToggleCameraRecordingCmd</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_10</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_ExportVideoCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_11</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Macro_Undo</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_12</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Macro_Redo</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_MENU_1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>RadialMenu_MenuRM9</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+			<ButtonBank>
+				<ID>CAMEnvironmentMillingTab</ID>
+				<Name>CAMEnvironmentMillingTab</Name>
+				<Button>
+					<Input>
+						<ActionID>V3DK_1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronSetup</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_2</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronNcProgram</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_3</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronPattern</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_4</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronStrategy_face</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_5</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronStrategy_adaptive2d</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_6</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronStrategy_contour2d</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_7</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronStrategy_pocket2d</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_8</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronStrategy_face</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_9</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronStrategy_adaptive</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_10</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronStrategy_steep_and_shallow</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_11</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronStrategy_flat</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_12</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronStrategy_parallel_new</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_MENU_1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>RadialMenu_MenuRM10</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+			<ButtonBank>
+				<ID>CAMEnvironmentTurningTab</ID>
+				<Name>CAMEnvironmentTurningTab</Name>
+				<Button>
+					<Input>
+						<ActionID>V3DK_1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronSetup</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_2</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronNcProgram</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_3</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronPattern</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_4</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronStrategy_manual</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_5</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronStrategy_turningFace</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_6</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronStrategy_turningProfileRoughing</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_7</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronStrategy_turningProfileFinishing</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_8</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronStrategy_turningProfileGroove</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_9</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronStrategy_drill</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_10</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronHoleRecognition</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_11</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronSimulation</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_12</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronPostProcess</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_MENU_1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>RadialMenu_MenuRM11</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+			<ButtonBank>
+				<ID>CAMEnvironmentAdditiveTab</ID>
+				<Name>CAMEnvironmentAdditiveTab</Name>
+				<Button>
+					<Input>
+						<ActionID>V3DK_1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronSetup</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_2</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_MSFWmdCreateAggregationAssetWorkingModelCmd</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_3</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronGenerateToolpath</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_4</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronSimulation</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_5</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronPostProcess</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_6</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronMachineLibrary</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_7</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronPostLibrary</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_8</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronTemplateLibrary</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_9</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronPrintSettingLibrary</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_10</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronTaskManager</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_11</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronExportDefaults</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_12</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronImportDefaults</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_MENU_1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>RadialMenu_MenuRM12</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+			<ButtonBank>
+				<ID>CAMEnvironmentProbingTab</ID>
+				<Name>CAMEnvironmentProbingTab</Name>
+				<Button>
+					<Input>
+						<ActionID>V3DK_1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronSetup</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_2</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronNcProgram</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_3</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronPattern</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_4</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronStrategy_probe</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_5</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronStrategy_probe_geometry</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_6</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronStrategy_inspectSurface</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_7</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronCreateInspections</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_8</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronRecordManualMeasure</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_9</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronSimulation</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_10</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronToolLibrary</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_11</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronMachineLibrary</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_12</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronPostLibrary</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_MENU_1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>RadialMenu_MenuRM13</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+			<ButtonBank>
+				<ID>CAMEnvironmentFabricationTab</ID>
+				<Name>CAMEnvironmentFabricationTab</Name>
+				<Button>
+					<Input>
+						<ActionID>V3DK_1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronSetup</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_2</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronNcProgram</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_3</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_MSFNestPrepareNestCmd</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_4</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_MSF.MAGNestCalculateCmd.Generate</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_5</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronPattern</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_6</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronStrategy_jet2d</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_7</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronSimulation</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_8</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronPostProcess</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_9</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronSetupSheetSwitchboard</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_10</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronPostProcess</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_11</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronToolLibrary</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_12</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronMachineLibrary</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_MENU_1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>RadialMenu_MenuRM14</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+			<ButtonBank>
+				<ID>FusionDocumentationEnvironmentFusionDocTab</ID>
+				<Name>FusionDocumentationEnvironmentFusionDocTab</Name>
+				<Button>
+					<Input>
+						<ActionID>V3DK_1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionDrawingViewBaseCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_2</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionDrawingViewProjectCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_3</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionDrawingViewSectionCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_4</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionDrawingViewDetailCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_5</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionBrokenViewCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_6</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionDrawingSketchCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_7</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionDrawingMoveCmd</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_8</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionDrawingCenterlineCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_9</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionDrawingCentermarkCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_10</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionDrawingCenterPatternCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_11</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionDrawingEdgeExtensionCmd</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_12</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionDrawingSingleDimensionCmd</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_MENU_1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>MenuRM16</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+			<ButtonBank>
+				<ID>CAMEnvironmentUtilitiesTab</ID>
+				<Name>CAMEnvironmentUtilitiesTab</Name>
+				<Button>
+					<Input>
+						<ActionID>V3DK_1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronAutomaticIPSGeneration</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_2</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronToolLibrary</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_3</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronMachineLibrary</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_4</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronPostLibrary</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_5</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronTemplateLibrary</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_6</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronStrategy_create_form_mill</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_7</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronTaskManager</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_8</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionHalfSectionViewCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_9</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_FusionAccessibilityAnalysisCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_10</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_MeasureCommand</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_11</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronExportDefaults</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_12</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_IronImportDefaults</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_MENU_1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>RadialMenu_MenuRM14</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+		</Device>
+		<Device>
+			<ID>ID_Standard_2D_Mouse</ID>
+			<Name>Standard 2D Mouse</Name>
+			<AlternateButtonBank>ID_SharedButtonBank</AlternateButtonBank>
+			<UseAlternateButtonBank>false</UseAlternateButtonBank>
+			<ButtonBank>
+				<ID>FusionSolidEnvironmentSolidTab</ID>
+				<Name>Design SOLID</Name>
+				<Button>
+					<Input>
+						<ActionID>V2DK_RADIALMENU</ActionID>
+					</Input>
+					<Output>
+						<ActionID>RadialMenu_MenuRM4</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+			<ButtonBank>
+				<ID>FusionSolidEnvironmentSurfaceTab</ID>
+				<Name>FusionSolidEnvironmentSurfaceTab</Name>
+				<Button>
+					<Input>
+						<ActionID>V2DK_RADIALMENU</ActionID>
+					</Input>
+					<Output>
+						<ActionID>RadialMenu_MenuRM5</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+			<ButtonBank>
+				<ID>FusionSolidEnvironmentParaMeshOuterTab</ID>
+				<Name>FusionSolidEnvironmentParaMeshOuterTab</Name>
+				<Button>
+					<Input>
+						<ActionID>V2DK_RADIALMENU</ActionID>
+					</Input>
+					<Output>
+						<ActionID>RadialMenu_MenuRM6</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+			<ButtonBank>
+				<ID>FusionSolidEnvironmentSheetMetalTab</ID>
+				<Name>FusionSolidEnvironmentSheetMetalTab</Name>
+				<Button>
+					<Input>
+						<ActionID>V2DK_RADIALMENU</ActionID>
+					</Input>
+					<Output>
+						<ActionID>RadialMenu_MenuRM7</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+			<ButtonBank>
+				<ID>FusionRenderEnvironmentRenderTab</ID>
+				<Name>FusionSolidEnvironmentFormTab</Name>
+				<Button>
+					<Input>
+						<ActionID>V2DK_RADIALMENU</ActionID>
+					</Input>
+					<Output>
+						<ActionID>RadialMenu_MenuRM8</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+			<ButtonBank>
+				<ID>Publisher3DEnvironmentAnimation</ID>
+				<Name>Publisher3DEnvironmentAnimation</Name>
+				<Button>
+					<Input>
+						<ActionID>V2DK_RADIALMENU</ActionID>
+					</Input>
+					<Output>
+						<ActionID>RadialMenu_MenuRM9</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+			<ButtonBank>
+				<ID>CAMEnvironmentMillingTab</ID>
+				<Name>CAMEnvironmentMillingTab</Name>
+				<Button>
+					<Input>
+						<ActionID>V2DK_RADIALMENU</ActionID>
+					</Input>
+					<Output>
+						<ActionID>RadialMenu_MenuRM10</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+			<ButtonBank>
+				<ID>CAMEnvironmentTurningTab</ID>
+				<Name>CAMEnvironmentTurningTab</Name>
+				<Button>
+					<Input>
+						<ActionID>V2DK_RADIALMENU</ActionID>
+					</Input>
+					<Output>
+						<ActionID>RadialMenu_MenuRM11</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+			<ButtonBank>
+				<ID>CAMEnvironmentAdditiveTab</ID>
+				<Name>CAMEnvironmentAdditiveTab</Name>
+				<Button>
+					<Input>
+						<ActionID>V2DK_RADIALMENU</ActionID>
+					</Input>
+					<Output>
+						<ActionID>RadialMenu_MenuRM12</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+			<ButtonBank>
+				<ID>CAMEnvironmentProbingTab</ID>
+				<Name>CAMEnvironmentProbingTab</Name>
+				<Button>
+					<Input>
+						<ActionID>V2DK_RADIALMENU</ActionID>
+					</Input>
+					<Output>
+						<ActionID>RadialMenu_MenuRM13</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+			<ButtonBank>
+				<ID>CAMEnvironmentFabricationTab</ID>
+				<Name>CAMEnvironmentFabricationTab</Name>
+				<Button>
+					<Input>
+						<ActionID>V2DK_RADIALMENU</ActionID>
+					</Input>
+					<Output>
+						<ActionID>RadialMenu_MenuRM14</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+			<ButtonBank>
+				<ID>FusionDocumentationEnvironmentFusionDocTab</ID>
+				<Name>FusionDocumentationEnvironmentFusionDocTab</Name>
+				<Button>
+					<Input>
+						<ActionID>V2DK_RADIALMENU</ActionID>
+					</Input>
+					<Output>
+						<ActionID>MenuRM16</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+			<ButtonBank>
+				<ID>CAMEnvironmentUtilitiesTab</ID>
+				<Name>CAMEnvironmentUtilitiesTab</Name>
+				<Button>
+					<Input>
+						<ActionID>V2DK_RADIALMENU</ActionID>
+					</Input>
+					<Output>
+						<ActionID>RadialMenu_MenuRM14</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+		</Device>
+		<Device>
+			<ID>ID_ProductID_C63C</ID>
+			<UseAlternateButtonBank>false</UseAlternateButtonBank>
+			<UseAlternateControlBank>false</UseAlternateControlBank>
+			<ControlBank Default="true">
+				<ID>Default</ID>
+				<Name>STR_DEFAULT_BUTTONBANK</Name>
+				<InheritsFromID/>
+				<Enabled>true</Enabled>
+				<Shared>false</Shared>
+				<Control xsi:type="Control">
+					<ID>ID_Control_Fusion360_Shaded</ID>
+					<RowSpan>1</RowSpan>
+					<ColumnSpan>1</ColumnSpan>
+				</Control>
+				<Control xsi:type="Control">
+					<ID>ID_Control_Fusion360_ShadedWithEdges</ID>
+					<RowSpan>1</RowSpan>
+					<ColumnSpan>1</ColumnSpan>
+				</Control>
+				<Control xsi:type="Control">
+					<ID>ID_Control_Fusion360_Wireframe</ID>
+					<RowSpan>1</RowSpan>
+					<ColumnSpan>1</ColumnSpan>
+				</Control>
+				<Control xsi:type="Control">
+					<ID>ID_Control_Fusion360_Window</ID>
+					<RowSpan>1</RowSpan>
+					<ColumnSpan>1</ColumnSpan>
+				</Control>
+				<Control xsi:type="Control">
+					<ID>ID_Control_Fusion360_Freeform</ID>
+					<RowSpan>1</RowSpan>
+					<ColumnSpan>1</ColumnSpan>
+				</Control>
+				<Control xsi:type="Control">
+					<ID>ID_Control_Fusion360_Paint</ID>
+					<RowSpan>1</RowSpan>
+					<ColumnSpan>1</ColumnSpan>
+				</Control>
+				<Control xsi:type="Control">
+					<ID>ID_Control_Numpad</ID>
+					<RowSpan>1</RowSpan>
+					<ColumnSpan>1</ColumnSpan>
+				</Control>
+				<Control xsi:type="Control">
+					<ID>ID_Control_Fusion360_Measure</ID>
+					<RowSpan>1</RowSpan>
+					<ColumnSpan>1</ColumnSpan>
+				</Control>
+				<Control xsi:type="Control">
+					<ID>ID_Control_Fusion360_ComputeAll</ID>
+					<RowSpan>1</RowSpan>
+					<ColumnSpan>1</ColumnSpan>
+				</Control>
+				<Control xsi:type="Control">
+					<ID>ID_Control_Fusion360_ComponentColors</ID>
+					<RowSpan>1</RowSpan>
+					<ColumnSpan>1</ColumnSpan>
+				</Control>
+				<Control xsi:type="Control">
+					<ID>ID_Control_Fusion360_SectionView</ID>
+					<RowSpan>1</RowSpan>
+					<ColumnSpan>1</ColumnSpan>
+				</Control>
+				<Control xsi:type="Control">
+					<ID>ID_Control_Fusion360_ZebraAnalysis</ID>
+					<RowSpan>1</RowSpan>
+					<ColumnSpan>1</ColumnSpan>
+				</Control>
+			</ControlBank>
+			<ControlBank>
+				<ID>FusionSolidEnvironmentSolidTab</ID>
+				<Name>Design Solid</Name>
+				<InheritsFromID/>
+				<Enabled>true</Enabled>
+				<Shared>false</Shared>
+				<Control xsi:type="Control">
+					<ID>ID_Control_Fusion360_Shaded</ID>
+					<RowSpan>1</RowSpan>
+					<ColumnSpan>1</ColumnSpan>
+				</Control>
+				<Control xsi:type="Control">
+					<ID>ID_Control_Fusion360_ShadedWithEdges</ID>
+					<RowSpan>1</RowSpan>
+					<ColumnSpan>1</ColumnSpan>
+				</Control>
+				<Control xsi:type="Control">
+					<ID>ID_Control_Fusion360_Wireframe</ID>
+					<RowSpan>1</RowSpan>
+					<ColumnSpan>1</ColumnSpan>
+				</Control>
+				<Control xsi:type="Control">
+					<ID>ID_Control_Fusion360_Window</ID>
+					<RowSpan>1</RowSpan>
+					<ColumnSpan>1</ColumnSpan>
+				</Control>
+				<Control xsi:type="Control">
+					<ID>ID_Control_Fusion360_Freeform</ID>
+					<RowSpan>1</RowSpan>
+					<ColumnSpan>1</ColumnSpan>
+				</Control>
+				<Control xsi:type="Control">
+					<ID>ID_Control_Fusion360_Paint</ID>
+					<RowSpan>1</RowSpan>
+					<ColumnSpan>1</ColumnSpan>
+				</Control>
+				<Control xsi:type="Control">
+					<ID>ID_Control_Numpad</ID>
+					<RowSpan>1</RowSpan>
+					<ColumnSpan>1</ColumnSpan>
+				</Control>
+				<Control xsi:type="Control">
+					<ID>ID_Control_Fusion360_Measure</ID>
+					<RowSpan>1</RowSpan>
+					<ColumnSpan>1</ColumnSpan>
+				</Control>
+				<Control xsi:type="Control">
+					<ID>ID_Control_Fusion360_ComputeAll</ID>
+					<RowSpan>1</RowSpan>
+					<ColumnSpan>1</ColumnSpan>
+				</Control>
+				<Control xsi:type="Control">
+					<ID>ID_Control_Fusion360_ComponentColors</ID>
+					<RowSpan>1</RowSpan>
+					<ColumnSpan>1</ColumnSpan>
+				</Control>
+				<Control xsi:type="Control">
+					<ID>ID_Control_Fusion360_SectionView</ID>
+					<RowSpan>1</RowSpan>
+					<ColumnSpan>1</ColumnSpan>
+				</Control>
+				<Control xsi:type="Control">
+					<ID>ID_Control_Fusion360_ZebraAnalysis</ID>
+					<RowSpan>1</RowSpan>
+					<ColumnSpan>1</ColumnSpan>
+				</Control>
+			</ControlBank>
+			<ControlBank>
+				<ID>Settings</ID>
+				<Name>STR_DEFAULT_SETTINGSBANK</Name>
+				<InheritsFromID/>
+				<Group>Settings</Group>
+				<Enabled>true</Enabled>
+				<Shared>false</Shared>
+				<Control xsi:type="Control">
+					<ID>ID_Control_Speed</ID>
+					<RowSpan>2</RowSpan>
+					<ColumnSpan>1</ColumnSpan>
+				</Control>
+				<Control xsi:type="Control">
+					<ID>ID_Control_Numpad</ID>
+					<RowSpan>1</RowSpan>
+					<ColumnSpan>2</ColumnSpan>
+				</Control>
+				<Control xsi:type="Control">
+					<ID>ID_Control_BacklightIntensityDisplayBrightness</ID>
+					<RowSpan>2</RowSpan>
+					<ColumnSpan>2</ColumnSpan>
+				</Control>
+				<Control xsi:type="Control">
+					<ID>ID_Control_Fusion360_ViewModes</ID>
+					<RowSpan>1</RowSpan>
+					<ColumnSpan>2</ColumnSpan>
+				</Control>
+			</ControlBank>
+		</Device>
+	</Devices>
+	<UI>
+		<ButtonFlyouts>
+			<Category Sort="false">
+				<ID>UI_3Dx</ID>
+				<Name>STR_UI_3DX</Name>
+				<Category Sort="false">
+					<ID>UI_3Dx_QuickZoom</ID>
+					<Name>STR_UI_3DX_QUICKZOOM</Name>
+					<ButtonAction>
+						<ID>V3DCMD_VIEW_QZ_IN</ID>
+					</ButtonAction>
+					<ButtonAction>
+						<ID>V3DCMD_VIEW_QZ_OUT</ID>
+					</ButtonAction>
+				</Category>
+				<ButtonAction>
+					<ID>V3DCMD_VIEW_FIT</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DCMD_MENU_OPTIONS</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>Driver_Start_FileManager</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>Driver_Start_Browser</ID>
+				</ButtonAction>
+			</Category>
+			<Category Sort="false">
+				<ID>UI_Views</ID>
+				<Name>STR_UI_VIEWS</Name>
+				<ButtonAction>
+					<ID>V3DCMD_VIEW_FIT</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DCMD_VIEW_1</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DCMD_VIEW_2</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DCMD_VIEW_3</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DCMD_SAVE_VIEW_1</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DCMD_SAVE_VIEW_2</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DCMD_SAVE_VIEW_3</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DCMD_VIEW_TOP</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DCMD_VIEW_LEFT</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DCMD_VIEW_RIGHT</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DCMD_VIEW_FRONT</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DCMD_VIEW_BOTTOM</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DCMD_VIEW_BACK</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DCMD_VIEW_ROLLCW</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DCMD_VIEW_ROLLCCW</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DCMD_VIEW_ISO1</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DCMD_VIEW_ISO2</ID>
+				</ButtonAction>
+			</Category>
+			<Category Operation="replace" Sort="false">
+				<ID>UI_RadialMenus</ID>
+				<Name>STR_UI_RADIALMENUS</Name>
+				<ButtonAction>
+					<ID>Base_RadialMenu_CommonTools</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>Base_RadialMenu_Views_V3DCMD</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>Base_RadialMenu_CommonMacros</ID>
+				</ButtonAction>
+			</Category>
+		</ButtonFlyouts>
+		<AdvancedSettings>
+			<Tabs>
+				<Tab>
+					<Section>
+						<Name>STR_NAVIGATION_MODES</Name>
+						<RadioGroup ID="MotionModel">
+							<RadioButton ID="Examine">
+								<Name>STR_OBJECT_MODE</Name>
+							</RadioButton>
+							<RadioButton ID="FreeCamera">
+								<Name>STR_CAMERA_MODE</Name>
+							</RadioButton>
+							<RadioButton ID="TargetCamera">
+								<Name>STR_TARGET_CAMERA_MODE</Name>
+							</RadioButton>
+							<DefaultValue>Examine</DefaultValue>
+						</RadioGroup>
+						<CheckBox ID="LockHorizon">
+							<Name>STR_LOCK_HORIZON</Name>
+							<DefaultValue>false</DefaultValue>
+						</CheckBox>
+					</Section>
+				</Tab>
+				<Tab>
+					<Section>
+						<Name>STR_ROTATION_CENTER</Name>
+						<CheckBox ID="AutoPivot">
+							<Name>STR_AUTO_PIVOT</Name>
+							<DefaultValue>true</DefaultValue>
+						</CheckBox>
+						<CheckBox ID="SelectionFollower">
+							<Name>STR_USE_SELECTED_ITEM</Name>
+							<DefaultValue>false</DefaultValue>
+						</CheckBox>
+						<RadioGroup ID="PivotVisibility">
+							<RadioButton ID="ShowPivot">
+								<Name>STR_ALWAYS_SHOW</Name>
+							</RadioButton>
+							<RadioButton ID="ShowMovingPivot">
+								<Name>STR_SHOW_ON_MOTION</Name>
+							</RadioButton>
+							<RadioButton ID="HidePivot">
+								<Name>STR_HIDE</Name>
+							</RadioButton>
+							<DefaultValue>ShowMovingPivot</DefaultValue>
+						</RadioGroup>
+					</Section>
+				</Tab>
+				<Tab>
+					<Section>
+						<Name>STR_OTHER</Name>
+						<CheckBox ID="SuspendInput">
+							<Name>STR_PAUSE_MOTION</Name>
+							<DefaultValue>false</DefaultValue>
+						</CheckBox>
+						<CheckBox ID="LockSketchPlane">
+							<Name>Sketch Lock</Name>
+							<DefaultValue>false</DefaultValue>
+						</CheckBox>
+					</Section>
+				</Tab>
+			</Tabs>
+		</AdvancedSettings>
+	</UI>
+</AppCfg>

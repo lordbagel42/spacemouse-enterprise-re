@@ -1,0 +1,488 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+(c) Copyright 3Dconnexion. All rights reserved. 
+$Revision$
+-->
+<AppCfg  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Default="true" CfgFormatVersion="1.3" ThisFileVersion="1.5">
+  <CfgProperties>
+    <ID>ID_STR_SHOWCASE</ID>
+    <Name>STR_SHOWCASE</Name>
+    <InheritsFromID>ID_Default_Cfg</InheritsFromID>
+  </CfgProperties>
+  <AppInfo>
+    <Signature>
+      <Name>STR_SHOWCASE</Name>
+      <ExecutableName>SHOWCASE.EXE</ExecutableName>
+      <Transport>S80</Transport>
+    </Signature>
+    <Options>
+      <IgnoreMouseWheelInertia>true</IgnoreMouseWheelInertia>
+    </Options>
+  </AppInfo>
+  <AuthorInfo>
+    <DriverVersion>17.6.1</DriverVersion>
+    <Created>
+      <Tool>3DxService.exe</Tool>
+      <Version>17.5.5</Version>
+      <Date>2017:11:2:28:10:58:11:745</Date>
+      <User>3DxCfgAdmin</User>
+    </Created>
+    <LastChange>
+      <Tool>XMLCfgEditor.exe</Tool>
+      <Version>17.6.1</Version>
+      <Date>6/27/2019 10:04:52 AM UTC</Date>
+      <User>jwick</User>
+    </LastChange>
+  </AuthorInfo>
+  <Settings>
+    <ResponseCurve>1.7</ResponseCurve>
+    <ScaleX>4.00</ScaleX>
+    <ScaleY>4.00</ScaleY>
+    <ScaleZ>4.00</ScaleZ>
+    <ScaleRx>4.00</ScaleRx>
+    <ScaleRy>4.00</ScaleRy>
+    <ScaleRz>4.00</ScaleRz>
+  </Settings>
+  <ButtonActions>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_Showcase_Duplicate</ID>
+      <Name>STR_SHOWCASE_DUPLICATE</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_Showcase_Organizer</ID>
+      <Name>STR_SHOWCASE_ORGANIZER</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_Showcase_ShowTransformHandles</ID>
+      <Name>STR_SHOWCASE_SHOWTRANSFORMHANDLES</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_Showcase_CopyTransform</ID>
+      <Name>STR_SHOWCASE_COPYTRANSFORM</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_Showcase_PasteTransform</ID>
+      <Name>STR_SHOWCASE_PASTETRANSFORM</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_Showcase_RevertTransform</ID>
+      <Name>STR_SHOWCASE_REVERTTRANSFORM</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_Showcase_Close</ID>
+      <Name>STR_CLOSE</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_Showcase_Exit</ID>
+      <Name>STR_EXIT</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_Showcase_ImportModels</ID>
+      <Name>STR_SHOWCASE_IMPORTMODELS</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_Showcase_ImportStatusWindow</ID>
+      <Name>STR_SHOWCASE_IMPORTSTATUSWINDOW</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_Showcase_New</ID>
+      <Name>STR_NEW</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_Showcase_Open</ID>
+      <Name>STR_OPEN</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_Showcase_Save</ID>
+      <Name>STR_SAVE</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_Showcase_SaveAs</ID>
+      <Name>STR_SAVEAS</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_Showcase_SaveImage</ID>
+      <Name>STR_SHOWCASE_SAVEIMAGE</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_Showcase_CopyMaterial</ID>
+      <Name>STR_SHOWCASE_COPYMATERIAL</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_Showcase_CrossSectionProperties</ID>
+      <Name>STR_SHOWCASE_CROSSSECTIONPROPERTIES</Name>
+    </ButtonAction>
+    <ButtonAction Type="Keyboard" xsi:type="ButtonAction_Keyboard">
+      <ID>Macro_Showcase_CrossSections</ID>
+      <Name>STR_SHOWCASE_CROSSSECTIONS</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_Showcase_LightProperties</ID>
+      <Name>STR_SHOWCASE_LIGHTPROPERTIES</Name>
+    </ButtonAction>
+    <ButtonAction Type="Keyboard" xsi:type="ButtonAction_Keyboard">
+      <ID>Macro_Showcase_Lights</ID>
+      <Name>STR_SHOWCASE_LIGHTS</Name>
+    </ButtonAction>
+    <ButtonAction Type="Keyboard" xsi:type="ButtonAction_Keyboard">
+      <ID>Macro_Showcase_MaterialLibrary</ID>
+      <Name>STR_SHOWCASE_MATERIALLIBRARY</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_Showcase_MaterialProperties</ID>
+      <Name>STR_SHOWCASE_MATERIALPROPERTIES</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_Showcase_PasteMaterial</ID>
+      <Name>STR_SHOWCASE_PASTEMATERIAL</Name>
+    </ButtonAction>
+    <ButtonAction Type="Keyboard" xsi:type="ButtonAction_Keyboard">
+      <ID>Macro_Showcase_RayTracingControlPanel</ID>
+      <Name>STR_SHOWCASE_RAYTRACINGCONTROLPANEL</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_Showcase_MoveDown</ID>
+      <Name>STR_SHOWCASE_MOVEDOWN</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_Showcase_MoveToBottom</ID>
+      <Name>STR_SHOWCASE_MOVETOBOTTOM</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_Showcase_MoveToTop</ID>
+      <Name>STR_SHOWCASE_MOVETOTOP</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_Showcase_MoveUp</ID>
+      <Name>STR_SHOWCASE_MOVEUP</Name>
+    </ButtonAction>
+    <ButtonAction Type="Keyboard" xsi:type="ButtonAction_Keyboard">
+      <ID>Macro_Showcase_VisualSytlesLibrary</ID>
+      <Name>STR_SHOWCASE_VISUALSTYLESLIBRARY</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_Showcase_ShowCrossSectionGrips</ID>
+      <Name>STR_SHOWCASE_SHOWCROSSSECTIONGRIPS</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_Showcase_ShowDecalGrips</ID>
+      <Name>STR_SHOWCASE_SHOWDECALGRIPS</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_Showcase_ShowLightGrips</ID>
+      <Name>STR_SHOWCASE_SHOWLIGHTGRIPS</Name>
+    </ButtonAction>
+    <ButtonAction Type="Keyboard" xsi:type="ButtonAction_Keyboard">
+      <ID>Macro_Showcase_CompareScenes</ID>
+      <Name>STR_SHOWCASE_COMPARESCENES</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_Showcase_CompareNext</ID>
+      <Name>STR_SHOWCASE_COMPARENEXT</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_Showcase_ComparePrevious</ID>
+      <Name>STR_SHOWCASE_COMPAREPREVIOUS</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_Showcase_SwapLeftAndRight</ID>
+      <Name>STR_SHOWCASE_SWAPLEFTANDRIGHT</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_Showcase_Pointer</ID>
+      <Name>STR_SHOWCASE_POINTER</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_Showcase_DeselectAll</ID>
+      <Name>STR_SHOWCASE_DESELECTALL</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_Showcase_DeselectHidden</ID>
+      <Name>STR_SHOWCASE_DESELECTHIDDEN</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_Showcase_Hide</ID>
+      <Name>STR_SHOWCASE_HIDE</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_Showcase_IsolateSelected</ID>
+      <Name>STR_SHOWCASE_ISOLATESELECTED</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_Showcase_SelectAllVisible</ID>
+      <Name>STR_SHOWCASE_SELECTALLVISIBLE</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_Showcase_SwapHiddenAndVisible</ID>
+      <Name>STR_SHOWCASE_SWAPHIDDENANDVISIBLE</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_Showcase_UnhideAll</ID>
+      <Name>STR_SHOWCASE_UNHIDEALL</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_Showcase_UnhideSelected</ID>
+      <Name>STR_SHOWCASE_UNHIDESELECTED</Name>
+    </ButtonAction>
+    <ButtonAction Type="Keyboard" xsi:type="ButtonAction_Keyboard">
+      <ID>Macro_Showcase_Alternatives</ID>
+      <Name>STR_SHOWCASE_ALTERNATIVES</Name>
+    </ButtonAction>
+    <ButtonAction Type="Keyboard" xsi:type="ButtonAction_Keyboard">
+      <ID>Macro_Showcase_Behaviors</ID>
+      <Name>STR_SHOWCASE_BEHAVIORS</Name>
+    </ButtonAction>
+    <ButtonAction Type="Keyboard" xsi:type="ButtonAction_Keyboard">
+      <ID>Macro_Showcase_CameraShots</ID>
+      <Name>STR_SHOWCASE_CAMERASHOTS</Name>
+    </ButtonAction>
+    <ButtonAction Type="Keyboard" xsi:type="ButtonAction_Keyboard">
+      <ID>Macro_Showcase_StartToEnd</ID>
+      <Name>STR_SHOWCASE_STARTTOEND</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_Showcase_Still</ID>
+      <Name>STR_SHOWCASE_STILL</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_Showcase_CreateStoryboardSlide</ID>
+      <Name>STR_SHOWCASE_CREATESTORYBOARDSLIDE</Name>
+    </ButtonAction>
+    <ButtonAction Type="Keyboard" xsi:type="ButtonAction_Keyboard">
+      <ID>Macro_Showcase_EnvironmentLibrary</ID>
+      <Name>STR_SHOWCASE_ENVIRONMENTLIBRARY</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_Showcase_PlayCurrentSlide</ID>
+      <Name>STR_SHOWCASE_PLAYCURRENTSLIDE</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_Showcase_PlayNextSlide</ID>
+      <Name>STR_SHOWCASE_PLAYNEXTSLIDE</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_Showcase_PlayPreviousSlide</ID>
+      <Name>STR_SHOWCASE_PLAYPREVIOUSSLIDE</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_Showcase_Storyboard</ID>
+      <Name>STR_SHOWCASE_STORYBOARD</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_Showcase_BorderlessWindow</ID>
+      <Name>STR_SHOWCASE_BORDERLESSWINDOW</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_Showcase_FitToView</ID>
+      <Name>STR_SHOWCASE_FITTOVIEW</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_Showcase_SetHomeView</ID>
+      <Name>STR_SHOWCASE_SETHOMEVIEW</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_Showcase_ShowSteeringWheels</ID>
+      <Name>STR_SHOWCASE_SHOWSTEERINGWHEELS</Name>
+    </ButtonAction>
+    <ButtonAction Type="Keyboard" xsi:type="ButtonAction_Keyboard">
+      <ID>Macro_Showcase_ShowViewCube</ID>
+      <Name>STR_SHOWCASE_SHOWVIEWCUBE</Name>
+    </ButtonAction>
+    <ButtonAction Type="Keyboard" xsi:type="ButtonAction_Keyboard">
+      <ID>Macro_Showcase_Snap</ID>
+      <Name>STR_SHOWCASE_SNAP</Name>
+    </ButtonAction>
+    <ButtonAction Type="Keyboard" xsi:type="ButtonAction_Keyboard">
+      <ID>KB_Insert</ID>
+      <Name>STR_SHOWCASE_TOGGLEPIVOTMODE</Name>
+    </ButtonAction>
+    <ButtonAction Type="Keyboard" xsi:type="ButtonAction_Keyboard">
+      <ID>Macro_Showcase_DropPivotToBottom</ID>
+      <Name>STR_SHOWCASE_DROPPIVOTTOBOTTOM</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_Showcase_ToggleBetweenCenterAndNaturalPivot</ID>
+      <Name>STR_SHOWCASE_TOGGLEBETWEENCENTERANDNATURALPIVOT</Name>
+    </ButtonAction>
+    <ButtonAction Type="Keyboard" xsi:type="ButtonAction_Keyboard">
+      <ID>Macro_Showcase_DefaultBothShadows</ID>
+      <Name>STR_SHOWCASE_DEFAULTBOTHSHADOWS</Name>
+    </ButtonAction>
+    <ButtonAction Type="Keyboard" xsi:type="ButtonAction_Keyboard">
+      <ID>Macro_Showcase_RayTracing</ID>
+      <Name>STR_SHOWCASE_RAYTRACING</Name>
+    </ButtonAction>
+  </ButtonActions>
+  <Devices>
+    <Device>
+      <ID>ID_Standard_3D_Mouse</ID>
+      <Name>Standard 3D Mouse</Name>
+       
+      <ButtonBank Default="true">
+        <ID>Default</ID>
+        <Name>STR_DEFAULT_BUTTONBANK</Name>
+        <InheritsFromID/>
+        <Button>
+          <Input>
+            <ActionID>V3DK_MENU</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Driver_ShowDriverGUI</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_FIT</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_Showcase_FitToView</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_TOP</ActionID>
+          </Input>
+          <Output>
+            <ActionID>KB_Tab</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_LEFT</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_Showcase_PlayPreviousSlide</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_RIGHT</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_Showcase_PlayNextSlide</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_FRONT</ActionID>
+          </Input>
+          <Output>
+            <ActionID>KB_Space</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_ROLL_CW</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_Showcase_PlayNextSlide</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_ROLL_CCW</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_Showcase_PlayPreviousSlide</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_ISO1</ActionID>
+          </Input>
+          <Output>
+            <ActionID>KB_Tab</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_ISO2</ActionID>
+          </Input>
+          <Output>
+            <ActionID>KB_Space</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_1</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Driver_Toggle_3DxNumPad</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_2</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_Showcase_MaterialLibrary</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_3</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_Showcase_EnvironmentLibrary</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_4</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_Showcase_Lights</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_5</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_Showcase_Alternatives</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_6</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_Showcase_CameraShots</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_7</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_Showcase_Storyboard</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_8</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_Showcase_Behaviors</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_9</ActionID>
+          </Input>
+          <Output>
+            <ActionID>KB_Tab</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_10</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_Showcase_BorderlessWindow</ActionID>
+          </Output>
+        </Button>
+      </ButtonBank>
+    </Device>
+  </Devices>
+</AppCfg>

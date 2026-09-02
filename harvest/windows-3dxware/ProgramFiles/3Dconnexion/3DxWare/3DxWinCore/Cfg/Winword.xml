@@ -1,0 +1,742 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+(c) Copyright 3Dconnexion. All rights reserved. 
+-->
+<AppCfg xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Default="true" CfgFormatVersion="1.3" ThisFileVersion="3.0">
+	<CfgProperties>
+		<ID>ID_STR_WINWORD</ID>
+		<Name>STR_WINWORD</Name>
+		<InheritsFromID>ID_Default_Cfg</InheritsFromID>
+	</CfgProperties>
+	<AppInfo>
+		<Signature>
+			<Name>STR_WINWORD</Name>
+			<ExecutableName>WINWORD\.EXE</ExecutableName>
+			<Transport>KMJ</Transport>
+		</Signature>
+	</AppInfo>
+	<AuthorInfo>
+		<DriverVersion>17.9.7.21845</DriverVersion>
+		<Created>
+			<Tool>3DxSmartUi</Tool>
+			<Version>1.2.25218.21802</Version>
+			<Date>2025:8:5:29:12:51:19:296</Date>
+			<User>B656CF9B-AAED-43A8-97CE-216704367E0B</User>
+		</Created>
+		<LastChange>
+			<Tool>3DxSmartUi</Tool>
+			<Version>1.2.25218.21802</Version>
+			<Date>2025:8:5:29:13:7:50:195</Date>
+			<User>B656CF9B-AAED-43A8-97CE-216704367E0B</User>
+		</LastChange>
+	</AuthorInfo>
+	<Settings>
+		<ResponseCurve>1.00</ResponseCurve>
+	</Settings>
+	<MacroTable>
+		<MacroEntry>
+			<ID>Macro_ce822595-b6b5-4834-ae55-0d27c32959bf</ID>
+			<Sequence>
+				<KeyPress>E0</KeyPress>
+				<KeyPress>05</KeyPress>
+				<KeyRelease>E0</KeyRelease>
+				<KeyRelease>05</KeyRelease>
+			</Sequence>
+		</MacroEntry>
+		<MacroEntry>
+			<ID>Macro_12695482-9a1e-41cb-8249-3f1375ad7b1a</ID>
+			<Sequence>
+				<KeyPress>E0</KeyPress>
+				<KeyPress>0C</KeyPress>
+				<KeyRelease>E0</KeyRelease>
+				<KeyRelease>0C</KeyRelease>
+			</Sequence>
+		</MacroEntry>
+		<MacroEntry>
+			<ID>Macro_53ac43bc-a4aa-4ad0-a8ff-35da8e428c08</ID>
+			<Sequence>
+				<KeyPress>E0</KeyPress>
+				<KeyPress>18</KeyPress>
+				<KeyRelease>E0</KeyRelease>
+				<KeyRelease>18</KeyRelease>
+			</Sequence>
+		</MacroEntry>
+		<MacroEntry>
+			<ID>Macro_134c36e7-9610-4833-a570-fda9cb51af4e</ID>
+			<Sequence>
+				<KeyPress>E2</KeyPress>
+				<KeyRelease>E2</KeyRelease>
+				<KeyPress>0B</KeyPress>
+				<KeyRelease>0B</KeyRelease>
+				<KeyPress>21</KeyPress>
+				<KeyRelease>21</KeyRelease>
+			</Sequence>
+		</MacroEntry>
+		<MacroEntry>
+			<ID>Macro_41ea6371-9128-43ee-a3b1-254067204b44</ID>
+			<Sequence>
+				<KeyPress>E0</KeyPress>
+				<KeyPress>09</KeyPress>
+				<KeyRelease>E0</KeyRelease>
+				<KeyRelease>09</KeyRelease>
+			</Sequence>
+		</MacroEntry>
+		<MacroEntry>
+			<ID>Macro_dc13c356-66bf-4519-bdbb-5b9cf42f8a97</ID>
+			<Sequence>
+				<KeyPress>E0</KeyPress>
+				<KeyPress>0B</KeyPress>
+				<KeyRelease>E0</KeyRelease>
+				<KeyRelease>0B</KeyRelease>
+			</Sequence>
+		</MacroEntry>
+		<MacroEntry>
+			<ID>Macro_793ce5cc-7055-43ab-b3fc-21f2ab5217dd</ID>
+			<Sequence>
+				<KeyPress>E1</KeyPress>
+				<KeyPress>40</KeyPress>
+				<KeyRelease>E1</KeyRelease>
+				<KeyRelease>40</KeyRelease>
+			</Sequence>
+		</MacroEntry>
+		<MacroEntry>
+			<ID>Macro_bfe9797d-2540-4029-965a-d6beafa52796</ID>
+			<Sequence>
+				<KeyPress>E2</KeyPress>
+				<KeyPress>E1</KeyPress>
+				<KeyPress>40</KeyPress>
+				<KeyRelease>E2</KeyRelease>
+				<KeyRelease>E1</KeyRelease>
+				<KeyRelease>40</KeyRelease>
+			</Sequence>
+		</MacroEntry>
+		<MacroEntry>
+			<ID>Macro_d2569089-ebd3-42a2-aec7-f02fb172f8aa</ID>
+			<Sequence>
+				<KeyPress>E0</KeyPress>
+				<KeyPress>0F</KeyPress>
+				<KeyRelease>E0</KeyRelease>
+				<KeyRelease>0F</KeyRelease>
+			</Sequence>
+		</MacroEntry>
+		<MacroEntry>
+			<ID>Macro_e77f542f-7f3f-4be5-949d-90df3371390c</ID>
+			<Sequence>
+				<KeyPress>E0</KeyPress>
+				<KeyPress>08</KeyPress>
+				<KeyRelease>E0</KeyRelease>
+				<KeyRelease>08</KeyRelease>
+			</Sequence>
+		</MacroEntry>
+		<MacroEntry>
+			<ID>Macro_f4f4a403-a990-486a-bd00-f8d3135d3289</ID>
+			<Sequence>
+				<KeyPress>E0</KeyPress>
+				<KeyPress>15</KeyPress>
+				<KeyRelease>E0</KeyRelease>
+				<KeyRelease>15</KeyRelease>
+			</Sequence>
+		</MacroEntry>
+		<MacroEntry>
+			<ID>Macro_62b6b9eb-17f9-40b3-b0b7-8299c09e3b1b</ID>
+			<Sequence>
+				<KeyPress>E2</KeyPress>
+				<KeyPress>35</KeyPress>
+				<KeyRelease>E2</KeyRelease>
+				<KeyRelease>35</KeyRelease>
+			</Sequence>
+		</MacroEntry>
+		<MacroEntry>
+			<ID>Macro_b60ee92f-0521-4677-8235-000070b9e95b</ID>
+			<Sequence>
+				<KeyPress>E0</KeyPress>
+				<KeyPress>E2</KeyPress>
+				<KeyPress>06</KeyPress>
+				<KeyRelease>E0</KeyRelease>
+				<KeyRelease>E2</KeyRelease>
+				<KeyRelease>06</KeyRelease>
+			</Sequence>
+		</MacroEntry>
+		<MacroEntry>
+			<ID>Macro_7a89f03a-cd35-4c0b-a21c-857de6cde5d5</ID>
+			<Sequence>
+				<KeyPress>E0</KeyPress>
+				<KeyPress>E2</KeyPress>
+				<KeyPress>19</KeyPress>
+				<KeyRelease>E0</KeyRelease>
+				<KeyRelease>E2</KeyRelease>
+				<KeyRelease>19</KeyRelease>
+			</Sequence>
+		</MacroEntry>
+		<MacroEntry>
+			<ID>Macro_1b916b33-96da-4e5f-9944-0a6d7bc06f16</ID>
+			<Sequence>
+				<KeyPress>E0</KeyPress>
+				<KeyPress>27</KeyPress>
+				<KeyRelease>E0</KeyRelease>
+				<KeyRelease>27</KeyRelease>
+			</Sequence>
+		</MacroEntry>
+	</MacroTable>
+	<AxisActions>
+		<AxisAction Type="App" xsi:type="AxisAction_App">
+			<ID>HIDMultiAxis_X</ID>
+			<Name>STR_PAN_LEFT_RIGHT</Name>
+		</AxisAction>
+		<AxisAction Type="App" xsi:type="AxisAction_App">
+			<ID>HIDMultiAxis_Y</ID>
+			<Name>STR_ZOOM_IN_OUT</Name>
+		</AxisAction>
+		<AxisAction Type="App" xsi:type="AxisAction_App">
+			<ID>HIDMultiAxis_Z</ID>
+			<Name>STR_PAN_UP_DOWN</Name>
+		</AxisAction>
+		<AxisAction Type="App" xsi:type="AxisAction_App">
+			<ID>HIDMultiAxis_Rx</ID>
+			<Name>STR_TILT</Name>
+		</AxisAction>
+		<AxisAction Type="App" xsi:type="AxisAction_App">
+			<ID>HIDMultiAxis_Ry</ID>
+			<Name>STR_ROLL</Name>
+		</AxisAction>
+		<AxisAction Type="App" xsi:type="AxisAction_App">
+			<ID>HIDMultiAxis_Rz</ID>
+			<Name>STR_SPIN</Name>
+		</AxisAction>
+		<AxisAction Type="Mouse" xsi:type="AxisAction_Mouse">
+			<ID>HIDMouse_X</ID>
+			<Name>STR_MOUSE_X</Name>
+		</AxisAction>
+		<AxisAction Type="Mouse" xsi:type="AxisAction_Mouse">
+			<ID>HIDMouse_Y</ID>
+			<Name>STR_MOUSE_Y</Name>
+		</AxisAction>
+		<AxisAction Type="Mouse" xsi:type="AxisAction_Mouse">
+			<ID>HIDMouse_Wheel</ID>
+			<Name>STR_MOUSE_WHEEL</Name>
+		</AxisAction>
+		<AxisAction Type="Keyboard" xsi:type="AxisAction_Keyboard">
+			<ID>KB_Keystroke</ID>
+			<Name>STR_KEYSTROKE</Name>
+		</AxisAction>
+		<AxisAction Type="DLL" xsi:type="AxisAction_DLL">
+			<ID>MSOFFICE_LineRightLeft</ID>
+			<Name>STR_MSOFFICE_LINERIGHTLEFT</Name>
+			<Executable>MSOFFICE.DLL</Executable>
+			<Function>LineLeftRight</Function>
+			<Arg>HIDID</Arg>
+		</AxisAction>
+		<AxisAction Type="DLL" xsi:type="AxisAction_DLL">
+			<ID>MSOFFICE_word_vertical_scroll</ID>
+			<Name>STR_MSOFFICE_VERTICALSCROLL</Name>
+			<Executable>MSOFFICE.DLL</Executable>
+			<Function>word_vertical_scroll</Function>
+			<Arg>HIDID</Arg>
+		</AxisAction>
+		<AxisAction Type="DLL" xsi:type="AxisAction_DLL">
+			<ID>MSOFFICE_word_horizontal_scroll</ID>
+			<Name>STR_MSOFFICE_HORIZONTALSCROLL</Name>
+			<Executable>MSOFFICE.DLL</Executable>
+			<Function>word_horizontal_scroll</Function>
+			<Arg>HIDID</Arg>
+		</AxisAction>
+		<AxisAction Type="DLL" xsi:type="AxisAction_DLL">
+			<ID>MSOFFICE_word_zoom</ID>
+			<Name>STR_MSOFFICE_ZOOM</Name>
+			<Executable>MSOFFICE.DLL</Executable>
+			<Function>word_zoom</Function>
+			<Arg>HIDID</Arg>
+		</AxisAction>
+	</AxisActions>
+	<ButtonActions>
+		<ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+			<ID>Macro_ce822595-b6b5-4834-ae55-0d27c32959bf</ID>
+			<Name>Bold</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADHSURBVEhL7ZTBDcIwDEU7CHOwBUv0EttSbozQDVigWzBAzgzAAAzQCUCWArK+muCScsuTfOmX85Q46TB0WhCRWUSeWES0ENGVmU/YswkrIKJbrgfIRuxzYwXwfTKCZLNNlAQ5+xwXZm5Kghjj4W870MHqorvPAIuI7k2LKzVBlqQQwhH73MA1HbWY+aJvwHxfdCbY62JtBmuZSjF3URPobsxxzZi7qAnsY9tdwMxnPft39vOgv92iXBP2uSkJ8t80Nb+DTsfFC3EQAhFWec9sAAAAAElFTkSuQmCC</Data>
+			</Image>
+		</ButtonAction>
+		<ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+			<ID>Macro_12695482-9a1e-41cb-8249-3f1375ad7b1a</ID>
+			<Name>Italic</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACxSURBVEhL7ZSxDcMwDAQ9SObIFl4ijf4JqPMI3iALeID0HiB1BvAAHsATOCAgNY80galOB7DQUyChl8Rh6ERhZrOZnRoAtpzzTff/hRcws8UDwMcLk3z5+nJxpTZQPQwAhzdRPYSU0r14v2guBJJT8X/SXAjlYk8/ieZCcO8B7KqHUd79W/UQSI5NL7j+ZAAPzYUAYG39wTYP1S9D8lnmkNuz15kUMoOqLT9i1r2dTju+bjNv/PLe19oAAAAASUVORK5CYII=</Data>
+			</Image>
+		</ButtonAction>
+		<ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+			<ID>Macro_53ac43bc-a4aa-4ad0-a8ff-35da8e428c08</ID>
+			<Name>Underline</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAClSURBVEhL7ZLRDcIwDEQ7CHOwRZfoT+4s5Y8R2IAFOgCrMAADMEAnABk5CCxBTJH48pP8Yyd3zinDkKxFRK4ATr7fADDpGRGZ/SxEGnRJgy5p0AXAGcDF9xsisrclJj8LQfKoAiQPfqbYAkutdeNnIUopWxVoMeimWiR3Gt0n8zAkR43JTB6lxj+LP2NG9xeszvxv2Pebvy2v8xa78JJ5pLxOEuYGRxrbXGsak5cAAAAASUVORK5CYII=</Data>
+			</Image>
+		</ButtonAction>
+		<ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+			<ID>Macro_134c36e7-9610-4833-a570-fda9cb51af4e</ID>
+			<Name>Strikethrough</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAEaSURBVEhL7VTLDcIwDO0gzMEWLMGlz5F6Y4RuwAIM0HsH6JkBGKADMAHoRc9SEkLhAEJIfZJF6jx/Y9M0K/4OIYRT27bbUv8xhBBuAPal/mNYA9BBD2ACcJWzycx2yX0MQB3v9H0FMHZdt8m9FaAhgFlBeKbEYG5Mh5wkABczOygYfy+UxSC8rBFUTc+zMp5LHr+V3CnVvwUAZzdkADM7lhzCzAZyMyUNa+JkZcWsYxCdx5KvtpETW+jiPf2aZNWw17XyyxY9G1OvotRHcOxqxnw8ZZO+wZByHC8fWcZZBey3piitYE53g6BdOs5VkCQHXC4+su/EwxRpubhocSfU3ixoFWpVnAD/W6bOz2yh7wuDi9svZr7ip7gDaPc6dZHqm48AAAAASUVORK5CYII=</Data>
+			</Image>
+		</ButtonAction>
+		<ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+			<ID>Macro_41ea6371-9128-43ee-a3b1-254067204b44</ID>
+			<Name>Find</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAEpSURBVEhL7ZTNDcIwDIUZhDnYgiW41LbUGyOwAQswAPcOwJkBOgADdIKiVzlS+mhTF9QbnxSptRP/JLZ3u5WY2UVEHiLSmVmPJSKtqt6rqjrw/jCqeoQhN/gSkcbMblgi8kzO8M9nF3HjnUd9YT1A9MjMA2hYP0td13s33uKb9QwCWJWJX0WPLFg3R8pk8U0Q8eqU/bo8qDvrRqjq2R2cWLcEHh7XyvIRXiU9yyOEzoY2zRA6q6rX0GNNgHdD9bF8BCrHS26y9kt4Mz5Y/oFvfLG8RNYLy4GlSoo2Tt6YrJslmzVFJ2lewUG4MVO6aXriuiDLHx59kjr+W+PDHMJ1uYM0OUcLTiLzaoCN5zpE6CU8jGs45j1FSsZ/5m98kk2Ng02NA5TdVsbfTWka5hdO/nEAAAAASUVORK5CYII=</Data>
+			</Image>
+		</ButtonAction>
+		<ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+			<ID>Macro_dc13c356-66bf-4519-bdbb-5b9cf42f8a97</ID>
+			<Name>Replace</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAGKSURBVEhL3VS9TsMwEO67MPAKULOw8AwsPAFSG0tdK7EjdW1tGJFYeYGOHdioHBUnMayIvXvQnR1wLonj/kx8ktXqu+t9d+fPHQwikHJdpom+pfzR8H8E1CQ/gU/8zt8vad7eQAGu5+lIb9Px5m090oXj7mnuXoBi67H+8rtGQa7Lo0xSTRDLBzFc5FeU67pkWJfi+onyrWCiuDufmy2T+TONdQrAncRMwKSZMWlKJjJ1IYobGre7rneKbkI+u/b5BqAgFl/kSxqrgBO4bp1Vp+ikRK9obgNQGFYzfPw8pbEKsGvn/1UlpvjmBcRobgO490D3BwPX03KxMFHbfeyMrgngwiF2sEjXHUBh4PtE4N0wUbzaTZjyTJiPWkLIRX0i0BRuQGSKSZPY01x37R3Ag/NjIRFoisns2+c68feS7ahtB1fp/ZVAcSbNQ71SD0AIxvTPrzBZoxNOfG5n2DU0i2PMCswoH41QcQC6R2SK8lHoKw6oDOBsal0UyK8BnRWRjDa3NrVmIL/5AaUiop5CjHTSAAAAAElFTkSuQmCC</Data>
+			</Image>
+		</ButtonAction>
+		<ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+			<ID>Macro_793ce5cc-7055-43ab-b3fc-21f2ab5217dd</ID>
+			<Name>Thesaurus</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADySURBVEhL7VXBCcJAELxCrMMiREkPfrK7kJ8l2IGP5CVXgF34toAUIOjTCiIrdyEZLycmRlEcmMftTXaYzcEaEaliJKKjiNgsyybGGENESyLaoy5Aq3rjmhy0EKJvRkQlM6+8KTPvUNtg26A+dEBE1o1EpU/ThacNFD4JMy/wDtHLwEfHegg/bHCaJdsQna42KIqC8zy3SK1jz9bhPE+qENHANauQWsee7x1RDN9hgDP1dLrh/wBfhSca9H5FMbxkRDH8DcY1iG00pdtkN4M0TafMvEEN8C7BGHw4lRq6Monooh/qZtMUqBkMXZU6Gqx/HFf85CDB0SzemgAAAABJRU5ErkJggg==</Data>
+			</Image>
+		</ButtonAction>
+		<ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+			<ID>Macro_bfe9797d-2540-4029-965a-d6beafa52796</ID>
+			<Name>Translator</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAFISURBVEhLtZQxTsMwFIZ7gcavB2DqFTgFBbXiCpWq2MIZ2CAZGJi7MEZCXdkZGHA2xo4M3ADGniDIkWPZL3ZiG/FJvxRb770viaPMZgaMsTYkeZ6fKKVXZm8QqvnIGDuMJF2img9430QN/0qShArUkzxGS2IE6jpOEitQ63AJbnbhqgmWuJoxlNIn15dmHjzu0YQIJP0d+4LrNVjwfbF+/rlctzLy2q5OYCBYbXZycJfVZtfvkxtxrZtiwAIfUIiaFO+vGRdL4M1errs9Lh7kHq7XxAigaForvDkS3txGCXyvaCgQtR4yxkDgOWQskK9LDxkDC3xgQbAkVECKZtsfrJnJrytUkEyqYFEuzkhFPqGCFscqTBVIfBKr6C8CiZTM7+anfxFk99k5qcjH5BO4fsVmrAZ111BCbQ0u4a2LSzAVq2ECKOHlF8RBpf2DUYfZAAAAAElFTkSuQmCC</Data>
+			</Image>
+		</ButtonAction>
+		<ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+			<ID>Macro_d2569089-ebd3-42a2-aec7-f02fb172f8aa</ID>
+			<Name>Align Left</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAABHSURBVEhLY2CgB8jIyEjKyspaQE0MMhNuAVTwP5XxAhRfjIKBBZSkIpTUggtQmIpGU8tQAJSkIlx4tCwaaYCSVDRaFg1+AADBoDL84VxiKQAAAABJRU5ErkJggg==</Data>
+			</Image>
+		</ButtonAction>
+		<ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+			<ID>Macro_e77f542f-7f3f-4be5-949d-90df3371390c</ID>
+			<Name>Align Center</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAABHSURBVEhLY2CgB8jIyEjKyspaQE0MMhNuAVTwP5XxAhRfjILBAyhJUSgpBxegMEWNppzBCihJObjwaFk0kgElKWq0LBqcAAC3VjL8KI4gwwAAAABJRU5ErkJggg==</Data>
+			</Image>
+		</ButtonAction>
+		<ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+			<ID>Macro_f4f4a403-a990-486a-bd00-f8d3135d3289</ID>
+			<Name>Align Right</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAABISURBVEhLY2CgB8jIyEjKyspaQE0MMhNuAVTwP5XxAhRfjILBCShJXSipCBegMHWNpqLBBChJLbjwaFk0CiCAktQ1WhYNHgAArQwy/JzmdZgAAAAASUVORK5CYII=</Data>
+			</Image>
+		</ButtonAction>
+		<ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+			<ID>Macro_62b6b9eb-17f9-40b3-b0b7-8299c09e3b1b</ID>
+			<Name>Dictate</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAFJSURBVEhL7ZS9ToRQEIV5EB/B2sZnMMYXsNCC4SbUlm5ks41vYGVlY2Vjo1Cw5UYLK38KLTQmLI3GHvORewlOBJZdjZp4khMuM2fOXAa4nvdbECXZKIqnxyWTbKTzCyGK88soyYud0+cHyJqY1s2FvTg73I2nb8uD8aO3fVJA1sTIaX1vDM7y182ju2tn7kiMnNb3BuNY3Z/c6wbEyGl9b/w36MTfa+D7/ooxpvq+Z21ADbWVURNEZMsYUxVisn5wdasbEFMNCmoroyYEQbCGmCv3UZKnHA+6gT0y0s9qOiEiT25Mw/N8gz8WQ3YNWRMjhwYtNdqnEbbgxe0II3bLSCxTZ44Gbf29zQQRuYFtj23NS53OdSIMwyVbXO6u3sjOvHxKNGg/VveAM+Il1jnXWNpQH0fb2BaCiFxAHf8yfHsDY8wQ6viP4h0VhorQghcgmAAAAABJRU5ErkJggg==</Data>
+			</Image>
+		</ButtonAction>
+		<ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+			<ID>Macro_b60ee92f-0521-4677-8235-000070b9e95b</ID>
+			<Name>Copy Format</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAH7SURBVEhLrZPPSxtBFMfzf9Sb99568ezR/gM91RzkzUAupb2VQotQjNnEIAieak+F0p4EvRRq8aLQiEq3ZnfwpMGfpcZkk6WQTPlu98XdYTc2P74w7M7M28/3zds3mcwYlcvlJoQQn4iogqe5P5IAJyJHSqlhgOfYTKJwKeU81ohoE3Mztq+klGtEVCeimhDiMdaS4NgL4yomI1WcERFtAxgCsn3gdU7iXil7a51ri7mR9Wjwtiq98VVJqx/bp1FYxGR4uK+K7wBvO8XvnmM94DIxlDUwPMz6FHCYRPeSTLgtTeOYfHdppq2KHxmMrLFmxkGmCZcr8QSAeqpQ/5cthvWt7VqzsaAEmVlHTWKBqC0b/DleehTb7KOU/n8edls2FoxSwMRThSrqD9NYQIqiJkKIZX7HuhmbQVnuylTSMGupYvm+U6XdiURxz7eOFvTt3stOz9CxzoIGSPnpt+7KztHh3nVfOIt7/2ZrTp+/n9K/vzzVjd0XvZP5PxcvW6614avSM8SH7xrJmaxUefbCV3z0a/OJPilPBqO2+jCYw6xp5+9ONyic1XLyh/j46vNMzyQ6vP1Xw8MhdFLTzR837Hzn4sN07CQjw1nBHakWvKb9tgswjPjnjwxnBXekWvAaB6+7OI3nWs20bhpafEfwX/73Eg6ssWc9Lv0FFNAxoJe+IjwAAAAASUVORK5CYII=</Data>
+			</Image>
+		</ButtonAction>
+		<ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+			<ID>Macro_7a89f03a-cd35-4c0b-a21c-857de6cde5d5</ID>
+			<Name>Paste Format</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAH7SURBVEhLrZPPSxtBFMfzf9Sb99568ezR/gM91RzkzUAupb2VQotQjNnEIAieak+F0p4EvRRq8aLQiEq3ZnfwpMGfpcZkk6WQTPlu98XdYTc2P74w7M7M28/3zds3mcwYlcvlJoQQn4iogqe5P5IAJyJHSqlhgOfYTKJwKeU81ohoE3Mztq+klGtEVCeimhDiMdaS4NgL4yomI1WcERFtAxgCsn3gdU7iXil7a51ri7mR9Wjwtiq98VVJqx/bp1FYxGR4uK+K7wBvO8XvnmM94DIxlDUwPMz6FHCYRPeSTLgtTeOYfHdppq2KHxmMrLFmxkGmCZcr8QSAeqpQ/5cthvWt7VqzsaAEmVlHTWKBqC0b/DleehTb7KOU/n8edls2FoxSwMRThSrqD9NYQIqiJkKIZX7HuhmbQVnuylTSMGupYvm+U6XdiURxz7eOFvTt3stOz9CxzoIGSPnpt+7KztHh3nVfOIt7/2ZrTp+/n9K/vzzVjd0XvZP5PxcvW6614avSM8SH7xrJmaxUefbCV3z0a/OJPilPBqO2+jCYw6xp5+9ONyic1XLyh/j46vNMzyQ6vP1Xw8MhdFLTzR837Hzn4sN07CQjw1nBHakWvKb9tgswjPjnjwxnBXekWvAaB6+7OI3nWs20bhpafEfwX/73Eg6ssWc9Lv0FFNAxoJe+IjwAAAAASUVORK5CYII=</Data>
+			</Image>
+		</ButtonAction>
+		<ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+			<ID>Macro_1b916b33-96da-4e5f-9944-0a6d7bc06f16</ID>
+			<Name>100%</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAETSURBVEhL7ZU9CsJAEIVzrxzDW3gIz2Cdxk4bKysLO8FKu1SaImAKgygiQVGLlS+wy2RjQhQTLTLwimF+3tvJ7MZxWvu5ud56VCcc1wtUncgQjP2TmoeJ8TvDUPnxVW1P9xQyVpSzjC55gu4kSgMkyiYU9GY74xNHhGwQHG6ZnOnmnOnhEKQQkv5ib4KD1TGnGLVx8jC+rpU5AGGGQAYkASfCLytGLULsHE6F4FIC2cgu1iNBhByPBj20uLcJZHGVnP8jkPPlA388oqJiuUWykQQi2LhSAvadLZFxlFOsfQTYF4vGldYUoFaPA9DcVmxfNE4uV7eUgEIa6Gfg1c5rxYBc+6Y38djln9hvwv49tNa8PQHwU1WNqNpiGwAAAABJRU5ErkJggg==</Data>
+			</Image>
+		</ButtonAction>
+		<ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+			<ID>RadialMenu_MenuRM_43680c5e-e279-4272-94c4-7d7de4c6abc3</ID>
+			<Name>RM CadMouse</Name>
+			<MenuID>MenuRM_43680c5e-e279-4272-94c4-7d7de4c6abc3</MenuID>
+		</ButtonAction>
+		<ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+			<ID>RadialMenu_MenuRM_d149b04f-47fe-493e-bc97-fbfbafb3b00e</ID>
+			<Name>Word RM</Name>
+			<MenuID>MenuRM_d149b04f-47fe-493e-bc97-fbfbafb3b00e</MenuID>
+		</ButtonAction>
+	</ButtonActions>
+	<Menus>
+		<Executable>3DxPieMenus.exe</Executable>
+		<Menu Type="Radial">
+			<ID>MenuRM_43680c5e-e279-4272-94c4-7d7de4c6abc3</ID>
+			<Name>RM CadMouse</Name>
+			<GesturesEnabled>true</GesturesEnabled>
+			<Style>FourButton</Style>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_1</ActionID>
+				</Input>
+				<Output>
+					<ActionID>Macro_41ea6371-9128-43ee-a3b1-254067204b44</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_2</ActionID>
+				</Input>
+				<Output>
+					<ActionID>Macro_Redo</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_3</ActionID>
+				</Input>
+				<Output>
+					<ActionID>Macro_1b916b33-96da-4e5f-9944-0a6d7bc06f16</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_4</ActionID>
+				</Input>
+				<Output>
+					<ActionID>Macro_Undo</ActionID>
+				</Output>
+			</Button>
+		</Menu>
+		<Menu Type="Radial">
+			<ID>MenuRM_d149b04f-47fe-493e-bc97-fbfbafb3b00e</ID>
+			<Name>Word RM</Name>
+			<GesturesEnabled>true</GesturesEnabled>
+			<Style>FourButton</Style>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_1</ActionID>
+				</Input>
+				<Output>
+					<ActionID>Macro_41ea6371-9128-43ee-a3b1-254067204b44</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_2</ActionID>
+				</Input>
+				<Output>
+					<ActionID>Macro_Save</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_3</ActionID>
+				</Input>
+				<Output>
+					<ActionID>Driver_ShowDriverGUI</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_4</ActionID>
+				</Input>
+				<Output>
+					<ActionID>Macro_Open</ActionID>
+				</Output>
+			</Button>
+		</Menu>
+	</Menus>
+	<Devices>
+		<Device>
+			<ID>ID_Standard_3D_Mouse</ID>
+			<Name>Standard 3D Mouse</Name>
+			<CurrentAxisBank>Default</CurrentAxisBank>
+			<CurrentButtonBank>Default</CurrentButtonBank>
+			<AxisBank Default="true">
+				<ID>Default</ID>
+				<Name>STR_DEFAULT_BANK</Name>
+				<InheritsFromID/>
+				<Axis>
+					<Enabled>true</Enabled>
+					<Input>
+						<ActionID>HIDMultiAxis_Rx</ActionID>
+						<Min>-512</Min>
+						<Max>511</Max>
+					</Input>
+					<Output>
+						<ActionID>MSOFFICE_word_vertical_scroll</ActionID>
+					</Output>
+				</Axis>
+				<Axis>
+					<Enabled>true</Enabled>
+					<Input>
+						<ActionID>HIDMultiAxis_Ry</ActionID>
+						<Min>-512</Min>
+						<Max>511</Max>
+					</Input>
+					<Output>
+						<ActionID>MSOFFICE_word_horizontal_scroll</ActionID>
+					</Output>
+				</Axis>
+				<Axis>
+					<Enabled>true</Enabled>
+					<Input>
+						<ActionID>HIDMultiAxis_Rz</ActionID>
+						<Min>-512</Min>
+						<Max>511</Max>
+					</Input>
+					<Output>
+						<ActionID>MSOFFICE_word_zoom</ActionID>
+					</Output>
+				</Axis>
+			</AxisBank>
+			<ButtonBank Default="true">
+				<ID>Default</ID>
+				<Name>STR_DEFAULT_BUTTONBANK</Name>
+				<InheritsFromID/>
+				<Button>
+					<Input>
+						<ActionID>V3DK_1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Macro_Copy</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_2</ActionID>
+					</Input>
+					<Output>
+						<ActionID>RadialMenu_MenuRM_d149b04f-47fe-493e-bc97-fbfbafb3b00e</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_3</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Macro_Paste</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_4</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Macro_ce822595-b6b5-4834-ae55-0d27c32959bf</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_5</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Macro_12695482-9a1e-41cb-8249-3f1375ad7b1a</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_6</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Macro_53ac43bc-a4aa-4ad0-a8ff-35da8e428c08</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_7</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Macro_d2569089-ebd3-42a2-aec7-f02fb172f8aa</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_8</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Macro_e77f542f-7f3f-4be5-949d-90df3371390c</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_9</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Macro_f4f4a403-a990-486a-bd00-f8d3135d3289</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_10</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Macro_793ce5cc-7055-43ab-b3fc-21f2ab5217dd</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_11</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Macro_bfe9797d-2540-4029-965a-d6beafa52796</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_12</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Macro_62b6b9eb-17f9-40b3-b0b7-8299c09e3b1b</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_FIT</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Macro_1b916b33-96da-4e5f-9944-0a6d7bc06f16</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+		</Device>
+		<Device>
+			<ID>ID_Standard_2D_Mouse</ID>
+			<Name>Standard 2D Mouse</Name>
+			<AlternateButtonBank>ID_SharedButtonBank</AlternateButtonBank>
+			<UseAlternateButtonBank>false</UseAlternateButtonBank>
+			<ButtonBank Default="true">
+				<ID>Default</ID>
+				<Name>STR_DEFAULT_BUTTONBANK</Name>
+				<InheritsFromID/>
+				<Button>
+					<Input>
+						<ActionID>V2DK_FORWARD</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Macro_b60ee92f-0521-4677-8235-000070b9e95b</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V2DK_BACKWARD</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Macro_7a89f03a-cd35-4c0b-a21c-857de6cde5d5</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V2DK_RADIALMENU</ActionID>
+					</Input>
+					<Output>
+						<ActionID>RadialMenu_MenuRM_43680c5e-e279-4272-94c4-7d7de4c6abc3</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+		</Device>
+		<Device>
+			<ID>ID_Standard_Keyboard</ID>
+			<Name>Standard Keyboard</Name>
+			<ButtonBank Default="true">
+				<ID>Default</ID>
+				<Name>STR_DEFAULT_BUTTONBANK</Name>
+				<InheritsFromID/>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Macro_ce822595-b6b5-4834-ae55-0d27c32959bf</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F2</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Macro_12695482-9a1e-41cb-8249-3f1375ad7b1a</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F3</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Macro_53ac43bc-a4aa-4ad0-a8ff-35da8e428c08</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F4</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Macro_134c36e7-9610-4833-a570-fda9cb51af4e</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F5</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Macro_41ea6371-9128-43ee-a3b1-254067204b44</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F6</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Macro_dc13c356-66bf-4519-bdbb-5b9cf42f8a97</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F7</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Macro_793ce5cc-7055-43ab-b3fc-21f2ab5217dd</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F8</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Macro_bfe9797d-2540-4029-965a-d6beafa52796</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F9</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Macro_d2569089-ebd3-42a2-aec7-f02fb172f8aa</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F10</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Macro_e77f542f-7f3f-4be5-949d-90df3371390c</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F11</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Macro_f4f4a403-a990-486a-bd00-f8d3135d3289</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F12</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Macro_62b6b9eb-17f9-40b3-b0b7-8299c09e3b1b</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+		</Device>
+	</Devices>
+</AppCfg>

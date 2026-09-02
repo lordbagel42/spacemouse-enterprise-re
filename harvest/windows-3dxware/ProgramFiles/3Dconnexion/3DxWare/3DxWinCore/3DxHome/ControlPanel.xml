@@ -1,0 +1,71 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<Applet
+	xmlns=""
+	FileFormatVersion="1.0"
+	ThisFileVersion="1.0">
+  <en-US>
+    <Label>Settings</Label>
+    <Icon>3DxHome_BTN_Properties_std.png</Icon>
+    <IconSelected>3DxHome_BTN_Properties_over.png</IconSelected>
+	<IconPressed>3DxHome_BTN_Properties_pressed.png</IconPressed>
+    <ToolTip></ToolTip>
+    <Command>3DxService.exe</Command>
+	<Arguments>-showGUI</Arguments>
+    <PathReg>
+      <Key>HKEY_LOCAL_MACHINE\SOFTWARE\3Dconnexion\3DxWare</Key>
+      <Value>Home Directory</Value>
+    </PathReg>
+  </en-US>
+  <de-DE>
+    <Label>Einstellungen</Label>
+    <Icon>3DxHome_BTN_Properties_std.png</Icon>
+    <IconSelected>3DxHome_BTN_Properties_over.png</IconSelected>
+	<IconPressed>3DxHome_BTN_Properties_pressed.png</IconPressed>
+    <ToolTip></ToolTip>
+    <Command>3DxService.exe</Command>
+	<Arguments>-showGUI</Arguments>
+    <PathReg>
+      <Key>HKEY_LOCAL_MACHINE\SOFTWARE\3Dconnexion\3DxWare</Key>
+      <Value>Home Directory</Value>
+    </PathReg>
+  </de-DE>
+  <fr-FR>
+    <Label>Paramètres</Label>
+    <Icon>3DxHome_BTN_Properties_std.png</Icon>
+    <IconSelected>3DxHome_BTN_Properties_over.png</IconSelected>
+	<IconPressed>3DxHome_BTN_Properties_pressed.png</IconPressed>
+    <ToolTip></ToolTip>
+    <Command>3DxService.exe</Command>
+	<Arguments>-showGUI</Arguments>
+    <PathReg>
+      <Key>HKEY_LOCAL_MACHINE\SOFTWARE\3Dconnexion\3DxWare</Key>
+      <Value>Home Directory</Value>
+    </PathReg>
+  </fr-FR>
+  <zh-CN>
+    <Label>设置</Label>
+    <Icon>3DxHome_BTN_Properties_std.png</Icon>
+    <IconSelected>3DxHome_BTN_Properties_over.png</IconSelected>
+	<IconPressed>3DxHome_BTN_Properties_pressed.png</IconPressed>
+    <ToolTip></ToolTip>
+    <Command>3DxService.exe</Command>
+	<Arguments>-showGUI</Arguments>
+    <PathReg>
+      <Key>HKEY_LOCAL_MACHINE\SOFTWARE\3Dconnexion\3DxWare</Key>
+      <Value>Home Directory</Value>
+    </PathReg>
+  </zh-CN>
+  <ja-JP>
+    <Label>設定</Label>
+    <Icon>3DxHome_BTN_Properties_std.png</Icon>
+    <IconSelected>3DxHome_BTN_Properties_over.png</IconSelected>
+	<IconPressed>3DxHome_BTN_Properties_pressed.png</IconPressed>
+    <ToolTip></ToolTip>
+    <Command>3DxService.exe</Command>
+	<Arguments>-showGUI</Arguments>
+    <PathReg>
+      <Key>HKEY_LOCAL_MACHINE\SOFTWARE\3Dconnexion\3DxWare</Key>
+      <Value>Home Directory</Value>
+    </PathReg>
+  </ja-JP>
+</Applet>

@@ -1,0 +1,24 @@
+{
+	"FileVersion": 3,
+	"Version": 20,
+	"VersionName": "1.3.6",
+	"FriendlyName": "3DxUnreal",
+	"Description": "3Dconnexion Plugin for Unreal Editor",
+	"Category": "Input Devices",
+	"CreatedBy": "3Dconnexion",
+	"CreatedByURL": "https://www.3dconnexion.com",
+	"DocsURL": "https://3dconnexion.com/applications/epic-games-unreal-engine",
+	"MarketplaceURL": "com.epicgames.launcher://ue/marketplace/product/69b0440971b24321b1ccf3bc2d370b79",
+	"SupportURL": "https://3dconnexion.com/support",
+	"EngineVersion": "4.26.0",
+	"CanContainContent": true,
+	"EnabledByDefault": true,
+	"Installed": true,
+	"Modules": [
+		{
+			"Name": "TDxUnrealEditor",
+			"Type": "Editor",
+			"LoadingPhase": "PostEngineInit"
+		}
+	]
+}

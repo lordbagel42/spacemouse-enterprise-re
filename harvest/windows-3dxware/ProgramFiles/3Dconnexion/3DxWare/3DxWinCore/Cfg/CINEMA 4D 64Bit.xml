@@ -1,0 +1,498 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+(c) Copyright 3Dconnexion. All rights reserved. 
+-->
+<AppCfg  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Default="true" CfgFormatVersion="1.3" ThisFileVersion="1.12">
+  <CfgProperties>
+    <ID>ID_STR_CINEMA4D64BIT</ID>
+    <Name>STR_CINEMA4D64BIT</Name>
+    <InheritsFromID>ID_Default_Cfg</InheritsFromID>
+  </CfgProperties>
+  <AppInfo>
+    <Signature>
+      <Name>STR_CINEMA4D64BIT</Name>
+      <ExecutableName>CINEMA 4D 64 Bit.exe</ExecutableName>
+      <VersionRange>
+        <Max>2023.1.9999</Max>
+      </VersionRange>
+      <Transport>MWM</Transport>
+    </Signature>
+    <Options>
+      <IgnoreMouseWheelInertia>true</IgnoreMouseWheelInertia>
+      <SendDeviceChangeEvent>false</SendDeviceChangeEvent>
+    </Options>
+  </AppInfo>
+  <AuthorInfo>
+    <DriverVersion>17.6.1</DriverVersion>
+    <Created>
+      <Tool>3DxService.exe</Tool>
+      <Version>17.5.5</Version>
+      <Date>2017:11:2:28:10:58:11:745</Date>
+      <User>3DxCfgAdmin</User>
+    </Created>
+    <LastChange>
+      <Tool>XMLCfgEditor.exe</Tool>
+      <Version>17.6.1</Version>
+      <Date>5/26/2023 10:24:25 AM UTC</Date>
+      <User>jwick</User>
+    </LastChange>
+  </AuthorInfo>
+  <Settings>
+    <ResponseCurve>1.7</ResponseCurve>
+  </Settings>
+  <MacroTable>
+    <MacroEntry>
+      <ID>Brush</ID>
+      <Sequence>
+        <KeyPress>10</KeyPress>
+        <KeyRelease>10</KeyRelease>
+        <KeyPress>06</KeyPress>
+        <KeyRelease>06</KeyRelease>
+      </Sequence>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Bevel</ID>
+      <Sequence>
+        <KeyPress>10</KeyPress>
+        <KeyRelease>10</KeyRelease>
+        <KeyPress>16</KeyPress>
+        <KeyRelease>16</KeyRelease>
+      </Sequence>
+    </MacroEntry>
+  </MacroTable>
+  <ButtonActions>
+    <ButtonAction Type="App" xsi:type="ButtonAction_App">
+      <ID>App_PassToApplication</ID>
+      <Name>STR_APP_PASSTOAPPLICATION</Name>
+    </ButtonAction>
+    <ButtonAction Type="App" xsi:type="ButtonAction_App">
+      <ID>App_ResetYourView</ID>
+      <Name>STR_APP_RESETYOURVIEW</Name>
+    </ButtonAction>
+    <ButtonAction Type="App" xsi:type="ButtonAction_App">
+      <ID>App_ShowYourGUI</ID>
+      <Name>STR_APP_SHOWYOURGUI</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_C4D_PlayForwardsStop</ID>
+      <Name>STR_C4D_PLAYFS</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_C4D_Mirror</ID>
+      <Name>STR_C4D_MIRROR</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_C4D_StitchandSew</ID>
+      <Name>STR_C4D_STITCHANDSEW</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_C4D_Bevel</ID>
+      <Name>STR_C4D_BEVEL</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_C4D_MatrixExtrude</ID>
+      <Name>STR_C4D_MATRIXEXTRUDE</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_C4D_SmoothShift</ID>
+      <Name>STR_C4D_SMOOTHSHIFT</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_C4D_Magnet</ID>
+      <Name>STR_C4D_MAGNET</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_C4D_Bridge</ID>
+      <Name>STR_C4D_BRIDGE</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_C4D_Extrude</ID>
+      <Name>STR_C4D_EXTRUDE</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_C4D_CreatePolygon</ID>
+      <Name>STR_C4D_CREATEPOLYGON</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_C4D_ZoomToGeometry</ID>
+      <Name>STR_C4D_ZOOMTOGEOMETRY</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_C4D_MaterialsManager</ID>
+      <Name>STR_C4D_MATERIALSMANAGER</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_C4D_Timeline</ID>
+      <Name>STR_C4D_TIMELINE</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_C4D_RenderSettings</ID>
+      <Name>STR_C4D_RENDERSETTINGS</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_C4D_ScaleTool</ID>
+      <Name>STR_C4D_SCALETOOL</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_C4D_RotateTool</ID>
+      <Name>STR_C4D_ROTATETOOL</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_C4D_MoveTool</ID>
+      <Name>STR_C4D_MOVETOOL</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_C4D_FrontView</ID>
+      <Name>STR_FRONTVIEW</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_C4D_Pforwards</ID>
+      <Name>STR_C4D_PFORWARDS</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_C4D_RAView</ID>
+      <Name>STR_C4D_RAV</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_C4D_RightView</ID>
+      <Name>STR_RIGHTVIEW</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_C4D_TopView</ID>
+      <Name>STR_TOPVIEW</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_C4D_PerspectiveView</ID>
+      <Name>STR_C4D_PERSPECTIVE</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_C4D_Bot</ID>
+      <Name>STR_C4D_BOT</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_C4D_NextFrame</ID>
+      <Name>STR_C4D_NEXTFRAME</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_C4D_Eot</ID>
+      <Name>STR_C4D_EOT</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Bevel</ID>
+      <Name>Bevel</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Brush</ID>
+      <Name>Brush</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_C4D_PreviousFrame</ID>
+      <Name>STR_C4D_PREVIOUSFRAME</Name>
+    </ButtonAction>
+    <ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+      <ID>RadialMenu_MenuRM1</ID>
+      <Name>Tools</Name>
+      <Image>
+        <Source>[driver_images:HIDMouse_RadialMenu.png]</Source>
+      </Image>
+      <MenuID>MenuRM1</MenuID>
+    </ButtonAction>
+    <ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+      <ID>RadialMenu_MenuRM3</ID>
+      <Name>CADMouse</Name>
+      <Image>
+        <Source>[driver_images:HIDMouse_RadialMenu.png]</Source>
+      </Image>
+      <MenuID>MenuRM3</MenuID>
+    </ButtonAction>
+  </ButtonActions>
+  <Menus>
+    <Executable>3DxPieMenus.exe</Executable>
+    <Menu Type="Radial">
+      <ID>MenuRM1</ID>
+      <Name>Tools</Name>
+      <GesturesEnabled>true</GesturesEnabled>
+      <Style>FourButton</Style>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_1</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Driver_Toggle_3DxNumPad</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_2</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_C4D_CreatePolygon</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_3</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_C4D_ZoomToGeometry</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_4</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_C4D_Extrude</ActionID>
+        </Output>
+      </Button>
+    </Menu>
+    <Menu Type="Radial">
+      <ID>MenuRM3</ID>
+      <Name>CADMouse</Name>
+      <GesturesEnabled>true</GesturesEnabled>
+      <Style>FourButton</Style>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_1</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Driver_Toggle_3DxNumPad</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_2</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_C4D_PlayForwardsStop</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_3</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_C4D_ZoomToGeometry</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_4</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_C4D_CreatePolygon</ActionID>
+        </Output>
+      </Button>
+    </Menu>
+  </Menus>
+  <Devices>
+    <Device>
+      <ID>ID_Standard_3D_Mouse</ID>
+      <Name>Standard 3D Mouse</Name>
+       
+      <ButtonBank Default="true">
+        <ID>Default</ID>
+        <Name>STR_DEFAULT_BUTTONBANK</Name>
+        <InheritsFromID/>
+        <Button>
+          <Input>
+            <ActionID>V3DK_1</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Driver_Toggle_3DxNumPad</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_FIT</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_C4D_ZoomToGeometry</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_2</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_C4D_CreatePolygon</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_3</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_C4D_Extrude</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_4</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_C4D_Bridge</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_5</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_C4D_Magnet</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_6</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_C4D_SmoothShift</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_7</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_C4D_MatrixExtrude</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_8</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_C4D_Bevel</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_9</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_C4D_StitchandSew</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_10</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_C4D_Mirror</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_11</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Brush</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_12</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Bevel</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_MENU</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Driver_ShowDriverGUI</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_PLUS</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Driver_IncreaseAppScale</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_MINUS</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Driver_DecreaseAppScale</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_MENU_1</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Base_RadialMenu_CommonTools</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_MENU_2</ActionID>
+          </Input>
+          <Output>
+            <ActionID>RadialMenu_MenuRM1</ActionID>
+          </Output>
+        </Button>
+      </ButtonBank>
+    </Device>
+    <Device>
+      <ID>ID_Standard_2D_Mouse</ID>
+      <Name>Standard 2D Mouse</Name>
+      <AlternateButtonBank>ID_SharedButtonBank</AlternateButtonBank>
+      <UseAlternateButtonBank>false</UseAlternateButtonBank>
+      <ButtonBank Default="true">
+        <ID>Default</ID>
+        <Name>STR_DEFAULT_BUTTONBANK</Name>
+        <InheritsFromID/>
+        <Button>
+          <Input>
+            <ActionID>V2DK_FORWARD</ActionID>
+          </Input>
+          <Output>
+            <ActionID>MotionMacro_Wheel_25_In</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V2DK_BACKWARD</ActionID>
+          </Input>
+          <Output>
+            <ActionID>MotionMacro_Wheel_25_Out</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V2DK_RADIALMENU</ActionID>
+          </Input>
+          <Output>
+            <ActionID>RadialMenu_MenuRM3</ActionID>
+          </Output>
+        </Button>
+      </ButtonBank>
+    </Device>
+  </Devices>
+  <UI>
+    <ButtonFlyouts>
+      <Category Sort="false">
+        <ID>UI_3Dx</ID>
+        <Name>STR_UI_3DX</Name>
+		<Category Sort="false">
+			<ID>UI_3Dx_QuickZoom</ID>
+			<Name>STR_UI_3DX_QUICKZOOM</Name>
+			<ButtonAction><ID>MotionMacro_Wheel_25_In</ID></ButtonAction>
+			<ButtonAction><ID>MotionMacro_Wheel_25_Out</ID></ButtonAction>
+		</Category>
+	  </Category>
+      <Category>
+        <ID>UI_RadialMenus</ID>
+        <Name>STR_UI_RADIALMENUS</Name>
+        <ButtonAction><ID>Base_RadialMenu_Views_V3DK</ID></ButtonAction>
+      </Category>
+    </ButtonFlyouts>
+  </UI>
+</AppCfg>

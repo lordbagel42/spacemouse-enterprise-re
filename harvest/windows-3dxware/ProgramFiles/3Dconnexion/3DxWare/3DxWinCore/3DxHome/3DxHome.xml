@@ -1,0 +1,61 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<Control
+	xmlns=""
+	FileFormatVersion="1.0"
+	ThisFileVersion="1.0">
+  <ShowAtStartup>true</ShowAtStartup>
+  <ShowAtStartupText>
+    <en-US>Show at system startup</en-US>
+    <de-DE>Beim Start immer anzeigen</de-DE>
+    <fr-FR>Toujours afficher au démarrage</fr-FR>
+    <zh-CN>始终在启动时显示</zh-CN>
+    <ja-JP>起動時に表示する</ja-JP>
+  </ShowAtStartupText>
+  <Applets>
+    <Applet>
+      <Name>Trainer.xml</Name>
+      <Position>1</Position>
+      <Enabled>true</Enabled>
+    </Applet>
+    <Applet>
+      <Name>Manual.xml</Name>
+      <Position>2</Position>
+      <Enabled>true</Enabled>
+    </Applet>
+    <Applet>
+      <Name>ControlPanel.xml</Name>
+      <Position>3</Position>
+      <Enabled>true</Enabled>
+    </Applet>
+    <Applet>
+      <Name>3DxViewer.xml</Name>
+      <Position>4</Position>
+      <Enabled>true</Enabled>
+    </Applet>
+    <Applet>
+      <Name>Demo.xml</Name>
+      <Position>5</Position>
+      <Enabled>true</Enabled>
+    </Applet>
+    <Applet>
+      <Name>Registration.xml</Name>
+      <Position>6</Position>
+      <Enabled>true</Enabled>
+    </Applet>
+    <Applet>
+      <Name>Videos.xml</Name>
+      <Position>7</Position>
+      <Enabled>true</Enabled>
+    </Applet>
+    <Applet>
+      <Name>Feedback.xml</Name>
+      <Position>8</Position>
+      <Enabled>true</Enabled>
+    </Applet>
+    <Applet>
+      <Name>Support.xml</Name>
+      <Position>9</Position>
+      <Enabled>true</Enabled>
+    </Applet>
+  </Applets>
+</Control>

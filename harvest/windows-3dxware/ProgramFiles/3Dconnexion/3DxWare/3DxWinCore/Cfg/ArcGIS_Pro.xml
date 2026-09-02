@@ -1,0 +1,159 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!--
+(c) Copyright 3Dconnexion. All rights reserved. 
+-->
+<AppCfg xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Default="true" CfgFormatVersion="1.3" ThisFileVersion="3.0">
+	<CfgProperties>
+		<ID>ID_ArcGIS_Pro</ID>
+		<Name>ArcGIS Pro</Name>
+		<InheritsFromID>ID_Default_S80_Cfg</InheritsFromID>
+	</CfgProperties>
+	<AppInfo>
+		<Signature>
+			<Name>ArcGIS Pro</Name>
+			<ExecutableName>ArcGISPro\.exe</ExecutableName>
+			<SiOpenAppName>ArcGISPro</SiOpenAppName>
+		</Signature>
+		<Options>
+			<UseSiOpenAppName>true</UseSiOpenAppName>
+		</Options>
+	</AppInfo>
+	<AuthorInfo>
+		<DriverVersion>17.8.18.20741</DriverVersion>
+		<Created>
+			<Tool>3DxSmartUI.exe</Tool>
+			<Version>1.2.24031.20738</Version>
+			<Date>2024:2:2:6:11:31:54:487</Date>
+			<User>pkelian</User>
+		</Created>
+		<LastChange>
+			<Tool>3DxSmartUI.exe</Tool>
+			<Version>1.2.24207.21031</Version>
+			<Date>2024:8:5:23:9:56:25:528</Date>
+			<User>ngomes</User>
+		</LastChange>
+	</AuthorInfo>
+	<Settings>
+		<ScaleX>1.75</ScaleX>
+		<ScaleY>1.75</ScaleY>
+		<ScaleZ>1.75</ScaleZ>
+		<ScaleRx>0.9</ScaleRx>
+		<ScaleRz>2.0</ScaleRz>
+	</Settings>
+	<ButtonActions xmlns:driver_images="./images/3DxService/">
+		<!-- Since all the V3DK view buttons are here, add a Views RadialMenu -->
+		<ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+			<ID>RadialMenu_MenuRM_313113f6-5707-4715-a9c1-0e23f9af503f</ID>
+			<Name>Settings</Name>
+			<MenuID>MenuRM_313113f6-5707-4715-a9c1-0e23f9af503f</MenuID>
+		</ButtonAction>
+	</ButtonActions>
+	<Menus>
+		<Executable>3DxPieMenus.exe</Executable>
+		<Menu Type="Radial">
+			<ID>MenuRM_313113f6-5707-4715-a9c1-0e23f9af503f</ID>
+			<Name>Settings</Name>
+			<GesturesEnabled>true</GesturesEnabled>
+			<Style>FourButton</Style>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_1</ActionID>
+				</Input>
+				<Output>
+					<ActionID>Driver_ModerateSpeedAppScale</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_2</ActionID>
+				</Input>
+				<Output>
+					<ActionID>Driver_FastSpeedAppScale</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_3</ActionID>
+				</Input>
+				<Output>
+					<ActionID>Driver_ShowDriverGUI</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_4</ActionID>
+				</Input>
+				<Output>
+					<ActionID>Driver_LowSpeedAppScale</ActionID>
+				</Output>
+			</Button>
+		</Menu>
+	</Menus>
+	<Devices>
+		<Device>
+			<ID>ID_Standard_3D_Mouse</ID>
+			<Name>Standard 3D Mouse</Name>
+			<ButtonBank Default="true">
+				<ID>Default</ID>
+				<Name>STR_DEFAULT_BUTTONBANK</Name>
+				<InheritsFromID/>
+				<Button>
+					<Input>
+						<ActionID>V3DK_1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Driver_LowSpeedAppScale</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_2</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Driver_ModerateSpeedAppScale</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_3</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Driver_FastSpeedAppScale</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_MENU_1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>RadialMenu_MenuRM_313113f6-5707-4715-a9c1-0e23f9af503f</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+		</Device>
+		<Device>
+			<ID>ID_Standard_2D_Mouse</ID>
+			<ButtonBank Default="true">
+				<ID>Default</ID>
+				<Name>STR_DEFAULT_BUTTONBANK</Name>
+				<InheritsFromID/>
+				<Button>
+					<Input>
+						<ActionID>V2DK_FORWARD</ActionID>
+					</Input>
+					<Output>
+						<ActionID>MotionMacro_Wheel_In</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V2DK_BACKWARD</ActionID>
+					</Input>
+					<Output>
+						<ActionID>MotionMacro_Wheel_Out</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+		</Device>
+	</Devices>
+</AppCfg>

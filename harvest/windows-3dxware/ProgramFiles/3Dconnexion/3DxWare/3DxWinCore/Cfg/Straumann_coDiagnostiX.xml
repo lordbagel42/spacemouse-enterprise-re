@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+(c) Copyright 3Dconnexion. All rights reserved. 
+-->
+<AppCfg xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Default="true" CfgFormatVersion="1.3" ThisFileVersion="3.0">
+	<CfgProperties>
+		<ID>ID_Straumann_coDiagnostiX</ID>
+		<Name>coDiagnostiX</Name>
+		<InheritsFromID>ID_Default_Cfg</InheritsFromID>
+	</CfgProperties>
+	<AppInfo>
+		<Signature>
+			<Name>coDiagnostiX</Name>
+			<ExecutableName>coDiagnostiX\.exe</ExecutableName>
+			<Transport>S80</Transport>
+		</Signature>
+		<Options>
+			<IgnoreMouseWheelInertia>true</IgnoreMouseWheelInertia>
+			<SendDeviceChangeEvent>false</SendDeviceChangeEvent>
+		</Options>
+	</AppInfo>
+	<AuthorInfo>
+		<DriverVersion>17.9.0.21038</DriverVersion>
+		<Created>
+			<Tool>3DxSmartUi</Tool>
+			<Version>1.2.24354.21231</Version>
+			<Date>2025:2:2:25:11:52:47:379</Date>
+			<User>E1C3F084-C6E5-4BCF-BC58-EA9D07F954A6</User>
+		</Created>
+		<LastChange>
+			<Tool>3DxSmartUI.exe</Tool>
+			<Version>1.2.24207.21031</Version>
+			<Date>2024:8:1:26:12:33:18:213</Date>
+			<User>C9D1756B-10F7-4636-AA56-A67B62981C91</User>
+		</LastChange>
+	</AuthorInfo>
+	<Settings>
+		<ResponseCurve>1.7</ResponseCurve>
+		<ScaleX>6.50</ScaleX>
+		<ScaleY>6.50</ScaleY>
+		<ScaleZ>6.50</ScaleZ>
+		<ScaleRx>4.50</ScaleRx>
+		<ScaleRy>4.50</ScaleRy>
+		<ScaleRz>4.50</ScaleRz>
+	</Settings>
+</AppCfg>

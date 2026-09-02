@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (c) 2016-2023 3Dconnexion. All rights reserved. $Revision$ -->
+<!-- 06/27/16 CRO Added support for macOS
+     04/27/16 MSB Added component directory to the path variable to be able
+                  to find the dependencies
+     -->
+<ApplicationPackage SchemaVersion="1.0"
+                    AutodeskProduct="Maya"
+                    Name="3DxMaya"
+                    Description="3Dconnexion Plug-In for Maya"
+                    AppVersion="6.0.17"
+                    ProductType="Application"
+                    Icon="./Contents/docs/3dxicon.ico"
+                    HelpFile="./Contents/docs/index.html"
+                    Author="3Dconnexion"
+                    ProductCode="{72502DBA-C9E9-4F48-B4E0-86B066494462}"
+                    UpgradeCode="{E27801D3-9CB6-439B-ADB9-F2BCE61054A7}"
+                    OnlineDocumentation="www.3dconnexion.com">
+  <CompanyDetails Name="3Dconnexion"
+                  Url="www.3dconnexion.com"
+                  Email="info@3dconnexion.com"
+                  Phone=" " />
+
+  <!-- Only for Maya 2014 and newer -->
+  <RuntimeRequirements SupportPath="./Contents/docs"
+                       OS="win64|macOS"
+                       Platform="Maya"
+                       SeriesMin="2018"
+                       SeriesMax="2027" />
+
+   <!--*************************** macOS Plug-ins ***********************************-->
+   <Components Description="plug-ins">
+     <RuntimeRequirements OS="macOS"
+     Platform="Maya"
+     SeriesMin="2026"
+     SeriesMax="2026" />
+     <MayaEnv expr="MAYA_PLUG_IN_PATH+:=2026" />
+     <MayaEnv expr="PATH+:=2026" />
+     <ComponentEntry ModuleName="./Contents/2026/3DxMaya.bundle" />
+   </Components>
+
+   <Components Description="plug-ins">
+     <RuntimeRequirements OS="macOS"
+     Platform="Maya"
+     SeriesMin="2025"
+     SeriesMax="2025" />
+     <MayaEnv expr="MAYA_PLUG_IN_PATH+:=2025" />
+     <MayaEnv expr="PATH+:=2025" />
+     <ComponentEntry ModuleName="./Contents/2025/3DxMaya.bundle" />
+   </Components>
+
+   <Components Description="plug-ins">
+     <RuntimeRequirements OS="macOS"
+     Platform="Maya"
+     SeriesMin="2024"
+     SeriesMax="2024" />
+     <MayaEnv expr="MAYA_PLUG_IN_PATH+:=2024" />
+     <MayaEnv expr="PATH+:=2024" />
+     <ComponentEntry ModuleName="./Contents/2024/3DxMaya.bundle" />
+   </Components>
+
+   <Components Description="plug-ins">
+     <RuntimeRequirements OS="macOS"
+     Platform="Maya"
+     SeriesMin="2023"
+     SeriesMax="2023" />
+     <MayaEnv expr="MAYA_PLUG_IN_PATH+:=2023" />
+     <MayaEnv expr="PATH+:=2023" />
+     <ComponentEntry ModuleName="./Contents/2023/3DxMaya.bundle" />
+   </Components>
+
+   <Components Description="plug-ins">
+     <RuntimeRequirements OS="macOS"
+     Platform="Maya"
+     SeriesMin="2022"
+     SeriesMax="2022" />
+     <MayaEnv expr="MAYA_PLUG_IN_PATH+:=2022" />
+     <MayaEnv expr="PATH+:=2022" />
+     <ComponentEntry ModuleName="./Contents/2022/3DxMaya.bundle" />
+   </Components>
+
+   <Components Description="plug-ins">
+     <RuntimeRequirements OS="macOS"
+     Platform="Maya"
+     SeriesMin="2020"
+     SeriesMax="2020" />
+     <MayaEnv expr="MAYA_PLUG_IN_PATH+:=2020" />
+     <MayaEnv expr="PATH+:=2020" />
+     <ComponentEntry ModuleName="./Contents/2020/3DxMaya.bundle" />
+   </Components>
+  <!--*************************** Windows Plug-ins ***********************************-->
+  <Components Description="plug-ins">
+    <RuntimeRequirements OS="win64"
+                         Platform="Maya"
+                         SeriesMin="2027"
+                         SeriesMax="2027" />
+    <MayaEnv expr="MAYA_PLUG_IN_PATH+:=win64/2027" />
+    <MayaEnv expr="PATH+:=win64/2027" />
+    <ComponentEntry ModuleName="./Contents/win64/2027/3DxMaya.mll" />
+  </Components>
+  
+  <Components Description="plug-ins">
+    <RuntimeRequirements OS="win64"
+                         Platform="Maya"
+                         SeriesMin="2026"
+                         SeriesMax="2026" />
+    <MayaEnv expr="MAYA_PLUG_IN_PATH+:=win64/2026" />
+    <MayaEnv expr="PATH+:=win64/2026" />
+    <ComponentEntry ModuleName="./Contents/win64/2026/3DxMaya.mll" />
+  </Components>
+
+  <Components Description="plug-ins">
+    <RuntimeRequirements OS="win64"
+                         Platform="Maya"
+                         SeriesMin="2025"
+                         SeriesMax="2025" />
+    <MayaEnv expr="MAYA_PLUG_IN_PATH+:=win64/2025" />
+    <MayaEnv expr="PATH+:=win64/2025" />
+    <ComponentEntry ModuleName="./Contents/win64/2025/3DxMaya.mll" />
+  </Components>
+
+  <Components Description="plug-ins">
+    <RuntimeRequirements OS="win64"
+                         Platform="Maya"
+                         SeriesMin="2024"
+                         SeriesMax="2024" />
+    <MayaEnv expr="MAYA_PLUG_IN_PATH+:=win64/2024" />
+    <MayaEnv expr="PATH+:=win64/2024" />
+    <ComponentEntry ModuleName="./Contents/win64/2024/3DxMaya.mll" />
+  </Components>
+
+  <Components Description="plug-ins">
+    <RuntimeRequirements OS="win64"
+                         Platform="Maya"
+                         SeriesMin="2023"
+                         SeriesMax="2023" />
+    <MayaEnv expr="MAYA_PLUG_IN_PATH+:=win64/2023" />
+    <MayaEnv expr="PATH+:=win64/2023" />
+    <ComponentEntry ModuleName="./Contents/win64/2023/3DxMaya.mll" />
+  </Components>
+
+  <Components Description="plug-ins">
+    <RuntimeRequirements OS="win64"
+                         Platform="Maya"
+                         SeriesMin="2022"
+                         SeriesMax="2022" />
+    <MayaEnv expr="MAYA_PLUG_IN_PATH+:=win64/2022" />
+    <MayaEnv expr="PATH+:=win64/2022" />
+    <ComponentEntry ModuleName="./Contents/win64/2022/3DxMaya.mll" />
+  </Components>
+
+  <Components Description="plug-ins">
+    <RuntimeRequirements OS="win64"
+                         Platform="Maya"
+                         SeriesMin="2020"
+                         SeriesMax="2020" />
+    <MayaEnv expr="MAYA_PLUG_IN_PATH+:=win64/2020" />
+    <MayaEnv expr="PATH+:=win64/2020" />
+    <ComponentEntry ModuleName="./Contents/win64/2020/3DxMaya.mll" />
+  </Components>
+
+  <Components Description="plug-ins">
+    <RuntimeRequirements OS="win64"
+                         Platform="Maya"
+                         SeriesMin="2019"
+                         SeriesMax="2019" />
+    <MayaEnv expr="MAYA_PLUG_IN_PATH+:=win64/2019" />
+    <MayaEnv expr="PATH+:=win64/2019" />
+    <ComponentEntry ModuleName="./Contents/win64/2019/3DxMaya.mll" />
+  </Components>
+
+  <Components Description="plug-ins">
+    <RuntimeRequirements OS="win64"
+                         Platform="Maya"
+                         SeriesMin="2018"
+                         SeriesMax="2018" />
+    <MayaEnv expr="MAYA_PLUG_IN_PATH+:=win64/2018" />
+    <MayaEnv expr="PATH+:=win64/2018" />
+    <ComponentEntry ModuleName="./Contents/win64/2018/3DxMaya.mll" />
+  </Components>
+
+  <!-- MEL Scripts -->
+  <Components Description="MEL scripts">
+    <RuntimeRequirements OS="win32|win64|macOS"
+                         Platform="Maya"
+                         SeriesMin="2018" />
+    <MayaEnv expr="MAYA_SCRIPT_PATH+:=scripts" />
+    <ComponentEntry ModuleName="./Contents/scripts/3DxMaya_load.mel" />
+    <ComponentEntry ModuleName="./Contents/scripts/C3Dconnexion.mel" />
+  </Components>
+
+  <!-- Icons -->
+  <Components Description="icons">
+    <MayaEnv expr="XBMLANGPATH+:=icons" />
+    <RuntimeRequirements OS="win32|win64|macOS"
+                         Platform="Maya"
+                         SeriesMin="2018" />
+    <ComponentEntry ModuleName="./Contents/icons/3DxPivot.png" />
+  </Components>
+</ApplicationPackage>

@@ -1,0 +1,942 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<AppCfg xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Default="true" CfgFormatVersion="1.3" ThisFileVersion="1.12" xml:space="preserve">
+	<CfgProperties>
+		<ID>ID_KiCad Eeschema</ID>
+		<Name>KiCad</Name>
+		<InheritsFromID>ID_Default_S80_Navlib_Cfg</InheritsFromID>
+	</CfgProperties>
+	<AppInfo>
+		<Signature>
+			<Name>KiCad</Name>
+			<ExecutableName>kicad\.exe</ExecutableName>
+			<ExecutableName>eeschema\.exe</ExecutableName>
+			<SiOpenAppName>KiCAD Eeschema</SiOpenAppName>
+		</Signature>
+		<Options>
+			<UseSiOpenAppName>true</UseSiOpenAppName>
+		</Options>
+	</AppInfo>
+	<AuthorInfo>
+		<DriverVersion>17.8.18.20768</DriverVersion>
+		<Created>
+			<Tool>3DxService.exe</Tool>
+			<Version>17.8.11.19837</Version>
+			<Date>2022:12:2:20:8:14:1:270</Date>
+			<User>nrichter</User>
+		</Created>
+		<LastChange>
+			<Tool>3DxSmartUI.exe</Tool>
+			<Version>1.2.24045.20738</Version>
+			<Date>2024:8:1:19:18:36:51:1:270</Date>
+			<User>ngomes</User>
+		</LastChange>
+	</AuthorInfo>
+	<MacroTable>
+		<MacroEntry>
+			<ID>W</ID>
+			<KeyStroke>
+				<Key>1A</Key>
+			</KeyStroke>
+		</MacroEntry>
+		<MacroEntry>
+			<ID>J</ID>
+			<KeyStroke>
+				<Key>0D</Key>
+			</KeyStroke>
+		</MacroEntry>
+	</MacroTable>
+	<ButtonActions>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_common.Control.showFootprintEditor</ID>
+			<Name>Footprinteditor</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAJKSURBVEhLY4ABmd5jnFKNR/6j4IYjfyiRQwGS9We4MBQ2Hv5LiRwY+Pj4cEVFRQm6ZHdKYVNIiZyHhwc7Q3Bw8GcgfhcYGvEeXaF04+H/lMgB8UeQBRQFAx45RqDZf4aRBWDw/z8jCkYGpMtBLAgJCfkRGBhoBBWkJoBYEBoa6gdkvAoKCnKHSlAF1NfXMwEd/xvMAVpiD+S8B3OIADuVXMX2qzm27FNzPL9f1eELCAPZ5/apOTSD5EBqUCywt7dnAfriJ5hDABxQdwrdp+r4CWjBf2wYLKduH4LuAyFiLAAbrub4D5vBB7Rc/7/YtPv/l1v3/h93jf13QMspFGxBRESEFJBxEYi7oeZgBSCv43I5yPBXOw/9h4H3Jy8AxR0+xgYE/QYl09tAH1RAzcEJgAa1oBsMwuiGg8CdzulguS5rz7+o+QAPALroAobhms7/X27eCzUWAu5PWgCXX6Xv+o9oC4DB8xnd8Beb9kCNhYCHs5bB5UF4p4bTf7gFhCqVbdoeKJqfLtsINRYC7k9ZiCIPwjs1HBEWECpvFphHwTWCXHrSPe7/z1dvwIY/nL0cxWAYhgcRMZVKfnADXCPYUKAlp7wS/t/tmYViKDLutvECF3YPgZhgpaJRufM/LJhgAD3MkfFOTad/sf6B90AhAAbEFMkBKTP+71N3wmogMt6n5vR/r6pjENhgGCDGAhAGWYIe4ch4m47nf//kmf/AhiIDYi0AYVBw5QU1AIsMh7Og5Ltdy/3/fIuo/3nBTf/Vq3bB9TEwMDAAABbhoKssH0MBAAAAAElFTkSuQmCC</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">common.Control.showFootprintEditor</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_common.Control.updateSchematicFromPCB</ID>
+			<Name>Update Schematic from PCB...</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAT1SURBVEhLjZZ7TFNnGMbPEs3+0ZgouBEE/cMoI7tGM2AiBdlaQC5CspiZua0EhXGdUmbHJjZRGDpq2g2huilkA6EUhpKIlxooUCrosIADQcAKDOi4tFwsl8Tw7HwfnmM7dPMkv3zne0/e5/nO+73nwpAjQh4UvyHNZX5F7AqsPbQWQXlBFHLOxDAULsbNNx/dTOd7C/ZiyjaF5ORkGI1GyGQyGBs0mnt1lW68+Mq4lXziyxpskG6g86sdV1FVVYWsrCwMDAzA29sbrY3luNtYbmnTq7cyZOVcEuGFBmeWYu5Sdz4WmhsK66QV0dHRGBoaQlJSErZt20YNKHrN7wwpC5dAsDdwPeLKx92OuC2ZsGz8ZiON6bp1UKlUKCwshF6vp+IOBg3lUwwnwLEqcRWEZ4TUgIzOqc78NXuThIsJMJlMiImJweTkJKKiopYbsCwzIDgddoIw96kJO65PXc9fIyUKPxsO87QZGRkZ0Gq1KCtTw8fHmxLg7/f/BoT/Msm5kQODwQCJRIKF+Vnca76Mffv2UezFX2jw6oFX6EjKY18uUj5XiSusM1bEx8ejo6MDg70tVOilDDwSVuBGthP65M64xo5b2TnZaGJAIA1Q1FQEjUYDuVyO2ceTaDNU4GbVLxAKhRCJRKi9UuBowCUTDIpNMJ17B9bbP+Kh6m1cZ03su0qkFGF8fBxisRijo6Po/bMOuuoC+Pn58hvsL9gJbdV5NNWUUHiDsDwhXbm1WQlyWJsV6GXnrz81CM4PRkt/C5RKJUpLS2EdH6Qr/OHE17w4R0hICF8yxve0LzgaTrvDdJa9A9bkoeotXP3+2R3Ia+To7u5GbGws5mZt6PyjmhooT327zGBPRDiixZ9T6B7sP78fBY0FyCj5EtdPvkbvhIhvYfdg3aF1iPw5EmMzY5BKpaivr4d58D5f46aai9gTHvxMPDyExrjrTEJxAubNY+j6LgfmqpuIyI3gu2hNyhoIFAKo76pRW1uL9PR0ti1taG+6xAsQ7uhKERoairCwMNypUztcY/on+tH6hQS1WwJQ96YQ4gIxmAMMPGWeOHblGLK12Zh6PIWDBw+ip6cH/Q9u08TqChWFnJdcyIGXlxf7oPk4iBOY6fYuKs5xoDAGgtMCmKdGgMVFyiD7lszPz4dteoJP3Om7gyJNjcP27dtpeUKChQ7iBKb/3EUHg5bqShy/dhxPbHNoi05Dq1iC+ZFRtjTz6Gmv5RO5mhO8vN5HpuwwjHqNgziB6TmR62Bg2Pkx+poaMT42gtu7xTR2K+ATzJoGYfn7EZtUQRM58bDdIlwuzXUQtYcx/VToYEDx2AXjp1+hL+csmoM+ozG99x7MdDzApcpKh9WTDX6eMAfT11C/3OBFeARi+l43UlJSeAMt+5p4njAHo9KpMHChDLo3Ap8vaofO8yPMdPagr/PZx8Wb7Z6j0kTkKWQ4n5f5L4MyK/Oe7N35rpEuzP01gkf5RWiPS6dtS7gvyYTBfy8Vb/SJpCUaH+6lyZwB10GEwF0CRwO9ppj58KRg/+rE1UguSYa2Uwvbgg0WiwVzk9PLNnnCbGITlzZ5xwc+lIoiJfuh9+JNGrVFnMHonboKF/pnESwPELulucz6nfLD8PAwFArFsja1jA4uGA3lFvK3QFD/ppgmGG4UWyPCgp6QZyJIJFw06tXDbLv+arxVuYlhGOYf98l+jkSz2dEAAAAASUVORK5CYII=</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">common.Control.updateSchematicFromPCB</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_eeschema.EditorControl.assignFootprints</ID>
+			<Name>Assign Footprints...</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAMeSURBVEhLtVVtSFNhFJboZxH9iCL6U8xJpj+KIoJgm5pphbjve5ekSFIYWSZMpULNIoq+Ax0Z5iwl0lApytTdqZhOqAmR/aqkhNK2tdLcppSn97y7d9zpzbTZgYfd8/Ke53nPF4uar+n1+lGGYYoVCsVS/mhxTafTQW5e/gTDmt5qtdqt/HHkRsiGkBzR2OaAyxU106xpv8/IMNa0tLTl/LXITRC429wBVfUtYD51lmTDejQajZa/EpmhQENrL5DXA+kHXK+qg8raRjiQmTXOsqxNrVav46/+mwkZzASKlp6/MkWyGSdDkF9SUrKED1mY/UlAwFWLlfZJAMkyiw+dnwkC9Y86oaDodIhYnAEhjTyDnMO59IUo8l96cKfhKeQcygXzyVLfokyR1B4c1Br8lh17XnHyhNc2ucpnlyl+kF8nF6080y3buYoPXZihAG5yYarmk02unLDLVSANxXdOppyd1dqyHhAg5aezmZBjKAQuPgU+Vt2HSZcHJr+44YOlDrriksNESDbTs0RmEs70Y4tb4ckmQl79ANBctufgtvfRb09XP3TF7w4TwUxouQwGwzimLyaU8o9rSmngpNsLbq43RPTu0i0qMtLSFjoTgD0JTYeYUMqv3cbQoMCoG772Oem3kzkK3Zv3wrD1IRVxJJrCBLDxUTq93l9R00BJ5gIXFyzB0I0a+OnzQ8/2dJjyeOFz0zMYPFFOBV4aj8CbgnPQuTEpKCBTjeEYKg1Go/9eCydJLMC2ZR8NwmAkcbJ5lHTwWBmMNLfR0qEoir+/Vh3MgowvliiGCPhqm9oliQW0J2YEg3g4dmVQgWFrIy0TlgvPvf0DEBhx0W9SogFssuvizdu/pEjFeGy+ECaAwMaiYaOFM3eng44w7xfNu8l0TONSQ0QIHE0cUTQkFsYW94S83tu+IWkF/pkHjEYmICb8k6/OtgAXkxAuQpYMlw2XDl+O5PbY5CmyBym4PyiwzGQyrRQTzuVrsivJdCjHxCLhUHyzRas0lFxsYsK/+fZYxRpOrjTbo1UvSCn8hDSADSVn5R3rE1bj/aBFRf0GDQ2gxk49XjEAAAAASUVORK5CYII=</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">eeschema.EditorControl.assignFootprints</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_eeschema.InteractiveDrawing.placeSymbol</ID>
+			<Name>Add Symbol</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAGYSURBVEhLtVY7SsVAFA2ihaCFugVBED+FjYUQ8dPGfJssIBt4hWU24AZsLd8mHqKFiljY2YiVbsBCUdRzx3Nh0IR5yUsOHGbu3HNzMjN5M8+zEcfxBXgfRdE2h7pFmqbfQph8Jklygv4sU91ADcAPaWHykGXZDtOTQw2wRJto7xh/wegURnOUtYcaSL8oihk8+BjL9S5jaB8R7xthE8jG6oNtAwXidWhumTOzCYJgnmk3XAYC3/enZTbIvVHzBB4yPT5YbAyw5lswP1BKjL1ZQ/5GdeAQXDTF40AL2R9pTI5kvGI2z4iPJOcEC2pnYEQEdMvgudaAwzAMl5iuhooZOlGW5RSMC7zAq9ShfUEbMf0fTQ0UqFkBL7VeCcNrSn6hCYYe1nZXYmk5VAlomhvIuoMDCgcSG5GFiZZI+zaNiEC8Cl5Z+WabLF+NvJ3E9gyqPlMwkJwTLKjdgz8/NDk2zvI8XzDiOuDNWh0VOiMnXAZ48AY07Q87G7ZB1XGNds8I20INer9wwH6vTCxHP5e+bDjY4d8Wz/sBLER2QzXd4SIAAAAASUVORK5CYII=</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">eeschema.InteractiveDrawing.placeSymbol</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_eeschema.InteractiveEdit.rotateCW</ID>
+			<Name>Rotate Clockwise</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAGoSURBVEhL7ZI9S8NQFIZrB78QBME2uVa71EUEBzf1L/gLxDo5+xNOPmrpIpLZzcHFTQXdSpPb6tBFdBAEQQdFncRFhxrfpKdYYvoR7dgHXpq8uee9p+feWJ+eIzS5q+jyUpilabZ6i6o7h0KXrkL2TZLKCbZ7Q2qnMjJlOAuq4Vz5m+CfpKgywZ//CLlxVZNr6LgidLvmBfvS7C//l5wzXhmdSSqOKSSPGqGKbn8KkndCL90LzfE3U0le8PKIeJ2Tc8LhrwjcUKk6OkfXg3g/9Tck+aCY5TRXRAOzzvrhJF8w5wzbuEXOnuej88dmPzL1maNLzV5nywfeAc7iGTdonq3oJLbPk3yg72kqDrNdx3UHvDHxWyiFQmGGH8NRdXuZxyPZ6op8Pp8xDMOCPtgKR1B5yd8Ah8lWWxC4mMvl9qEa5HriTy3AGHD3NzvN2TTNFYQdN0KbxUuiQ0RxBKxC1ebAoHh591iWNYTCLLq+DYaFics6gxsxjhlvoegpGNJOXN4ajEJBtxoWvwWLuxHH/AbdzjauWlhht+K4H8Ku2n/EsX06EYt9Ayqlj29Y4X9PAAAAAElFTkSuQmCC</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">eeschema.InteractiveEdit.rotateCW</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_eeschema.InteractiveEdit.editValue</ID>
+			<Name>Edit Value…</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAJ3SURBVEhLrVZLaFNBFFXQhaAuXPpBEVzUioIfFIQGarem5keE7ASzlYLQpRii0hZBV35ARV21rhQF0S4qTfMx9UO0VqU0abTVaiGNNLSl0eu5kzvje00xadIDh5m598w9uTOP97LKCq/XG3G73SmXy3VEQiuK1TAgJkyKGLvAdZJbERgDcIFHj8fzCWZHJV83tMEfHNE+jK/1GkY3fD7fetHVDGPAi2AwuBaF29HBPMcxjmJsVsrlABv7pbChpBRgshexV5JT3Tidzg2SroxKBgyHw7HG2g3macxbJF01bEeEIge5iCbuZT+4B/mk1nE3gUBgo9pdBWwGGF/IWrOX47obrOc4jvk4fsBxzlVCxQ6USoB8I+IJ2cPsATdJeknYDKoBdwP9GbAgeydg3CrpMizbQMPv9zdgX0z2G6LDfpEolBlg3izCJgktiZoM+NzR7lmOYWwDjymVBfUckZ4bwrBYkpWAQvVdMt49Bzafj1C9VJUFZXegRa23UzT45RfFx/JqvT08QE8+TNHswm96mc1TQ0ecLvZmaGa+SNncHJ24k/pnwBchhQ2lvjFgHrqSpLHcrJqfvP+eHg39pF2XYtQ3kqO2h5/pVmKCDl9N0rmnoyqn99VkoLkjHKWh7zPUcv2NWrc/HlFdnn4wbDRSSsF2RPy61iLmYoMtYM/bSbrclzWx0LM0xTJ5Cj9Pm5iqLDAG+oOjRczFBteiXymamabGzjjt7kjQzfg4bQ1FyIXzj6anjU5qK1gfTfXJ1CKm1cBz9x1Z0Y1O7g1+o+HJAn38UaBT3f8/IvXMY+zSomq580KUtoUGbDGpXQKK2v62WIW1MUJ/AWMXzVJpUWCdAAAAAElFTkSuQmCC</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">eeschema.InteractiveEdit.editValue</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_eeschema.InspectionTool.runERC</ID>
+			<Name>Electrical Rules Checker</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAGUSURBVEhLYxg+IDw8/HNISMh/GAbxoVLUASBDkQGID5WiDsBnQXBw8DUQHx8GqYEqxw5AipABiA+Vog6geRwMfTCokulOJVex/WqOLXvVHM/vV7H/AsJA9rl9ag7NIDmoMlSAzwLkZFrh6vd/p4bTf6AFWPFeFcdP+9XtQ6BaEQCfBTBwQN0pFOjSf9gMRsZgNeiWEIoDkNfBrsNiIHZs//GQio0oVDthANTUgmkIKj5iEfj/xaY9/y9n1YL5+1QdmqDaCQOgiy6gG4iMQYZ/uXkXHLwgS0BioIiHaiccRMDg+QzSdDmj+v+X2w/+X0wqw2o4SO6oVRDEAmCQQrUTjmRY+N9qmACW//vj5/+LyeU4DYdg+49Q7YST6Wp9V4gmdaf/TxavB6sBWfLtwWMwG9NwtCAi5ANQJoJrRrIEBLAZDsaqjo1Q7WQkU6AlD6Yu/v9m3zHshqvZfwBiEah24gAo8xCb0faqOgZBtZEGQJaAIg+bwRBs/4Fsw2EAlENBmQho2FlQ8oUkYfuzoDBHDRYGBgDR8W8bhp88YQAAAABJRU5ErkJggg==</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">eeschema.InspectionTool.runERC</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_eeschema.EditorControl.showPcbNew</ID>
+			<Name>Switch to PCB Editor</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAKgSURBVEhLrZZPTBNBFIdXWrGVmo2lLWpDNyhBIV5I8KBBCJdtU2K4eNCjiZZCCApV0IJ/TlgjVBrbJhqNZy/qgRMHNV49GE2ImrSHHtQYSSgmGo2Rn/NmnXW30LWkbfJl2zdv5tt5s7NTiT4t8ZZj8ln5ky1iW3OPuRHKhjj0XTotcURM/G693KrHjKhp9Su7Pglnwu364PZB+5roWK1AJx0qqnfUAxLduehE1EzACGaDjyUqi+hE1FKgZtVVSXQQVCpwDDvQc6tHj5ejckFGiwUuBvSYc9iJtqttHPou4iZKA+UEzZPNmoShXFJMfQRN0TqcmnDixHkHGiJbtHhpklHgn/Sb2qwkgSEbXs82IT/n5TxNeLGdJMYkwjXigppRuYCu3pjX1E4lEuUycjd1EPlUAL+KBXwvvOCS42wm6wSEZ9xDG0aTsKsv5jO16zMxCO6nOpBP78PvH0X8/PKWC05eKCMg/icppWPEjvdzPuRSCnLze/Dypg87B+vKCwgqj7FcVL6N8gTtTDI15UIs3sAXnMdF46HRrVhMeLDE7iJ9TYb89ymghRZlEE+Vf+JfjKBNJ8ZZByUMZFUsJf0oPDiC5WfTfIozV3bwhI0e20p2sYALoumjfFG+5RdBn88LETy/odW8akF3shuh5GG8S+7Ch4cDWH11D7nbe3mZaiKgDkT/+Da8mfXxmSxc92D3kLZIjWONenJVAsLG8IrVZ7BXOXrne/XkqgU6ZyT+KhD7gOic6QQ7mKoX0CA0mEggCX/vMCm1u8+50ZfqMw1iheWBQ+WhMvE2mlVcQTATNA1gBT9wrI5MWmCK1Ufr0ZXoMnWuBLb7H9Gh32+PWB/6m6m5gJ3HK4z9/J+FMq2E5VH5Y7m/LZsRUFnozrXBJekPD9ghnhZBNLEAAAAASUVORK5CYII=</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">eeschema.EditorControl.showPcbNew</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_eeschema.EditorControl.annotate</ID>
+			<Name>Annotate Schematic...</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAANwSURBVEhLtVLtS1NxFF7/RB96hUwNhIL6UoTYrKgP1Zd8+eIExRciCVILTQVtZRmFb2tJGCTKMiokzCymtyVKWs4Zw8pRaK5irTbTbW1t5tM9x3tvzlla0YGH/c7zO+d5ds/5qSiSkpKwHCQnJyMjI4N/5/PEpaamhnEEFqeQiZKSEsgRCARgs9lQXl7Od0ajEcFgkO+mpqZQUVGB5uZm+Hw+5qher9cvz6Curo6FrVYrvF4v/7vKykoUFxcjNzcXAwMDGB0d5Xqqy8nJQXt7O9cuy6CoqIjz+vp6zjMzM5UmGo/FYoHZbFY4QkdHBxwORxgnyUcatLS0oKGhAXa7HSMjI0pDSkoKenp64HQ6kZeXp/Ctra08qrKyMoUjSPKRBi6XixvIQKPRKA01NTVwu93IyspSuMLCQoRCIRQUFCicDEl+8RGVlpZidnYWWq1WaaDF6nQ6JSfk5+fzsudzMiT5X+9AEAQeR1paGue00MbGRkWAQAYGg+HPnqlsQMv1eDzo7Ozk3GQyYXp6WhEg0L5mZmaQnZ0dxhMk+Z8GS4GWPH8nMtLT0yM4giT/+3i4Ye9KY/TuDV1RibWPYtQg0Jk4upPK/j4exSYkmWLUfmFjglc2oDNxdCeV/Vt0x6gtsriM7mi1VZzBCqnk36I7Sh0nxKi//jTY5RMNtkjXS8eqil4shcvxmRBixfHEJvJ54X3s+SdYf6YvjJPk5wzWafv4iVJ4v83ghcOLY202pXhT8UPc3XwAD7YeQtA1iSO3XzGffuMFxlx+7vOHvqP68cTvDXS9dhxusuLm8Ed8nwUSLpuVhhOaKlhrmyDSioHWOMaiiVeGUCW8ZQ21fujXBqfuv+HLeJ2Zc41hhPPVIoRXTlQLY8zLBvNx8NpzvtvTYOFckg83MAw5cPTOKLpsbji9QcRd6Ofik/dew/Leg01V/Vy3mEGb1YmXH31Ye3puF5J8uIHLF8RnETTPnfVz49lRN8gcjSv63BOuW2hwyTSBya8hHpXMSfKRI9pycQBT/hDOdo1z4fVnH9hw3O3HxGSA6z6JX5dza86E6tyi+L6rw4o4QZJffAcl4m9AFKVd7BcbSYxAL4viav97bK8d5CWHxNdw/K6N6wjbqp8ubbDmdC8s7zwYtE/zmTjCwhF9Eb90Yej73kUa/A+oVCrVD7ouypxA6HKbAAAAAElFTkSuQmCC</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">eeschema.EditorControl.annotate</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_eeschema.InteractiveDrawingLineWireBus.drawWires</ID>
+			<Name>Add Wire</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAABoSURBVEhL7dUxCoAwDIXhXELxWgnNibuVTnbwOPoKGRziZByEfJAlhZ9spXTHzKuIdEy1VZwZL6UMzIlpto6B4IKrd4sfqrrZ03sZd2XclXFXxl0Zf4Ros/iYn4et4+D6iumfxH+M6AJViZIbPGPK1AAAAABJRU5ErkJggg==</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">eeschema.InteractiveDrawingLineWireBus.drawWires</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_eeschema.InteractiveEdit.editReference</ID>
+			<Name>Edit Reference Designator...</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAKcSURBVEhLrVZLa1NREI6gC0E3Lv0HVVSqIoWKwbaiCEbzMqCCIBjcqSAWdCEuXPigKC2U6qLiA9FuBIO6cKE02JqapqZJ4zON1qZCI7ZNfZTWjN9Mz7ncSxoTc/3gY86dmTPfnLmH3DjM8Pl8YY/HE3e73XX8vPJsmOxSCissggAxITIHe9GcuLktSts6YrKuOd9Lwa7Xwu1XB4ychvZ+Onb/rVjtU7UFhgA4y1YnMR+lchQbzct6B4q+G/9Bpx5+oJ7MJJ2G3XcrQfFsni49/UiJsWnae2OwpEABI1oH26+Lr7rQS88zExRK5qQ7FuhOf5PYmcdpaguPUGgoR4GbCfHtvDZA+28nSwvwQzAYXKIFuMPm0Hs6eGeIWlGMBTRmfxfoAIqF0xOWcWk6MO9uVdigyAE6KfY5r8oRjU3NoMNXxgn8GEV0ZIoeJMeNrvd0xunQ3VRlAvWtUYp8mpRkJo/iJE4z/PUnnXuSkefOSJa81wcp+WVaxsWWRUTABMuIvF7vRk6obYnIDdICmy73UWN7TObN5HHpWN2Vl3S4KyVW+6SygkUA9plOskOprFB0AoyvSRM3a71kKSC+Gv4Xag/zHrhChReERaASOJ3Oxcg/Cn5Xe7MQ3q3CRfhnAY1AIFCDfT1qv0G+QCpFUCSAdYNK3KJcC6IqAZ47jnuCfbDHwUbJMsHOiPTaIATn5tPmgUL2XrLf798AHmGf+QTcNdbN8P9SsVEI7eJYOZR9B1ivAfvYBxZQvMPlci2X5FLA5pI/FRq6a+TOcBzrYaybVPjvKCeAYmvhi6pYZV2XgGVE/HNt7ho2DW6VzCphCOgPjn7mrvHCl6m8qmG+mvLJROE36LpexW3DEEBR+eiDS1Xs/wAFLX9b7MPh+AMaK9RSNvmWvQAAAABJRU5ErkJggg==</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">eeschema.InteractiveEdit.editReference</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_eeschema.InspectionTool.showDatasheet</ID>
+			<Name>Show Datasheet</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAC/SURBVEhL5Y9RCgIxDER7Dk8jXqGlV+g5PFb/vVH/ZEE3kpHadrdJkEUw8LCEzLzVHTohhIeSxXt/5vh8KFRKEUP3Mcb7+nvhiv2xCFQSCBDcohUQIkkdllALiKmEjkbBli0BsUoWruuHDhC2Qh1c1w8E+JqWtmwE3XFdP9KSPcSCnPNHUIpYYP03vyU4XW9vsK939R6oBHi3gtEb/LGgZrTHziTQIBKklF6HGigjFkCCtwaxwMpU8A247ohx7gl496jaKHsqmwAAAABJRU5ErkJggg==</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">eeschema.InspectionTool.showDatasheet</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_common.InteractiveEdit.measureTool</ID>
+			<Name>Measure Tool</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAHYSURBVEhLrZXLK0RhGMbHJXKJLaUsWbC2nO0sJsxVmUlRCAuXsNMsXMrCQomNP4ClKYWdvT9AdhaIpZTc/Z7T+5Wp0TnGeerpO99z3u/3Xc7XTCQMJRKJjkwmU2PdcJVOp5fxJz7BDRaHI4BL+Ms5lUqdhTYJsEVBk8nkB88rtHehTQJkXjCso5lURttFfmP5Od+k2Sv+qxi8IIitfMxiT2TdvLu1SU4LhUK1vQqmcnD621o57lOfdt9qnvP5fJOyQGLQnAZiHcuUxQLuGvCJ63pozy+0/VbiL4rLwqVoNFrrVi0Df6U/YK/9xaBf4U7k66rR0dFmLPYXxbNYYHna4hKRO/grHrTYXwyaNHAJnHNuz+VyLXrmKNYqgnOHJ8rB4/F4I/1HYNd4599wVjhjsSfda/JzgUOHO5FvCk77lc1mRy32FwPGA8BXBWfV77QjFvuL4mkH17MyYAf4iF21Wt/Bdc+TygIJQBuDdH+17Q2L9btyacAL2i0HxykrCSb7cMcC4HuuYY9yQJ30ryyX33DaG/RXsYs6xhYFAvxA26ucHXkrxzq6Ya+4UsVisXog3k5skj094zcmylrZ//RzktDhTjZJkV080w5ZHLqq+C6V/eWVKBL5BtV8Prw/JOeKAAAAAElFTkSuQmCC</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">common.InteractiveEdit.measureTool</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_eeschema.EditorControl.editSymbolFields</ID>
+			<Name>Edit Symbol Fields...</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAABoSURBVEhL7ZFBCsAwCAR9pOhb8y6h1xbLHgLpIQQNoSgMhCXMItKWEZGLme9I3Ak90deHCKDfVNBae+nfPSs59H8pyAD6cQMzG1jJoa+CyYIMoK8bnFKQAfR1gxMKVNU8iMSd0GcO0QMmGWb17gtaEQAAAABJRU5ErkJggg==</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">eeschema.EditorControl.editSymbolFields</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_eeschema.InteractiveDrawing.drawCircle</ID>
+			<Name>Add Circle</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAGUSURBVEhL3VRLboMwEEWV2us1AsMRyDGybrIJkFyggnZHDgBIySmaqukhKrp351njmkqDS9Rmkyc9YXlm3sPjT3DdiOP4LoqiRCn1FIbhkfjJPGIOMeRw+nkgkYhE3onaRzI5EUMu+x2LxeKGCldWYD6f6zzP9W63013XGdZ1beYQGxgtUcsy47DiSZLo7Xar9/u9PhwOIhHbbDYml00eWEYGt8UUVFUlikosy/LbhDRmLPcT2CxKMD3HX0lCPhZFYQ3e0jS9ZVkHnAgkoK++towRNYM9USzrQM7PCGLzJIEpXK/XdhUlyzrQCl4RxGmRiqcQp4sNjizrQJM9gm3bisVT2DSNNehZ1uGfDT5Y1uHiLSKDCsG/bHKWZcaAtB5Z1uHix5RfzhMScGkkER+xctRSe+SLBpBBiCRce1x/SUji8KkgjXuWk0EJS2uClfjahRj+fCDuf+wAPLnWBERfcUNxQnCEQYwxN+i5EZ/0XFtQL2fopxUYI3KQy2XnAZtFIooESvq80LcHeYw5NbqhV4Ig+AJpDIscKDFHcQAAAABJRU5ErkJggg==</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">eeschema.InteractiveDrawing.drawCircle</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_eeschema.InteractiveDrawing.placeSchematicText</ID>
+			<Name>Add Text</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAABDSURBVEhL7c3BCQAwCENRh3T/VeolRyWEtlBKHng0P/6TmWvnMDPrnpTDzKx7Ug4zumNDEwcoBygHKAcoB6jrgUdFFBKa5b0HF+PeAAAAAElFTkSuQmCC</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">eeschema.InteractiveDrawing.placeSchematicText</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_eeschema.SymbolDrawing.placeSymbolText</ID>
+			<Name>Add Text</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAABDSURBVEhL7c3BCQAwCENRh3T/VeolRyWEtlBKHng0P/6TmWvnMDPrnpTDzKx7Ug4zumNDEwcoBygHKAcoB6jrgUdFFBKa5b0HF+PeAAAAAElFTkSuQmCC</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">eeschema.SymbolDrawing.placeSymbolText</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_eeschema.InteractiveDrawingLineWireBus.drawBuses</ID>
+			<Name>Add Bus</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACLSURBVEhLYxgFMCDZeDhQovHQUxCWqj/kAxWmDpBqOBIu1XjkNxD/B2GJ+kNPoFKUA3TDqWoBNsNBfFBwQZWQD6QbD4diGF5/5I9kw5FoqBLywajhWMGo4VjBqOFYwdA1XKLxSDCG4SA+sECDKqEMgIpYmhkOAmgWUNdwEABVc7AqDxRcUOERDxgYAN1nFaiTx1JHAAAAAElFTkSuQmCC</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">eeschema.InteractiveDrawingLineWireBus.drawBuses</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_eeschema.InteractiveDrawing.placeBusWireEntry</ID>
+			<Name>Add Wire to Bus Entry</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADnSURBVEhLxZNBCsIwEEVzDQtewCvoTk9QcgEXKghuBLdaxSt4AQ/iovVcjZl0GmJNqjFffDBQ/kx4JHQEEimlaosjLEFBnueV2/TVbL5Tw/1NjbbXCx97wZ3nqOETwVQLsqJS2aGss2O55qNPuPMcxTEo7gsj0KW/NxxbkgVEnwQiIEISmIDwSaACoiuBCwhXMl6d/YLUPbAS/Ru3Em41IPaAMtPXRbMcx9F9c44tk+XJ3JJuy1E8fRL3xhx9R0gCExA+CVRAdCVwAeFKgnuQipWE9gABZA/eAdmDPtr3/8kTEX8QCPEAA6liIo6wdKoAAAAASUVORK5CYII=</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">eeschema.InteractiveDrawing.placeBusWireEntry</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_eeschema.InteractiveDrawing.placeJunction</ID>
+			<Name>Add Junction</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADQSURBVEhL7ZbvCsIgFMV9i6Y0I4jqecZep5ntafozeoBisM16mVHQE5jG3T6MiW3zoz844MXLOXBVEA0hiqJKC0r3xHEstaB0jw+w4gOMYPbYEi4yurvJMMmlWl/JQWxgexqEleuAly9lqo1bBUy8SVqE0DYewqpL17wR5uIEbWb0029m2yfKfiMxqPyAjRlbAMzcpBpsxqNMso5pq79GZGOWFsu+Q1aq9QWAtmnoEMyr8yK5S6qE9+I4Z88VbLujORco3eMDrPgAK8O/LQh9AYII4WBQ0+bxAAAAAElFTkSuQmCC</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">eeschema.InteractiveDrawing.placeJunction</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_eeschema.InteractiveDrawing.drawRectangle</ID>
+			<Name>Add Rectangle</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAABLSURBVEhL7ZVBCgAgCAR9o/hh6WFFYHgRDDS67MCckp1jBK5h5iEis8O9ZbNOdFjRZp3zoKolEUhFIBWBVARS/we6tFnn+YcDYogWS3bmPsdq2YgAAAAASUVORK5CYII=</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">eeschema.InteractiveDrawing.drawRectangle</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_eeschema.InteractiveDrawing.placePowerSymbol</ID>
+			<Name>Add Power</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAABRSURBVEhLYxhUICgo6DAIQ7nUByEhIf9BGMqlPhi1gCAYtYAgGLWAIKDIAlAZAzOAUoy1vKK5BcMLkBNcJAULzS0YfgBbkFE1SGhuAfmAgQEAzHLKXfuRIigAAAAASUVORK5CYII=</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">eeschema.InteractiveDrawing.placePowerSymbol</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_eeschema.SymbolDrawing.drawSymbolLines</ID>
+			<Name>Add Lines</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAABoSURBVEhL7dUxCoAwDIXhXELxWgnNibuVTnbwOPoKGRziZByEfJAlhZ9spXTHzKuIdEy1VZwZL6UMzIlpto6B4IKrd4sfqrrZ03sZd2XclXFXxl0Zf4Ros/iYn4et4+D6iumfxH+M6AJViZIbPGPK1AAAAABJRU5ErkJggg==</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">eeschema.SymbolDrawing.drawSymbolLines</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_eeschema.SymbolDrawing.placeSymbolPin</ID>
+			<Name>Add Pin</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAIUSURBVEhL7VQ7SxxRFF4UtFM7ndmVhCAi4qv0J6zVsi92ceOb1AEtLCzuzCSBLWzEWARSB2ICwQcKphDvXDUQEQsrSS0YsbERXXX9zt2zm1l865JC/ODsnfuds993H2fG91jEYrFuRDYSiUwxVVpEo9FFNjgIBoOVTJcGyWSyFuIZmHwmE4whTpUGEB3Byk/ZaAcG3zhVGkB0C6JL/PwBZkehUKhGJx+LcDjcQseCGOJ5O81h+EYXXAXz3Uq96biDhiVHTWt1gOacugQIjbPBOuInBXZwhlFyyT80TCxUGpaaMoU6NW2V9UTGsNVHynOpRjweL4fQLkz+YJz2xG/EeSKReMmlgMiWGcKdJ8E6Wx7D6Cue0xCeNoQ80bxQs1TH/6DVd0GIVp9iSgM7aGJ+jCkci6P6c6uVewFnrZVpDb+QbdjVX21iyR6m6UK/0IWmUqkqpgpAbhuxw1MYCKW0gKNeM1UEv+P26gUIefls7wL88ZAEXqU3qpkqwguxXJPb4YPC/Q8G+KHJdUdkWm5frthdYep+KAjgMulSmdYA14Hcvl6A55LzwGU2o6PmMW4idhFvOeUBtamt5khEt6Vwv+M5TWOhTW05423TPNDvjTD4BOEfCGrPYU4Vg14k01KTEMuQoCcy2OFEs9iu4NIrgc9E540GefjFrwC9F/pTgTHwfs3PqRtxZ4OH4tngVjxlA5/vAtbafgCaduxhAAAAAElFTkSuQmCC</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">eeschema.SymbolDrawing.placeSymbolPin</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_eeschema.InteractiveDrawing.drawArc</ID>
+			<Name>Add Arc</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAEzSURBVEhL7ZQ7TsNAFEUt8WkgVGyBgioIFuASpEhG/smybLn0Agg1LATRQMcmQMoGgAIK+nRJgWiAAs6LLlKKFCR5HRzpyvL1+L43M/YEf5s8z/eyLDtBN+ghSZIx+kADDZmfKIo6aZqeEviMvmZpoQJt267xct+6nAobokvUMJuDsiy3bZxe+T1FUewScq9Q0y3qEbqiIYvDchzT9ZsFc31Bh3q0PIQ26NPC0TUdb+rR8ljnU+Hnsn1gGXYIfVX4mWwfwjBcJXSyocziSrYfBPct3Da0rusN2T5UVbVF8M93fiTbD/2h1v2dLF8o8KTue7L8iOO4q/ChbbRsPwi2U9GW50KWL4TbkWszaGT5QuePVoCl2pflCwVGVsCOXFm+UODdCnCgrcvyhQIDk27/EUHwDRG4lY5+Z3T5AAAAAElFTkSuQmCC</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">eeschema.InteractiveDrawing.drawArc</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_eeschema.SymbolDrawing.placeSymbolAnchor</ID>
+			<Name>Move Symbol Anchor</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAHdSURBVEhL7ZK9axMBGMZzqJWCICLU2CJKVyeFDkUh6mAzSM3d5aMEHewQ6FgHLRW5Cy7SSWwrlHZq/4NmENQhnpEUQbAUsWPHuDj0H7j+nru3gQyKQ4WCeeDlfd/neb/uI9PHf4hisRhY+G/AghjnpNkR4kLQvjIcRNGloBkPB6132RefL5vUAw54iHOq1eo54sGUTaFcPKHj+/6DlDUwtHmx3nrilqfibBg9y9Zb703qgqa72HNsmmEfsC3ia9Jc172u3PhH8KHneRPJO8fikfBj7JUqsWIt0ZMoprCeTAfkjUKhcB6/bU8wib5o2hJWMf4bC4fQ3iaNwEmeIIye+uVKPDazsD46v7klPpVT0PjF/F6tVjvFhbeJN4zbUJ7L5U5KN25HPkH6DVrNkTCKR+cabc/zf1HwslQqnbESNXyVZ9Au8SAX3iNeFUe8ppz6s9Kt7rt8D2hM/iKKQ8X4DlaWRsMnBgyQv9JybBMrws3JgwbagvR8Pn+avK2+HiAm7xxRF3bw+hYrps1i9xl4Am4SG7dYr1MH3CB2jXOxx+J/CwqmGPjaFt3Reyd+g9T9NvA65Kqlh3BYtqx6y/8MLrrJoJ9aYtTRgytvsWAfS37fv7Qf1t5HH8cXmcwBB9vliJj3KbsAAAAASUVORK5CYII=</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">eeschema.SymbolDrawing.placeSymbolAnchor</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_common.Interactive.deleteTool</ID>
+			<Name>Interactive Delete Tool</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAJ3SURBVEhLvVM5bBNBFLUBCVHRIEKL8CEhESAi4YjQZkwijC2C97DsPh01EuKKAQUhAS4oKEgHJRIC0dDgrIndRRwh2SXhaCigIBtIYDkSxPD/7N+NndhZbCye9LQzf+e/N//PTOC/Q9O06/AJOrPWIwgGXFXV25IkraNYSyEMiA+AGyjeMlQacEVRiul0eiP9awmqDIhPZFneTP//GbUMkG8zmcw2WtM8crncmhriLt/D4bfT0ubgY4BnMgvspuWNw8+AaEMlRyilMfylAVaycPlg4l4hzCYKITYP/AgcG4n0nNS3S1tIbiVWM8ArC9+BQZbI3+ros+/s7ON6hNWgNAdGGZKsxnIDEP3pjqEt7x5GWT/sdLG28BILEfYbqlNIdgnwqNZWGAwDByrm/Gbn4W8oMNqR5OZgnpe6jnmipb0pERvdnaCYNAfcRNIOXAPY+Q2YBuPx+HoYf3ANjidTItk8l+e2bfOZFyYv70vx8n6Zz0xMiZhx+opnOhLuuegoE9AAWjFEUwGYn3cNkHfbe3mps1+Io6BlTHPLfOUYjhu8tOeoZwCtekYy9ZHNZtugiq/CQNX4/R29IhlbYk06u0bOvnwNlSieuDAIsS8kszqgikOnWPLXcFfcS8bWWEaFwdQbXj6gLjeYJwl/6CFp3E3Ew3V7jlVYk9NijG3D9nkGEfaU0v0BCZfcRLwtQhB7Dq3CatwzMc5c9Qz0MLtA6f7AF4olYyJeRfPstardYlUYe7zLu6afV1xTP8DjSYDJgitaj/jQiuGYTGmNQY9KmvOI6op/KkZjaVreHB5tjbWB2BAYPQf+ANHvUNkY9PwE/qNlgEDgD/64SXXVSoENAAAAAElFTkSuQmCC</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">common.Interactive.deleteTool</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_eeschema.InteractiveDrawing.drawSheet</ID>
+			<Name>Add Sheet</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAMWSURBVEhLnZXdS1NhHMdPN9FlUP0HvlxW98FadxW0Mbezs7OZGJkQhDiMULCXCSWEr4RStEpUNJWgbCw1t7lpWcutujIiLxISps7Z2KZs+uv5Pe457hyP5nzgw55znnO+3/3eNg5XWVnZkVKrpVkQ+AWj0QgHwSKYfttsYrtOpztKRdkymUyHzbwp2tnWkJkc7YGvU0M7YCJqZ4zASDc4Oxo3RYsQ1+v1x7LyHGcTxdpHzY602kuM/Rgw+l60gM1iGcnKc5xVMIc9rueqDzOYQR6ks/IcZ+b5yCdvn6pweHIQ+rta1QT+S1ae1mDxs6+fCrJD3A8PdELVjUrpXmVFucx8L2QGPG9cDvpeSgdIfV01EGO6L7WJ0NHaADP+gR1Cu6EwMK0EFREgpBug7eEdYNHlg8KAj32ZkEdw33ELdmvZ/SAzIBcJm9UCCDNQeyk3RbPhMVj88xNSiVXYyKQpuMd7s+FRuYHBYEgyYYZr6LFMHGuAfPv4CpYWfsH6UhTmWpwQ1FWA/+R5SlB/DeZanbC2GAW3271tQIqZmBrrhWlPn2SABXbcriFp6oY3pJvw+kFDHcRjEYi4feA/fRG8RVpV8CzyzidLUTIUGKTflBkIgpl+YqEvl1rpfvpDgIp7i8/JBEPlNZTce/SZYo2RGpiMxrVQYCu/zGDC3QX1tdXStd1up6GrffN4dIWivO8t0qz6C86cwAjWcWJzDXDv7GyUrl0uF835ThEtJBIJitqZp/CsAw3S4cntgiKjr59KaULm5+cheOmqqsheBuNF2hB2UYZFwOh1NkF7013oIZ+uoSeQSqXAf+oCfSl85SYp9qokrATP8BlqUKD9ixFs5oorweiSyaSU/3wMsA5cSUnJhjKCXNCApoj0/NZLcpiw2hlNkSgKPzxvd/8/QANaZDJEaiJ7GXgLtfc4s9ks2quuJ94PP1P9xUQDbNNUZDnfNo0RjuMoHBJF0UC65jupR4Z1jhIcf5zQ/QwaSc3meKHWQAct34UTisXLFZSjiR1YnC2cUBwiIjZDWjGO4B5zztKytTjuH2zjUSE1Sis9AAAAAElFTkSuQmCC</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">eeschema.InteractiveDrawing.drawSheet</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_eeschema.SymbolLibraryControl.newSymbol</ID>
+			<Name>New Symbol...</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAJeSURBVEhLnVZNaxNRFJ0GXQi6caG/Qfwoxi5EwWDtpgtj80WSPxAKKioI/gjJQheKiv6ArtwGDK1UEBnrwp0bXYhit5aRGTLNeM7NfY83TJJp58DhvXfvfefM+5hJPBfNZvNDvV7/WqvVLmtoLsbj8cUkSUqgixLjWpLCAgwSEiYx2sfgMc1lAJFVMATfUPXvE0/UMX4ORuAtLbWwBuCIbaPR+Aazq5q3wOQyRf69XU3in5sibAw4ZlxNyjpFYAzG2KJFtF/MGEYvWq3Wca2j0gImP6NYsHElif/4YhDvfp6MEUf+NepKOkVgDTjo9XpHIfwIK4gYR/sd7TJz8qgKiu69Op2EW3ek3d/d0cwEHiZuq7AlRQxgcgGxHc3JajiRT2wYbt0VsXDzdipO5BoQlUrliLsaF3YFEN97eSq7AgepLYLgEgRXDHEuZfAc8j7OIxkMBrLX3HOK8onZOmfA2zX7DNC+17HhO8a5mn6//3Q0GsltoRhhtoTj3FvEwbQVSJXC9/31KIr2h8OhCBsD3i4Vn/keiMFBEATBUqfTuS/Kim63uwbxuW/ygQ0M2u32Gcz7qPMtsfJtLRFkDNBf1sJrGpqKQgbcd5zDQ8bQPgBvSJUDHjjy98BA5/5GXWbvDVwD07eEYTwpmwBCZxH75NRsgCc1PRWpFeCuXwLXGXNXYF46xEPN/YLRTebykHsG6J8HfcZA+WxUq9UTUjwLmHzoTwX6P9Bf0fR85BlALPOxy33qGUht0bTPNXhdKgvCGuT94BSFezXn/mQWhTWAaO6PfiFA8FB/W/Lhef8B3kO9Bba9C80AAAAASUVORK5CYII=</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">eeschema.SymbolLibraryControl.newSymbol</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_common.Control.updatePcbFromSchematic</ID>
+			<Name>Update PCB from Schematic…</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAARwSURBVEhLlZZbTNtlGMYrmE2dF/NiW+LFvHBBILvjMMcCMpBSCuFgijCYHBVBxABC1QEjQUgW2CrNOGyQTQQCFRglOwQxQCktUOgYpRYKLWc5lBUcsgldZHvs/yvtKC1JbfJLmu/N+zxf3+dt/6VRr4TKT7+62ZSv6+upg6yvBVIhDy4uLibOnHEn59ZQDN3D3OwMIiIiUFNTA04XZ5tRwWhjljOdTOJiQa1Z00Phr0TUzc2NcM7jrFl9L2uaGRQWFiI2NhaqRRWCbgRBbwBGGWODfpPuSKNubq1xWNSEuLg4JCYkWNSMTMo6IZFIwGKx0N7ejtz7uQbxXfwr/Pk041j2Y4vBk/VlpKWlIT09HZIZiZk4Bb2C/jfNWiNF94PbCAwMREhwMPo76y3qc5MS8Pl8cvvhkWH4cf1A+5xmyf5GCmH7L/D29jSFzKD7QtLVYKrLB/jQPl5BTEwMiouLUSWqsi5OsVfYyJWCbLMtoggJCSEjo2htbUV5eTkiIyOhUCtw9JujROxEsh3i2W8iMusNHEl67WCDkqLvLAyC9aOixDMyMqBUKhEeHo76+nok1SYRoZMp9hi9egLT144Ruq8cw1uUiTUD8e918PfzMYkHMemQdBtGtL46h7y8PCQmJkKxoACzkkkCreKexjT3JP7dmMfWfC8xYek/yYEh93bUkluHhYaaxNVyAUQiEQlWIBCA3cY2bcwtrjOmy97HC90GnmuVxOBC9j6Dznu3yPZQ75tqf4KHhwc+8vLard/Rr6UGKSkpYLPZEKqF8OR44nDKYTIi569fx+S145jivoep0nchLTmOd760e2XwSNQML89z+NjXG/k/pMHV1ZWMh+HvR+oLail4PB6Z/ahiFKxqFg4lHzIEuYuT3iQn5218e+kICZycU83zqiFo9V/5oqIiuLu7E2HKgDIa7m2CXNIGzcoSoqOjweVy0fCwwUL8QBanR6DTaDGRexWau53IzMwke99SV7o7mhasLk6Aw+EgKioKqnkVwqrDTAKn8k7BId/BXHQvGo0GsrgsCBzOQ3iajoKCAhIqdesZZR/mVINQjo+T0TQ3N6O4s5iEahQwhnwQtE35BBE38qPeYKCbh+fbz4CXLwljCgVSU1MhVosRUBFgaLTVYL6qwcxAfue+Pqgc7PyzjdGEbMjis6BbeYw1rRY+lT6vGm01UBeWmRn0e4ZD3SXC2sIShgLjydnA+QvYmv0TvEeNCKj8n59g9nqNmQHB0QcjF9MxVXIDg4wYcib+MBRPx1T4bazd0GirwbpUZmlwEI6+2PxjEpcfXLbdYGVpEgu3m9Dj5GtddA89zn54Oq5GQGkAEadW1JqoEfLAqeYX6nRbm9heXMFcZT3kyZfI2lIos4rQ7x1BxPvOhpERVQoqbBKnoJfTW2mfcJif9fbUYnFGhs2NVbzY2cHy8jKe/bVhEXKN+GfYfWFnk7j+efxEzwfkn8XF68HxpY3fb0mld9HR0UF+MvavKW+wEfZJ9jaNhbq5QZxG+w+du4sxQbTWYwAAAABJRU5ErkJggg==</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">common.Control.updatePcbFromSchematic</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+			<ID>RadialMenu_MenuRM_d41e795f-2bb4-4275-81c1-51154164078f</ID>
+			<Name>Tools</Name>
+			<MenuID>MenuRM_d41e795f-2bb4-4275-81c1-51154164078f</MenuID>
+		</ButtonAction>
+		<ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+			<ID>RadialMenu_MenuRM_9c9265e0-0f76-47a4-8cda-ff8477a38c41</ID>
+			<Name>Schematic RM</Name>
+			<Image>
+				<Source>[driver_images:HIDMouse_RadialMenu.png]</Source>
+			</Image>
+			<MenuID>MenuRM_9c9265e0-0f76-47a4-8cda-ff8477a38c41</MenuID>
+		</ButtonAction>
+		<ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+			<ID>RadialMenu_MenuRM_8f626b8a-fcc1-41d5-99f8-b05c1ecb8c38</ID>
+			<Name>Schematic Editor Group</Name>
+			<Image>
+				<Source>[driver_images:HIDMouse_RadialMenu.png]</Source>
+			</Image>
+			<MenuID>MenuRM_8f626b8a-fcc1-41d5-99f8-b05c1ecb8c38</MenuID>
+		</ButtonAction>
+		<ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+			<ID>RadialMenu_MenuRM_e47b827e-b0d0-436d-bb03-ed8450cd4cd3</ID>
+			<Name>Symbol Editor Group</Name>
+			<Image>
+				<Source>[driver_images:HIDMouse_RadialMenu.png]</Source>
+			</Image>
+			<MenuID>MenuRM_e47b827e-b0d0-436d-bb03-ed8450cd4cd3</MenuID>
+		</ButtonAction>
+		<ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+			<ID>RadialMenu_MenuRM_615674d1-580c-4518-b54e-15b3fcbe9907</ID>
+			<Name>Schematic SMC</Name>
+			<Image>
+				<Source>[driver_images:HIDMouse_RadialMenu.png]</Source>
+			</Image>
+			<MenuID>MenuRM_615674d1-580c-4518-b54e-15b3fcbe9907</MenuID>
+		</ButtonAction>
+	</ButtonActions>
+	<Menus>
+		<Executable>3DxPieMenus.exe</Executable>
+		<Menu Type="Radial">
+			<ID>MenuRM_d41e795f-2bb4-4275-81c1-51154164078f</ID>
+			<Name>Tools</Name>
+			<GesturesEnabled>true</GesturesEnabled>
+			<Style>FourButton</Style>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_1</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_eeschema.InteractiveDrawingLineWireBus.drawWires</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_2</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_eeschema.EditorControl.assignFootprints</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_3</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_eeschema.InteractiveEdit.editValue</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_4</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_eeschema.InteractiveEdit.editReference</ActionID>
+				</Output>
+			</Button>
+		</Menu>
+		<Menu Type="Radial">
+			<ID>MenuRM_9c9265e0-0f76-47a4-8cda-ff8477a38c41</ID>
+			<Name>Schematic RM</Name>
+			<GesturesEnabled>true</GesturesEnabled>
+			<Style>EightButton</Style>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_1</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_eeschema.InteractiveDrawingLineWireBus.drawWires</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_2</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_eeschema.InteractiveDrawing.drawCircle</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_3</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_eeschema.EditorControl.assignFootprints</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_4</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_eeschema.EditorControl.annotate</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_5</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_common.InteractiveEdit.measureTool</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_6</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_eeschema.InteractiveEdit.editValue</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_7</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_eeschema.InteractiveEdit.editReference</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_8</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_eeschema.EditorControl.editSymbolFields</ActionID>
+				</Output>
+			</Button>
+		</Menu>
+		<Menu Type="Radial">
+			<ID>MenuRM_8f626b8a-fcc1-41d5-99f8-b05c1ecb8c38</ID>
+			<Name>Schematic Editor Group</Name>
+			<GesturesEnabled>true</GesturesEnabled>
+			<Style>EightButton</Style>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_1</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_eeschema.InteractiveDrawingLineWireBus.drawWires</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_2</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_eeschema.InteractiveDrawingLineWireBus.drawBuses</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_3</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_eeschema.InteractiveDrawing.placeBusWireEntry</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_4</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_eeschema.InteractiveDrawing.placeJunction</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_5</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_eeschema.InteractiveDrawing.drawCircle</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_6</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_eeschema.InteractiveDrawing.drawRectangle</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_7</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_eeschema.InteractiveDrawing.placePowerSymbol</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_8</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_eeschema.InteractiveDrawing.placeSchematicText</ActionID>
+				</Output>
+			</Button>
+		</Menu>
+		<Menu Type="Radial">
+			<ID>MenuRM_e47b827e-b0d0-436d-bb03-ed8450cd4cd3</ID>
+			<Name>Symbol Editor Group</Name>
+			<GesturesEnabled>true</GesturesEnabled>
+			<Style>EightButton</Style>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_1</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_eeschema.SymbolDrawing.drawSymbolLines</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_2</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_eeschema.InteractiveDrawing.drawArc</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_3</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_eeschema.SymbolDrawing.placeSymbolAnchor</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_4</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_common.Interactive.deleteTool</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_5</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_eeschema.InteractiveDrawing.drawCircle</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_6</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_eeschema.InteractiveDrawing.drawRectangle</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_7</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_eeschema.SymbolDrawing.placeSymbolPin</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_8</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_eeschema.SymbolDrawing.placeSymbolText</ActionID>
+				</Output>
+			</Button>
+		</Menu>
+		<Menu Type="Radial">
+			<ID>MenuRM_615674d1-580c-4518-b54e-15b3fcbe9907</ID>
+			<Name>Schematic SMC</Name>
+			<GesturesEnabled>true</GesturesEnabled>
+			<Style>EightButton</Style>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_1</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_eeschema.InteractiveDrawing.placeSymbol</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_2</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_eeschema.SymbolDrawing.placeSymbolPin</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_3</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_common.Control.updatePcbFromSchematic</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_4</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_eeschema.EditorControl.showPcbNew</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_5</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_common.Control.updateSchematicFromPCB</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_6</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_eeschema.SymbolLibraryControl.newSymbol</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_7</ActionID>
+				</Input>
+				<Output>
+					<ActionID>KB_Esc</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_8</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_eeschema.InteractiveDrawing.drawSheet</ActionID>
+				</Output>
+			</Button>
+		</Menu>
+	</Menus>
+	<Devices>
+		<Device>
+			<ID>ID_Standard_3D_Mouse</ID>
+			<ButtonBank Default="true">
+				<ID>SCHEMATIC_EDITOR</ID>
+				<Name>SCHEMATIC_EDITOR</Name>
+				<InheritsFromID>Default</InheritsFromID>
+				<Button>
+					<Input>
+						<ActionID>V3DK_1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_common.Control.updateSchematicFromPCB</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_2</ActionID>
+					</Input>
+					<Output>
+						<ActionID>RadialMenu_MenuRM_8f626b8a-fcc1-41d5-99f8-b05c1ecb8c38</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_3</ActionID>
+					</Input>
+					<Output>
+						<ActionID>RadialMenu_MenuRM_e47b827e-b0d0-436d-bb03-ed8450cd4cd3</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_4</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_eeschema.InteractiveDrawing.placeSymbol</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_5</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_eeschema.InteractiveEdit.rotateCW</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_6</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_eeschema.InteractiveEdit.editValue</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_7</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_eeschema.InspectionTool.runERC</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_8</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_eeschema.EditorControl.showPcbNew</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_9</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_eeschema.EditorControl.annotate</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_10</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_eeschema.InteractiveDrawing.drawSheet</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_11</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_eeschema.InteractiveEdit.editReference</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_12</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_eeschema.InspectionTool.showDatasheet</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_MENU_2</ActionID>
+					</Input>
+					<Output>
+						<ActionID>RadialMenu_MenuRM_9c9265e0-0f76-47a4-8cda-ff8477a38c41</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_MENU_1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>RadialMenu_MenuRM_615674d1-580c-4518-b54e-15b3fcbe9907</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+			<ButtonBank>
+				<ID>Default</ID>
+				<Name>STR_DEFAULT_BUTTONBANK</Name>
+				<Button>
+					<Input>
+						<ActionID>V3DK_2</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Driver_Start_FileManager</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Driver_Toggle_3DxNumPad</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+		</Device>
+		<Device>
+			<ID>ID_Standard_Keyboard</ID>
+			<ButtonBank Default="true">
+				<ID>SCHEMATIC_EDITOR</ID>
+				<Name>SCHEMATIC_EDITOR</Name>
+				<InheritsFromID>Default</InheritsFromID>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_common.Control.updateSchematicFromPCB</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F2</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_common.Control.showFootprintEditor</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F3</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_eeschema.EditorControl.assignFootprints</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F4</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_eeschema.InteractiveDrawing.placeSymbol</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F5</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_eeschema.InteractiveEdit.rotateCW</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F6</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_eeschema.InteractiveEdit.editValue</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F7</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_eeschema.InspectionTool.runERC</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F8</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_eeschema.EditorControl.showPcbNew</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F9</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_eeschema.EditorControl.annotate</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F10</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_eeschema.InteractiveDrawingLineWireBus.drawWires</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F11</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_eeschema.InteractiveEdit.editReference</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F12</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_eeschema.InspectionTool.showDatasheet</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_NP_F1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>V3DCMD_SAVE_VIEW_1</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_NP_F2</ActionID>
+					</Input>
+					<Output>
+						<ActionID>V3DCMD_VIEW_1</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_NP_F3</ActionID>
+					</Input>
+					<Output>
+						<ActionID>V3DCMD_VIEW_FRONT</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_NP_F4</ActionID>
+					</Input>
+					<Output>
+						<ActionID>V3DCMD_VIEW_FIT</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+		</Device>
+		<Device>
+			<ID>ID_Standard_2D_Mouse</ID>
+			<ButtonBank Default="true">
+				<ID>SCHEMATIC_EDITOR</ID>
+				<Name>SCHEMATIC_EDITOR</Name>
+				<InheritsFromID>Default</InheritsFromID>
+				<Button>
+					<Input>
+						<ActionID>V2DK_RADIALMENU</ActionID>
+					</Input>
+					<Output>
+						<ActionID>RadialMenu_MenuRM_9c9265e0-0f76-47a4-8cda-ff8477a38c41</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+		</Device>
+	</Devices>
+</AppCfg>

@@ -1,0 +1,72 @@
+			
+		Silent Installation/Uninstallation of 3DxWinCore
+                ------------------------------------------------
+
+
+Systems administrators may want to install or uninstall 3DxWinCore 
+without having to respond to each installation dialog box.  
+
+Since the 3DxWinCore installation is now a standard Windows Installer MSI 
+database, there are many tools that can be used to accomplish a silent install
+or otherwise modify the installation process.
+
+There are also many options available to Active Directory Domain 
+Adminstrators for modifying and tailoring the installation to the needs of a
+particular site.
+
+
+EXTRACT THE INSTALL FILES
+
+The first step in a silent install is to extract the 3DxWinCore MSI from 
+the 3DxWare installer that is downloaded from 3Dconnexion.com.
+Common windows tools, such as 7zip, can be used to extract the contents of
+this installer.
+
+Typical steps in Windows Explorer are: 
+1) Right click on the 3DxWare_v10*.exe file.
+2) Using 7zip, extract to a new 3DxWare_v10* subdirectory.
+3) Double click on the new directory to enter it.
+4) Right click on the 3DxWare64.exe to extract its contents to a new subdirectory.
+
+Now the individual installers are fully extracted into the 3DxWare64 subdirectory.  
+Any one of them can be run individually.
+
+The 3DxWinCore installation files are under:
+3DxWare64/components64/3DxWinCore
+
+(file and directory names change slightly on a 32-bit system)
+
+
+RUN THE INSTALLER WITH THE QUIET OPTION
+
+The easiest way to execute a silent install is to run msiexec with the /q 
+command line option.
+
+From an administrator cmd prompt, after changing to the 3DxWinCore 
+directory, run the installer with:
+
+% msiexec /i "3DxWinCore.msi" /q
+
+
+The following msiexec command line Public Properties can also be used:
+
+To change the default installation directory:
+TARGETDIR="new install directory"
+
+
+You can also tailor the features that get installed by creating a MSI transform
+and applying that in the standard way.  Normally, all features get installed.
+To see a list of features, select Custom installation when running msiexec.
+
+Setup.exe:
+Setup.exe performs the same tasks as running the msiexec, except that it first
+asks for the user's language preference, then applies the language transform 
+before running msiexec.
+
+
+SUPPORT
+
+If you have any questions please contact 3Dconnexion tech support at:
+
+http://www.3dconnexion.com/support
+

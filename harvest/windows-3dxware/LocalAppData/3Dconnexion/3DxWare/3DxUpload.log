@@ -1,0 +1,36 @@
+CollectData(NewDevice, NotSpecified)
+C:\Users\ender\AppData\Roaming\3Dconnexion\3DxWare\cfg\Global.xml:
+Exception (System.InvalidOperationException: There is an error in XML document (1, 95).
+ ---> System.FormatException: The input string '' was not in a correct format.
+   at System.Number.ThrowFormatException[TChar](ReadOnlySpan`1 value)
+   at Microsoft.Xml.Serialization.GeneratedAssembly.XmlSerializationReaderGlobal.Read71_Global(Boolean isNullable, Boolean checkType)
+   at Microsoft.Xml.Serialization.GeneratedAssembly.XmlSerializationReaderGlobal.Read72_Global()
+   at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+   --- End of inner exception stack trace ---
+   at System.Xml.Serialization.XmlSerializer.Deserialize(XmlReader xmlReader, String encodingStyle, XmlDeserializationEvents events)
+   at System.Xml.Serialization.XmlSerializer.Deserialize(Stream stream)
+   at _3DxUploadNS._3DxUpload.GetStorageFrom(String filename, Storage& storage))
+C:\Program Files\3Dconnexion\3DxWare\3DxWinCore\cfg\Global.xml:
+Exception (System.InvalidOperationException: There is an error in XML document (161, 8).
+ ---> System.InvalidOperationException: Instance validation error: 'ID_ProductID_C63C' is not a valid value for DeviceIDValues.
+   at Microsoft.Xml.Serialization.GeneratedAssembly.XmlSerializationReaderGlobal.Read33_DeviceIDValues(String s)
+   at Microsoft.Xml.Serialization.GeneratedAssembly.XmlSerializationReaderGlobal.Read58_Device(Boolean isNullable, Boolean checkType)
+   at Microsoft.Xml.Serialization.GeneratedAssembly.XmlSerializationReaderGlobal.Read71_Global(Boolean isNullable, Boolean checkType)
+   at Microsoft.Xml.Serialization.GeneratedAssembly.XmlSerializationReaderGlobal.Read72_Global()
+   at InvokeStub_XmlSerializationReaderGlobal.Read72_Global(Object, Object, IntPtr*)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+   --- End of inner exception stack trace ---
+   at System.Xml.Serialization.XmlSerializer.Deserialize(XmlReader xmlReader, String encodingStyle, XmlDeserializationEvents events)
+   at System.Xml.Serialization.XmlSerializer.Deserialize(Stream stream)
+   at _3DxUploadNS._3DxUpload.GetStorageFrom(String filename, Storage& storage))
+CollectData: storage value (Azure) from default value (Azure)
+Before HWListInit()
+After HWListInit()
+3DxUpload:(CollectUserNavlibFiles(C:\Users\ender\AppData\Local\Temp\3Dconnexion\3DxUpload\UserNavlib_94D1A14C-9BF7-46C6-86C4-1E7371046817_2026-09-02__10_05_50Z.zip)
+3DxUpload: CollectData: data collected
+3DxUpload:(WriteUploadFile(C:\Users\ender\AppData\Local\Temp\3Dconnexion\3DxUpload\, Analytics_94D1A14C-9BF7-46C6-86C4-1E7371046817_2026-09-02__10_05_50Z.json)
+3DxUpload: data written to C:\Users\ender\AppData\Local\Temp\3Dconnexion\3DxUpload\Analytics_94D1A14C-9BF7-46C6-86C4-1E7371046817_2026-09-02__10_05_50Z.json
+3DxUpload: deleting = C:\Users\ender\AppData\Local\Temp\3Dconnexion\3DxUpload\Analytics_94D1A14C-9BF7-46C6-86C4-1E7371046817_2026-09-02__10_05_50Z.json
+3DxUpload: returning from CollectData with retCode = 1
+3DxUpload: Exiting

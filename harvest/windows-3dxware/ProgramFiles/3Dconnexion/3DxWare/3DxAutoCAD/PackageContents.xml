@@ -1,0 +1,69 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright (c) 3Dconnexion. All rights reserved. -->
+<ApplicationPackage SchemaVersion="1.0"
+                    AutodeskProduct="AutoCAD"
+                    ProductType="Application"
+                    AppVersion="5.10.0"
+                    Author="3Dconnexion"
+                    Name="3Dconnexion Add-In for AutoCAD"
+                    Description="3Dconnexion Add-In for AutoCAD"
+                    Icon="./Contents/Resources/3dxicon.ico"
+                    HelpFile="./Contents/Resources/en-us/C3DxAutoCADHelp.htm"
+                    OnlineDocumentation="http://www.3dconnexion.com/"
+                    ProductCode="*"
+                    UpgradeCode="{BD700E7D-D263-4054-8049-7964EF9F3270}">
+  <CompanyDetails Name="3Dconnexion"
+                  Url="http://www.3dconnexion.com/"
+                  Email="info@3dconnexion.com" />
+
+  <!-- Define the runtime requirements for the complete package -->
+  <RuntimeRequirements OS="Win32|Win64" Platform="AutoCAD*|AutoCAD" SeriesMin="R21.0" SeriesMax="R26.0"/>
+
+  <!-- AutoCAD 2017 -->
+  <Components Description="AutoCAD 2017 32-bit">
+    <RuntimeRequirements OS="Win32" Platform="AutoCAD*" SeriesMin="R21.0" SeriesMax="R21.0"/>
+    <ComponentEntry AppName="C3DxAutoCAD" ModuleName="./Contents/Windows/2017/Win32/3DxAutoCAD.arx" LoadOnAutoCADStartup="True"/>
+  </Components>
+  <Components Description="AutoCAD 2017 64-bit">
+    <RuntimeRequirements OS="Win64" Platform="AutoCAD*" SeriesMin="R21.0" SeriesMax="R21.0"/>
+    <ComponentEntry AppName="C3DxAutoCAD" ModuleName="./Contents/Windows/2017/Win64/3DxAutoCAD.arx" LoadOnAutoCADStartup="True"/>
+  </Components>
+
+  <!-- AutoCAD 2018 -->
+  <Components Description="AutoCAD 2018 32-bit">
+    <RuntimeRequirements OS="Win32" Platform="AutoCAD*" SeriesMin="R22.0" SeriesMax="R22.0"/>
+    <ComponentEntry AppName="C3DxAutoCAD" ModuleName="./Contents/Windows/2018/Win32/3DxAutoCAD.arx" LoadOnAutoCADStartup="True"/>
+  </Components>
+  <Components Description="AutoCAD 2018 64-bit">
+    <RuntimeRequirements OS="Win64" Platform="AutoCAD*" SeriesMin="R22.0" SeriesMax="R22.0"/>
+    <ComponentEntry AppName="C3DxAutoCAD" ModuleName="./Contents/Windows/2018/Win64/3DxAutoCAD.arx" LoadOnAutoCADStartup="True"/>
+  </Components>
+
+  <!-- AutoCAD versions 2019 and 2020 (64-bit only) -->
+  <Components Description="AutoCAD 2019 32-bit">
+    <RuntimeRequirements OS="Win32" Platform="AutoCAD*" SeriesMin="R23.0" SeriesMax="R23.0"/>
+    <ComponentEntry AppName="C3DxAutoCAD" ModuleName="./Contents/Windows/2019/Win32/3DxAutoCAD.arx" LoadOnAutoCADStartup="True"/>
+  </Components>
+  <Components Description="AutoCAD 2019-2020 64-bit">
+    <RuntimeRequirements OS="Win64" Platform="AutoCAD*" SeriesMin="R23.0" SeriesMax="R23.1"/>
+    <ComponentEntry AppName="C3DxAutoCAD" ModuleName="./Contents/Windows/2019/Win64/3DxAutoCAD.arx" LoadOnAutoCADStartup="True"/>
+  </Components>
+
+  <!-- AutoCAD versions 2021 to 2024 -->
+  <Components Description="AutoCAD 2021 to 2024 64-bit">
+    <RuntimeRequirements OS="Win64" Platform="AutoCAD*" SeriesMin="R24.0" SeriesMax="R24.3"/>
+    <ComponentEntry AppName="C3DxAutoCAD" ModuleName="./Contents/Windows/2021/Win64/3DxAutoCAD.arx" LoadOnAutoCADStartup="True"/>
+  </Components>
+
+  <!-- AutoCAD version 2025 -->
+  <Components Description="AutoCAD 2025-2026">
+    <RuntimeRequirements OS="Win64" Platform="AutoCAD*" SeriesMin="R25.0" SeriesMax="R25.1"/>
+    <ComponentEntry AppName="C3DxAutoCAD" ModuleName="./Contents/Windows/2025/Win64/3DxAutoCAD.arx" LoadOnAutoCADStartup="True"/>
+  </Components>
+  
+  <!-- AutoCAD version 2027 -->
+  <Components Description="AutoCAD 2027">
+    <RuntimeRequirements OS="Win64" Platform="AutoCAD*" SeriesMin="R26.0" SeriesMax="R26.0"/>
+    <ComponentEntry AppName="C3DxAutoCAD" ModuleName="./Contents/Windows/2027/Win64/3DxAutoCAD.arx" LoadOnAutoCADStartup="True"/>
+  </Components>
+</ApplicationPackage>

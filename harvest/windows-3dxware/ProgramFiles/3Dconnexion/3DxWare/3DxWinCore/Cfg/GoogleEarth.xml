@@ -1,0 +1,966 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+(c) Copyright 3Dconnexion. All rights reserved. 
+-->
+<AppCfg xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Default="true" CfgFormatVersion="1.3" ThisFileVersion="1.12">
+  <CfgProperties>
+    <ID>ID_STR_GOOGLEEARTH</ID>
+    <Name>STR_GOOGLEEARTH</Name>
+    <InheritsFromID>ID_Default_Cfg</InheritsFromID>
+  </CfgProperties>
+  <AppInfo>
+    <Signature>
+      <Name>STR_GOOGLEEARTH</Name>
+      <ExecutableName>GOOGLEEARTH.EXE</ExecutableName>
+      <VersionRange>
+        <Min>5.0.0.0</Min>
+      </VersionRange>
+      <Transport>MWM</Transport>
+    </Signature>
+    <Options>
+      <IgnoreMouseWheelInertia>true</IgnoreMouseWheelInertia>
+    </Options>
+  </AppInfo>
+  <AuthorInfo>
+    <DriverVersion>17.8.18.20741</DriverVersion>
+    <Created>
+      <Tool>3DxService.exe</Tool>
+      <Version>17.5.5</Version>
+      <Date>2017:11:2:28:10:58:11:745</Date>
+      <User>3DxCfgAdmin</User>
+    </Created>
+    <LastChange>
+      <Tool>3DxService.exe</Tool>
+      <Version>17.8.18.20741</Version>
+      <Date>2024:8:3:21:17:47:45:510</Date>
+      <User>ngomes</User>
+    </LastChange>
+  </AuthorInfo>
+  <Settings>
+    <ResponseCurve>1.7</ResponseCurve>
+    <OverallScale>1.00</OverallScale>
+    <ScaleX>1.5</ScaleX>
+    <ScaleY>1.5</ScaleY>
+    <ScaleZ>1.5</ScaleZ>
+    <ScaleRx>3.5</ScaleRx>
+    <ScaleRz>1.5</ScaleRz>
+  </Settings>
+  <MacroTable>
+    <MacroEntry>
+      <ID>Fullscreen</ID>
+      <KeyStroke>
+        <Key>44</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Ctrl+Alt+A</ID>
+      <KeyStroke>
+        <Modifiers>
+          <Modifier>Control</Modifier>
+          <Modifier>Alt</Modifier>
+        </Modifiers>
+        <Key>04</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Ctrl+Alt+T</ID>
+      <KeyStroke>
+        <Modifiers>
+          <Modifier>Control</Modifier>
+          <Modifier>Alt</Modifier>
+        </Modifiers>
+        <Key>17</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Ctrl+Alt+B</ID>
+      <KeyStroke>
+        <Modifiers>
+          <Modifier>Control</Modifier>
+          <Modifier>Alt</Modifier>
+        </Modifiers>
+        <Key>05</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Ctrl+Alt+S</ID>
+      <KeyStroke>
+        <Modifiers>
+          <Modifier>Control</Modifier>
+          <Modifier>Alt</Modifier>
+        </Modifiers>
+        <Key>16</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Ctrl+Alt+M</ID>
+      <KeyStroke>
+        <Modifiers>
+          <Modifier>Control</Modifier>
+          <Modifier>Alt</Modifier>
+        </Modifiers>
+        <Key>10</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Ctrl+Alt+C</ID>
+      <KeyStroke>
+        <Modifiers>
+          <Modifier>Control</Modifier>
+          <Modifier>Alt</Modifier>
+        </Modifiers>
+        <Key>06</Key>
+      </KeyStroke>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Ctrl+Shift+C</ID>
+      <KeyStroke>
+        <Modifiers>
+          <Modifier>Control</Modifier>
+          <Modifier>Shift</Modifier>
+        </Modifiers>
+        <Key>06</Key>
+      </KeyStroke>
+    </MacroEntry>
+  </MacroTable>
+  <AxisActions>
+    <AxisAction Type="App" xsi:type="AxisAction_App">
+      <ID>HIDMultiAxis_X</ID>
+      <Name>STR_PAN_LEFT_RIGHT</Name>
+    </AxisAction>
+    <AxisAction Type="App" xsi:type="AxisAction_App">
+      <ID>HIDMultiAxis_Y</ID>
+      <Name>STR_GOOGLEEARTH_FLY_UP_DOWN</Name>
+    </AxisAction>
+    <AxisAction Type="App" xsi:type="AxisAction_App">
+      <ID>HIDMultiAxis_Z</ID>
+      <Name>STR_GOOGLEEARTH_FLY_FORWARD_BACKWARD</Name>
+    </AxisAction>
+    <AxisAction Type="App" xsi:type="AxisAction_App">
+      <ID>HIDMultiAxis_Rx</ID>
+      <Name>STR_TILT</Name>
+    </AxisAction>
+    <AxisAction Type="App" xsi:type="AxisAction_App">
+      <ID>HIDMultiAxis_Ry</ID>
+      <Name>STR_ROLL</Name>
+    </AxisAction>
+    <AxisAction Type="App" xsi:type="AxisAction_App">
+      <ID>HIDMultiAxis_Rz</ID>
+      <Name>STR_SPIN</Name>
+    </AxisAction>
+    <AxisAction Type="Joystick" xsi:type="AxisAction_Joystick">
+      <ID>HIDJoystick_X</ID>
+      <Name>STR_JOYSTICK_X</Name>
+    </AxisAction>
+    <AxisAction Type="Joystick" xsi:type="AxisAction_Joystick">
+      <ID>HIDJoystick_Y</ID>
+      <Name>STR_JOYSTICK_Y</Name>
+    </AxisAction>
+    <AxisAction Type="Joystick" xsi:type="AxisAction_Joystick">
+      <ID>HIDJoystick_Z</ID>
+      <Name>STR_JOYSTICK_Z</Name>
+    </AxisAction>
+    <AxisAction Type="Joystick" xsi:type="AxisAction_Joystick">
+      <ID>HIDJoystick_Rx</ID>
+      <Name>STR_JOYSTICK_RX</Name>
+    </AxisAction>
+    <AxisAction Type="Joystick" xsi:type="AxisAction_Joystick">
+      <ID>HIDJoystick_Ry</ID>
+      <Name>STR_JOYSTICK_RY</Name>
+    </AxisAction>
+    <AxisAction Type="Joystick" xsi:type="AxisAction_Joystick">
+      <ID>HIDJoystick_Rz</ID>
+      <Name>STR_JOYSTICK_RZ</Name>
+    </AxisAction>
+    <AxisAction Type="Joystick" xsi:type="AxisAction_Joystick">
+      <ID>HIDJoystick_Throttle</ID>
+      <Name>STR_JOYSTICK_THROTTLE</Name>
+    </AxisAction>
+    <AxisAction Type="Joystick" xsi:type="AxisAction_Joystick">
+      <ID>HIDJoystick_Hat_NS</ID>
+      <Name>STR_JOYSTICK_HAT_NS</Name>
+    </AxisAction>
+    <AxisAction Type="Joystick" xsi:type="AxisAction_Joystick">
+      <ID>HIDJoystick_Hat_EW</ID>
+      <Name>STR_JOYSTICK_HAT_EW</Name>
+    </AxisAction>
+    <AxisAction Type="Mouse" xsi:type="AxisAction_Mouse">
+      <ID>HIDMouse_X</ID>
+      <Name>STR_MOUSE_X</Name>
+    </AxisAction>
+    <AxisAction Type="Mouse" xsi:type="AxisAction_Mouse">
+      <ID>HIDMouse_Y</ID>
+      <Name>STR_MOUSE_Y</Name>
+    </AxisAction>
+    <AxisAction Type="Mouse" xsi:type="AxisAction_Mouse">
+      <ID>HIDMouse_Wheel</ID>
+      <Name>STR_MOUSE_WHEEL</Name>
+    </AxisAction>
+    <AxisAction Type="Keyboard" xsi:type="AxisAction_Keyboard">
+      <ID>KB_Keystroke</ID>
+      <Name>STR_KEYSTROKE</Name>
+    </AxisAction>
+  </AxisActions>
+  <ButtonActions>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Fullscreen</ID>
+      <Name>Fullscreen</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_GoogleEarth_ResetTiltAndNorth</ID>
+      <Name>STR_GOOGLEEARTH_RESETTILTANDNORTH</Name>
+      <Image Type="Data">
+        <Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAC/SURBVDhPrZPNDcIwDIXDBgyAxIF9EuVHykoVlbh2h87EETIB92CnTmUgaUPhSU9VHX+vVWsLMYY4+X4RLYpxB73DzBE8pINW8ZCv4awcUoKdcx041kxtRTbB1tqr1vpApSSoS2PM4yXgXQhD0817f6JSEoPlWkDxlcky96TmkvAQnnRUSu25ObQagADdzvpbAH7YzQEI498Bn6n8qaUAhOEKgyPqQ4eNC67AW0cZNYbul2Xq2TZSSIsmmNY5xCf8HL50UfHv/QAAAABJRU5ErkJggg==</Data>
+      </Image>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_GoogleEarth_ResetTilt</ID>
+      <Name>STR_GOOGLEEARTH_RESETTILT</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_GoogleEarth_ResetNorth</ID>
+      <Name>STR_GOOGLEEARTH_RESETNORTH</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_GoogleEarth_Path</ID>
+      <Name>STR_GOOGLEEARTH_PATH</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_GoogleEarth_Grid</ID>
+      <Name>STR_GOOGLEEARTH_GRID</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_GoogleEarth_OverviewMap</ID>
+      <Name>STR_GOOGLEEARTH_OVERVIEWMAP</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_GoogleEarth_Model</ID>
+      <Name>STR_GOOGLEEARTH_MODEL</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_GoogleEarth_Polygon</ID>
+      <Name>STR_GOOGLEEARTH_POLYGON</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+    </ButtonAction>
+    <ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+      <ID>Macro_0616c860-454a-44a0-a87d-276ba830c491</ID>
+      <Name>Flight Simulator</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <Sequence Pause="120">
+        <ActionID Pause="40">Ctrl+Alt+A</ActionID>
+      </Sequence>
+    </ButtonAction>
+    <ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+      <ID>Macro_4c817b3c-2c4a-4177-ac23-8e8c7ab70dd1</ID>
+      <Name>Toolbar</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <Sequence Pause="120">
+        <ActionID Pause="40">Ctrl+Alt+T</ActionID>
+      </Sequence>
+    </ButtonAction>
+    <ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+      <ID>Macro_ad955df8-1e67-49ff-8fca-68de9f507666</ID>
+      <Name>Sidebar</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <Sequence Pause="120">
+        <ActionID Pause="40">Ctrl+Alt+B</ActionID>
+      </Sequence>
+    </ButtonAction>
+    <ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+      <ID>Macro_9df004d5-baf8-4c49-a675-c59a72240590</ID>
+      <Name>Show in Maps</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <Sequence Pause="120">
+        <ActionID Pause="40">Ctrl+Alt+M</ActionID>
+      </Sequence>
+    </ButtonAction>
+    <ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+      <ID>Macro_204e328c-ba4c-4323-862d-b6c0ac6ce2e6</ID>
+      <Name>Copy Image</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <Sequence Pause="120">
+        <ActionID Pause="40">Ctrl+Alt+C</ActionID>
+      </Sequence>
+    </ButtonAction>
+    <ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+      <ID>Macro_524af1e6-c520-4ef4-98b7-8035eea122f2</ID>
+      <Name>Save Image</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <Sequence Pause="120">
+        <ActionID Pause="40">Ctrl+Alt+S</ActionID>
+      </Sequence>
+    </ButtonAction>
+    <ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+      <ID>Macro_6fc346bd-1f56-4078-8f46-7ff5dad35ad4</ID>
+      <Name>Copy Coordinates</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <Sequence Pause="120">
+        <ActionID Pause="40">Ctrl+Shift+C</ActionID>
+      </Sequence>
+    </ButtonAction>
+    <ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+      <ID>RadialMenu_MenuRM1</ID>
+      <Name>Tools</Name>
+      <Image>
+        <Source>[driver_images:HIDMouse_RadialMenu.png]</Source>
+      </Image>
+      <MenuID>MenuRM1</MenuID>
+    </ButtonAction>
+    <ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+      <ID>RadialMenu_MenuRM_f30e9f92-ec2b-4377-b966-ab6c4708ae6a</ID>
+      <Name>Settings</Name>
+      <MenuID>MenuRM_f30e9f92-ec2b-4377-b966-ab6c4708ae6a</MenuID>
+    </ButtonAction>
+    <ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+      <ID>RadialMenu_MenuRM_01d1117c-9e97-45e2-b7d9-dbac45bd4ea0</ID>
+      <Name>CadMouse</Name>
+      <MenuID>MenuRM_01d1117c-9e97-45e2-b7d9-dbac45bd4ea0</MenuID>
+    </ButtonAction>
+    <ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+      <ID>RadialMenu_MenuRM_f599ab9e-4389-46b7-9691-f7dec3aa6e85</ID>
+      <Name>View Options</Name>
+      <MenuID>MenuRM_f599ab9e-4389-46b7-9691-f7dec3aa6e85</MenuID>
+    </ButtonAction>
+  </ButtonActions>
+  <Menus>
+    <Executable>3DxPieMenus.exe</Executable>
+    <Menu Type="Radial">
+      <ID>MenuRM1</ID>
+      <Name>Tools</Name>
+      <GesturesEnabled>true</GesturesEnabled>
+      <Style>FourButton</Style>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_1</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_GoogleEarth_Path</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_2</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_524af1e6-c520-4ef4-98b7-8035eea122f2</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_3</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Driver_ShowDriverGUI</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_4</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_9df004d5-baf8-4c49-a675-c59a72240590</ActionID>
+        </Output>
+      </Button>
+    </Menu>
+    <Menu Type="Radial">
+      <ID>MenuRM_f30e9f92-ec2b-4377-b966-ab6c4708ae6a</ID>
+      <Name>Settings</Name>
+      <GesturesEnabled>true</GesturesEnabled>
+      <Style>FourButton</Style>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_1</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Driver_ModerateSpeedAppScale</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_2</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Driver_FastSpeedAppScale</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_3</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Driver_ShowDriverGUI</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_4</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Driver_LowSpeedAppScale</ActionID>
+        </Output>
+      </Button>
+    </Menu>
+    <Menu Type="Radial">
+      <ID>MenuRM_f599ab9e-4389-46b7-9691-f7dec3aa6e85</ID>
+      <Name>View Options</Name>
+      <GesturesEnabled>true</GesturesEnabled>
+      <Style>FourButton</Style>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_1</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_0616c860-454a-44a0-a87d-276ba830c491</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_2</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_GoogleEarth_Grid</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_3</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_GoogleEarth_ResetTiltAndNorth</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_4</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Fullscreen</ActionID>
+        </Output>
+      </Button>
+    </Menu>
+    <Menu Type="Radial">
+      <ID>MenuRM_01d1117c-9e97-45e2-b7d9-dbac45bd4ea0</ID>
+      <Name>CadMouse</Name>
+      <GesturesEnabled>true</GesturesEnabled>
+      <Style>FourButton</Style>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_1</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_GoogleEarth_ResetTiltAndNorth</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_2</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_6fc346bd-1f56-4078-8f46-7ff5dad35ad4</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_3</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Driver_ShowDriverGUI</ActionID>
+        </Output>
+      </Button>
+      <Button>
+        <Input>
+          <ActionID>MenuButton_4</ActionID>
+        </Input>
+        <Output>
+          <ActionID>Macro_204e328c-ba4c-4323-862d-b6c0ac6ce2e6</ActionID>
+        </Output>
+      </Button>
+    </Menu>
+  </Menus>
+  <Devices>
+    <Device>
+      <ID>ID_Standard_3D_Mouse</ID>
+      <Name>Standard 3D Mouse</Name>
+      <CurrentAxisBank>Default</CurrentAxisBank>
+      <AxisBank Default="true">
+        <ID>Default</ID>
+        <Name>STR_DEFAULT_BANK</Name>
+        <Axis>
+          <Enabled>true</Enabled>
+          <Input>
+            <ActionID>HIDMultiAxis_Y</ActionID>
+            <Min>-512</Min>
+            <Max>511</Max>
+          </Input>
+          <Output>
+            <ActionID>HIDMultiAxis_Z</ActionID>
+          </Output>
+        </Axis>
+        <Axis>
+          <Enabled>true</Enabled>
+          <Input>
+            <ActionID>HIDMultiAxis_Z</ActionID>
+            <Min>-512</Min>
+            <Max>511</Max>
+          </Input>
+          <Output>
+            <ActionID>HIDMultiAxis_Y</ActionID>
+            <Reversed>true</Reversed>
+          </Output>
+        </Axis>
+        <Axis>
+          <Enabled>true</Enabled>
+          <Input>
+            <ActionID>HIDMultiAxis_Ry</ActionID>
+            <Min>-512</Min>
+            <Max>511</Max>
+          </Input>
+          <Output>
+            <ActionID>HIDMultiAxis_Rz</ActionID>
+          </Output>
+        </Axis>
+        <Axis>
+          <Enabled>true</Enabled>
+          <Input>
+            <ActionID>HIDMultiAxis_Rz</ActionID>
+            <Min>-512</Min>
+            <Max>511</Max>
+          </Input>
+          <Output>
+            <ActionID>HIDMultiAxis_Ry</ActionID>
+            <Reversed>true</Reversed>
+          </Output>
+        </Axis>
+      </AxisBank>
+      <ButtonBank Default="true">
+        <ID>Default</ID>
+        <Name>STR_DEFAULT_BUTTONBANK</Name>
+        <InheritsFromID />
+        <Button>
+          <Input>
+            <ActionID>V3DK_MENU</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Driver_ShowDriverGUI</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_FIT</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_GoogleEarth_ResetTiltAndNorth</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_TOP</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_GoogleEarth_ResetTilt</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_LEFT</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_GoogleEarth_OverviewMap</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_RIGHT</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_GoogleEarth_OverviewMap</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_FRONT</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_ad955df8-1e67-49ff-8fca-68de9f507666</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_BOTTOM</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_GoogleEarth_ResetTilt</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_BACK</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_ad955df8-1e67-49ff-8fca-68de9f507666</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_ROLL_CW</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_GoogleEarth_ResetNorth</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_ROLL_CCW</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_GoogleEarth_ResetNorth</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_ISO1</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Fullscreen</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_ISO2</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Fullscreen</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_1</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Driver_LowSpeedAppScale</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_2</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Driver_ModerateSpeedAppScale</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_3</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Driver_FastSpeedAppScale</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_4</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_0616c860-454a-44a0-a87d-276ba830c491</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_5</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_GoogleEarth_OverviewMap</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_6</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_GoogleEarth_Grid</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_7</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_GoogleEarth_Path</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_8</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_GoogleEarth_Polygon</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_9</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_GoogleEarth_Model</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_10</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_9df004d5-baf8-4c49-a675-c59a72240590</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_11</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_204e328c-ba4c-4323-862d-b6c0ac6ce2e6</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_12</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_524af1e6-c520-4ef4-98b7-8035eea122f2</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_ROTATE</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Driver_ToggleRotations</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_MENU_1</ActionID>
+          </Input>
+          <Output>
+            <ActionID>RadialMenu_MenuRM_f30e9f92-ec2b-4377-b966-ab6c4708ae6a</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_MENU_2</ActionID>
+          </Input>
+          <Output>
+            <ActionID>RadialMenu_MenuRM_f599ab9e-4389-46b7-9691-f7dec3aa6e85</ActionID>
+          </Output>
+        </Button>
+      </ButtonBank>
+    </Device>
+    <Device>
+      <ID>ID_Standard_2D_Mouse</ID>
+      <Name>Standard 2D Mouse</Name>
+      <AlternateButtonBank>ID_SharedButtonBank</AlternateButtonBank>
+      <UseAlternateButtonBank>false</UseAlternateButtonBank>
+      <ButtonBank Default="true">
+        <ID>Default</ID>
+        <Name>STR_DEFAULT_BUTTONBANK</Name>
+        <InheritsFromID />
+        <Button>
+          <Input>
+            <ActionID>V2DK_FORWARD</ActionID>
+          </Input>
+          <Output>
+            <ActionID>MotionMacro_Wheel_25_In</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V2DK_BACKWARD</ActionID>
+          </Input>
+          <Output>
+            <ActionID>MotionMacro_Wheel_25_Out</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V2DK_RADIALMENU</ActionID>
+          </Input>
+          <Output>
+            <ActionID>RadialMenu_MenuRM_01d1117c-9e97-45e2-b7d9-dbac45bd4ea0</ActionID>
+          </Output>
+        </Button>
+      </ButtonBank>
+    </Device>
+    <Device>
+      <ID>ID_Standard_Keyboard</ID>
+      <ButtonBank>
+        <ID>Default</ID>
+        <Name>STR_DEFAULT_BUTTONBANK</Name>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F1</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Fullscreen</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F2</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_4c817b3c-2c4a-4177-ac23-8e8c7ab70dd1</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F3</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_ad955df8-1e67-49ff-8fca-68de9f507666</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F4</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_GoogleEarth_Grid</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F5</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_0616c860-454a-44a0-a87d-276ba830c491</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F6</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_GoogleEarth_Path</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F7</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_GoogleEarth_Polygon</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F8</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_GoogleEarth_Model</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F9</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_9df004d5-baf8-4c49-a675-c59a72240590</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F10</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_524af1e6-c520-4ef4-98b7-8035eea122f2</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F11</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_204e328c-ba4c-4323-862d-b6c0ac6ce2e6</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F12</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_6fc346bd-1f56-4078-8f46-7ff5dad35ad4</ActionID>
+          </Output>
+        </Button>
+      </ButtonBank>
+    </Device>
+  </Devices>
+  <UI>
+    <ButtonFlyouts>
+      <Category Sort="false">
+        <ID>UI_3Dx</ID>
+        <Name>STR_UI_3DX</Name>
+        <Category Sort="false">
+          <ID>UI_3Dx_QuickZoom</ID>
+          <Name>STR_UI_3DX_QUICKZOOM</Name>
+          <ButtonAction>
+            <ID>MotionMacro_Wheel_25_In</ID>
+          </ButtonAction>
+          <ButtonAction>
+            <ID>MotionMacro_Wheel_25_Out</ID>
+          </ButtonAction>
+        </Category>
+      </Category>
+    </ButtonFlyouts>
+  </UI>
+</AppCfg>

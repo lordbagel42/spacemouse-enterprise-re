@@ -1,0 +1,984 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+(c) Copyright 3Dconnexion. All rights reserved.
+-->
+<AppCfg xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Default="true" CfgFormatVersion="1.3" ThisFileVersion="1.6">
+	<CfgProperties>
+		<ID>ID_3DxUnity3D</ID>
+		<Name>3DxUnity3D Editor</Name>
+		<InheritsFromID>ID_Default_S80_Navlib_Cfg</InheritsFromID>
+	</CfgProperties>
+	<AppInfo>
+		<Signature>
+			<Name>Unity Editor</Name>
+			<ExecutableName>Unity\.exe</ExecutableName>
+			<SiOpenAppName>3DxUnity3D</SiOpenAppName>
+		</Signature>
+		<Options>
+			<UseSiOpenAppName>true</UseSiOpenAppName>
+		</Options>
+	</AppInfo>
+	<AuthorInfo>
+		<DriverVersion>17.9.3.21309</DriverVersion>
+		<Created>
+			<Tool>3DxSmartUi</Tool>
+			<Version>1.2.24354.21231</Version>
+			<Date>2025:2:3:12:13:1:55:397</Date>
+			<User>B656CF9B-AAED-43A8-97CE-216704367E0B</User>
+		</Created>
+		<LastChange>
+			<Tool>3DxSmartUi</Tool>
+			<Version>1.2.24354.21231</Version>
+			<Date>2025:2:3:12:14:6:21:266</Date>
+			<User>B656CF9B-AAED-43A8-97CE-216704367E0B</User>
+		</LastChange>
+	</AuthorInfo>
+	<Settings>
+		<Plugin>
+			<WarningEnabled>false</WarningEnabled>
+			<ActionURL>STR_NOTIFICATION_PluginWarning_URL_3DxUnity3D</ActionURL>
+		</Plugin>
+	</Settings>
+	<MacroTable>
+		<MacroEntry>
+			<ID>W</ID>
+			<KeyStroke>
+				<Key>1A</Key>
+			</KeyStroke>
+		</MacroEntry>
+		<MacroEntry>
+			<ID>E</ID>
+			<KeyStroke>
+				<Key>08</Key>
+			</KeyStroke>
+		</MacroEntry>
+		<MacroEntry>
+			<ID>R</ID>
+			<KeyStroke>
+				<Key>15</Key>
+			</KeyStroke>
+		</MacroEntry>
+		<MacroEntry>
+			<ID>Ctrl+Shift+A</ID>
+			<KeyStroke>
+				<Modifiers>
+					<Modifier>Control</Modifier>
+					<Modifier>Shift</Modifier>
+				</Modifiers>
+				<Key>04</Key>
+			</KeyStroke>
+		</MacroEntry>
+		<MacroEntry>
+			<ID>Alt+4</ID>
+			<KeyStroke>
+				<Modifiers>
+					<Modifier>Alt</Modifier>
+				</Modifiers>
+				<Key>21</Key>
+			</KeyStroke>
+		</MacroEntry>
+		<MacroEntry>
+			<ID>Alt+1</ID>
+			<KeyStroke>
+				<Modifiers>
+					<Modifier>Alt</Modifier>
+				</Modifiers>
+				<Key>1E</Key>
+			</KeyStroke>
+		</MacroEntry>
+		<MacroEntry>
+			<ID>Orbit</ID>
+			<Image Type="Glyph">
+				<FontFamily>Segoe Fluent Icons</FontFamily>
+				<Glyphs></Glyphs>
+			</Image>
+			<KeyStroke>
+				<Modifiers>
+					<Modifier>Alt</Modifier>
+				</Modifiers>
+				<MouseButton>Left</MouseButton>
+			</KeyStroke>
+		</MacroEntry>
+	</MacroTable>
+	<ButtonActions xmlns:driver_images="./images/3DxService/">
+		<ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+			<ID>Macro_3c86afca-6ed0-40fe-abb8-34928d8f5558</ID>
+			<Name>Move Tool</Name>
+			<Image Type="Glyph">
+				<FontFamily>Segoe Fluent Icons</FontFamily>
+				<Glyphs></Glyphs>
+			</Image>
+			<Sequence Pause="120">
+				<ActionID Pause="40">W</ActionID>
+			</Sequence>
+		</ButtonAction>
+		<ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+			<ID>Macro_ccbe0f53-9815-4bdc-a38c-4dc038226e01</ID>
+			<Name>Rotate Tool</Name>
+			<Image Type="Glyph">
+				<FontFamily>Segoe Fluent Icons</FontFamily>
+				<Glyphs></Glyphs>
+			</Image>
+			<Sequence Pause="120">
+				<ActionID Pause="40">E</ActionID>
+			</Sequence>
+		</ButtonAction>
+		<ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+			<ID>Macro_9f70d972-6952-437d-8d34-0eef89eb0d6f</ID>
+			<Name>Scale Tool</Name>
+			<Image Type="Glyph">
+				<FontFamily>Segoe Fluent Icons</FontFamily>
+				<Glyphs></Glyphs>
+			</Image>
+			<Sequence Pause="120">
+				<ActionID Pause="40">R</ActionID>
+			</Sequence>
+		</ButtonAction>
+		<ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+			<ID>Macro_5a300827-3ba9-4b9c-9274-d6f36aa93c29</ID>
+			<Name>Add Component</Name>
+			<Image Type="Glyph">
+				<FontFamily>Segoe Fluent Icons</FontFamily>
+				<Glyphs></Glyphs>
+			</Image>
+			<Sequence Pause="120">
+				<ActionID Pause="40">Ctrl+Shift+A</ActionID>
+			</Sequence>
+		</ButtonAction>
+		<ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+			<ID>Macro_5b0e48e7-493a-4031-b9e2-594a74531b70</ID>
+			<Name>Shaded Draw Mode</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAKlSURBVEhL5VXJTmJREOU7/AVWzCJgACMShhBQH4NuHBgEgoxBkagMAQVkpTEhLEg0bly66WVv/YC371XvXPQXVN9z816jgdany+6T3IRUQdWtU+ceVP8HhsOhut/vP11eXv7Eubq6ekJMSn8do9FIXalUxM3NTXI4HLS0tMTP2toaIba/vy9+uVE+nxdDoRCl02mqVqvU6XTE6+trNc5gMBCPjo5oa2uLfD4fviNKP1OGg4MD2t7epmKxSBcXFyImkVJ/gFir1aJoNEp+v59SqRRJqfeRzWZpY2ODF394ePhwfDTxeDxkt9upUCi8PwlGX1lZoZOTE0XFAUaZgCn0ej3fDSiUUm+BZSWTSRIEgdhnxZziInt7e6TRaGh5eZlPLqXeot1u34fDYTo+PlbG5SskEgnewGKx0Pr6OvV6vYmUmqJerz8HAgG6ubnxSyFFeHx8VDO5klar5Q1sNhudnp5+l9JTML2/gP/xeLwghRSBqUmA4rADNDAYDMQk/ENKT1Eul1+cTieW+6kGtVpNhExNJhNvoNPp5tPMuj6vrq5+iqLJZKKORCKcFrPZ/Jqi2QnOzs7ug8EgNZtNxQpiwuAWYjQauYVYrVbyer149bM7gEwzmQwxi/hQRZDm+fk5uVwufmvZo3D7WCxG7D3NqgiALeAGUAU+393dCVAJcih6e3srdLtdEbYAD0JxuQEowjRozIvNA/wFBuZ2u7lb5nI5bnRYWqlUong8zr0HYsBSURgNQBEeGdQ0z7fegPk9t2cUgPTkA/mhEOLyQmVqwD0cgPmSsv2BBtwGRVBMLiRTIhdHDsV3dnbA++csG6bFNE6wD1CGQnitOIuLizy2u7tLjUbj7wanBEyKY/ZGvh0eHops+b9w8AeDGFPeWPraPwuV6jc6Cq79Un9XQAAAAABJRU5ErkJggg==</Data>
+			</Image>
+			<Sequence Pause="120">
+				<ActionID Pause="40">Alt+4</ActionID>
+			</Sequence>
+		</ButtonAction>
+		<ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+			<ID>Macro_5b30defd-8339-479f-ba1d-e6df46eb827b</ID>
+			<Name>Wireframe Draw Mode</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAQbSURBVEhLvVVZSJRRFJ6KlocoWs2CihaQSojCB0VHUXJ33Pd9GXV0HPdxZ9wXcGFQcE+ThChECkpC6C2CihaIsKfKQo1Iy8opjTl95+cq/TlWEPXBZWbOvfd8Z/nOHcW/RGho6Cbx9d/gjwgMBsO22NjYgz4+PkecnZ1t7O3tT7m6up4ICQk5lp+ff2h4eHi3OLoKvyTIysraVlpaeiYvL88QFxd329vb+5mbm9tnT09PCg4OJtheaTSaezU1Nd3Z2dmHxTUZ1iTAxR3p6en1qamphE+KiYkhPz8/SkxMXKioqHhRX18/mZub+x6ZUXh4OKWlpU1jHRDXV2CRAE63JycnX4Qz0mq1HysrK1+r1eq5qKgoqqqqOi+OKTo7O8NQvkfYm+UA8PmupKTESmxLWEWAC1sR8SVE9QXOX/T09OSwHXXXIdqlrq4ug3TwB/T29nrq9fpZzgRZzXV3d28XW3ICbGxEhFeio6PJ0dExQ5gVbW1tKpTsTWRk5J2xsbGTwiwDsjlcXV392dfX12w0Gu8S0Tq2ywhaW1vTMzMzp+Lj481YOmFWoImJyIb7cGNiYsKiYuBwA4JzQyBm7g0Ij7NdRoDmlSclJS3k5OTMNDc3q4RZgbrqoRJCby4Kk0XU1tYegOpeRURELOJ7B9tkBHDcjsjZUa3ZbN4szAqdTicRQLZ9wmQRyGI9JH0O80II6irbZASQ2WUYyMvLSy1MElC2ApAQLv+SgOHg4LDf3d2dCgoKHvFvGQFq1+Hh4WF2cXFZDAsLM+GQqa6uzoTol0BCRUVFPeIoR7txdHT09MDAgLqxsXG8sLBwKiEhwaRUKr9AcVRcXDzH52QEiLDC399/nvWOclBGRgahJxQUFESYYoJCFgMDAz/wQgDzkOUnnDWhrN+QPaHE0j2cNaOfT9injKCsrEyDKKZBRGiSFgOWjah5ekmlUhHIiXvEpBhEacJZXYiekClBGFReXk5o8hKUd519ygiGhob2wvk41xtLi6HbgrUP6daxDdFeCAgI2IWJtV5eiNoayrEGgRXOnOIAYP+KWZD6JSPg4WhqajIiC8KjphFmRUtLSxr0zdFPIYhkYZahv79/DzJ+yQ8hevIVd3ayXUbAaG9v34WGXkN959CDB3gGUtiOydYzMRwNSgd/wODgoBKyfM5PRUpKygKcHxNbqwkYSO8onN3kBwwkb1HXh6j7S04fvVkhAJlvQ0PDLTR2UvRlHiW2EdsSLBIwUKo+yJTw/khPNT/LOMxlegeF3Me78xj7M6wazgxZ38eyFddXsCYBojsCEm+kboRSHuIBnISSFjEn0v8C/s1m4fgpGnsFjQ75OfJlrEmwjJGRkb0okS0UdBZz4Ojk5ORqZ2enxDDZgcQW0j4kjlrEbwn+Fv+BIHTTd4YsMRJthjbRAAAAAElFTkSuQmCC</Data>
+			</Image>
+			<Sequence Pause="120">
+				<ActionID Pause="40">Alt+1</ActionID>
+			</Sequence>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_Window/Layouts/Default</ID>
+			<Name>Default</Name>
+			<AppCmdID xml:space="preserve">Window/Layouts/Default</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_Window/Layouts/2 by 3</ID>
+			<Name>2 by 3</Name>
+			<AppCmdID xml:space="preserve">Window/Layouts/2 by 3</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_Window/Layouts/4 Split</ID>
+			<Name>4 Split</Name>
+			<AppCmdID xml:space="preserve">Window/Layouts/4 Split</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_Component/Effects/Particle System</ID>
+			<Name>Particle System</Name>
+			<AppCmdID xml:space="preserve">Component/Effects/Particle System</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_Component/Effects/Lens Flare</ID>
+			<Name>Lens Flare</Name>
+			<AppCmdID xml:space="preserve">Component/Effects/Lens Flare</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_Component/Effects/Halo</ID>
+			<Name>Halo</Name>
+			<AppCmdID xml:space="preserve">Component/Effects/Halo</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_Jobs/Burst/Open Inspector...</ID>
+			<Name>Open Inspector...</Name>
+			<AppCmdID xml:space="preserve">Jobs/Burst/Open Inspector...</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_Component/Effects/Projector</ID>
+			<Name>Projector</Name>
+			<AppCmdID xml:space="preserve">Component/Effects/Projector</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_Window/Analysis/Frame Debugger</ID>
+			<Name>Frame Debugger</Name>
+			<AppCmdID xml:space="preserve">Window/Analysis/Frame Debugger</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_Window/Analysis/Physics Debugger</ID>
+			<Name>Physics Debugger</Name>
+			<AppCmdID xml:space="preserve">Window/Analysis/Physics Debugger</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_Window/Analysis/Rendering Debugger</ID>
+			<Name>Rendering Debugger</Name>
+			<AppCmdID xml:space="preserve">Window/Analysis/Rendering Debugger</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_Window/Analysis/IMGUI Debugger</ID>
+			<Name>IMGUI Debugger</Name>
+			<AppCmdID xml:space="preserve">Window/Analysis/IMGUI Debugger</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_GameObject/3D Object/Cube</ID>
+			<Name>Cube</Name>
+			<AppCmdID xml:space="preserve">GameObject/3D Object/Cube</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_GameObject/3D Object/Sphere</ID>
+			<Name>Sphere</Name>
+			<AppCmdID xml:space="preserve">GameObject/3D Object/Sphere</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_GameObject/3D Object/Capsule</ID>
+			<Name>Capsule</Name>
+			<AppCmdID xml:space="preserve">GameObject/3D Object/Capsule</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+			<ID>RadialMenu_MenuRM_c56c357f-818b-452c-8ef8-4e4c8c677e2f</ID>
+			<Name>View Settings</Name>
+			<MenuID>MenuRM_c56c357f-818b-452c-8ef8-4e4c8c677e2f</MenuID>
+		</ButtonAction>
+		<ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+			<ID>RadialMenu_MenuRM_95b7c5a8-5023-4667-a157-3a3d1beccc3d</ID>
+			<Name>Quick Settings</Name>
+			<MenuID>MenuRM_95b7c5a8-5023-4667-a157-3a3d1beccc3d</MenuID>
+		</ButtonAction>
+		<ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+			<ID>RadialMenu_MenuRM_0dd6cbc4-70ae-4565-a90d-8634967a63c7</ID>
+			<Name>Views</Name>
+			<MenuID>MenuRM_0dd6cbc4-70ae-4565-a90d-8634967a63c7</MenuID>
+		</ButtonAction>
+		<ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+			<ID>RadialMenu_MenuRM_f815dc3c-bb8d-40de-a55c-60e2a592e724</ID>
+			<Name>Properties</Name>
+			<MenuID>MenuRM_f815dc3c-bb8d-40de-a55c-60e2a592e724</MenuID>
+		</ButtonAction>
+		<ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+			<ID>RadialMenu_MenuRM_d5beaf09-de50-44ba-96e1-452c33e9aacd</ID>
+			<Name>CadMouse</Name>
+			<MenuID>MenuRM_d5beaf09-de50-44ba-96e1-452c33e9aacd</MenuID>
+		</ButtonAction>
+	</ButtonActions>
+	<Menus>
+		<Executable>3DxPieMenus.exe</Executable>
+		<Menu Type="Radial">
+			<ID>MenuRM_c56c357f-818b-452c-8ef8-4e4c8c677e2f</ID>
+			<Name>View Settings</Name>
+			<GesturesEnabled>true</GesturesEnabled>
+			<Style>FourButton</Style>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_1</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_Window/Layouts/Default</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_2</ActionID>
+				</Input>
+				<Output>
+					<ActionID>Macro_5b0e48e7-493a-4031-b9e2-594a74531b70</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_3</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_Window/Layouts/4 Split</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_4</ActionID>
+				</Input>
+				<Output>
+					<ActionID>Macro_5b30defd-8339-479f-ba1d-e6df46eb827b</ActionID>
+				</Output>
+			</Button>
+		</Menu>
+		<Menu Type="Radial">
+			<ID>MenuRM_95b7c5a8-5023-4667-a157-3a3d1beccc3d</ID>
+			<Name>Quick Settings</Name>
+			<GesturesEnabled>true</GesturesEnabled>
+			<Style>EightButton</Style>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_1</ActionID>
+				</Input>
+				<Output>
+					<ActionID>Driver_ModerateSpeedAppScale</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_2</ActionID>
+				</Input>
+				<Output>
+					<ActionID>Driver_FastSpeedAppScale</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_3</ActionID>
+				</Input>
+				<Output>
+					<ActionID>V3DCMD_TOGGLE_LOCKHORIZON</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_4</ActionID>
+				</Input>
+				<Output>
+					<ActionID>V3DCMD_TOGGLE_MOVEOBJECT</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_5</ActionID>
+				</Input>
+				<Output>
+					<ActionID>V3DCMD_NAVMODE_OBJECT</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_6</ActionID>
+				</Input>
+				<Output>
+					<ActionID>V3DCMD_NAVMODE_FLY</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_7</ActionID>
+				</Input>
+				<Output>
+					<ActionID>V3DCMD_NAVMODE_HELICOPTER</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_8</ActionID>
+				</Input>
+				<Output>
+					<ActionID>Driver_LowSpeedAppScale</ActionID>
+				</Output>
+			</Button>
+		</Menu>
+		<Menu Type="Radial">
+			<ID>MenuRM_0dd6cbc4-70ae-4565-a90d-8634967a63c7</ID>
+			<Name>Views</Name>
+			<GesturesEnabled>true</GesturesEnabled>
+			<Style>EightButton</Style>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_1</ActionID>
+				</Input>
+				<Output>
+					<ActionID>V3DCMD_VIEW_TOP</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_2</ActionID>
+				</Input>
+				<Output>
+					<ActionID>V3DCMD_VIEW_RIGHT</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_3</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_Window/Layouts/Default</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_4</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_Window/Layouts/4 Split</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_5</ActionID>
+				</Input>
+				<Output>
+					<ActionID>V3DCMD_VIEW_FIT</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_6</ActionID>
+				</Input>
+				<Output>
+					<ActionID>Macro_5b30defd-8339-479f-ba1d-e6df46eb827b</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_7</ActionID>
+				</Input>
+				<Output>
+					<ActionID>Macro_5b0e48e7-493a-4031-b9e2-594a74531b70</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_8</ActionID>
+				</Input>
+				<Output>
+					<ActionID>V3DCMD_VIEW_FRONT</ActionID>
+				</Output>
+			</Button>
+		</Menu>
+		<Menu Type="Radial">
+			<ID>MenuRM_f815dc3c-bb8d-40de-a55c-60e2a592e724</ID>
+			<Name>Properties</Name>
+			<GesturesEnabled>true</GesturesEnabled>
+			<Style>EightButton</Style>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_1</ActionID>
+				</Input>
+				<Output>
+					<ActionID>Driver_ModerateSpeedAppScale</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_2</ActionID>
+				</Input>
+				<Output>
+					<ActionID>Driver_FastSpeedAppScale</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_3</ActionID>
+				</Input>
+				<Output>
+					<ActionID>V3DCMD_TOGGLE_LOCKHORIZON</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_4</ActionID>
+				</Input>
+				<Output>
+					<ActionID>V3DCMD_TOGGLE_MOVEOBJECT</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_5</ActionID>
+				</Input>
+				<Output>
+					<ActionID>Driver_ShowDriverGUI</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_6</ActionID>
+				</Input>
+				<Output>
+					<ActionID>V3DCMD_NAVMODE_OBJECT</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_7</ActionID>
+				</Input>
+				<Output>
+					<ActionID>V3DCMD_NAVMODE_HELICOPTER</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_8</ActionID>
+				</Input>
+				<Output>
+					<ActionID>Driver_LowSpeedAppScale</ActionID>
+				</Output>
+			</Button>
+		</Menu>
+		<Menu Type="Radial">
+			<ID>MenuRM_d5beaf09-de50-44ba-96e1-452c33e9aacd</ID>
+			<Name>CadMouse</Name>
+			<GesturesEnabled>true</GesturesEnabled>
+			<Style>EightButton</Style>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_1</ActionID>
+				</Input>
+				<Output>
+					<ActionID>Macro_5a300827-3ba9-4b9c-9274-d6f36aa93c29</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_2</ActionID>
+				</Input>
+				<Output>
+					<ActionID>Macro_3c86afca-6ed0-40fe-abb8-34928d8f5558</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_3</ActionID>
+				</Input>
+				<Output>
+					<ActionID>Macro_ccbe0f53-9815-4bdc-a38c-4dc038226e01</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_4</ActionID>
+				</Input>
+				<Output>
+					<ActionID>Macro_9f70d972-6952-437d-8d34-0eef89eb0d6f</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_5</ActionID>
+				</Input>
+				<Output>
+					<ActionID>V3DCMD_VIEW_FIT</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_6</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_GameObject/3D Object/Cube</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_7</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_GameObject/3D Object/Sphere</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_8</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_GameObject/3D Object/Capsule</ActionID>
+				</Output>
+			</Button>
+		</Menu>
+	</Menus>
+	<Devices>
+		<Device>
+			<ID>ID_Standard_3D_Mouse</ID>
+			<Name>Standard 3D Mouse</Name>
+			<AxisFilter>None</AxisFilter>
+			<CurrentAxisBank>Default</CurrentAxisBank>
+			<ButtonBank Default="true">
+				<ID>Default</ID>
+				<Name>STR_DEFAULT_BUTTONBANK</Name>
+				<Button>
+					<Input>
+						<ActionID>V3DK_4</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_GameObject/3D Object/Cube</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_5</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_GameObject/3D Object/Sphere</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_6</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_GameObject/3D Object/Capsule</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_10</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_Component/Effects/Particle System</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_11</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_Component/Effects/Lens Flare</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_12</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_Component/Effects/Halo</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_7</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Macro_3c86afca-6ed0-40fe-abb8-34928d8f5558</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_8</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Macro_ccbe0f53-9815-4bdc-a38c-4dc038226e01</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_9</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Macro_9f70d972-6952-437d-8d34-0eef89eb0d6f</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_3</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Macro_5a300827-3ba9-4b9c-9274-d6f36aa93c29</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_2</ActionID>
+					</Input>
+					<Output>
+						<ActionID>RadialMenu_MenuRM_c56c357f-818b-452c-8ef8-4e4c8c677e2f</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>RadialMenu_MenuRM_95b7c5a8-5023-4667-a157-3a3d1beccc3d</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_ROTATE</ActionID>
+					</Input>
+					<Output>
+						<ActionID>V3DCMD_TOGGLE_MOVEOBJECT</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_MENU_2</ActionID>
+					</Input>
+					<Output>
+						<ActionID>RadialMenu_MenuRM_0dd6cbc4-70ae-4565-a90d-8634967a63c7</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_MENU_1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>RadialMenu_MenuRM_f815dc3c-bb8d-40de-a55c-60e2a592e724</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+		</Device>
+		<Device>
+			<ID>ID_Standard_2D_Mouse</ID>
+			<AlternateButtonBank>ID_SharedButtonBank</AlternateButtonBank>
+			<UseAlternateButtonBank>false</UseAlternateButtonBank>
+			<ButtonBank Default="true">
+				<ID>Default</ID>
+				<Name>STR_DEFAULT_BUTTONBANK</Name>
+				<Button>
+					<Input>
+						<ActionID>V2DK_WHEEL</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Orbit</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V2DK_RADIALMENU</ActionID>
+					</Input>
+					<Output>
+						<ActionID>RadialMenu_MenuRM_d5beaf09-de50-44ba-96e1-452c33e9aacd</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+		</Device>
+		<Device>
+			<ID>ID_Standard_Keyboard</ID>
+			<ButtonBank Default="true">
+				<ID>Default</ID>
+				<Name>STR_DEFAULT_BUTTONBANK</Name>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_Window/Analysis/Physics Debugger</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F2</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_Window/Analysis/Frame Debugger</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F3</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_Window/Analysis/Rendering Debugger</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F4</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_Window/Analysis/IMGUI Debugger</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F5</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_Jobs/Burst/Open Inspector...</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F6</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_Window/Layouts/2 by 3</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F7</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_Window/Layouts/4 Split</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F8</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_Window/Layouts/Default</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F9</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_Component/Effects/Projector</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F10</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_Component/Effects/Particle System</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F11</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_Component/Effects/Lens Flare</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F12</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_Component/Effects/Halo</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+		</Device>
+	</Devices>
+	<UI>
+		<ButtonFlyouts>
+			<Category Sort="false">
+				<ID>AppCommand</ID>
+				<Name>Application</Name>
+				<ButtonAction>
+					<ID>V3DCMD_MENU_OPTIONS</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DCMD_KEY_F1</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DCMD_KEY_F2</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DCMD_KEY_F3</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DCMD_KEY_F4</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DCMD_KEY_F5</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DCMD_KEY_F6</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DCMD_KEY_F7</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DCMD_KEY_F8</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DCMD_KEY_F9</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DCMD_KEY_F10</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DCMD_KEY_F11</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DCMD_KEY_F12</ID>
+				</ButtonAction>
+			</Category>
+			<Category Sort="false">
+				<ID>UI_NavModes</ID>
+				<Name>STR_UI_NAVMODES</Name>
+				<ButtonAction>
+					<ID>V3DCMD_NAVMODE_WALK</ID>
+				</ButtonAction>
+			</Category>
+			<Category Operation="replace" Sort="false">
+				<ID>UI_RadialMenus</ID>
+				<Name>STR_UI_RADIALMENUS</Name>
+				<ButtonAction>
+					<ID>Base_RadialMenu_CommonTools</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>Base_RadialMenu_Views_V3DCMD</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>Base_RadialMenu_CommonMacros</ID>
+				</ButtonAction>
+			</Category>
+		</ButtonFlyouts>
+		<AdvancedSettings>
+			<Tabs>
+				<Tab>
+					<Section>
+						<Name>STR_NAVIGATION_MODES</Name>
+						<RadioGroup ID="MotionModel">
+							<RadioButton ID="Examine">
+								<Name>STR_OBJECT_MODE</Name>
+							</RadioButton>
+							<RadioButton ID="FreeCamera">
+								<Name>STR_CAMERA_MODE</Name>
+							</RadioButton>
+							<RadioButton ID="TargetCamera">
+								<Name>STR_TARGET_CAMERA_MODE</Name>
+							</RadioButton>
+							<RadioButton ID="Helicopter">
+								<Name>STR_HELICOPTER_MODE</Name>
+							</RadioButton>
+							<RadioButton ID="Walk">
+								<Name>STR_WALK_MODE</Name>
+							</RadioButton>
+							<DefaultValue>Examine</DefaultValue>
+						</RadioGroup>
+						<CheckBox ID="LockHorizon">
+							<Name>STR_LOCK_HORIZON</Name>
+							<DefaultValue>true</DefaultValue>
+						</CheckBox>
+					</Section>
+					<Section>
+						<Name>STR_ROTATION_CENTER</Name>
+						<CheckBox ID="AutoPivot">
+							<Name>STR_AUTO_PIVOT</Name>
+							<DefaultValue>true</DefaultValue>
+						</CheckBox>
+						<CheckBox ID="SelectionFollower">
+							<Name>STR_USE_SELECTED_ITEM</Name>
+							<DefaultValue>false</DefaultValue>
+						</CheckBox>
+						<RadioGroup ID="PivotVisibility">
+							<RadioButton ID="ShowPivot">
+								<Name>STR_ALWAYS_SHOW</Name>
+							</RadioButton>
+							<RadioButton ID="ShowMovingPivot">
+								<Name>STR_SHOW_ON_MOTION</Name>
+							</RadioButton>
+							<RadioButton ID="HidePivot">
+								<Name>STR_HIDE</Name>
+							</RadioButton>
+							<DefaultValue>ShowMovingPivot</DefaultValue>
+						</RadioGroup>
+					</Section>
+				</Tab>
+				<Tab>
+					<Section>
+						<Name>STR_OTHER_OPTIONS</Name>
+						<CheckBox ID="MoveObjects">
+							<Name>STR_MOVE_OBJECTS</Name>
+							<DefaultValue>false</DefaultValue>
+						</CheckBox>
+						<CheckBox ID="SuspendInput">
+							<Name>STR_PAUSE_MOTION</Name>
+							<DefaultValue>false</DefaultValue>
+						</CheckBox>
+					</Section>
+				</Tab>
+			</Tabs>
+		</AdvancedSettings>
+	</UI>
+</AppCfg>

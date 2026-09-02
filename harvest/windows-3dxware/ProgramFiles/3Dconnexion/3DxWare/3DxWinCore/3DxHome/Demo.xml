@@ -1,0 +1,66 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<Applet
+	xmlns=""
+	FileFormatVersion="1.0"
+	ThisFileVersion="1.0">
+  <en-US>
+    <Label>Demo</Label>
+    <Icon>3DxHome_BTN_Demo_std.png</Icon>
+    <IconSelected>3DxHome_BTN_Demo_over.png</IconSelected>
+	<IconPressed>3DxHome_BTN_Demo_pressed.png</IconPressed>
+    <ToolTip></ToolTip>
+    <Command>RunAssembly.exe</Command>
+    <HKLMSPathReg>
+      <Key>3Dconnexion\3DxAssembly</Key>
+      <Value>Home Directory</Value>
+    </HKLMSPathReg>
+  </en-US>
+  <de-DE>
+    <Label>Demo</Label>
+    <Icon>3DxHome_BTN_Demo_std.png</Icon>
+    <IconSelected>3DxHome_BTN_Demo_over.png</IconSelected>
+	<IconPressed>3DxHome_BTN_Demo_pressed.png</IconPressed>
+    <ToolTip></ToolTip>
+    <Command>RunAssembly.exe</Command>
+    <HKLMSPathReg>
+      <Key>3Dconnexion\3DxAssembly</Key>
+      <Value>Home Directory</Value>
+    </HKLMSPathReg>
+  </de-DE>
+  <fr-FR>
+    <Label>Demo</Label>
+    <Icon>3DxHome_BTN_Demo_std.png</Icon>
+    <IconSelected>3DxHome_BTN_Demo_over.png</IconSelected>
+	<IconPressed>3DxHome_BTN_Demo_pressed.png</IconPressed>
+    <ToolTip></ToolTip>
+    <Command>RunAssembly.exe</Command>
+    <HKLMSPathReg>
+      <Key>3Dconnexion\3DxAssembly</Key>
+      <Value>Home Directory</Value>
+    </HKLMSPathReg>
+  </fr-FR>
+  <zh-CHS>
+    <Label>Demo</Label>
+    <Icon>3DxHome_BTN_Demo_std.png</Icon>
+    <IconSelected>3DxHome_BTN_Demo_over.png</IconSelected>
+	<IconPressed>3DxHome_BTN_Demo_pressed.png</IconPressed>
+    <ToolTip></ToolTip>
+    <Command>RunAssembly.exe</Command>
+    <HKLMSPathReg>
+      <Key>3Dconnexion\3DxAssembly</Key>
+      <Value>Home Directory</Value>
+    </HKLMSPathReg>
+  </zh-CHS>
+  <ja-JP>
+    <Label>Demo</Label>
+    <Icon>3DxHome_BTN_Demo_std.png</Icon>
+    <IconSelected>3DxHome_BTN_Demo_over.png</IconSelected>
+	<IconPressed>3DxHome_BTN_Demo_pressed.png</IconPressed>
+    <ToolTip></ToolTip>
+    <Command>RunAssembly.exe</Command>
+    <HKLMSPathReg>
+      <Key>3Dconnexion\3DxAssembly</Key>
+      <Value>Home Directory</Value>
+    </HKLMSPathReg>
+  </ja-JP>
+</Applet>

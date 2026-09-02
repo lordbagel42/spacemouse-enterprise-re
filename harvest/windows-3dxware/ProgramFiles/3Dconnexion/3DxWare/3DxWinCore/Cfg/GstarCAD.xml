@@ -1,0 +1,1144 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<!--
+(c) Copyright 3Dconnexion. All rights reserved. 
+-->
+<AppCfg xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Default="true" CfgFormatVersion="1.3" ThisFileVersion="3.1">
+	<CfgProperties>
+		<ID>ID_GstarCAD</ID>
+		<Name>GstarCAD</Name>
+		<InheritsFromID>ID_Default_S80_Navlib_Cfg</InheritsFromID>
+	</CfgProperties>
+	<AppInfo>
+		<Signature>
+			<Name>GstarCAD</Name>
+			<ExecutableName>gcad\.exe</ExecutableName>
+			<SiOpenAppName>GstarCAD</SiOpenAppName>
+		</Signature>
+		<Options>
+			<UseSiOpenAppName>true</UseSiOpenAppName>
+		</Options>
+	</AppInfo>
+	<AuthorInfo>
+		<DriverVersion>17.8.20.20889</DriverVersion>
+		<Created>
+			<Tool>3DxSmartUI.exe</Tool>
+			<Version>1.2.24106.20869</Version>
+			<Date>2024:6:2:18:13:32:10:103</Date>
+			<User>pkielian</User>
+		</Created>
+		<LastChange>
+			<Tool>3DxService.exe</Tool>
+			<Version>17.8.20.20889</Version>
+			<Date>2024:8:4:22:17:36:10:103</Date>
+			<User>ngomes</User>
+		</LastChange>
+	</AuthorInfo>
+	<ButtonActions xmlns:driver_images="./images/3DxService/">
+		<ButtonAction Type="MotionMacro" xsi:type="ButtonAction_MotionMacro">
+			<ID>MotionMacro_Wheel_20_In</ID>
+			<Name>Quick Wheel 20 In</Name>
+			<Event>WM_MOUSEWHEEL</Event>
+			<Increment>1</Increment>
+			<Count>20</Count>
+			<Sleep>10</Sleep>
+		</ButtonAction>
+		<ButtonAction Type="MotionMacro" xsi:type="ButtonAction_MotionMacro">
+			<ID>MotionMacro_Wheel_20_Out</ID>
+			<Name>Quick Wheel 20 Out</Name>
+			<Event>WM_MOUSEWHEEL</Event>
+			<Increment>-1</Increment>
+			<Count>20</Count>
+			<Sleep>10</Sleep>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_ID_Pline</ID>
+			<Name>Polyline</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAABpSURBVFhH7ZZRCgAhCEQ9ujdvEQSTFbKgbNl54I/kzOhXBMDHac2qBAvAzK/SRzvxFygKEXNlEG2dB1cQygMIuAIC/DsAti8LAPMJc/+7yeFnetNJc8HEIqGoRjMqnMXEtJFgZQaAHqIHHEjpg9LtHgAAAAAASUVORK5CYII=</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">ID_Pline</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_MM_1608</ID>
+			<Name>Circle</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAC+SURBVFhH7Y5bCoAwDAR79N5cLSZYSx6bWNGPDgTEZKdbFhFqrRsydD4P6ZE2tHb3abLCbO7GY8FB2pEOCoRd4YBB74Kd8KHD+CjkhY4A2DO6XL97AMAOyWP6zSUIOyyPuveCHpz3HOoNEtbgLJJX71DBne24PwfNmgXoM8BVgH5A/LdArkQM9Z1V4PMCjbdLuP7PCzTeKgF7+XBmibAzHDBIu9LBjseOXhCRZHMqo5CH1u5+GtIj0tD5AqCUHZ1Zy82FhfBnAAAAAElFTkSuQmCC</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">MM_1608</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_ID_Rectang</ID>
+			<Name>Rectangle</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAABMSURBVFhH7dVBCgAgCABBn+7PjUDomIpR0A4IXaqlSwLgE2ZrAlTVOqcU4Msm1wOSZxJAAAEEEHA5IPlxBJUC5qbO8Qt2zrwAgEeJDHOGyJtuwb7NAAAAAElFTkSuQmCC</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">ID_Rectang</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_ID_Bhatch</ID>
+			<Name>Hatch...</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAD7SURBVFhH7ZELCsJAEEN79N68EqZhZ5zY/bYI+iCom236wO2PYt/34/y6jK7N3xTAhSdzvlZjFw4X4s98yOeu+lJPFihD+ZwhulsgYEOG6hCSuwEBkIfsHKgOIfF8UADEIQtRHULK2YCAHiohqkOI/R4UyEMxRHUImRKIQzlEdYgxKVCG8nmtQ5YI2JDR203/BT6krxsQAHnIQtq7SwGU/kK8HIdKSFvXJMBL9qmHYki9uxQAXqII5KEcct1VBYAWiEM65HPXJADukmgWAHdIDAuskugW4OcqiaqAf9kTOV+reb/Q/OAFXc+qy7MS0wJgRmLkGcmyoe9g217/KZRmJg+ZtQAAAABJRU5ErkJggg==</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">ID_Bhatch</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_ID_Copy</ID>
+			<Name>Copy</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACsSURBVFhH7ZHBCsUgDAT9dP+8r8IWrJ1qfCT10A7MyU02YPpoyTlvpJ7joNJWRWOgQlJxf6iMVHyYV8wOLSEV9/8yWkAqfmEmi9ACUvFbZrIn6sGeit8yk71QD5OKDZnNn6gLa/Vs4p8ZV959wFG+7IjlBxSWlhcePmDbi8hwqLQ1FCrs6Q6VjHSFCiy6QcstukHLLbpByy26QgUj3aGSnqFQYe0jUHHxg0jpB4YqYwjGiPwCAAAAAElFTkSuQmCC</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">ID_Copy</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_ID_Trim</ID>
+			<Name>Trim</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAABsSURBVFhH7ZBRCsAwCEM9ujfvJnXQiR+lg6SsPvAjVmqiFMUXVLVZucRDNfAspxtwieXs9MYW6ekGXGKp9H9P3+7Ps+pEA2FouT/weh8qP38YWu5PEZdDydJDoS43tkhPN+ASS6WnGigOQuQCnYXYfz9zy0cAAAAASUVORK5CYII=</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">ID_Trim</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_ID_Rotate</ID>
+			<Name>Rotate</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAC1SURBVFhH3Y6BCsQgDEP9dP/cW6Fy3dGlaqvl9qAgJCYpL6A1fmRBAxJG1Fob3XfAgRG9VN59wKYRWnG/5HLicDlLgtTyTaQVd1IHpJYTqeVE6gBZvmsAzIdiELADikHADigGATugGATsgGIQZodpcCCzH/NNg4OhbGmCxgWGc4eNE8hMM3fKPMBS3tInBVeO6/PF7/+VDDWEjmUVzU/H8jxa2MxxjB8t3Dr+GotWJI9t/0ApH+Oh8rVxrx8pAAAAAElFTkSuQmCC</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">ID_Rotate</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_ID_Mirror</ID>
+			<Name>Mirror</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADXSURBVFhH7ZHRCsMgEAT9dP88RVhhe65GjZej0IV5CL10BpL+e7qc81XA4/sLCWBhG3D5x4QGtEK7EuAYERpQ5RzQBtUAh4jQAJaz0D5/BxyMYDkL7bNLAItboZ0NOBARGqDkBfw88Qkqm2Mpg599A1howclCQGFxLLTgxC+AZQqciSkxMzklZXAmpqTMxJTQgtPFT1C5GYt64PR8AEtG4HwzoNAZS0bg/GwAC+7AK2JK1sNMiXrgFTEl6kFTkhF47cEnqGD85zPgtXMBu2sDXl54wI8vpQ81uiAymAyH7gAAAABJRU5ErkJggg==</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">ID_Mirror</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_ID_Matchprop</ID>
+			<Name>Match Properties</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAC8SURBVFhH7Y0BDsMgDAP5/6c7Nwoaoi7FGVBp4rSL1CXYabNZwXHgV+h//85TcL0v9ZM4LPTU1/i47kr9LAYLVPUoHRYW0eN0WJiqR/WAcyJmWA9mYC2IKetFd+BEFLNbL2mBs4CY3XpRC5zJ2qSFtVbxDE5lbdLSUovvA+eyNmlx1qL7wRNZmyPKM3gqinnRwyLgeUDMEeWZb7DmUFhByymwojunwcpqp8IKS5fAik+X8mp55tXyzd+Q0gc7mHyuYQxAigAAAABJRU5ErkJggg==</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">ID_Matchprop</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_MM_1614</ID>
+			<Name>Insert Block</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADlSURBVFhH7ZCNCsMgDIT36H1zV6vBJDt/zowORj/4GI3nGfb6W47jSGId7aPLGOXuVRJhp8QvEmK35CuPZ54Fbl8gX5xZkun87Vty8ruIfmSmf9ArmZafIEEfRt8thx/PyrnNdxiFerOWX1+gzBzDw5PRvN1bX6DMFXCo6J+1cv2wKHPJeGvJ7xbIXjXmA9A/u3GBXf1Sn6oHrg+K8T+w5smzgJSwS9h7qHzFii2bY/OoeFWFLe1jc6iU0aHLZ+JCVgB6zFuSqJA1BCpkDYEKWUOgQtYQqJA1BCpkDYEKWUOgQsaU3uTcVQtrffOjAAAAAElFTkSuQmCC</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">MM_1614</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_ID_Dist</ID>
+			<Name>Measure Distance</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACGSURBVFhH7ZLBCsAwCEP76f75htLKyrKDrqs75IEQYok5tBFCyhGRo8satACavl4GuqGzpQDKHzMt0eOr90Y/ebcHY/ThStANnfoChJSDfubO8QK9z0TEz2TYzgUg4mcybOcCEPEzGbZzAYj4mQzbuQBE/EyG7Vx8CMrfWgDBAlV3yd9o7QQy5JbtYo1vnQAAAABJRU5ErkJggg==</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">ID_Dist</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_ID_Dimlinear</ID>
+			<Name>Dimension, Linear</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAABdSURBVFhH7Y5BCsAwCAR9uj9vSVHqISGHskHoDITIIu4YQBvc/YpRzrSrlYBCZns/w/GrBGrHE1Zy4dSL2pcMlwsfqXen92uoEohxL6AGAQQQQAABBBDoKQA/xewGfwrRreb31Q8AAAAASUVORK5CYII=</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">ID_Dimlinear</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_ID_U</ID>
+			<Name>Undo</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACkSURBVFhH7Y7LCsAgEAP9dP+8RYigNvURt9qDA3MoNcm6w2EU7/0VxOda4viWA9Lx5QeU40sPYONB/P4ONvomInawkRFRo8EKVVHZDyuZFdVtWNhKTNRhQUsxU4cFLcVMHRa0EhNtWNhKTLRhYSsx0YaFo3jygL0txdN+lBKWieLJGGpJmYvi9xhqQZpT8hlqQTqu5DPUArMDZjgHBLYfcPgRzt0nYM7/dX9lYwAAAABJRU5ErkJggg==</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">ID_U</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_ID_UIE_Redo</ID>
+			<Name>Redo</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACqSURBVFhH7Y9LDoAgDEQ5OjfXNBmI4lSkrbKQl8zC0PmYFosocs6bCJ/fUwZMG3EcMGVEO+DzEWyACM/vwAo1weKDBY8IMeOwMKsQ+RwW4hWi+zBzlFChw0yRQg2HGSKFGh1mihIqdJgpSqjQYaYooeIeZmyF0wvstggnfZi5CCcqFs8JFiDCcxerr9IGjIZYfZVjgCXE6qt4ygVXueApD2HqgOl/v/gxKe0CQdF+tAA0vgAAAABJRU5ErkJggg==</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">ID_UIE_Redo</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_ID_Xline</ID>
+			<Name>XLine</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAB5SURBVFhH7ZFBDgAhCAN9Oj9XGzG6LNfCQSZponCYGltRMBCRbqOrGN4u4MkRXfPx5IiuuaSJQcmD5X1KvgmUA0hvVgG9RPAvoAc+66VJBc4/Q2hDZsvvzOEJG7dAFCUPlW+JFe85HU+M6JpPqhykyoEtkFKieIjWBo+yKYVtfkypAAAAAElFTkSuQmCC</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">ID_Xline</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_ID_Line</ID>
+			<Name>Line</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAABNSURBVFhH7dYxCgAwCARBn+7PDQGDvuCuyC7Y2IzpEqStasaS8YDMXLj4gIu/6ZUucHBp4ODSwMGlgYNLM+LzZba8fB/QC3X2A74s4gC0Qc2Z+oLp/wAAAABJRU5ErkJggg==</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">ID_Line</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_ID_Dimaligne</ID>
+			<Name>Dimension, Aligned</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAABlSURBVFhH7Y7RBgBBDAP76f3zW0tDxLm3to4MfchaZsJ8kZnPvZqzQL4SYPnb1Zc+VKa7HZVxAL+PAelqBHAEcARwBHAEcARwBNCIlRiO4ADdrWiA7lZYpldf5rB8RX5Zlf+EiAM23wOoMKc//QAAAABJRU5ErkJggg==</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">ID_Dimaligne</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_ID_Dimcontin</ID>
+			<Name>Dimension, Continue</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAABrSURBVFhH7Y6BBsBADEP76f3zzSiLXq+xMmbyKKderjEhPoO7H/F8xCRXZlRABVQAl+zTndvlqHctcWJdkl2cUBaol4W3J87eUAHILk4oC9TDZSkAO7fLUa8Ld0xyKqACKqACKjC9Jf6I2Qlq3zqSg/6zegAAAABJRU5ErkJggg==</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">ID_Dimcontin</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_ID_Ddim</ID>
+			<Name>Dimension, Dimension Style...</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAC7SURBVFhH7ZSBCoMwDET76f20/pl6JQehxBk1qTD64GB0ad4NdGXxd9RaN0aO5gHpYe2ZXuKwdiELTC0BOWOVkLEcKNbRJVILaOkYiD+TMzIajyUbI6PxWLIxMhpPa80UMvheRuPB8l8FUuV4ms/kLCajOfT3+is5sApMk4OxAMRpfzLWYpzxF7+Ru+5hSEeOH3N7H4fcFy7Qe1z7eCErojmHQ+4LF+g9rn16KKqAfLxfIJrM3YvF4iGl7I+A2serEUwKAAAAAElFTkSuQmCC</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">ID_Ddim</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_ID_Mtext</ID>
+			<Name>Multiline Text...</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACWSURBVFhH7Y0xDsAgDAN5Oj9vobIqBoOSOGw5yQsx51YURZTe+8OC833Y+AzOd2HDa1C7Bxtdg9od2CAL6vmwMRbU89mN7d5TOY2cbmmcRk63FCwDlk4Yi9zSCWOVW3suPFJP1wyTegJNDCaMBDo/TBYJdH6YLBoo7SgS5e+PIlH+fsiCgeSQPgPJIX0GzDGDc1EMWnsBHuVXL8Aj//EAAAAASUVORK5CYII=</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">ID_Mtext</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_ID_Table</ID>
+			<Name>Table...</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAABZSURBVFhH7ZExDoAACMR4Oj/HhSiRi5PnYpt063CBAICLqm9dqMjpQkVOFypyulCR04WKnMKNzKwnO3u9O1HRtDMGMMA3ANSZpp35XqCiaWcMYIBvAPyUiANlSR3NSj2eWgAAAABJRU5ErkJggg==</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">ID_Table</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_ID_LAYISO</ID>
+			<Name>Layer, Layer Isolate</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADRSURBVFhH7ZDRCsQgDAT9dP+8V2GFoHOa2thycAPzcGSTtZd+kpzzQWq8DyolFY+DSjxqfQ06eEednUPLkaqmh8I7Ve3zxa3vP6BCw52qtofCkapmDi3fUWfXoIMete7Ds2SPj1Qc6TJ20aoxQvmixgjli9Ov0v4ydNOq2IWgE7phVayHwq2KdlC2VdE5tNyqaGwxQQc9aj0OKiEV3weVFjX+c3Kc/0ZxhCezRD1Mx+3sW+Y27XH7mwyFCkaGQyWt26Cy6iNQcfVRXn9AxfOAlD5iOT07Go8SVAAAAABJRU5ErkJggg==</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">ID_LAYISO</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_MM_LAYUNISO</ID>
+			<Name>Layer, Layer Unisolate</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADPSURBVFhH7ZBBCsMwDAT9dP88rWENQp7GaiLHFDowJ620TspPUms9SI3XQaWk4nlQSUStX4MO3lFn59BypqoZofBKVft8sXf/Azo0XKlqRyicqWrm0PIddfYadDCi1mNEluzxMxVHhoxdtGqMUL6pMUL55vSrtH8ZumlV7ItgELphVWyEwl5FByjrVXQOLXsVzS0m6GBEredBJaTi66DSpsZ/HMf7z3S3YB+w5SH0gO4jUHF3GVTmTYdKzkyFCqw+k449/qnkbHabyGHKlPICPHY9O1smHeIAAAAASUVORK5CYII=</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">MM_LAYUNISO</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_ID_LAYCUR</ID>
+			<Name>Layer, Change to Current Layer</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAD3SURBVFhHxY/RCsMwDAPz6f3zjYDKhH00Tpp2B/eySNbaVjiO40Pq+TlolFR8HzRSUfU16OAddXYMlXeqmQyFn1Sz7w9H//8HTujxSTWbofBONTOGynfU2TXoYEXVa1RKfvxKxZGU8aKrZ4TyXT0jlO8Ov0r9Zeimq9hEsAjdcBXLUDiqaIKyUUXHUDmq6N5hgg5WVL1GpeTHr1QcSRkvunpGKN/VM0L57vCr1F+GbrqKTQSL0A1XsQyFo4omKBttR/t5BZWjitazPj76Aw4drHh20/DMuBMHrlQlf/XquIODNOC/xbet0BD5KDTovgINd19lary1L6D8KCbMTeKbAAAAAElFTkSuQmCC</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">ID_LAYCUR</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_ID_LAYMCH</ID>
+			<Name>Layer, Layer Match</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADqSURBVFhH5ZDRCsMwDMT66f3zjoAGJhaNm6bbYAI95e7cbfsRjmPOZdh4xX9l3/fD5HkG+3vH2kc0Gb2CHxhpx6OMz2GDd2R2jJVXypmMhZ+Us58/3Pv9D3hjj0/K2YyFV8qZMVa+I7Nz2GBF6jUqpTh+JnElZWIxyrNi+SbPiuWbw19FfxrbjBK7ECxiG1FiGQv3Ek1YtpfoGCv3El172LDBitRrVEpx/EziSsrEYpRnxfJNnhXLN4e/iv40thkldiFYxDaixDIW7iWasGwv0TFW7iW69rBhgxWpr8OOmMSfw442eb7Atr0AmjYs9r6rZq8AAAAASUVORK5CYII=</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">ID_LAYMCH</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_MM_1613</ID>
+			<Name>Layer Properties Manager</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAD1SURBVFhH7Y4JCsMwDATz9Py8tcuYqtLGZ9IS6MBAiFZab7dk3/eHkvF1qFIl8fNQJT2yPoc6uCJn26jlM6UmosJXSu33i72/f0BBDa+U2ogKnyk1bdTyipydQx3skfU+epbs8ZrE+1AHsowlKp9lPIY6ZCV2ParcSmwIdcdL9I0KeYkG/NzuHEk0osJeoiHL78QjfbfswBe0ZC2hCr0QlyO2pCbxhCv5gJk6kCUlUfksY8PCA4qkJykPqAmq3EpsEFXodahyL9FAnB+UvKjNErbwSKIhy+/EwgMsvqAla4lSUnMAVaYknlCF3glUaZbxnzuxbU8VtdD74taNwAAAAABJRU5ErkJggg==</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">MM_1613</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_ID_LAYOFF</ID>
+			<Name>Layer, Layer Off</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACVSURBVFhH7ZLRCoUgEAX9dP/cEk6w1ERhHu3BgXlydycuNy1ayDkXUs8+KEpqvB8UeaPW26CDX9TZZ2i5p8pcoWGnyo4Pn53/AQf06FTZKzTcU2WeoeUv6mwbdPCNWu8HRUiN+6BoVc+LxYmy/zfIIVA4aoeiUTsUjdqhaNQORaN2KBodAoWrQ5ka/wW/+AWmxu9IaQPyNiiWQ/jM+gAAAABJRU5ErkJggg==</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">ID_LAYOFF</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_ID_LAYON</ID>
+			<Name>Layer, Turn All Layers On</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAD4SURBVFhH7ZBBEoMwDMR4Oj+nTVA7JhFNCNBeqkEXvPYyTH9GmOd5MRnfh5WaxK/DSnpkfQw7eEbOtrHlK6WmxsJ3Su33i0t//wEvbHin1NZY+EqpaWPLZ+TsGHawR9b76FmKxz9JvA87kGSsWD7J+Bh2KErsfqw8Suwwy/J8RMY1Vl5KtKKcWXGUmFOWmkQ3WV5lrDRKrE0saMlKxkqjxFbsQEks2pNoxkqjOWRHknm4g+WTjN9YaTSH7FA0hwax0iixFSuPEjuMFScZ11h5KdGKvVl3eaQsNYlusry6lljQkpUNQ3/AsMJSohWnyyNWnGT85wDT9AAWVNXPhSqZ9QAAAABJRU5ErkJggg==</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">ID_LAYON</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_ID_LAYLCK</ID>
+			<Name>Layer, Layer Lock</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAC1SURBVFhH7Y5BDsMgEMR4Oj8nrTRIUWM2iMyWHmrFlyyLKX9WqLU2UuM8KErquA+KzKj1NejCJ+rae2jZqTJX6HCmyn4//On+B3RomKmyV+iwU2XuoeUn6to16MIZte6DIqSO50HRtxrv4yce0Wnt9YEa50LhszqWB0XP6lgOoxj9S2EUGv1PYRRKf0APzKo1HxSJ1JoPikRqzUcUiWY2okg0s0GRSK35oEik1nxQJFJrOynlAIq0JycqVgM4AAAAAElFTkSuQmCC</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">ID_LAYLCK</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_ID_LAYULK</ID>
+			<Name>Layer, Layer Unlock</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACoSURBVFhH7ZRBDoQgEAR5Oj9fd5MmMVKMBHt0D1ZSFwemOFleVqi1fkiN86AoqeM+KDKjrq9BC6+otefQZafK9NDhTJW9P3z0+Qc0aJipsj102Kky59DlK2rtGrRwRl33QRFSx/Og6E+NX3pq+f5wwFug8N50KLo3lVGMvqUwCo2+pzAK2R7QFs1qhyKRdigSaSeKRDMbUSSa2aBIpB2KRNqhSOR/UcoG/YlhHx68jS8AAAAASUVORK5CYII=</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">ID_LAYULK</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_ID_Move</ID>
+			<Name>Move</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAC+SURBVFhH7Y5RCgMhDEQ9uje3SJXOJpMo3U2E0gfvRyeZlD/3aO3tEWb5kSNk+TQFVoyGwgqZIbAiz3DSCyUpB3iLdw/w/lx2FqMWq3+KvbjW2jxHDLB3GeCAHmKl6IgB/j6BDGutos87n7tKYUHtMwd0FSykDTygw4JXnznAxQ/PIssRA/x9BvYAK0VHDLB3LVgN4eKd3FfsLF4VeH+32D0gjPQDZOHKEFgRMxRWiKbAirupHC2fHC3/CUp5AZEVRh9VEv/PAAAAAElFTkSuQmCC</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">ID_Move</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_ID_Fillet</ID>
+			<Name>Fillet</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACzSURBVFhH7Y9BDsQgDMR4Oj9nhTSHijUkbULbQy35tBsPLR9xWvt3OzR6dBu3jh15bLjz2HAnNlxrbaR+trg2ToOj+uuK8+M0NFMnK/zjNGCp0xn+r6e4R53P2DveVYLwfT1Fz6gMsX+8qxSxfgDFrqjcyD3jXSVHXvwAikRUduSlD6BAVKV9UCCq0j4oEFVpGzrOUHkbOs5QeRs6zlB5GzrOUHkbOs5QeRs6zlD5jzdQyg9TvEo9Bn/dOQAAAABJRU5ErkJggg==</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">ID_Fillet</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_ID_Stretch</ID>
+			<Name>Stretch</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACsSURBVFhH7Y7RCsQgDAT9dP+8V0mEEqZ2tQf2IQODD8JkS5JEaq3HqlY4zre5CIVVrZAD+oDFERRWtcKnBiyMoLCqFXJAHDA5gsKqVtg+oPFiBIVVPeH8eYB/T7J9QGNyBB1v+vcCWwdcj78coOgJJx7vPkBhVU+c0OHuAxRWtQIdjQ6gsKoV6GB0AIVVrUAHowMorGoFOkjeQGFVK9Ax8gYKq1qBjpFJ0ijlBzghI/0ATgEuAAAAAElFTkSuQmCC</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">ID_Stretch</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_ID_Scale</ID>
+			<Name>Scale</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACQSURBVFhH7ZNRCsAgDEM9ujd3G0tBaiZhRWSsD/JRNWlRLEky0totw2q/bkT3B/zB3tyvG9H9AfngKrYPsIq82e8M8J1J11BrbW8EexwWrgj2OCxcEewTxKdl4Ypgn5ADbB9AhIUrgj0OC1cEexwWrgj2OCxcEewT/vMLrJFv6OsHWLgi2E/65n1DXyfJRSkH5ZNw05/1gnUAAAAASUVORK5CYII=</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">ID_Scale</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_ID_QCalc</ID>
+			<Name>QuickCalc</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACrSURBVFhH7Y6xCkMxDAPfp+fP2+WGUHS4xc5QyIEGo0jKc/lkrfU6KWacFJoUM04KTYoZJ4UmxYzz9cMfuR/4vw+cEjNOCk2KGSeFJsWMk0KTYsaxh3tJx+d0qoKuz+lUBV2f06kKuj6ns5ecEDNOCk2KGSeFJsWMk0KTYsaxh3tJx+d0qoKuz+lUBV2f06kKuj6ns5ecEDNOCk2KGSeFJsWMk0KTYuYCz/MGtwzWTaAPwr4AAAAASUVORK5CYII=</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">ID_QCalc</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+			<ID>RadialMenu_MenuRM_796ea2fa-4bdd-4d4c-81ef-8cbd8698aa90</ID>
+			<Name>Draw + Modify</Name>
+			<MenuID>MenuRM_796ea2fa-4bdd-4d4c-81ef-8cbd8698aa90</MenuID>
+		</ButtonAction>
+		<ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+			<ID>RadialMenu_MenuRM_79fbe36e-95a2-4001-818c-e93d1cab83f7</ID>
+			<Name>Views + Common</Name>
+			<MenuID>MenuRM_79fbe36e-95a2-4001-818c-e93d1cab83f7</MenuID>
+		</ButtonAction>
+		<ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+			<ID>RadialMenu_MenuRM_b28e98f2-30e4-47e7-a032-9e5b132d9973</ID>
+			<Name>Layers</Name>
+			<MenuID>MenuRM_b28e98f2-30e4-47e7-a032-9e5b132d9973</MenuID>
+		</ButtonAction>
+		<ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+			<ID>RadialMenu_MenuRM_f1a74687-44b8-443b-a386-29b808c3b8e8</ID>
+			<Name>Modify</Name>
+			<MenuID>MenuRM_f1a74687-44b8-443b-a386-29b808c3b8e8</MenuID>
+		</ButtonAction>
+		<ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+			<ID>RadialMenu_MenuRM_97de0922-80da-4dd3-8e07-bcc315bd7065</ID>
+			<Name>Most Common</Name>
+			<MenuID>MenuRM_97de0922-80da-4dd3-8e07-bcc315bd7065</MenuID>
+		</ButtonAction>
+	</ButtonActions>
+	<Menus>
+		<Executable>3DxPieMenus.exe</Executable>
+		<Menu Type="Radial">
+			<ID>MenuRM_796ea2fa-4bdd-4d4c-81ef-8cbd8698aa90</ID>
+			<Name>Draw + Modify</Name>
+			<GesturesEnabled>true</GesturesEnabled>
+			<Style>EightButton</Style>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_1</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_ID_Pline</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_2</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_MM_1608</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_3</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_ID_Rectang</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_4</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_ID_Bhatch</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_5</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_ID_Copy</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_6</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_ID_Trim</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_7</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_ID_Rotate</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_8</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_ID_Mirror</ActionID>
+				</Output>
+			</Button>
+		</Menu>
+		<Menu Type="Radial">
+			<ID>MenuRM_79fbe36e-95a2-4001-818c-e93d1cab83f7</ID>
+			<Name>Views + Common</Name>
+			<GesturesEnabled>true</GesturesEnabled>
+			<Style>EightButton</Style>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_1</ActionID>
+				</Input>
+				<Output>
+					<ActionID>V3DCMD_VIEW_TOP</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_2</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_ID_Matchprop</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_3</ActionID>
+				</Input>
+				<Output>
+					<ActionID>V3DCMD_VIEW_RIGHT</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_4</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_MM_1614</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_5</ActionID>
+				</Input>
+				<Output>
+					<ActionID>V3DCMD_VIEW_FIT</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_6</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_ID_Dist</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_7</ActionID>
+				</Input>
+				<Output>
+					<ActionID>V3DCMD_VIEW_FRONT</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_8</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_ID_Dimlinear</ActionID>
+				</Output>
+			</Button>
+		</Menu>
+		<Menu Type="Radial">
+			<ID>MenuRM_b28e98f2-30e4-47e7-a032-9e5b132d9973</ID>
+			<Name>Layers</Name>
+			<GesturesEnabled>true</GesturesEnabled>
+			<Style>EightButton</Style>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_1</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_MM_1613</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_2</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_ID_LAYMCH</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_3</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_ID_LAYOFF</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_4</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_ID_LAYON</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_5</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_ID_LAYISO</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_6</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_MM_LAYUNISO</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_7</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_ID_LAYLCK</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_8</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_ID_LAYULK</ActionID>
+				</Output>
+			</Button>
+		</Menu>
+		<Menu Type="Radial">
+			<ID>MenuRM_f1a74687-44b8-443b-a386-29b808c3b8e8</ID>
+			<Name>Modify</Name>
+			<GesturesEnabled>true</GesturesEnabled>
+			<Style>EightButton</Style>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_1</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_ID_Move</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_2</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_ID_Rotate</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_3</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_ID_Trim</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_4</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_ID_Copy</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_5</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_ID_Mirror</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_6</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_ID_Fillet</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_7</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_ID_Stretch</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_8</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_ID_Scale</ActionID>
+				</Output>
+			</Button>
+		</Menu>
+		<Menu Type="Radial">
+			<ID>MenuRM_97de0922-80da-4dd3-8e07-bcc315bd7065</ID>
+			<Name>Most Common</Name>
+			<GesturesEnabled>true</GesturesEnabled>
+			<Style>EightButton</Style>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_1</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_ID_Matchprop</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_2</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_MM_1614</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_3</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_ID_Dist</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_4</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_ID_Dimlinear</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_5</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_ID_Xline</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_6</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_ID_Pline</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_7</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_ID_Rectang</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_8</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_MM_1608</ActionID>
+				</Output>
+			</Button>
+		</Menu>
+	</Menus>
+	<Devices>
+		<Device>
+			<ID>ID_Standard_3D_Mouse</ID>
+			<Name>Standard 3D Mouse</Name>
+			<ButtonBank Default="true">
+				<ID>Default</ID>
+				<Name>STR_DEFAULT_BUTTONBANK</Name>
+				<InheritsFromID/>
+				<Button>
+					<Input>
+						<ActionID>V3DK_1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>RadialMenu_MenuRM_b28e98f2-30e4-47e7-a032-9e5b132d9973</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_2</ActionID>
+					</Input>
+					<Output>
+						<ActionID>RadialMenu_MenuRM_f1a74687-44b8-443b-a386-29b808c3b8e8</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_3</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_ID_U</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_4</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_ID_UIE_Redo</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_5</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_ID_Matchprop</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_6</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_MM_1614</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_7</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_ID_Xline</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_8</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_ID_Line</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_9</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_ID_Pline</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_10</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_MM_1608</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_11</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_ID_Rectang</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_12</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_ID_Bhatch</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_MENU_1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>RadialMenu_MenuRM_796ea2fa-4bdd-4d4c-81ef-8cbd8698aa90</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_MENU_2</ActionID>
+					</Input>
+					<Output>
+						<ActionID>RadialMenu_MenuRM_79fbe36e-95a2-4001-818c-e93d1cab83f7</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+		</Device>
+		<Device>
+			<ID>ID_Standard_2D_Mouse</ID>
+			<Name>Standard 2D Mouse</Name>
+			<AlternateButtonBank>ID_SharedButtonBank</AlternateButtonBank>
+			<UseAlternateButtonBank>false</UseAlternateButtonBank>
+			<ButtonBank Default="true">
+				<ID>Default</ID>
+				<Name>STR_DEFAULT_BUTTONBANK</Name>
+				<InheritsFromID/>
+				<Button>
+					<Input>
+						<ActionID>V2DK_RADIALMENU</ActionID>
+					</Input>
+					<Output>
+						<ActionID>RadialMenu_MenuRM_97de0922-80da-4dd3-8e07-bcc315bd7065</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+		</Device>
+		<Device>
+			<ID>ID_Standard_Keyboard</ID>
+			<ButtonBank>
+				<ID>Default</ID>
+				<Name>STR_DEFAULT_BUTTONBANK</Name>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_ID_Mtext</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F2</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_ID_Table</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F3</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_ID_Matchprop</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F4</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_ID_Dist</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F5</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_ID_Dimlinear</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F6</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_ID_Dimaligne</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F7</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_ID_Dimcontin</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F8</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_ID_Ddim</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F9</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_ID_LAYISO</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F10</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_MM_LAYUNISO</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F11</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_ID_LAYCUR</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F12</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_ID_LAYMCH</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_NP_F4</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_ID_QCalc</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+		</Device>
+	</Devices>
+	<UI>
+		<ButtonFlyouts>
+			<Category Sort="false">
+				<ID>UI_3Dx</ID>
+				<Name>STR_UI_3DX</Name>
+				<Category Sort="false">
+					<ID>UI_3Dx_QuickZoom</ID>
+					<Name>STR_UI_3DX_QUICKZOOM</Name>
+					<ButtonAction>
+						<ID>V3DCMD_VIEW_QZ_IN</ID>
+					</ButtonAction>
+					<ButtonAction>
+						<ID>V3DCMD_VIEW_QZ_OUT</ID>
+					</ButtonAction>
+				</Category>
+				<ButtonAction>
+					<ID>V3DCMD_VIEW_FIT</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DCMD_MENU_OPTIONS</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>Driver_Start_FileManager</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>Driver_Start_Browser</ID>
+				</ButtonAction>
+			</Category>
+			<Category Sort="false">
+				<ID>UI_Views</ID>
+				<Name>STR_UI_VIEWS</Name>
+				<ButtonAction>
+					<ID>V3DCMD_VIEW_FIT</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DCMD_VIEW_1</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DCMD_VIEW_2</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DCMD_VIEW_3</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DCMD_SAVE_VIEW_1</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DCMD_SAVE_VIEW_2</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DCMD_SAVE_VIEW_3</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DCMD_VIEW_TOP</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DCMD_VIEW_LEFT</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DCMD_VIEW_RIGHT</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DCMD_VIEW_FRONT</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DCMD_VIEW_BOTTOM</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DCMD_VIEW_BACK</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DCMD_VIEW_ROLLCW</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DCMD_VIEW_ROLLCCW</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DCMD_VIEW_ISO1</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DCMD_VIEW_ISO2</ID>
+				</ButtonAction>
+			</Category>
+			<Category Sort="false">
+				<ID>UI_NavModes</ID>
+				<Name>STR_UI_NAVMODES</Name>
+				<ButtonAction>
+					<ID>V3DCMD_NAVMODE_OBJECT</ID>
+				</ButtonAction>
+				<ButtonAction Operation="delete">
+					<ID>V3DCMD_NAVMODE_FLY</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DCMD_NAVMODE_TARGETCAMERA</ID>
+				</ButtonAction>
+				<ButtonAction Operation="delete">
+					<ID>V3DCMD_NAVMODE_HELICOPTER</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DCMD_TOGGLE_LOCKHORIZON</ID>
+				</ButtonAction>
+				<ButtonAction Operation="delete">
+					<ID>V3DCMD_TOGGLE_MOVEOBJECT</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>V3DCMD_TOGGLE_PAUSEMOTION</ID>
+				</ButtonAction>
+			</Category>
+			<Category Operation="replace" Sort="false">
+				<ID>UI_RadialMenus</ID>
+				<Name>STR_UI_RADIALMENUS</Name>
+				<ButtonAction>
+					<ID>Base_RadialMenu_CommonTools</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>Base_RadialMenu_Views_V3DCMD</ID>
+				</ButtonAction>
+				<ButtonAction>
+					<ID>Base_RadialMenu_CommonMacros</ID>
+				</ButtonAction>
+			</Category>
+		</ButtonFlyouts>
+		<AdvancedSettings>
+			<Tabs>
+				<Tab>
+					<Section>
+						<Name>STR_NAVIGATION_MODES</Name>
+						<RadioGroup ID="MotionModel">
+							<RadioButton ID="Examine">
+								<Name>STR_OBJECT_MODE</Name>
+							</RadioButton>
+							<RadioButton ID="TargetCamera">
+								<Name>STR_TARGET_CAMERA_MODE</Name>
+							</RadioButton>
+							<DefaultValue>Examine</DefaultValue>
+						</RadioGroup>
+						<CheckBox ID="LockHorizon">
+							<Name>STR_LOCK_HORIZON</Name>
+							<DefaultValue>false</DefaultValue>
+						</CheckBox>
+					</Section>
+				</Tab>
+				<Tab>
+					<Section>
+						<Name>STR_ROTATION_CENTER</Name>
+						<CheckBox ID="AutoPivot">
+							<Name>STR_AUTO_PIVOT</Name>
+							<DefaultValue>true</DefaultValue>
+						</CheckBox>
+						<CheckBox ID="SelectionFollower">
+							<Name>STR_USE_SELECTED_ITEM</Name>
+							<DefaultValue>false</DefaultValue>
+						</CheckBox>
+						<RadioGroup ID="PivotVisibility">
+							<RadioButton ID="ShowPivot">
+								<Name>STR_ALWAYS_SHOW</Name>
+							</RadioButton>
+							<RadioButton ID="ShowMovingPivot">
+								<Name>STR_SHOW_ON_MOTION</Name>
+							</RadioButton>
+							<RadioButton ID="HidePivot">
+								<Name>STR_HIDE</Name>
+							</RadioButton>
+							<DefaultValue>ShowMovingPivot</DefaultValue>
+						</RadioGroup>
+					</Section>
+				</Tab>
+				<Tab>
+					<Section>
+						<Name>STR_OTHER</Name>
+						<CheckBox ID="SuspendInput">
+							<Name>STR_PAUSE_MOTION</Name>
+							<DefaultValue>false</DefaultValue>
+						</CheckBox>
+					</Section>
+				</Tab>
+			</Tabs>
+		</AdvancedSettings>
+	</UI>
+</AppCfg>

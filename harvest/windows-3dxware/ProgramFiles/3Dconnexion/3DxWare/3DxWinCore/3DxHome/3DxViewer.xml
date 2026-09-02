@@ -1,0 +1,66 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<Applet
+	xmlns=""
+	FileFormatVersion="1.0"
+	ThisFileVersion="1.0">
+  <en-US>
+    <Label>Viewer</Label>
+    <Icon>3DxHome_BTN_Viewer_std.png</Icon>
+    <IconSelected>3DxHome_BTN_Viewer_over.png</IconSelected>
+    <IconPressed>3DxHome_BTN_Viewer_pressed.png</IconPressed>
+    <ToolTip></ToolTip>
+    <Command>3DxViewer10.exe</Command>
+    <HKLMSPathReg>
+      <Key>3Dconnexion\3DxViewer10</Key>
+      <Value>Home Directory</Value>
+    </HKLMSPathReg>
+  </en-US>
+  <de-DE>
+    <Label>Viewer</Label>
+    <Icon>3DxHome_BTN_Viewer_std.png</Icon>
+    <IconSelected>3DxHome_BTN_Viewer_over.png</IconSelected>
+    <IconPressed>3DxHome_BTN_Viewer_pressed.png</IconPressed>
+    <ToolTip></ToolTip>
+    <Command>3DxViewer10.exe</Command>
+    <HKLMSPathReg>
+      <Key>3Dconnexion\3DxViewer10</Key>
+      <Value>Home Directory</Value>
+    </HKLMSPathReg>
+  </de-DE>
+  <fr-FR>
+    <Label>Viewer</Label>
+    <Icon>3DxHome_BTN_Viewer_std.png</Icon>
+    <IconSelected>3DxHome_BTN_Viewer_over.png</IconSelected>
+    <IconPressed>3DxHome_BTN_Viewer_pressed.png</IconPressed>
+    <ToolTip></ToolTip>
+    <Command>3DxViewer10.exe</Command>
+    <HKLMSPathReg>
+      <Key>3Dconnexion\3DxViewer10</Key>
+      <Value>Home Directory</Value>
+    </HKLMSPathReg>
+  </fr-FR>
+  <zh-CHS>
+    <Label>Viewer</Label>
+    <Icon>3DxHome_BTN_Viewer_std.png</Icon>
+    <IconSelected>3DxHome_BTN_Viewer_over.png</IconSelected>
+    <IconPressed>3DxHome_BTN_Viewer_pressed.png</IconPressed>
+    <ToolTip></ToolTip>
+    <Command>3DxViewer10.exe</Command>
+    <HKLMSPathReg>
+      <Key>3Dconnexion\3DxViewer10</Key>
+      <Value>Home Directory</Value>
+    </HKLMSPathReg>
+  </zh-CHS>
+  <ja-JP>
+    <Label>Viewer</Label>
+    <Icon>3DxHome_BTN_Viewer_std.png</Icon>
+    <IconSelected>3DxHome_BTN_Viewer_over.png</IconSelected>
+    <IconPressed>3DxHome_BTN_Viewer_pressed.png</IconPressed>
+    <ToolTip></ToolTip>
+    <Command>3DxViewer10.exe</Command>
+    <HKLMSPathReg>
+      <Key>3Dconnexion\3DxViewer10</Key>
+      <Value>Home Directory</Value>
+    </HKLMSPathReg>
+  </ja-JP>
+</Applet>

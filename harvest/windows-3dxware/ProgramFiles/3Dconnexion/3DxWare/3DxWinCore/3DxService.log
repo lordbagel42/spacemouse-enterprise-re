@@ -1,0 +1,7 @@
+The 3DxService log file is now written under the user's APPDATA directory.
+
+Open
+
+%LOCALAPPDATA%\3Dconnexion\3DxWare\3DxService.log
+
+in Windows Explorer.

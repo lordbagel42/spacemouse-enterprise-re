@@ -1,0 +1,88 @@
+6/2/2026 12:58:11 PM (55792): Got 3DxNS_Local Mutex on first request
+6/2/2026 12:58:11 PM (55792): Have 3DxNS_Local Mutex. Handling request. Calling LocalOnStartup.
+6/2/2026 12:58:11 PM (55792): OnStartup: args: action=UACConflict&ConflictingApp=TaskManager&GUID=56601701-DD61-41CE-9E80-D164112184B9&FileName=C:\Program Files\3Dconnexion\3DxWare\3DxWinCore\DefNews.xml
+6/2/2026 12:58:12 PM (55792): ShowToast_ProductNews: guid=56601701-DD61-41CE-9E80-D164112184B9, filename=C:\Program Files\3Dconnexion\3DxWare\3DxWinCore\DefNews.xml
+6/2/2026 12:58:12 PM (55792): ShowToast_ProductNews: Template=IconTitleContentImageButton
+6/2/2026 12:58:12 PM (55792): FindCultureDependentFieldValue(WebIcon)
+6/2/2026 12:58:12 PM (55792): FindCultureDependentFieldValue(Icon)
+6/2/2026 12:58:12 PM (55792): FindCultureDependentFieldValue(Title)
+6/2/2026 12:58:12 PM (55792): Returned from LocalOnStartup
+6/2/2026 12:58:12 PM (55792): Releasing Mutex
+6/2/2026 12:58:12 PM (55792): Exiting
+6/2/2026 2:20:11 PM (27500): Got 3DxNS_Local Mutex on first request
+6/2/2026 2:20:11 PM (27500): Have 3DxNS_Local Mutex. Handling request. Calling LocalOnStartup.
+6/2/2026 2:20:11 PM (27500): OnStartup: args: action=UACConflict&ConflictingApp=TaskManager&GUID=56601701-DD61-41CE-9E80-D164112184B9&FileName=C:\Program Files\3Dconnexion\3DxWare\3DxWinCore\DefNews.xml
+6/2/2026 2:20:12 PM (27500): ShowToast_ProductNews: guid=56601701-DD61-41CE-9E80-D164112184B9, filename=C:\Program Files\3Dconnexion\3DxWare\3DxWinCore\DefNews.xml
+6/2/2026 2:20:12 PM (27500): ShowToast_ProductNews: Template=IconTitleContentImageButton
+6/2/2026 2:20:12 PM (27500): FindCultureDependentFieldValue(WebIcon)
+6/2/2026 2:20:12 PM (27500): FindCultureDependentFieldValue(Icon)
+6/2/2026 2:20:12 PM (27500): FindCultureDependentFieldValue(Title)
+6/2/2026 2:20:12 PM (27500): Returned from LocalOnStartup
+6/2/2026 2:20:12 PM (27500): Releasing Mutex
+6/2/2026 2:20:12 PM (27500): Exiting
+6/24/2026 8:49:16 AM (9340): Got 3DxNS_Local Mutex on first request
+6/24/2026 8:49:16 AM (9340): Have 3DxNS_Local Mutex. Handling request. Calling LocalOnStartup.
+6/24/2026 8:49:16 AM (9340): OnStartup: args: action=UACConflict&ConflictingApp=TaskManager&GUID=56601701-DD61-41CE-9E80-D164112184B9&FileName=C:\Program Files\3Dconnexion\3DxWare\3DxWinCore\DefNews.xml
+6/24/2026 8:49:17 AM (9340): ShowToast_ProductNews: guid=56601701-DD61-41CE-9E80-D164112184B9, filename=C:\Program Files\3Dconnexion\3DxWare\3DxWinCore\DefNews.xml
+6/24/2026 8:49:17 AM (9340): ShowToast_ProductNews: Template=IconTitleContentImageButton
+6/24/2026 8:49:17 AM (9340): FindCultureDependentFieldValue(WebIcon)
+6/24/2026 8:49:17 AM (9340): FindCultureDependentFieldValue(Icon)
+6/24/2026 8:49:17 AM (9340): FindCultureDependentFieldValue(Title)
+6/24/2026 8:49:17 AM (9340): Returned from LocalOnStartup
+6/24/2026 8:49:17 AM (9340): Releasing Mutex
+6/24/2026 8:49:17 AM (9340): Exiting
+6/29/2026 1:02:36 PM (39104): Got 3DxNS_Local Mutex on first request
+6/29/2026 1:02:36 PM (39104): Have 3DxNS_Local Mutex. Handling request. Calling LocalOnStartup.
+6/29/2026 1:02:36 PM (39104): OnStartup: args: action=UACConflict&ConflictingApp=TaskManager&GUID=56601701-DD61-41CE-9E80-D164112184B9&FileName=C:\Program Files\3Dconnexion\3DxWare\3DxWinCore\DefNews.xml
+6/29/2026 1:02:38 PM (39104): ShowToast_ProductNews: guid=56601701-DD61-41CE-9E80-D164112184B9, filename=C:\Program Files\3Dconnexion\3DxWare\3DxWinCore\DefNews.xml
+6/29/2026 1:02:38 PM (39104): ShowToast_ProductNews: Template=IconTitleContentImageButton
+6/29/2026 1:02:38 PM (39104): FindCultureDependentFieldValue(WebIcon)
+6/29/2026 1:02:38 PM (39104): FindCultureDependentFieldValue(Icon)
+6/29/2026 1:02:38 PM (39104): FindCultureDependentFieldValue(Title)
+6/29/2026 1:02:38 PM (39104): Returned from LocalOnStartup
+6/29/2026 1:02:38 PM (39104): Releasing Mutex
+6/29/2026 1:02:38 PM (39104): Exiting
+7/1/2026 7:26:14 PM (43720): Got 3DxNS_Local Mutex on first request
+7/1/2026 7:26:14 PM (43720): Have 3DxNS_Local Mutex. Handling request. Calling LocalOnStartup.
+7/1/2026 7:26:14 PM (43720): OnStartup: args: action=UACConflict&ConflictingApp=TaskManager&GUID=56601701-DD61-41CE-9E80-D164112184B9&FileName=C:\Program Files\3Dconnexion\3DxWare\3DxWinCore\DefNews.xml
+7/1/2026 7:26:15 PM (43720): ShowToast_ProductNews: guid=56601701-DD61-41CE-9E80-D164112184B9, filename=C:\Program Files\3Dconnexion\3DxWare\3DxWinCore\DefNews.xml
+7/1/2026 7:26:15 PM (43720): ShowToast_ProductNews: Template=IconTitleContentImageButton
+7/1/2026 7:26:15 PM (43720): FindCultureDependentFieldValue(WebIcon)
+7/1/2026 7:26:15 PM (43720): FindCultureDependentFieldValue(Icon)
+7/1/2026 7:26:15 PM (43720): FindCultureDependentFieldValue(Title)
+7/1/2026 7:26:15 PM (43720): Returned from LocalOnStartup
+7/1/2026 7:26:15 PM (43720): Releasing Mutex
+7/1/2026 7:26:15 PM (43720): Exiting
+7/4/2026 8:05:50 PM (4116): Got 3DxNS_Local Mutex on first request
+7/4/2026 8:05:50 PM (4116): Have 3DxNS_Local Mutex. Handling request. Calling LocalOnStartup.
+7/4/2026 8:05:50 PM (4116): OnStartup: args: action=UACConflict&ConflictingApp=TaskManager&GUID=56601701-DD61-41CE-9E80-D164112184B9&FileName=C:\Program Files\3Dconnexion\3DxWare\3DxWinCore\DefNews.xml
+7/4/2026 8:05:51 PM (4116): ShowToast_ProductNews: guid=56601701-DD61-41CE-9E80-D164112184B9, filename=C:\Program Files\3Dconnexion\3DxWare\3DxWinCore\DefNews.xml
+7/4/2026 8:05:51 PM (4116): ShowToast_ProductNews: Template=IconTitleContentImageButton
+7/4/2026 8:05:51 PM (4116): FindCultureDependentFieldValue(WebIcon)
+7/4/2026 8:05:51 PM (4116): FindCultureDependentFieldValue(Icon)
+7/4/2026 8:05:51 PM (4116): FindCultureDependentFieldValue(Title)
+7/4/2026 8:05:51 PM (4116): Returned from LocalOnStartup
+7/4/2026 8:05:51 PM (4116): Releasing Mutex
+7/4/2026 8:05:51 PM (4116): Exiting
+7/31/2026 7:02:03 AM (18484): Got 3DxNS_Local Mutex on first request
+7/31/2026 7:02:03 AM (18484): Have 3DxNS_Local Mutex. Handling request. Calling LocalOnStartup.
+7/31/2026 7:02:03 AM (18484): OnStartup: args: action=SWUpdate&InstalledVersion=10.9.13.740&AvailableVersion=10.9.14&GUID=052832D8-FE44-4CD2-B975-180064F0C4D2&FileName=C:\Users\ender\AppData\Local\Temp\3Dconnexion\FileUtils\News.xml
+7/31/2026 7:02:04 AM (18484): ShowToast_ProductNews: guid=052832D8-FE44-4CD2-B975-180064F0C4D2, filename=C:\Users\ender\AppData\Local\Temp\3Dconnexion\FileUtils\News.xml
+7/31/2026 7:02:04 AM (18484): ShowToast_ProductNews: Template=SWUpdate
+7/31/2026 7:02:05 AM (18484): ShowToast_IconTitleContentImageButton_Tmpl: toastGroupNode not found in News file (C:\Users\ender\AppData\Local\Temp\3Dconnexion\FileUtils\News.xml)
+7/31/2026 7:02:05 AM (18484): FindCultureDependentFieldValue(WebIcon)
+7/31/2026 7:02:05 AM (18484): FindCultureDependentFieldValue(Icon)
+7/31/2026 7:02:05 AM (18484): FindCultureDependentFieldValue(Title)
+7/31/2026 7:02:05 AM (18484): httpImage is http://updatecheck.3dconnexion.com/News/images/3DxIcon.png
+7/31/2026 7:02:05 AM (18484): Target ImagePath is C:\Users\ender\AppData\Local\Temp\3Dconnexion\Notifications\052832D8-FE44-4CD2-B975-180064F0C4D2\Images\31\2586791177
+7/31/2026 7:02:05 AM (18484): Response.ContentLength=2019, ContentType=image/png
+7/31/2026 7:02:05 AM (18484): DownloadImageToDisk: HttpWebResponse.StatusCode for http://updatecheck.3dconnexion.com/News/images/3DxIcon.png: OK
+7/31/2026 7:02:05 AM (18484): ImagePath C:\Users\ender\AppData\Local\Temp\3Dconnexion\Notifications\052832D8-FE44-4CD2-B975-180064F0C4D2\Images\31\2586791177 successfully downloaded
+7/31/2026 7:02:05 AM (18484): httpImage is http://updatecheck.3dconnexion.com/News/images/News-10-9-14.jpg
+7/31/2026 7:02:05 AM (18484): Target ImagePath is C:\Users\ender\AppData\Local\Temp\3Dconnexion\Notifications\052832D8-FE44-4CD2-B975-180064F0C4D2\Images\31\2924159032
+7/31/2026 7:02:05 AM (18484): Response.ContentLength=105008, ContentType=image/jpeg
+7/31/2026 7:02:06 AM (18484): DownloadImageToDisk: HttpWebResponse.StatusCode for http://updatecheck.3dconnexion.com/News/images/News-10-9-14.jpg: OK
+7/31/2026 7:02:06 AM (18484): ImagePath C:\Users\ender\AppData\Local\Temp\3Dconnexion\Notifications\052832D8-FE44-4CD2-B975-180064F0C4D2\Images\31\2924159032 successfully downloaded
+7/31/2026 7:02:06 AM (18484): Returned from LocalOnStartup
+7/31/2026 7:02:06 AM (18484): Releasing Mutex
+7/31/2026 7:02:06 AM (18484): Exiting

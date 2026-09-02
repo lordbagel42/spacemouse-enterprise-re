@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<Applet
+	xmlns=""
+	FileFormatVersion="1.0"
+	ThisFileVersion="1.0">
+  <en-US>
+    <Label>Registration</Label>
+    <Icon>3DxHome_BTN_Registration_std.png</Icon>
+    <IconSelected>3DxHome_BTN_Registration_over.png</IconSelected>
+	<IconPressed>3DxHome_BTN_Registration_pressed.png</IconPressed>
+    <ToolTip></ToolTip>
+    <OpenURL>http://www.3dconnexion.com/nc/Registration.html?utm_source=3DxHome&amp;utm_medium={DriverVersion}&amp;utm_campaign=3DxHomeRegistration</OpenURL>
+  </en-US>
+  <de-DE>
+    <Label>Registrierung</Label>
+    <Icon>3DxHome_BTN_Registration_std.png</Icon>
+    <IconSelected>3DxHome_BTN_Registration_over.png</IconSelected>
+	<IconPressed>3DxHome_BTN_Registration_pressed.png</IconPressed>
+    <ToolTip></ToolTip>
+    <OpenURL>http://www.3dconnexion.com/nc/Registration.html?utm_source=3DxHome&amp;utm_medium={DriverVersion}&amp;utm_campaign=3DxHomeRegistration</OpenURL>
+  </de-DE>
+  <fr-FR>
+    <Label>Inscription</Label>
+    <Icon>3DxHome_BTN_Registration_std.png</Icon>
+    <IconSelected>3DxHome_BTN_Registration_over.png</IconSelected>
+	<IconPressed>3DxHome_BTN_Registration_pressed.png</IconPressed>
+    <ToolTip></ToolTip>
+    <OpenURL>http://www.3dconnexion.com/nc/Registration.html?utm_source=3DxHome&amp;utm_medium={DriverVersion}&amp;utm_campaign=3DxHomeRegistration</OpenURL>
+  </fr-FR>
+  <zh-CN>
+    <Label>注册</Label>
+    <Icon>3DxHome_BTN_Registration_std.png</Icon>
+    <IconSelected>3DxHome_BTN_Registration_over.png</IconSelected>
+	<IconPressed>3DxHome_BTN_Registration_pressed.png</IconPressed>
+    <ToolTip></ToolTip>
+    <OpenURL>http://www.3dconnexion.com/nc/Registration.html?utm_source=3DxHome&amp;utm_medium={DriverVersion}&amp;utm_campaign=3DxHomeRegistration</OpenURL>
+  </zh-CN>
+  <ja-JP>
+    <Label>登録</Label>
+    <Icon>3DxHome_BTN_Registration_std.png</Icon>
+    <IconSelected>3DxHome_BTN_Registration_over.png</IconSelected>
+	<IconPressed>3DxHome_BTN_Registration_pressed.png</IconPressed>
+    <ToolTip></ToolTip>
+    <OpenURL>http://www.3dconnexion.com/nc/Registration.html?utm_source=3DxHome&amp;utm_medium={DriverVersion}&amp;utm_campaign=3DxHomeRegistration</OpenURL>
+  </ja-JP>
+</Applet>

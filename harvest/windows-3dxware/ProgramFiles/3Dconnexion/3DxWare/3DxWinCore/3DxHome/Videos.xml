@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<Applet
+	xmlns=""
+	FileFormatVersion="1.0"
+	ThisFileVersion="1.0">
+  <en-US>
+    <Label>Videos</Label>
+    <Icon>3DxHome_BTN_Videos_std.png</Icon>
+    <IconSelected>3DxHome_BTN_Videos_over.png</IconSelected>
+	<IconPressed>3DxHome_BTN_Videos_pressed.png</IconPressed>
+    <ToolTip></ToolTip>
+    <OpenURL>https://3dconnexion.com/ext-media/3dxhome/trainingvideos/?utm_source=3DxHome&amp;utm_medium={DriverVersion}&amp;utm_campaign=3DxHomeVideos</OpenURL>
+  </en-US>
+  <de-DE>
+    <Label>Videos</Label>
+    <Icon>3DxHome_BTN_Videos_std.png</Icon>
+    <IconSelected>3DxHome_BTN_Videos_over.png</IconSelected>
+	<IconPressed>3DxHome_BTN_Videos_pressed.png</IconPressed>
+    <ToolTip></ToolTip>
+    <OpenURL>https://3dconnexion.com/ext-media/3dxhome/trainingvideos/?utm_source=3DxHome&amp;utm_medium={DriverVersion}&amp;utm_campaign=3DxHomeVideos</OpenURL>
+  </de-DE>
+  <fr-FR>
+    <Label>Vídeos</Label>
+    <Icon>3DxHome_BTN_Videos_std.png</Icon>
+    <IconSelected>3DxHome_BTN_Videos_over.png</IconSelected>
+	<IconPressed>3DxHome_BTN_Videos_pressed.png</IconPressed>
+    <ToolTip></ToolTip>
+    <OpenURL>https://3dconnexion.com/ext-media/3dxhome/trainingvideos/?utm_source=3DxHome&amp;utm_medium={DriverVersion}&amp;utm_campaign=3DxHomeVideos</OpenURL>
+  </fr-FR>
+  <zh-CN>
+    <Label>视频</Label>
+    <Icon>3DxHome_BTN_Videos_std.png</Icon>
+    <IconSelected>3DxHome_BTN_Videos_over.png</IconSelected>
+	<IconPressed>3DxHome_BTN_Videos_pressed.png</IconPressed>
+    <ToolTip></ToolTip>
+    <OpenURL>https://3dconnexion.com/ext-media/3dxhome/trainingvideos/?utm_source=3DxHome&amp;utm_medium={DriverVersion}&amp;utm_campaign=3DxHomeVideos</OpenURL>
+  </zh-CN>
+  <ja-JP>
+    <Label>動画</Label>
+    <Icon>3DxHome_BTN_Videos_std.png</Icon>
+    <IconSelected>3DxHome_BTN_Videos_over.png</IconSelected>
+	<IconPressed>3DxHome_BTN_Videos_pressed.png</IconPressed>
+    <ToolTip></ToolTip>
+    <OpenURL>https://3dconnexion.com/ext-media/3dxhome/trainingvideos/?utm_source=3DxHome&amp;utm_medium={DriverVersion}&amp;utm_campaign=3DxHomeVideos</OpenURL>
+  </ja-JP>
+</Applet>

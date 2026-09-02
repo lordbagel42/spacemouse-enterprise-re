@@ -1,0 +1,158 @@
+; 3dxkmj.inf
+;
+; Installation inf for KMJ (HID miniport) emulator.
+;
+; (c) Copyright 2008 3Dconnexion
+;
+
+[Version]
+Signature="$Windows NT$"
+Provider=%3Dconnexion%
+ClassGuid={745a17a0-74d3-11d0-b6fe-00a0c90f57da}
+Class=HIDClass
+CatalogFile=3dxkmj.cat
+LayoutFile=layout.inf
+;DriverPackageType=KernelModule
+DriverPackageType=PlugAndPlay
+
+DriverVer=01/14/2011,1.0.3.0
+
+[DestinationDirs]
+CopyFilesSYS = 12      
+CopyFilesDLL = 11
+
+;
+; Driver information
+;
+
+[Manufacturer]
+%3Dconnexion%   = 3Dconnexion.Mfg,NTAMD64
+
+; For Win2K
+[3Dconnexion.Mfg]
+%KMJHidMini%    = KMJHidMini.Inst, {FDDD50EC-FBF4-4507-97B6-5F56D7548692}\HID_DEVICE
+
+; For XP and later
+[3Dconnexion.Mfg.NTAMD64]
+%KMJHidMini%    = KMJHidMini.Inst, {FDDD50EC-FBF4-4507-97B6-5F56D7548692}\HID_DEVICE
+
+;
+; KMJ HID minidriver
+;
+
+[KMJHidMini.Inst.NT]
+CopyFiles = CopyFilesSYS
+
+[KMJHidMini.Inst.NT.HW]
+AddReg = KMJHidMini_Parameters.AddReg 
+
+;
+; KMJShim is the function driver and KMJHidMini is the lower filter
+;
+
+[KMJHidMini.Inst.NT.Services]
+AddService = KMJShim,0x00000002,KMJShim_Service_Inst,
+AddService = KMJHidMini,, KMJHidMini_Service_Inst
+
+[CopyFilesSYS]
+3dxkmj.sys
+3dxshim.sys
+
+[KMJHidMini_Parameters.AddReg]
+HKR,,"LowerFilters",0x00010000,"KMJHidMini"
+
+[KMJHidMini_Service_Inst]
+DisplayName    = %KMJHidMini%
+ServiceType    = %SERVICE_KERNEL_DRIVER% 
+StartType      = %SERVICE_DEMAND_START% 
+ErrorControl   = %SERVICE_ERROR_IGNORE% 
+ServiceBinary  = %12%\3dxkmj.sys 
+LoadOrderGroup = PNP Filter
+
+[KMJShim_Service_Inst]
+DisplayName    = %KMJShim.SvcDesc%
+ServiceType    = 1               ; SERVICE_KERNEL_DRIVER
+StartType      = 3               ; SERVICE_DEMAND_START 
+ErrorControl   = 1               ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %12%\3dxshim.sys
+
+;
+; NULL device
+;
+
+[KMJNullDevice.Inst]
+
+[KMJNullDevice.Inst.NT]
+
+[KMJNullDevice.Inst.NT.HW]
+AddReg = KMJNullDevice.Inst.AddReg.NT.HW
+
+[KMJNullDevice.Inst.AddReg.NT.HW]
+HKR,,"SelectiveSuspendEnabled",0x00000001,0x1
+
+[KMJNullDevice.Inst.NT.Services]
+AddService = ,0x00000002,   ; NULL Service
+
+;
+; Source file information
+;
+
+[SourceDisksFiles]
+3dxkmj.sys = 99
+3dxshim.sys	= 99
+
+[SourceDisksNames]
+99 = %DiskId1%,,,""
+
+;
+;--- 3dxkmj Coinstaller installation ------
+;
+
+[DestinationDirs]
+KMJHidMini.Inst_CoInstaller_CopyFiles = 11
+
+[KMJHidMini.Inst.NT.CoInstallers]
+AddReg=KMJHidMini.Inst_CoInstaller_AddReg
+CopyFiles=KMJHidMini.Inst_CoInstaller_CopyFiles
+
+[KMJHidMini.Inst_CoInstaller_AddReg]
+HKR,,CoInstallers32,0x00010000, "WdfCoInstaller01009.dll,WdfCoInstaller"
+
+[KMJHidMini.Inst_CoInstaller_CopyFiles]
+WdfCoInstaller01009.dll,,,0x00000010    ;COPYFLG_NO_OVERWRITE (for win2k)
+
+[SourceDisksFiles]
+WdfCoInstaller01009.dll=99 ; make sure the number matches with SourceDisksNames
+
+[KMJHidMini.Inst.NT.Wdf]
+KmdfService = KMJHidMini, KMJHidMini_wdfsect
+[KMJHidMini_wdfsect]
+KmdfLibraryVersion = 1.9
+
+[Strings] 
+;  *******Localizable Strings******* 
+3Dconnexion = "3Dconnexion"
+KMJHidMini = "3Dconnexion KMJ Emulator" 
+DiskId1 = "3Dconnexion KMJ Emulator Installation Disk #1"
+KMJShim.SvcDesc = "3Dconnexion KMJ Emulator Shim"
+
+;  *******Non Localizable Strings******* 
+
+SERVICE_BOOT_START     = 0x0 
+SERVICE_SYSTEM_START   = 0x1 
+SERVICE_AUTO_START     = 0x2 
+SERVICE_DEMAND_START   = 0x3 
+SERVICE_DISABLED       = 0x4 
+
+SERVICE_KERNEL_DRIVER  = 0x1 
+SERVICE_ERROR_IGNORE   = 0x0 
+SERVICE_ERROR_NORMAL   = 0x1 
+SERVICE_ERROR_SEVERE   = 0x2 
+SERVICE_ERROR_CRITICAL = 0x3 
+
+REG_EXPAND_SZ          = 0x00020000 
+REG_DWORD              = 0x00010001 
+REG_MULTI_SZ           = 0x00010000
+REG_BINARY             = 0x00000001
+REG_SZ                 = 0x00000000
+

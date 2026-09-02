@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<Applet
+	xmlns=""
+	FileFormatVersion="1.0"
+	ThisFileVersion="1.0">
+  <en-US>
+    <Label>Feedback</Label>
+    <Icon>3DxHome_BTN_Feedback_std.png</Icon>
+    <IconSelected>3DxHome_BTN_Feedback_over.png</IconSelected>
+	<IconPressed>3DxHome_BTN_Feedback_pressed.png</IconPressed>
+    <ToolTip></ToolTip>
+    <OpenURL>https://3dconnexion.com/feedback/?utm_source=3DxHome&amp;utm_medium={DriverVersion}&amp;utm_campaign=3DxHomeFeedback</OpenURL>
+  </en-US>
+  <de-DE>
+    <Label>Feedback</Label>
+    <Icon>3DxHome_BTN_Feedback_std.png</Icon>
+    <IconSelected>3DxHome_BTN_Feedback_over.png</IconSelected>
+	<IconPressed>3DxHome_BTN_Feedback_pressed.png</IconPressed>
+    <ToolTip></ToolTip>
+    <OpenURL>https://3dconnexion.com/feedback/?utm_source=3DxHome&amp;utm_medium={DriverVersion}&amp;utm_campaign=3DxHomeFeedback</OpenURL>
+  </de-DE>
+  <fr-FR>
+    <Label>Commentaires</Label>
+    <Icon>3DxHome_BTN_Feedback_std.png</Icon>
+    <IconSelected>3DxHome_BTN_Feedback_over.png</IconSelected>
+	<IconPressed>3DxHome_BTN_Feedback_pressed.png</IconPressed>
+    <ToolTip></ToolTip>
+    <OpenURL>https://3dconnexion.com/feedback/?utm_source=3DxHome&amp;utm_medium={DriverVersion}&amp;utm_campaign=3DxHomeFeedback</OpenURL>
+  </fr-FR>
+  <zh-CN>
+    <Label>反馈信息 </Label>
+    <Icon>3DxHome_BTN_Feedback_std.png</Icon>
+    <IconSelected>3DxHome_BTN_Feedback_over.png</IconSelected>
+	<IconPressed>3DxHome_BTN_Feedback_pressed.png</IconPressed>
+    <ToolTip></ToolTip>
+    <OpenURL>https://3dconnexion.com/feedback/?utm_source=3DxHome&amp;utm_medium={DriverVersion}&amp;utm_campaign=3DxHomeFeedback</OpenURL>
+  </zh-CN>
+  <ja-JP>
+    <Label>フィードバック</Label>
+    <Icon>3DxHome_BTN_Feedback_std.png</Icon>
+    <IconSelected>3DxHome_BTN_Feedback_over.png</IconSelected>
+	<IconPressed>3DxHome_BTN_Feedback_pressed.png</IconPressed>
+    <ToolTip></ToolTip>
+    <OpenURL>https://3dconnexion.com/feedback/?utm_source=3DxHome&amp;utm_medium={DriverVersion}&amp;utm_campaign=3DxHomeFeedback</OpenURL>
+  </ja-JP>
+</Applet>

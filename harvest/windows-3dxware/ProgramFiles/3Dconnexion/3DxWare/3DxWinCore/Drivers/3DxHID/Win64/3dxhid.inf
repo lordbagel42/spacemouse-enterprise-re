@@ -1,0 +1,193 @@
+; 3dxhid.inf
+;
+; Installation inf for HID filter. 
+;
+; (c) Copyright 3Dconnexion. All rights reserved.
+;
+
+[Version]
+Signature="$Windows NT$"
+Provider=%3Dconnexion%
+ClassGUID={745A17A0-74D3-11D0-B6FE-00A0C90F57DA}
+Class=HIDClass
+CatalogFile=3dxhid.cat
+DriverPackageType=PlugAndPlay
+
+DriverVer = 07/14/2023,1.6.6.20315
+
+[DestinationDirs]
+DefaultDestDir   = 13
+
+;
+; Driver information
+;
+
+[Manufacturer]
+%3Dconnexion%   = 3Dconnexion.Mfg,NTamd64
+
+[3Dconnexion.Mfg.NTamd64]
+%HID\Vid_046D&Pid_C626.DeviceDesc%=3dxhid_Inst, HID\Vid_046D&Pid_C626		; SpaceNavigator
+%HID\Vid_046D&Pid_C628.DeviceDesc%=3dxhid_Inst, HID\Vid_046D&Pid_C628		; SpaceNavigator for Notebooks
+%HID\Vid_046D&Pid_C629.DeviceDesc%=3dxhid_Inst, HID\Vid_046D&Pid_C629&MI_01	; SpacePilot PRO
+%HID\Vid_046D&Pid_C62b.DeviceDesc%=3dxhid_Inst, HID\Vid_046D&Pid_C62b		; SpaceMouse Pro
+%HID\Vid_256F&Pid_C62c.DeviceDesc%=3dxhid_Inst, HID\Vid_256F&Pid_C62c		; Lipari
+%HID\Vid_256F&Pid_C62e.DeviceDesc%=3dxhid_Inst, HID\Vid_256F&Pid_C62e		; SpaceMouse Wireless 
+%HID\Vid_256F&Pid_C62f.DeviceDesc%=3dxhid_Inst, HID\Vid_256F&Pid_C62f		; SpaceMouse Wireless Receiver
+%HID\Vid_256F&Pid_C631.DeviceDesc%=3dxhid_Inst, HID\Vid_256F&Pid_C631		; SpaceMouse Pro Wireless 
+%HID\Vid_256F&Pid_C632.DeviceDesc%=3dxhid_Inst, HID\Vid_256F&Pid_C632		; SpaceMouse Pro Wireless Receiver
+%HID\Vid_256F&Pid_C633.DeviceDesc%=3dxhid_Inst, HID\Vid_256F&Pid_C633&MI_01		; SpaceMouse Enterprise
+%HID\Vid_256F&Pid_C635.DeviceDesc%=3dxhid_Inst, HID\Vid_256F&Pid_C635			; SpaceMouse Compact
+%HID\Vid_256F&Pid_C636.DeviceDesc%=3dxhid_Inst, HID\Vid_256F&Pid_C636			; SpaceMouse Module
+%HID\Vid_256F&Pid_C638.DeviceDesc%=3dxhid_Inst, HID\Vid_256F&Pid_C638		; SpaceMouse Pro Wireless Bluetooth Edition (USB)
+%HID\Vid_256F&Pid_C638_BLE.DeviceDesc%=3dxhid_Inst, HID\{00001812-0000-1000-8000-00805f9b34fb}_Dev_VID&02256f_PID&c638	; SpaceMouse Pro Wireless Bluetooth Edition (BT)
+%HID\Vid_256F&Pid_C63A.DeviceDesc%=3dxhid_Inst, HID\Vid_256F&Pid_C63a		; SpaceMouse Wireless Bluetooth Edition (USB)
+%HID\Vid_256F&Pid_C63A_BLE.DeviceDesc%=3dxhid_Inst, HID\{00001812-0000-1000-8000-00805f9b34fb}_Dev_VID&02256f_PID&c63a	; SpaceMouse Wireless Bluetooth Edition (BT)
+%HID\Vid_256F&Pid_C650.DeviceDesc%=3dxhid_Inst, HID\Vid_256F&Pid_C650&Col02		; CadMouse
+%HID\Vid_256F&Pid_C650_FW106.DeviceDesc%=3dxhid_Inst, HID\Vid_256F&Pid_C650&MI_01		; CadMouse FW 1.06+
+%HID\Vid_256F&Pid_C651_USB.DeviceDesc%=3dxhid_Inst, HID\Vid_256F&Pid_C651&Col02		; CadMouse Wireless USB
+%HID\Vid_256F&Pid_C651_FW111_USB.DeviceDesc%=3dxhid_Inst, HID\Vid_256F&Pid_C651&MI_01		; CadMouse Wireless USB FW 1.11+
+%HID\Vid_256F&Pid_C651_BLE.DeviceDesc%=3dxhid_Inst, HID\{00001812-0000-1000-8000-00805f9b34fb}_Dev_VID&02256f_PID&c651&Col02	; CadMouse Wireless BLE
+%HID\Vid_256F&Pid_C652_1.DeviceDesc%=3dxhid_Inst, HID\Vid_256F&Pid_C652&MI_00&Col02	; Wireless device UR
+%HID\Vid_256F&Pid_C652_2.DeviceDesc%=3dxhid_Inst, HID\Vid_256F&Pid_C652&MI_01&Col02	; Wireless device UR
+%HID\Vid_256F&Pid_C652_3.DeviceDesc%=3dxhid_Inst, HID\Vid_256F&Pid_C652&MI_02&Col02	; Wireless device UR
+%HID\Vid_256F&Pid_C652_4.DeviceDesc%=3dxhid_Inst, HID\Vid_256F&Pid_C652&MI_03&Col02	; Wireless device UR
+%HID\Vid_256F&Pid_C652_5.DeviceDesc%=3dxhid_Inst, HID\Vid_256F&Pid_C652&MI_04&Col02	; Wireless device UR
+%HID\Vid_256F&Pid_C654_USB.DeviceDesc%=3dxhid_Inst, HID\Vid_256F&Pid_C654&MI_01		; CadMouse Pro Wireless USB
+%HID\Vid_256F&Pid_C654_BLE.DeviceDesc%=3dxhid_Inst, HID\{00001812-0000-1000-8000-00805f9b34fb}_Dev_VID&02256f_PID&c654&Col02	; CadMouse Pro Wireless BLE
+%HID\Vid_256F&Pid_C655.DeviceDesc%=3dxhid_Inst, HID\Vid_256F&Pid_C655&MI_01		; CadMouse Compact
+%HID\Vid_256F&Pid_C656.DeviceDesc%=3dxhid_Inst, HID\Vid_256F&Pid_C656&MI_01		; CadMouse Pro
+%HID\Vid_256F&Pid_C657_USB.DeviceDesc%=3dxhid_Inst, HID\Vid_256F&Pid_C657&MI_01		; CadMouse Pro Wireless Left USB
+%HID\Vid_256F&Pid_C657_BLE.DeviceDesc%=3dxhid_Inst, HID\{00001812-0000-1000-8000-00805f9b34fb}_Dev_VID&02256f_PID&c657&Col02	; CadMouse Pro Wireless Left BLE
+%HID\Vid_256F&Pid_C664_1.DeviceDesc%=3dxhid_Inst, HID\Vid_256F&Pid_C664&MI_00&Col02	; Wireless device on 3Dconnexion Keyboard Pro
+%HID\Vid_256F&Pid_C664_2.DeviceDesc%=3dxhid_Inst, HID\Vid_256F&Pid_C664&MI_01&Col02	; Wireless device on 3Dconnexion Keyboard Pro
+%HID\Vid_256F&Pid_C664_3.DeviceDesc%=3dxhid_Inst, HID\Vid_256F&Pid_C664&MI_02&Col02	; Wireless device on 3Dconnexion Keyboard Pro
+%HID\Vid_256F&Pid_C664_4.DeviceDesc%=3dxhid_Inst, HID\Vid_256F&Pid_C664&MI_03&Col02	; Wireless device on 3Dconnexion Keyboard Pro
+%HID\Vid_256F&Pid_C664_5.DeviceDesc%=3dxhid_Inst, HID\Vid_256F&Pid_C664&MI_04&Col02	; Wireless device on 3Dconnexion Keyboard Pro
+%HID\Vid_256F&Pid_C664_6.DeviceDesc%=3dxhid_Inst, HID\Vid_256F&Pid_C664&MI_05&Col02	; 3Dconnexion Keyboard Pro
+%HID\Vid_256F&Pid_C665_USB.DeviceDesc%=3dxhid_Inst, HID\Vid_256F&Pid_C665&Col02		; 3Dconnexion Numpad Pro USB
+%HID\Vid_256F&Pid_C665_BLE.DeviceDesc%=3dxhid_Inst, HID\{00001812-0000-1000-8000-00805f9b34fb}_Dev_VID&02256f_PID&C665&Col02	; 3Dconnexion Numpad Pro BLE
+%HID\Vid_256F&Pid_C658_USB.DeviceDesc%=3dxhid_Inst, HID\Vid_256F&Pid_C658&MI_01		; CadMouse Compact Wireless USB
+%HID\Vid_256F&Pid_C658_BLE.DeviceDesc%=3dxhid_Inst, HID\{00001812-0000-1000-8000-00805f9b34fb}_Dev_VID&02256f_PID&c658&Col02	; CadMouse Compact Wireless BLE
+%HID\Vid_256F&Pid_C668_0.DeviceDesc%=3dxhid_Inst, HID\Vid_256F&Pid_C668&MI_00&Col02	; 3Dconnexion Keyboard Pro
+%HID\Vid_256F&Pid_C668_1.DeviceDesc%=3dxhid_Inst, HID\Vid_256F&Pid_C668&MI_01&Col02	; Wireless device on 3Dconnexion Keyboard Pro
+%HID\Vid_256F&Pid_C668_2.DeviceDesc%=3dxhid_Inst, HID\Vid_256F&Pid_C668&MI_02&Col02	; Wireless device on 3Dconnexion Keyboard Pro
+%HID\Vid_256F&Pid_C668_3.DeviceDesc%=3dxhid_Inst, HID\Vid_256F&Pid_C668&MI_03&Col02	; Wireless device on 3Dconnexion Keyboard Pro
+%HID\Vid_256F&Pid_C668_4.DeviceDesc%=3dxhid_Inst, HID\Vid_256F&Pid_C668&MI_04&Col02	; Wireless device on 3Dconnexion Keyboard Pro
+%HID\Vid_256F&Pid_C668_5.DeviceDesc%=3dxhid_Inst, HID\Vid_256F&Pid_C668&MI_05&Col02	; Wireless device on 3Dconnexion Keyboard Pro
+
+;
+; General installation section
+;
+
+[3dxhid_Inst.NT]
+; Copy the driver over
+CopyFiles=3dxhid_Inst.CopyFiles
+
+;
+; File sections
+;
+
+[3dxhid_Inst.CopyFiles]
+3dxhid.sys
+
+;
+; Service Installation
+;
+
+[3dxhid_Inst.NT.Services]
+AddService = 3dxhid,2,3dxhid_Service_Inst
+
+[3dxhid_Service_Inst]
+DisplayName    = %3dxhid.SvcDesc%
+ServiceType    = 1                  ; SERVICE_KERNEL_DRIVER
+StartType      = 3                  ; SERVICE_DEMAND_START
+ErrorControl   = 1                  ; SERVICE_ERROR_IGNORE
+ServiceBinary  = %13%\3dxhid.sys
+
+
+;
+; Source file information
+;
+
+[SourceDisksNames]
+1 = %DiskId1%,,,
+
+[SourceDisksFiles]
+3dxhid.sys = 1,,
+
+
+[3dxhid_Inst.NT.Wdf]
+KmdfService = 3dxhid, 3dxhid_wdfsect
+[3dxhid_wdfsect]
+KmdfLibraryVersion = 1.15
+
+[Strings]
+
+;
+; Non-Localizable Strings
+;
+
+REG_SZ           = 0x00000000
+REG_MULTI_SZ     = 0x00010000
+REG_EXPAND_SZ    = 0x00020000
+REG_BINARY       = 0x00000001
+REG_DWORD        = 0x00010001
+REG_SZ_APPEND    = 0x00010008
+COPYFLG_NODECOMP = 0x00000800
+SERVICEROOT      = "System\CurrentControlSet\Services"
+
+;
+; Localizable Strings
+;
+
+DiskId1 = "3Dconnexion HID filter Installation Disk #1"
+3Dconnexion = "3Dconnexion"
+3dxhid.SvcDesc = "3Dconnexion HID filter"
+HID\Vid_046D&Pid_C626.DeviceDesc = "3Dconnexion SpaceNavigator"
+HID\Vid_046D&Pid_C628.DeviceDesc = "3Dconnexion SpaceNavigator for Notebooks"
+HID\Vid_046D&Pid_C629.DeviceDesc = "3Dconnexion SpacePilot Pro"
+HID\Vid_046D&Pid_C62b.DeviceDesc = "3Dconnexion SpaceMouse Pro"
+HID\Vid_256F&Pid_C62c.DeviceDesc = "3Dconnexion Lipari"
+HID\Vid_256F&Pid_C62e.DeviceDesc = "3Dconnexion SpaceMouse Wireless"
+HID\Vid_256F&Pid_C62f.DeviceDesc = "3Dconnexion SpaceMouse Wireless Receiver"
+HID\Vid_256F&Pid_C631.DeviceDesc = "3Dconnexion SpaceMouse Pro Wireless"
+HID\Vid_256F&Pid_C632.DeviceDesc = "3Dconnexion SpaceMouse Pro Wireless Receiver"
+HID\Vid_256F&Pid_C633.DeviceDesc = "3Dconnexion SpaceMouse Enterprise"
+HID\Vid_256F&Pid_C635.DeviceDesc = "3Dconnexion SpaceMouse Compact"
+HID\Vid_256F&Pid_C636.DeviceDesc = "3Dconnexion SpaceMouse Module"
+HID\Vid_256F&Pid_C63A.DeviceDesc = "3Dconnexion SpaceMouse Wireless Bluetooth Edition"
+HID\Vid_256F&Pid_C63A_BLE.DeviceDesc = "3Dconnexion SpaceMouse Wireless Bluetooth Edition"
+HID\Vid_256F&Pid_C638.DeviceDesc = "3Dconnexion SpaceMouse Pro Wireless Bluetooth Edition"
+HID\Vid_256F&Pid_C638_BLE.DeviceDesc = "3Dconnexion SpaceMouse Pro Wireless Bluetooth Edition"
+HID\Vid_256F&Pid_C650.DeviceDesc = "3Dconnexion CadMouse"
+HID\Vid_256F&Pid_C650_FW106.DeviceDesc = "3Dconnexion CadMouse"
+HID\Vid_256F&Pid_C651_USB.DeviceDesc = "3Dconnexion CadMouse Wireless"
+HID\Vid_256F&Pid_C651_FW111_USB.DeviceDesc = "3Dconnexion CadMouse Wireless"
+HID\Vid_256F&Pid_C651_BLE.DeviceDesc = "3Dconnexion CadMouse Wireless"
+HID\Vid_256F&Pid_C652_1.DeviceDesc = "3Dconnexion Wireless Device"
+HID\Vid_256F&Pid_C652_2.DeviceDesc = "3Dconnexion Wireless Device"
+HID\Vid_256F&Pid_C652_3.DeviceDesc = "3Dconnexion Wireless Device"
+HID\Vid_256F&Pid_C652_4.DeviceDesc = "3Dconnexion Wireless Device"
+HID\Vid_256F&Pid_C652_5.DeviceDesc = "3Dconnexion Wireless Device"
+HID\Vid_256F&Pid_C654_USB.DeviceDesc = "CadMouse Pro Wireless USB"
+HID\Vid_256F&Pid_C654_BLE.DeviceDesc = "CadMouse Pro Wireless BLE"
+HID\Vid_256F&Pid_C655.DeviceDesc = "CadMouse Compact"
+HID\Vid_256F&Pid_C656.DeviceDesc = "CadMouse Pro"
+HID\Vid_256F&Pid_C657_USB.DeviceDesc = "CadMouse Pro Wireless Left USB"
+HID\Vid_256F&Pid_C657_BLE.DeviceDesc = "CadMouse Pro Wireless Left BLE"
+HID\Vid_256F&Pid_C664_1.DeviceDesc = "3Dconnexion Wireless Device"
+HID\Vid_256F&Pid_C664_2.DeviceDesc = "3Dconnexion Wireless Device"
+HID\Vid_256F&Pid_C664_3.DeviceDesc = "3Dconnexion Wireless Device"
+HID\Vid_256F&Pid_C664_4.DeviceDesc = "3Dconnexion Wireless Device"
+HID\Vid_256F&Pid_C664_5.DeviceDesc = "3Dconnexion Wireless Device"
+HID\Vid_256F&Pid_C664_6.DeviceDesc = "3Dconnexion Keyboard Pro"
+HID\Vid_256F&Pid_C665_USB.DeviceDesc = "3Dconnexion Numpad Pro USB"
+HID\Vid_256F&Pid_C665_BLE.DeviceDesc = "3Dconnexion Numpad Pro BLE"
+HID\Vid_256F&Pid_C658_USB.DeviceDesc = "CadMouse Compact Wireless USB"
+HID\Vid_256F&Pid_C658_BLE.DeviceDesc = "CadMouse Compact Wireless BLE"
+HID\Vid_256F&Pid_C668_0.DeviceDesc = "3Dconnexion Keyboard Pro"
+HID\Vid_256F&Pid_C668_1.DeviceDesc = "3Dconnexion Wireless Device"
+HID\Vid_256F&Pid_C668_2.DeviceDesc = "3Dconnexion Wireless Device"
+HID\Vid_256F&Pid_C668_3.DeviceDesc = "3Dconnexion Wireless Device"
+HID\Vid_256F&Pid_C668_4.DeviceDesc = "3Dconnexion Wireless Device"
+HID\Vid_256F&Pid_C668_5.DeviceDesc = "3Dconnexion Wireless Device"

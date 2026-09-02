@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<Applet
+    xmlns=""
+    FileFormatVersion="1.0"
+    ThisFileVersion="1.0">
+  <en-US>
+    <Label>Support</Label>
+    <Icon>3DxHome_BTN_Support_std.png</Icon>
+    <IconSelected>3DxHome_BTN_Support_over.png</IconSelected>
+    <IconPressed>3DxHome_BTN_Support_pressed.png</IconPressed>
+    <ToolTip></ToolTip>
+    <OpenURL>https://3dconnexion.com/support/?utm_source=3DxHome&amp;utm_medium={DriverVersion}&amp;utm_campaign=3DxHomeSupport</OpenURL>
+  </en-US>
+  <de-DE>
+    <Label>Support</Label>
+    <Icon>3DxHome_BTN_Support_std.png</Icon>
+    <IconSelected>3DxHome_BTN_Support_over.png</IconSelected>
+    <IconPressed>3DxHome_BTN_Support_pressed.png</IconPressed>
+    <ToolTip></ToolTip>
+    <OpenURL>https://3dconnexion.com/support/?utm_source=3DxHome&amp;utm_medium={DriverVersion}&amp;utm_campaign=3DxHomeSupport</OpenURL>
+  </de-DE>
+  <fr-FR>
+    <Label>Assistance</Label>
+    <Icon>3DxHome_BTN_Support_std.png</Icon>
+    <IconSelected>3DxHome_BTN_Support_over.png</IconSelected>
+    <IconPressed>3DxHome_BTN_Support_pressed.png</IconPressed>
+    <ToolTip></ToolTip>
+    <OpenURL>https://3dconnexion.com/support/?utm_source=3DxHome&amp;utm_medium={DriverVersion}&amp;utm_campaign=3DxHomeSupport</OpenURL>
+  </fr-FR>
+  <zh-CN>
+    <Label>支持</Label>
+    <Icon>3DxHome_BTN_Support_std.png</Icon>
+    <IconSelected>3DxHome_BTN_Support_over.png</IconSelected>
+    <IconPressed>3DxHome_BTN_Support_pressed.png</IconPressed>
+    <ToolTip></ToolTip>
+    <OpenURL>https://3dconnexion.com/support/?utm_source=3DxHome&amp;utm_medium={DriverVersion}&amp;utm_campaign=3DxHomeSupport</OpenURL>
+  </zh-CN>
+  <ja-JP>
+    <Label>サポート</Label>
+    <Icon>3DxHome_BTN_Support_std.png</Icon>
+    <IconSelected>3DxHome_BTN_Support_over.png</IconSelected>
+    <IconPressed>3DxHome_BTN_Support_pressed.png</IconPressed>
+    <ToolTip></ToolTip>
+    <OpenURL>https://3dconnexion.com/support/?utm_source=3DxHome&amp;utm_medium={DriverVersion}&amp;utm_campaign=3DxHomeSupport</OpenURL>
+  </ja-JP>
+</Applet>

@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Addin Type="Standard">
+	<ClassId>{B4A1FDAE-DF01-4F8F-BDF0-6F349DEC69B5}</ClassId>
+	<ClientId>{B4A1FDAE-DF01-4F8F-BDF0-6F349DEC69B5}</ClientId>
+	<DisplayName>3DxInventor</DisplayName>
+	<OSType>Win64</OSType>
+	<LoadAutomatically>1</LoadAutomatically>
+	<UserUnloadable>1</UserUnloadable>
+	<Hidden>0</Hidden>
+	<SupportedSoftwareVersionGreaterThan>19..</SupportedSoftwareVersionGreaterThan>
+	<LoadBehavior>0</LoadBehavior>
+	<DataVersion>1</DataVersion>
+	<UserInterfaceVersion>36</UserInterfaceVersion>
+	<LoadOnStartUp>1</LoadOnStartUp>
+
+	<!-- The following elements are set by the add-in installation. -->
+	<Description />
+	<Assembly />
+</Addin>

@@ -1,0 +1,595 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+(c) Copyright 3Dconnexion. All rights reserved. 
+$Revision$
+-->
+<AppCfg xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Default="true" CfgFormatVersion="1.3" ThisFileVersion="1.10">
+  <CfgProperties>
+    <ID>ID_STR_ACWEBBROWSER</ID>
+    <Name>STR_ACWEBBROWSER</Name>
+    <InheritsFromID>ID_Default_Cfg</InheritsFromID>
+  </CfgProperties>
+  <AppInfo>
+    <Signature>
+      <Name>STR_ACWEBBROWSER</Name>
+      <ExecutableName>ACWEBBROWSER.EXE</ExecutableName>
+      <ExecutableName>msedgewebview2.exe</ExecutableName>
+      <Transport>KMJ</Transport>
+      <WindowCaption SubStringLocation="Anywhere">AutoCAD</WindowCaption>
+      <WindowCaption SubStringLocation="Anywhere">Start Tab</WindowCaption>
+    </Signature>
+  </AppInfo>
+  <AuthorInfo>
+    <DriverVersion>17.8.16.20424</DriverVersion>
+    <Created>
+      <Tool>3DxSmartUI.exe</Tool>
+      <Version>1.2.23258.20417</Version>
+      <Date>9/20/2023 8:31:33 AM UTC</Date>
+      <User>D449B9B8-DBE6-4C1A-8A29-604A4DB07250</User>
+    </Created>
+    <LastChange>
+      <Tool>3DxSmartUI.exe</Tool>
+      <Version>1.2.23258.20417</Version>
+      <Date>9/20/2023 8:31:33 AM UTC</Date>
+      <User>D449B9B8-DBE6-4C1A-8A29-604A4DB07250</User>
+    </LastChange>
+  </AuthorInfo>
+  <Settings>
+    <ResponseCurve>1.00</ResponseCurve>
+    <OverallScale>0.68</OverallScale>
+  </Settings>
+  <MacroTable>
+    <MacroEntry>
+      <ID>OpenSamples</ID>
+      <Sequence>
+        <KeyPress>E2</KeyPress>
+        <KeyRelease>E2</KeyRelease>
+        <Pause>250</Pause>
+        <KeyPress>1C</KeyPress>
+        <KeyRelease>1C</KeyRelease>
+        <KeyPress>16</KeyPress>
+        <KeyRelease>16</KeyRelease>
+        <KeyPress>16</KeyPress>
+        <KeyRelease>16</KeyRelease>
+      </Sequence>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>ApplicationOptions</ID>
+      <Sequence>
+        <KeyPress>E2</KeyPress>
+        <KeyRelease>E2</KeyRelease>
+        <Pause>250</Pause>
+        <KeyPress>17</KeyPress>
+        <KeyRelease>17</KeyRelease>
+        <KeyPress>0F</KeyPress>
+        <KeyRelease>0F</KeyRelease>
+      </Sequence>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Vault</ID>
+      <Sequence>
+        <KeyPress>E2</KeyPress>
+        <KeyRelease>E2</KeyRelease>
+        <Pause>250</Pause>
+        <KeyPress>18</KeyPress>
+        <KeyRelease>18</KeyRelease>
+        <KeyPress>0A</KeyPress>
+        <KeyRelease>0A</KeyRelease>
+      </Sequence>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>Customize</ID>
+      <Sequence>
+        <KeyPress>E2</KeyPress>
+        <KeyRelease>E2</KeyRelease>
+        <Pause>250</Pause>
+        <KeyPress>17</KeyPress>
+        <KeyRelease>17</KeyRelease>
+        <KeyPress>16</KeyPress>
+        <KeyRelease>16</KeyRelease>
+      </Sequence>
+    </MacroEntry>
+    <MacroEntry>
+      <ID>AddIns</ID>
+      <Sequence>
+        <KeyPress>E2</KeyPress>
+        <KeyRelease>E2</KeyRelease>
+        <Pause>250</Pause>
+        <KeyPress>17</KeyPress>
+        <KeyRelease>17</KeyRelease>
+        <KeyPress>04</KeyPress>
+        <KeyRelease>04</KeyRelease>
+        <KeyPress>07</KeyPress>
+        <KeyRelease>07</KeyRelease>
+      </Sequence>
+    </MacroEntry>
+	<MacroEntry>
+	   <ID>F1</ID>
+	   <KeyStroke>
+	      <Key>3A</Key>
+	   </KeyStroke>
+	</MacroEntry>
+  </MacroTable>
+  <ButtonActions>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_AcWebBrowser_NewDrawing</ID>
+      <Name>STR_ACWEBBROWSER_NEWDRAWING</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_AcWebBrowser_OpenDrawing</ID>
+      <Name>STR_ACWEBBROWSER_OPENDRAWING</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_AcWebBrowser_NewTab</ID>
+      <Name>STR_ACWEBBROWSER_NEWTAB</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Macro_AcWebBrowser_NextTab</ID>
+      <Name>STR_ACWEBBROWSER_NEXTTAB</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>OpenSamples</ID>
+      <Name>Open Samples</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>ApplicationOptions</ID>
+      <Name>Application Options</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Vault</ID>
+      <Name>Autodesk Vault</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>Customize</ID>
+      <Name>Customize</Name>
+    </ButtonAction>
+    <ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+      <ID>AddIns</ID>
+      <Name>Add-Ins</Name>
+    </ButtonAction>
+    <ButtonAction Type="Sequence" xsi:type="ButtonAction_Sequence">
+      <ID>Macro_235518a8-7403-4e4a-85c8-7ddb23ce11d7</ID>
+      <Name>Help</Name>
+      <Image Type="Glyph">
+        <FontFamily>Segoe Fluent Icons</FontFamily>
+        <Glyphs></Glyphs>
+      </Image>
+      <Sequence Pause="120">
+        <ActionID Pause="40">F1</ActionID>
+      </Sequence>
+    </ButtonAction>
+    <ButtonAction Type="Exe" xsi:type="ButtonAction_Exe">
+      <ID>excel.exe_c96f4f5d51fcbbd7</ID>
+      <Name>Excel</Name>
+      <Image Type="Data">
+        <Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAE2SURBVEhLYxgwoLg47T0Q/yeEjY804sPvocZhAmyGYcNYDEXBUOMwATbDsGFshiJjqHGYAJth2DA2Q5Exg0CN43sg/k8KFqxzJskCrIYQwoJhZrS1gMNOAUzDfIILo1jgM7fwPwh8+P75v3yLL1js8L0LYLHKrVPg6kCYLAtAeMu1I2ADO/YtgFsIsgRdHdkW6PVEgn0AwjDX205NRVEDwmRbAMIg18PAtGNrMORBmGoWLD23A0MehHn0pP9LxJhjlUPGGBaAggMEHr5//v/Ss9tgNigu0NWRbQHM0OilNfBIBomhqyPLAljQIKcaWESD5JDVku0DYjHdLCCEQRaQXNgJlNsTbwEuADIAH+YzV8BqIDqGGocJsCkmB0ONwwTYFJODocZhAqDke3TFZGDclT51AAMDAGodzIcX+RR/AAAAAElFTkSuQmCC</Data>
+      </Image>
+      <Executable>c:\program files\microsoft office\root\office16\excel.exe</Executable>
+      <Arg />
+    </ButtonAction>
+    <ButtonAction Type="Exe" xsi:type="ButtonAction_Exe">
+      <ID>Microsoft.WindowsCalculator_8wekyb3d8bbwe!App</ID>
+      <Name>Calculator</Name>
+      <Image Type="Data">
+        <Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACwAAAAsCAYAAAAehFoBAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAURSURBVFhH7djZclRFGAdwX8FJAlX6ELgiIiSQPZEgvgEKBLKQZZIZJnNmMpPMvmQBAuhTxEtLyxWCigYVgwIKKqJXFpCFxATI3+/rczrThD5V56arxMrFv0K6qOof/S2niqeKxWLsScoG2HQ2wKbz/wUXxicmCyfeBSd//B3kOONnkOWMnUFm7DQyo6eRHj2F9MgppEQmkCxOIFE8iUThJIY5+RMY4uSOI05J50cndfe5xTvYgQqsR2hyHVRgHSgnlh0X0d3nFs9gG2pjGSmAFB1QIBWgQBKMw8DBzJjz0/6z7j63eAbLV00R6s0bi9j3F/DGn5Rbq9j7xypabj7Ent8e4vVfH6Dp+gM0/nwfDVdXUHdlGbWXl1H9wz/Y/f0Sqr5dRNXU3wgP5xFNj1FGzYC5/Gl62XhmFPvWQ3+3oc0M/YWg11ZQf2UFtT8uo2aGoJeWsOu7RVROL2LH1/ew/csFdAUiAhtJGQLLPh1MFbGXsC03V20ovWrzDXpVgjZeu496ftWfbGi1gC6h8uIidhL0ta8W8Or5ebxybg6d/RHCjsBKjpgBy36NJPNr5RfQ6wSV5SfoI+Vn6DcEvbCA7V/MYxtBt34+i5c+uYuOfktgw8miGTBjebCsRL5UfoZS+UWfcvmVPq2cvocdDKXyb5uax9azBP10Fi98dAfPfXAb7X1hhBNFDFB097nFM1huAYuGpXlmzlOfivKfncPLn83ixY/v4vkP72DL+7ex5b1baPOHMTBcQIiiu88tnsFyn0ap77qDEbR2+nGow4+DIr0iB9p7RN5us/PWEU439q+lC/sPd6O1K4BANC2wx4byZsByr/LCZ7RFvWclClTWgnipAXr5EF0eGsoRghLPIsiJZRGIZRAYzKCfQ9AAnYXi/Pfy9HdyZsDq51R+AGLO4pf7VK4py5l+HijZp7L8IfqHMVRiA6bA6uf0/MXLuHDp6lqm6HeGTk2vO5+eEVD+uf5cYMXrZ82AxYs6n1P1chl+Ud05v6runKH9HGoT3X1u8QyW330uvw7A5dedc+l15wzt40SNgUt9qgNwn+rOufS6c4b6aQD9kbQZsBwo/pzqepVLr+tVLr3unLG9hO2NpMyAxXf/sem3V5rcp3Ly7YGyh0r2qSy/fFWG9lh2dPe5xTNYhepejLG6c4Zubing6WYnTXls3pNzsEl0h5NmwOo+VVEybr3KLyqhHF9TDr7GrIB2hxPoGkiYAXP57cXvvqZ059ynNtaGijRkBJRzNDRsBiywTp/qYNynunMuva/RwRLU15CGrz6Fow620xRYHSptr9JA6c65T1VoWX0SZXUJAe08NoQOiu4+t3gGl6ZfTr4z/XLylTWlDhTHV58mKGHrCFuboNhQTnswbgasrindSzJUd859KqD0qmW1wyivGUJ5dQwdBGVsW8AQWN2nKkqGX1V3zn1agsYFtnx3FO0EbQvERHT3ucUzWF38OhiXXnfOfVpeI6GDqNgVQUWVJaBH+jmDZsBqn+pgXHrdOfepDY1SLMKGsalyQEAP99nR3ecW72BloHS9ymtq/fk5+p379JkaftUwKgi6aWcIz1YFBbS1L4pWf9QMuFdMfmn6u5yvlLpP5ZrqCNrTr/apeFHnVSX0EKc3YgZcWlM2VH6lBJSiril7+iXUwYry21CBJehBEcsMOJrITqpQiZVQdU09An3sVSNr2AM9FoLRhJn/bv2vZANsOhtg03nCwMXYv/Sg56oPfLNhAAAAAElFTkSuQmCC</Data>
+      </Image>
+      <Executable>shell:appsFolder\Microsoft.WindowsCalculator_8wekyb3d8bbwe!App</Executable>
+      <Arg />
+    </ButtonAction>
+    <ButtonAction Type="Exe" xsi:type="ButtonAction_Exe">
+      <ID>microsoft.windowscommunicationsapps_8wekyb3d8bbwe!microsoft.windowslive.calendar</ID>
+      <Name>Calendar</Name>
+      <Image Type="Data">
+        <Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACwAAAAsCAYAAAAehFoBAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAUaSURBVFhH7djLb1RVHAdwF86dOzMtS9rOo9OHin8EG2MQBGvpGyz0ZRFcGXe6qphgsB21xbbzaKcP2tIHfSCICETjhrpwQakLLUgfaMtDVNK4//o7Z+acOXd6x2nT20RMF9+Q/Cad+8nvcSfhmUAg0PQ0ZRu81dkGb3X+/+D6yemp3T/8Dfav2efryWa+Y8Ng9iARs8/Xk818R1rwS+8NXdCOXYatdgy24k/lg1hslSFoDVPQjl+BduIq7Mcpb30N+7GvoNPf6I1fQn/zIvT6KTiOjkCv7IZ9/0eG79D3n4azoguuw2ex591I2o6nBWsnrkGjB9tqRmArajE8zFbeCa1unICXCXqFJwG9BL3hCzjqL8BRNwFH9RAc5SHo+04avkPfdwrOshAyqnqRcag/bcfXDz46vAaslXZAo87bGy9xdAJ6EY4GgrLO1k3CUTMG5xsDcJQGoe/9wPAdjr0fwlXSiYzKKKF7LATXjMJ2sBUl0W/5g0qi30GjDtupzjqpN9LoafwO3tU4tHYCztrzcNI6OGnkzrIgAU+iNHKVf0dp5DqctCKukg5klkeQWdFtBfg6+A7T6G2HeqAVNePZV5qgFX8G++E+6NRhtqM67ygbP0FpBZy143DWMOwoXNXDtKP9MfBrLXC8/D703e/AuacJrqIAMkrakVkW5mgzg5r04LcJzPaTUBrtoVZFh1MRgr0qCnv1IHQaN0fyrqpQWoMjI3AdISz9nYv201Uehqu4jbpKh/bqKbgONCPj9VZk0krsKA1hB+2ymUFNWvCLU49gyOQj7OJ5iF0TD/ECy3gsz59neRDL2AM8xzIaS+HIfZmC4XjO3Uf+uRXkDyViZlCzIXAqaAybAjpqDi1gUAWbNxiLmUHNusAxKIWQKbsqoHGsCi0UUJOuCmjewDL8FDODmrTgjULXO34JVbD+s1aAU0Hj2MKBBaw8/gurq6tY+eOJhOb3z2NZqUto711DXUBZcq0AC2gMm4CKjuZHfuQPFxHj9wdnDXXRVV/HLUNdYvtZfrMG/G/jzwvPYvn3P/nDWefE+HODtwx1MX5f+4yhLqAsvj4LwKmgckcHl+APzfKwcYs9zetf5N1k8Ud/kXua27MA7+cz8JyZgS9yR0J5eq0AJ0NTvKaS36dmByX2VHRVhbJ4rQALbMGA8YgktM94RALKuirqy+y44lBf1x1aiXj98RMJ9fb8ymNmUJMeHB8/21X2EBHR1dxO4xGJrnppV9W62FP3mZuGuoCyeKIWgMX42Y6qxyJGz8BqXYyf7alaF+N3t91M1KnTAsrTbQFY7Gk+O6LW73n83XNyT/29dESfTMND8YXn5J76uufhDkzD3UKfBX+Wu+qJ3EX2xzd43O0/Saib554FYBp98lGJPZUHpR5V0mtKQNU9lR2V2Htwd8ViZlCTFixfUz3GI5KvKXZEok5HJKDe8G0+clFfg02C5rBErADHu5rqF8pDu6rWRUfZrqp1IzSBFVCesAVgMf7kXygxfg9dvXpEYvw5rca6aVcVaHZ4icfMoCY9WIy+bxEeOiIW8QvF4o0uIIcOK6eZPgvdlqN3R+aRdfoGj7tjzhxKEdDs0BKyKGYGNWnBaw+KJfVBrWdPk6ECmxW0AsygEmuEprz+NHtqBmXZ2bm4ebB8TQmoSVcl1KyryVBl/AKaFVzkWEvAB0PfTKWCru2qCZSSavwqdGfHIg60Xdv8f1X917IN3upsg7c62+CtzlMGDjT9A+Z4y5kZxwgdAAAAAElFTkSuQmCC</Data>
+      </Image>
+      <Executable>shell:appsFolder\microsoft.windowscommunicationsapps_8wekyb3d8bbwe!microsoft.windowslive.calendar</Executable>
+      <Arg />
+    </ButtonAction>
+    <ButtonAction Type="Exe" xsi:type="ButtonAction_Exe">
+      <ID>winword.exe_ce0c8f198f9c2406</ID>
+      <Name>Word</Name>
+      <Image Type="Data">
+        <Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAFESURBVEhLYxgw4Lj03Xsg/k8hfg81DhNgUUwWhhqHCbApJgdDjcME2BSTgxkkova+B+L/pGDp+ANYDcOGQRZgNYQQVgqvw2ogOibbAlG7zP/aNZcJYrgFVx58/v/x62+4Adj4IAzjk2zBioPP/oOAaf5RMIaBoOZzYHkQAKkh24LaRbfAhiT0XfqfP+MamA0Cs7Y/AlsCAiA1ZFsAM6Rn7b3/20+/+v/o1Xd4sMAsh/mGLAtAGARABoIAyOUgy0Dg6LX3YBpZLY9uHAofF0axAGY4CDhXngRjGECOYBAmywJYRCOnHlBQgQByBIMwWRbAwhrZMJilyBEMwmRZQAqmuQUc8h7/BewnEsQgC0gu7MTDthFvAS4AMgAf5lINw2ogOoYahwmwKSYHQ43DBNgUk4OhxmECoOR7dMVkYNyVPnUAAwMA706J1epIrH0AAAAASUVORK5CYII=</Data>
+      </Image>
+      <Executable>c:\program files\microsoft office\root\office16\winword.exe</Executable>
+      <Arg />
+    </ButtonAction>
+    <ButtonAction Type="Exe" xsi:type="ButtonAction_Exe">
+      <ID>teams.exe_14924cc126042caf</ID>
+      <Name>Microsoft Teams</Name>
+      <Image Type="Data">
+        <Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAEgSURBVEhL7ZTPasJAEIfzCH2EvEghOXhQsQSFgjdfQAgUQWgpgR59IQ+FnHMognj3LIXmEdb5LTMw3W7+GQ9CHfiQze58v+zGJLi5ev34DomUCfnydYqEC8I4LHi6X5EId+7KhTCZFwlREoZ/I25tVyTBkfjkIFVyobSN49lnSZguPD3nvgAtt0iAV9JEPHjTATiiyh14BU08xiuR24dMwghSkWP8J2D9/mWqCnN6LQW0+5vqpuVLYfaHH4uUjDGn16odWNbZSR+PUFYekZRvDrgBwBNg7gH/OaCJWwnIEdD5YzeabtsEHInmN51EO8hchpPNLzm9yRBmDL6uD6yoL2pOtKiGhFu6FzVnjswl46WXF0mwk52SAowvv/P+FQRnfD78I98FlYkAAAAASUVORK5CYII=</Data>
+      </Image>
+      <Executable>c:\users\pkielian\appdata\local\microsoft\teams\current\teams.exe</Executable>
+      <Arg />
+    </ButtonAction>
+  </ButtonActions>
+  <Devices>
+    <Device>
+      <ID>ID_Standard_3D_Mouse</ID>
+      <Name>Standard 3D Mouse</Name>
+      <CurrentAxisBank>Default</CurrentAxisBank>
+      <AxisBank Default="true">
+        <ID>Default</ID>
+        <Name>STR_DEFAULT_BANK</Name>
+        <Axis>
+          <Enabled>true</Enabled>
+          <Input>
+            <ActionID>HIDMultiAxis_Rx</ActionID>
+            <Min>-512</Min>
+            <Max>511</Max>
+          </Input>
+          <Output>
+            <ActionID>HIDMouse_Wheel</ActionID>
+          </Output>
+        </Axis>
+      </AxisBank>
+      <ButtonBank Default="true">
+        <ID>Default</ID>
+        <Name>STR_DEFAULT_BUTTONBANK</Name>
+        <InheritsFromID />
+        <Button>
+          <Input>
+            <ActionID>V3DK_MENU</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Driver_ShowDriverGUI</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_FIT</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_AcWebBrowser_NewDrawing</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_TOP</ActionID>
+          </Input>
+          <Output>
+            <ActionID>KB_PageUp</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_LEFT</ActionID>
+          </Input>
+          <Output>
+            <ActionID>KB_LeftArrow</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_RIGHT</ActionID>
+          </Input>
+          <Output>
+            <ActionID>HIDMouse_Right</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_FRONT</ActionID>
+          </Input>
+          <Output>
+            <ActionID>KB_PageDown</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_BOTTOM</ActionID>
+          </Input>
+          <Output>
+            <ActionID />
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_BACK</ActionID>
+          </Input>
+          <Output>
+            <ActionID />
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_ROLL_CW</ActionID>
+          </Input>
+          <Output>
+            <ActionID />
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_ROLL_CCW</ActionID>
+          </Input>
+          <Output>
+            <ActionID />
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_ISO1</ActionID>
+          </Input>
+          <Output>
+            <ActionID />
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_ISO2</ActionID>
+          </Input>
+          <Output>
+            <ActionID />
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_1</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Driver_Toggle_3DxNumPad</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_2</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Base_RadialMenu_CommonMacros</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_3</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_AcWebBrowser_NewDrawing</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_4</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_AcWebBrowser_OpenDrawing</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_5</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_AcWebBrowser_NextTab</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_6</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Driver_Start_Browser</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_7</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_AlignWindowLeft</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_8</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_AlignWindowRight</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_9</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_TabApplication</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_10</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Driver_Start_FileManager</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_11</ActionID>
+          </Input>
+          <Output>
+            <ActionID>excel.exe_c96f4f5d51fcbbd7</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_12</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_235518a8-7403-4e4a-85c8-7ddb23ce11d7</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_ROTATE</ActionID>
+          </Input>
+          <Output>
+            <ActionID>KB_Tab</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_PANZOOM</ActionID>
+          </Input>
+          <Output>
+            <ActionID>KB_Enter</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_DOMINANT</ActionID>
+          </Input>
+          <Output>
+            <ActionID>HIDMouse_Right</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_MENU_1</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_AcWebBrowser_NewDrawing</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DK_MENU_2</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_AcWebBrowser_OpenDrawing</ActionID>
+          </Output>
+        </Button>
+      </ButtonBank>
+    </Device>
+    <Device>
+      <ID>ID_Standard_Keyboard</ID>
+      <ButtonBank>
+        <ID>Default</ID>
+        <Name>STR_DEFAULT_BUTTONBANK</Name>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F1</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_AcWebBrowser_NewDrawing</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F2</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_AcWebBrowser_OpenDrawing</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F3</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_AcWebBrowser_NextTab</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F4</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Macro_235518a8-7403-4e4a-85c8-7ddb23ce11d7</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F5</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Driver_Start_Browser</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F6</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Driver_Start_FileManager</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F7</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Microsoft.WindowsCalculator_8wekyb3d8bbwe!App</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F8</ActionID>
+          </Input>
+          <Output>
+            <ActionID>microsoft.windowscommunicationsapps_8wekyb3d8bbwe!microsoft.windowslive.calendar</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F9</ActionID>
+          </Input>
+          <Output>
+            <ActionID>excel.exe_c96f4f5d51fcbbd7</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F10</ActionID>
+          </Input>
+          <Output>
+            <ActionID>winword.exe_ce0c8f198f9c2406</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F11</ActionID>
+          </Input>
+          <Output>
+            <ActionID>teams.exe_14924cc126042caf</ActionID>
+          </Output>
+        </Button>
+        <Button>
+          <Input>
+            <ActionID>V3DX_F12</ActionID>
+          </Input>
+          <Output>
+            <ActionID>Driver_ShowDriverGUI</ActionID>
+          </Output>
+        </Button>
+      </ButtonBank>
+    </Device>
+  </Devices>
+  <UI>
+    <ButtonFlyouts>
+      <Category Sort="false">
+        <ID>UI_3Dx</ID>
+        <Name>STR_UI_3DX</Name>
+        <ButtonAction>
+          <ID>Driver_Start_FileManager</ID>
+        </ButtonAction>
+        <ButtonAction>
+          <ID>Driver_Start_Browser</ID>
+        </ButtonAction>
+      </Category>
+    </ButtonFlyouts>
+  </UI>
+</AppCfg>

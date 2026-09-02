@@ -1,0 +1,8 @@
+# Creo registry file
+
+
+name 3DxProEngineer
+startup dll
+exec_file C:\Program Files\3Dconnexion\3DxWare\3DxProENGINEER\Creo12\x86e_win64\obj\3dxCreo.dll
+text_dir $TEMP\3DxProEngineer
+end

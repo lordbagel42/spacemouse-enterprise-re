@@ -1,0 +1,96 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (c) 2014-2023 3Dconnexion. All rights reserved. $Revision$ -->
+<ApplicationPackage SchemaVersion="1.0"
+                    AutodeskProduct="3ds Max"
+                    Name="3DxStudio"
+                    Description="3Dconnexion® 3DMouse® plug-in for Autodesk® 3ds Max®"
+                    AppVersion="7.0.16"
+                    FriendlyVersion="7.0.16"
+                    ProductType="Application"
+                    HelpFile="./Contents/docs/index.html"
+                    OnlineDocumentation="http://www.3dconnexion.com"
+                    Author="3Dconnexion"
+                    ProductCode="{38C8457C-7712-4EF0-8D6B-AE2C3CB1F3F4}"
+                    UpgradeCode="{4A6735EB-8223-4067-9E77-996B8167DFDB}"
+                    Icon="./Contents/icons/3dxicon.ico">
+  <CompanyDetails Name="3Dconnexion"
+                  Url="www.3Dconnexion.com"
+                  Email="info@3dconnexion.com"
+                  Phone=" " />
+
+  <!-- Only for 3ds Max 2014 until 2023 -->
+  <RuntimeRequirements OS="Win64" Platform="3ds Max|3ds Max Design" SeriesMin="2017" SeriesMax="2023" />
+  
+  <!--*************************** Windows Plug-ins ***********************************-->
+  <Components Description="plugins parts">
+    <RuntimeRequirements OS="Win64"
+                         Platform="3ds Max|3ds Max Design"
+                         SeriesMin="2017"
+                         SeriesMax="2017" />
+    <ComponentEntry AppName="3DxStudio"
+                    ModuleName="./Contents/win64/2017/3DxStudio.gup"
+                    AppDescription="3Dconnexion® 3DMouse® plug-in for Autodesk® 3ds Max®" />
+  </Components>
+
+  <Components Description="plugins parts">
+    <RuntimeRequirements OS="Win64"
+                         Platform="3ds Max|3ds Max Design"
+                         SeriesMin="2018"
+                         SeriesMax="2018" />
+    <ComponentEntry AppName="3DxStudio"
+                    ModuleName="./Contents/win64/2018/3DxStudio.gup"
+                    AppDescription="3Dconnexion® 3DMouse® plug-in for Autodesk® 3ds Max®" />
+  </Components>
+
+  <Components Description="plugins parts">
+    <RuntimeRequirements OS="Win64"
+                         Platform="3ds Max|3ds Max Design"
+                         SeriesMin="2019"
+                         SeriesMax="2019" />
+    <ComponentEntry AppName="3DxStudio"
+                    ModuleName="./Contents/win64/2019/3DxStudio.gup"
+                    AppDescription="3Dconnexion® 3DMouse® plug-in for Autodesk® 3ds Max®" />
+  </Components>
+
+  <Components Description="plugins parts">
+    <RuntimeRequirements OS="Win64"
+                         Platform="3ds Max|3ds Max Design"
+                         SeriesMin="2020"
+                         SeriesMax="2020" />
+    <ComponentEntry AppName="3DxStudio"
+                    ModuleName="./Contents/win64/2020/3DxStudio.gup"
+                    AppDescription="3Dconnexion® 3DMouse® plug-in for Autodesk® 3ds Max®" />
+  </Components>
+
+  <Components Description="plugins parts">
+    <RuntimeRequirements OS="Win64"
+                         Platform="3ds Max|3ds Max Design"
+                         SeriesMin="2021"
+                         SeriesMax="2021" />
+    <ComponentEntry AppName="3DxStudio"
+                    ModuleName="./Contents/win64/2021/3DxStudio.gup"
+                    AppDescription="3Dconnexion® 3DMouse® plug-in for Autodesk® 3ds Max®" />
+  </Components>
+
+  <Components Description="plugins parts">
+    <RuntimeRequirements OS="Win64"
+                         Platform="3ds Max|3ds Max Design"
+                         SeriesMin="2022"
+                         SeriesMax="2022" />
+    <ComponentEntry AppName="3DxStudio"
+                    ModuleName="./Contents/win64/2022/3DxStudio.gup"
+                    AppDescription="3Dconnexion® 3DMouse® plug-in for Autodesk® 3ds Max®" />
+  </Components>
+
+  <!-- For now until %programfiles% is supported for bundles -->
+  <Components Description="plugins parts">
+    <RuntimeRequirements OS="Win64"
+                         Platform="3ds Max|3ds Max Design"
+                         SeriesMin="2023"
+                         SeriesMax="2023" />
+    <ComponentEntry AppName="3DxStudio"
+                    ModuleName="./Contents/win64/2023/3DxStudio.gup"
+                    AppDescription="3Dconnexion® 3DMouse® plug-in for Autodesk® 3ds Max®" />
+  </Components>
+
+</ApplicationPackage>

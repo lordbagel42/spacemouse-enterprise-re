@@ -1,0 +1,731 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+(c) Copyright 3Dconnexion. All rights reserved. 
+-->
+<AppCfg xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Default="true" CfgFormatVersion="1.3" ThisFileVersion="3.0">
+	<CfgProperties>
+		<ID>ID_NAVISWORKSNL</ID>
+		<Name>STR_NAVISWORKS</Name>
+		<InheritsFromID>ID_Default_S80_Navlib_Cfg</InheritsFromID>
+	</CfgProperties>
+	<AppInfo>
+		<Signature>
+			<Name>STR_NAVISWORKS</Name>
+			<ExecutableName>Roamer\.exe</ExecutableName>
+			<SiOpenAppName>AutodeskNavisworksNL</SiOpenAppName>
+		</Signature>
+		<Options>
+			<UseSiOpenAppName>true</UseSiOpenAppName>
+		</Options>
+	</AppInfo>
+	<AuthorInfo>
+		<DriverVersion>17.9.8.21876</DriverVersion>
+		<Created>
+			<Tool>3DxService.exe</Tool>
+			<Version>17.9.8.21876</Version>
+			<Date>2025:11:1:24:8:0:20:349</Date>
+			<User>B656CF9B-AAED-43A8-97CE-216704367E0B</User>
+		</Created>
+		<LastChange>
+			<Tool>3DxSmartUi</Tool>
+			<Version>1.2.25269.21802</Version>
+			<Date>2025:11:1:24:8:53:6:700</Date>
+			<User>B656CF9B-AAED-43A8-97CE-216704367E0B</User>
+		</LastChange>
+	</AuthorInfo>
+	<ButtonActions>
+		<ButtonAction Type="Macro" xsi:type="ButtonAction_Macro">
+			<ID>Macro_ShiftMMB</ID>
+			<Name>Orbit</Name>
+			<Image Type="Glyph">
+				<FontFamily>Segoe Fluent Icons</FontFamily>
+				<Glyphs></Glyphs>
+			</Image>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_RoamerGUI_OM_VP_ORG_NEW</ID>
+			<Name>Save Viewpoint</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAHgSURBVFhH7ZTNasJQEIV9jr5Bn6Bv0rUgJhgvhqi4CeLPyu6CIOjel+hCdFE3fQJxH7SioNi1U04gJZ2bn2sSaxcd+CC5d2bOyZ0khUJCGIbhappGKlSr1RWvzxS9Xu/JNE06Ho90Pp9j2e/3ZBgG9fv9R95HOYJPg3vLsl4mk4kkFoXjOFSv123eN3UIIVbL5VISimI2m5EQ4p33iY1Wq/UshPjg8wQ4UhwtF4pis9mQrutSHwANaHH9QqVS+VwsFnQ4HKSGeYHe8/mcoMX1vbmfTiepKG+g4b9bkgGeHMZ2u6XpdErNZvP7WHGNNezx/DBSG1iv19RoNMiyLBoMBjQcDj1wjTXsIYfXcVIZwNNBwLZtGo/HhM8yCNawh5ykk0hlAEeMpwwTD5pADnJ5fWYDmDOOmotykINcXp/ZAPYxby7IQY5KL67/9w3cfQRxLyHvlSqSDMR9hqgvFouUhUQDIOpH5BvodrseuOa1HJ6vZACE/Yp/1UAYuRjQdf3iuq6UqEIuBkzTfB2NRrTb7aTkJHIx0Ol0Hmq12pumaRd/tqqEGVDhh4GsEWx4Lf8GcjfAZx3FTQ3wt57D83m/q4M39EW48E0NtNvt+xkolUpOuVz2TMQJ38wAAibQLA1f7ULsAu3vSpwAAAAASUVORK5CYII=</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">RoamerGUI_OM_VP_ORG_NEW</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_RoamerGUI_MODE_SELECT</ID>
+			<Name>Select</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAIeSURBVFhH7ZRNaxNRFIZflIKoFEXQlRQFsWopVlpbpeKmC3+SC0UQwZ+hCxF0UURc+SNUYltt0kkyH5mPJJNpksnY3ZFzkhknF7tQcycKvvByL+de7nnOyckA//UPaObW3XvEq3pQlGYZYJoQZzj5IPk2NQgBqNbdqUEIwIdSeWoQAvDxc0VcNYuHEIBPW3uZa5ZXKIQAlLYNKu0Y2Vq3i4MQgK0vVcU1Mp2gEAgB2NmtZ97mtTzcWw39EALwtWLmbI3ZcZtaIQSgbNhUMWxZ1X3ZcKjhtbVBCMBerUGG4jQ2XB3y/DGIE+pDvysBqJneuC3FpktVyyUvCCfeCQHgiTftgEzHJ9P2ybID8YtXm5LsME8CQgBstyXDZrtNWV++fkOO25I4ny8srT0DsA7g9sgrAC4COK4++KsSANdvZ06r+xEL02rP8/2cZyfWAb/ZEfP+8rWlp+z7D55ILGh2iPc31zeeAziqPvCnEoBWOxolv/EYwBUACxIPI2q197PzSU5/KgHIJefflVt77vrqnU2uPOz0KOx0tXVBAHLJTwI4Mqp0ns+iqE/RPjvW0gWu9hKAC7nkLK4y60K3N6BuL9bSBZ5iruhYLnmqrAv9fjJ0nGjpwmEa60IcH1A8yL6Cp9XLupR1IUkO6O279ykAfwcKEXfh7Pzi8qP033J1ceUhgFPqRZ3i+ZgDsDwy7zlWmHg4OSFXzf7ZwP6d+g7ZiUcYk/9tPQAAAABJRU5ErkJggg==</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">RoamerGUI_MODE_SELECT</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_RoamerGUI_OM_MEASURE_PT_TO_MANY_PT</ID>
+			<Name>Point to Multiple Points</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACBSURBVFhH7ZXtCYAwDEQzjZOFruQOruUglRYictDij/biRx4c1kZ9JwiKfImUUrbgjMJ/C6jqgns0iry8sUuJkIecSshDTsVVbtDljF9p14HD6/mI4DPR3x8OguEIXsy+Sv04ypGxRv9ZIG9SM3PdLGAX4o2j928VmJnnFmAG/W4cwcVNq4eqyr8AAAAASUVORK5CYII=</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">RoamerGUI_OM_MEASURE_PT_TO_MANY_PT</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_RoamerGUI_OM_MEASURE_NAV</ID>
+			<Name>Clear</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAD7SURBVFhH7ZRRCsIwDIbz4GWk6dNu4GF2pHkHfVRQHzyI25sbHmJ7mGSuUEIqwtIirB+ElqTr/y8tBchkVk+7h5GiLMtpjD3n+pOB8fBZQGPM+VcDfvgfauZ/NhAr/teAVjwrOLYV7KZRqFNwfXUaxDsAbHje8TJm+0A88bwKNeJ1LIqxs3aQTJB4Z21Pa2rEC68vojbmTBu74CZ8cReqnZgFBsmEJE41yvN9FhEykUTcIZlIJu4ImUgiTkhnnsxASNwz0UczIYnPl5BfTH0T0rm7lgdquiakh8gXkLqj+hAR/lMs/Z1vokG88boK1AlJ3EE1WsPzmcx6eQNy070XiTSMkwAAAABJRU5ErkJggg==</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">RoamerGUI_OM_MEASURE_NAV</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_TimelinerRibbonCommand.Navisworks</ID>
+			<Name>TimeLiner</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAGWSURBVFhH7ZXBSsNAEIb7COorCB6KT+Gtvoe5JLQEzznk1AdIzrn14K0FPQZ69Cbi3WBeILJbeiuRL5hox6Zpm7UI5ocfwuzMzp+d2dmeZVn5MdmTkA6/TZm/E9AJKARorbcyiqIfNsldfDoBnYC/K4DgY7BWgFQqSbC0Se7i828EzJVSN0qpfpZlJ1BrfamUshzHeZL5TQp401pf+b4/cBznbjgcvrM35Bub53kDmd+UgMcgCC5Go9GD67r5bDbLkyTJF4tFQb6xsYbPeDw+NSngNY7jc9u2X8IwLGx1YA0f27afKxFtr+FkMrnmr9h4tVpVycrjl8AHX2JMnMCcunK08s/rBAB8iSl6oo0Aup3mor4S2wSA6XSaE9tWQJ8Op8kkmgQQQ2wrAWmanhFPp0s0CSCG9VYCGDLEL5dLuX8lQLKEEQFMuKYSSJZYK8GhdF33lkaiofZF1YRtwejddA23Ad/qGprApkFUB3yCIPgaRCbAWGW87jKKSb42ik2BDcvHiPrKxwjb52N0bzz5d1DXfZ7jD7Qck6GZSGlLAAAAAElFTkSuQmCC</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">TimelinerRibbonCommand.Navisworks</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_ScripterCommand.Navisworks</ID>
+			<Name>Scripter</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAMQSURBVFhHzVaxSxthFI9toUuH0qX/QindO3TpUDoVOkkLHdKSe+/08EwGbXQxi0u9rWTI4pChoGiIaa0HETtkETwhqFQMJA2RJJLooKZQMHd+5RUScu9KLpeI7Q9+yx3v93v3+9593+fz/W+QJOktABQRUVwVAaBAutzLAQDwT0xMmIZhNOv1utja2hKTk5MinU6LRqPRF09OTsTm5mYzFAqZiPiOe9oAAHky7xQwDEOEw2GHsFdSE5Qs97SB4jo+PrYVUhL0/OzszCHqhbVa7Y+Oz+cb4r5tAEDj8PDQlsD29va1JpA1DMPsLKQZWF9fdwj2Sq8zEF9YWLAlwCe6H9Js9foXKLOzs7YG+qGu6/S1X7i+KxDxASJatVrN4qJeWCgUqIGfqqre5h6uQMQfmUxm4BTC4bAJAM+4visQ8UM0GrUNYj+Mx+M09R+5vitGRkYejY6Omp3LwIeqG1s1u7u71EB1eHj4JvdwBSJm1tbWBkrh/PxcTE1NmZIkveD6rpBl+SWt4enpqUPYC1OpFKWQ5vq9YAgAvm9sbAyUQr1et1RVtQDgMTdwBSK+ogg7U+Dr3Y2tmqWlJfobdK7vikgkcuMqUqBh7jsFAHg9PT3dHPQkXFxcpFn4zPVdEYlEbtHGRIcJF/XCarVqKYpiyrL8kHu4AhFDc3NztmXg692NrZr5+fkmIsa4visCgcA9RPxVKpUGmoWDgwOag4aiKHe4hysQMbW6ujpQA8SZmZmmJElvuH4bsiw/QcRLHiNR0zSHoFcuLy/TMH7ivm0AQCKZTDoK8/m8CAaDtme8wW5s1ezs7HS/lgFAOZfLORqgzYiE6HrF33lhpVKhTcnivm0gYuVvDdDBQg3QDZm/88KjoyOLdLhvGwCQXFlZcRQWi0WhqqrjuVdms9kLAChx3zZkWX46Pj5+WSgUbIWJREJEo1GHoBdSipqm0VVN4742AMD7YDB4qeu6KJfLYm9vT4yNjYn9/X2HaK+kUzEWi9FGlPP7/Xe5pwMA8BwAvgHABZ/ofgkAXwOBwH3u9c/xG29sqzJdBUOOAAAAAElFTkSuQmCC</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">ScripterCommand.Navisworks</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_TakeoffWorkbookRibbonCommand.Navisworks</ID>
+			<Name>Quantification(non-localized)</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAADLSURBVFhH7ZPRDcMgDAUzLT9MwJbswAgMQORIVOTJNpRQQSOQTqWmzz7R5DhWWMaY1MOo/NUgxvgVKIDnNf5DIF8V1rGB9BuNLSAK5KESXAOsa3D5xw2wrsHlxSvEEJ7V8hpboElA430CPYzK7/X4CrHeyk0AH5IaKIDnNdYW8N6nEMLnO+2pJjXAfAuiAA2y1ibn3DWYoD3VSglJgPYaXP7WIA+kGn2W+/JWfiaAEtxwbID5FtYVmP4XTH8Is8S017CV9wn0MCo/dZ3wYcAE8/82SQAAAABJRU5ErkJggg==</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">TakeoffWorkbookRibbonCommand.Navisworks</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_RoamerGUI_FILE_APPEND</ID>
+			<Name>Append</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACbSURBVFhH7dHNCYAwDAXgjuLBaTw6RBfoLp6dwdU6QKVCpT7B/iaI5sE7FZKPRmmtXWuNMYuqjR9grW1qE6IXoBrRE1CF6A0oRlAAihBUgGwEJSAL0QPwVD8fd14iAAEIQAAC+DwA993CARjWyYXifjbAuM0/AeB8H3ZAfPPQAMCSAfzCVEkBWNYfwMQAfDsAlE0COPIKwHlzyA5/uxcTWYpjRAAAAABJRU5ErkJggg==</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">RoamerGUI_FILE_APPEND</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_RoamerGUI_FILE_MERGE</ID>
+			<Name>Merge</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAHTSURBVFhH1dUxTwIxFAdwvoGLHhNxIHFxMvHzMF3vJkPC6EDC5GLSRQcTBsLC4uyIqw4shNmJu8SBG15DwqKYv+GS8mjvihbQJm8gvPb9+voIlcpfWVEULV1DCHHD9/964WCllFPsBLEtwDuCA4jomRfmAK8IHYDix7fTMxtiJzORA/LiVZkubQgO8IIwdcCG4MW9IHSADcH3eF0cYELkee12Ww0Gg1qn08l4F37cERPAhOh2uw9XT+/1QCaCiK55vh5bIWwAE6Iqk3Egk8l8Pr/kuRzgjCgCcEQe5/fTmlJqxnM5wAlRAnhB23FzHXAi04ZS6tGQvwEoRRQAXrMsO8Kbo+06oCqTPhHFhj1GQCHCBiCiBRENMXDIu7h7O8XNUTyQ6Qi4FQKdWHsOXrwQYQPogbxms/mJYiiK4kKIURRF/TiOG61Wq4bBBHaFXvAzchiv7wzQ84BAcXbDSRiGAjg8Hz/DKwCdwM1Ze8e9Xq+OweX7dwGYoe1a8Y8wDDf+O3j4BCzx5mg7bo7i+L4M4RWAgcObo+0o6oKwAsrCAhiuBu77zV0QRoDrMgDwU1ub9jKEV4AtihB7ARQh9gbQEQfpgI7QP+8dwOP/A3wEP/dg6wvSCY1UsHZH/QAAAABJRU5ErkJggg==</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">RoamerGUI_FILE_MERGE</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_RoamerGUI_OM_ANIM_RECORD</ID>
+			<Name>Record</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAGISURBVFhH1ZfNSsNAFIXjzo0P4NN0WWZoQ6GL9Cdv4Nu4FrQZFxYRXLoTRRDFZZ5EF12OfCGR9La2aex49cCBkN57zu383MxE0X/BWRwfOWtTZ+3MWZs7axfOWl+S5zwz5oIYYmV+a7hu9zgz5jSz9uO63/d3w6F/SBL/PB77l8mkIM+84zdiiCWHXKnXGD6KDi6NOXHGvN8OBv5pNPJvadqIxJJDLhpoSf2NOO90DjNj5le9nn9MkhWDpiQXDbTQlD5rUZrf38RxMbxSdFeigRaaW4tgqKiWhNfpdEWsLdEqi5hvnA7miyHbxz+XRBNtPKRvAVYsi+Ync76NaOOxdnewbVi5MmnfxAOvJXMaB3t3l63WlnjgtdSs6F40EBkcinjh+VUALZQuJgNDES886yOQ00plYCjihWe9gAX9XAaGIl541gsIsve/I154/qkC1KdAfRHOtLehbiNSb8VA9WME1D/HQPVAAtSPZED1UFpB9VheQfViUofa1UyiupyWF9Dfu5yGxic7IhlmZoBPEQAAAABJRU5ErkJggg==</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">RoamerGUI_OM_ANIM_RECORD</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_RoamerGUI_OM_MEASURE_ANGLE</ID>
+			<Name>Angle</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAGfSURBVFhHzZa9SsNQFMcz6aiTgx3FVdyFPoizBJLSqWayKSVDJU8g+Ag+T0rOubRUdHDRURCHRv7FSD00MTc9if3B4Sbnfv059+s4jsB13Uz6WmVdgDHmJAzDt98tGgYCkiTZY+Ybz/Oy1iOCCTeZ7/tZEAQfURQ9EtHVbDY7kn1VwGTGmH0iCvMILBaLQ2buMHOXma9Ho9Er6uI4fmfmcznGVqyHfDqdng6Hw417IE3TY2a+7fV6y8lkks7n8wPZpha2aw4h4/H4ZTAYfBLRmay3xlZADpam3+8viehC1llRVwAwxlx+i6gfiW0EAEQCy1F7T2wrAGBPENG99FdCQwA2Jk5HrSOqIQDgiEZR9CT9f6IlAFHAZWV9Y2oJALgxcW1LfymaAnAi8HZIfynKArp4wKS/FGUBHbyi0l+KpgC8otbjWXcoAJkUxsqtcmalJQDpXJ5PoMS/bLMRLQEAaR3GQynrCtEUgNwS46GUdYWsr1sTJufbHZ7vnJVClG18y/l/BGQPzsqa/C4UkDeUHbX9lQQ0absroE2T8/8bX1wc5SPBVt92AAAAAElFTkSuQmCC</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">RoamerGUI_OM_MEASURE_ANGLE</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_AnimatorCommand.Navisworks</ID>
+			<Name>Animator</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAABRSURBVFhH7dAxCgAwCANAX+v/IQ9oodBRurRNwAQyiA6HEU77ZOZgVgcAYPX3rANglQ+oXnPqrXsDDDDAAAP4gL1gVQdQver1rANglQ9w2mcCmGMA0An5S4AAAAAASUVORK5CYII=</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">AnimatorCommand.Navisworks</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_RoamerGUI_OM_SECTION_MASTER_ENABLE</ID>
+			<Name>Enable Sectioning</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAF0SURBVFhH7dYxSsNgFMDxtAdQqOAgorVIj+AFtApOmjPki3iKbOJQOzq46AHMhxWEQC6QC2TIEicLjiVz/eQVXkleXpqYhNQhD74hoX3/X9MlmsaMYRhD0zRVmUN3cXM1/hjSe6vBeBiGKoqiwsf3/UIAiOsTh/9clbjrurkAjLOAqvE8AMaN1880oI74OkA8fjOdJQF1xbMANJ4CwJc8z1NBEPzp0DgH4OIsgC4vcmicArLijQGy4o0CaLgFtIAW0AL+BcB8+5pfT5zFRgBiOrvtWSdbmmV1GwdAfO/udKf/cqn2H857K0RdANu2f4QQcw4Qjx+/6yqBqAMgpVxoSussHy8B0DgeuB48jnYrA5Zxy+rCL4KlEEPAuvjB0+io8l9A47gcovrYyY9XAUgplRDiGx4jFzl8vuhz9xPxsgB4h4TvwQst7IClXIxep+IIKHMgrpTq4B4OkRuvezhEY3GcOKLxOA4iNhLHGdyfbdN73PwC84/i9fTNxw0AAAAASUVORK5CYII=</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">RoamerGUI_OM_SECTION_MASTER_ENABLE</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_RoamerGUI_EDIT_UNHIDE</ID>
+			<Name>Unhide All</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAI6SURBVFhH7ZXPaxNBFMerFj30b/DUv6D6L+z2ByWHorkEj5nZzTkICSSZ3Aq991zwKNhsEhD0JChtDl7UCPkDulVyCkYt7aFTPqFZktmYbLZkodIHX5ideW++3503783S0m2wzQOhbwJzv7mNTTLHlVi4E3AnIJYApdT9bDa7I4R4w3eiAlzXXZNSfikWi7rRaAyCExMgpUy5rntWr9d1r9fT/X4/OQFCiCeQt1qtAfEQrC1cQDqdfiCE+MqRj5InJkAI8axUKgXHnrgAKeVhs9kMkccXUO5njst7mVb5qf3qxYrJFzIp5c9OpxMijyXgqLLffp1++MOzX5561ueTmvUbMGaOtTFyal5Kqbvdboh8bgFHlf2T2vpj37O+9d5t6fMP2/ryY2oAxsyxhs+ohntRBMzCxkH2D38Hwa/3W1p/Sk0Ea37Nal++3XwUKJiVgqh2Wl/P85cmqQl88A0Cp13CKKB8hRCr5JmjNglN4INvIMBxnOf/KsNZIIa2zV3yPfuCfJuEJvDxPes8EKCUWqYRxTkF2jZvB/vMI4DKCARgtOJcLhdqxdOAr+M4f3nA2CN2CobGY4QITmJaOlgj77wdxAzjqfOolxDfcfZr4yRIB3cCIVQHJQoYM8caPviOxlJalNjsMrS/j5WhadwJLibVQYnSJ67B+JC3g0tnxmHDRuR7tp6ImtU2G9H/afl8Xk+C6bcwg6xarY4hcQFKqYCccdICdguFwoAYMGbO9FuoQTiS/2TJo9oVAkIpDl4da+MAAAAASUVORK5CYII=</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">RoamerGUI_EDIT_UNHIDE</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_RoamerGUI_EDIT_HIDE</ID>
+			<Name>Hide</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAIhSURBVFhH7ZZBaxNBFMfjxYMnETz1M3ioCJ78BoIIaeeldbOJ6M0ewlwCBhLwI4hHz4J6qVDrzEaTzGyyaZM22taqeBIPgh7amx6KU95CoLw1zs4avZgf/CFMJr+ZzNs3bC43w4GFx3unmVQeE2oVhP4CUhsME/oAhG5CoFb8Vuss/d1UYEHnGgj1qfAyMl53ZEqDPVPeehenNHhritFrs9Tqx5thUt/JGXOKOjLDpLoHUv8sRm9Mefu9uTn6MDH+5q4pNHuGSf0ET4y6nGFS3S00u/G/pItNCp7K0qsIy/Poj04ChLoMQXjksvjJTeDGF6S6Tb2pAaEir7udkKeNv7GDp/D16rPhGeq2AkF7HoLQWnNb4lII7VO/Faz9cmeQELoGOwYfSOq3woR+6vVGCaFrsCtAqo/UbwWEahX7Owmha0rDfSzBIfVbAaEC7HsqdA12EBP6G/VbYVI99MLsHTCO3487YYv6rRRk5xZerVTomht6aECo+9RvJf9cnQepf2S5hMbBFoaga9h6eIX6U8GkfrDc3kyI0wZLCFKH1Jua/IveOSb15yzt6G/s4sP3PS/bF6jXCZDhJWwjvFDoIpMSP3hBeLQoFFBfJhbXOxfxXWD8AmKN0Icg9HXqmTEVOOfmd6Hzpw4u0mg0fpnZBv6fDdRqtcTiOPavNlDmnB9Uq1VTr9fj4Gccw+/o/L9CpVKZ45yvnWi/NRyj82ak4Ri4DiyExKU2fgAAAABJRU5ErkJggg==</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">RoamerGUI_EDIT_HIDE</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_RoamerGUI_OM_RENDER_FULL</ID>
+			<Name>Full Render</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAU2SURBVFhH1ZfZTipbEIb3udsXPoDv5hP4NNKKI2LjACKioDii0I4kiAPiPMZZE0cwohdqnXwrNra9kaOem3MqqbjSTa/666+/ai1//fq/mGEYZYlEomJ2dtYzPT2dMQwjPz4+LsPDw9LX15cPBoMZn8+n67pe4XQ6y+zf/9iSyWT5wsKCY3FxMbeysiLr6+uysbEha2trkk6nZW5uTqanpyUajUo4HBav1ytutztXV1fncDqd5fb9vmwi8lcqlapMp9PZ7e1tOT4+louLC+VnZ2dyeHgou7u7srq6KgsLCzIzMyNjY2PS398vfr8fEFJTU5PVNK2Svez7lzTDMH4nk0k/GR8dHcnV1ZXkcjl5eHhQzvr6+loB2d/fVyBSqZRMTk6qkvT29orP55Pm5maprq4WTdP8uq7/tscpagRPJBKxTCYjJycncnt7K4+Pj/Ly8iKvr6/KWT89Pcnd3Z0CARPLy8uSSCQEXcBCV1eXeDweaWxsVCAcDkfsH0FA1cTEhH9+fl4ODg5U5gQnqN14BgiYoBxoAxYmJiZkcHBQuru7pa2tTVwulzQ0NBSYKFmOaDRaiaA2NzdV9tlsVp6fn+2xCwYTlAMWtra2ZHFxUaamplQZenp6pKOjQ5UBFiwgKu1xlQ0MDJSPjo5myQLRnZ+fy/39fdHsTeMdmkCYOzs7srS0pMQ4MjKidPDWEQoAXl9fTymyRbsjFAo5qB9ZAICsfgIABk0AVgZMr6mpkaqqKseH4IFAoCwYDOYMwxDq/90SnJ6eqhLQjp+VwMqCpmm5D8PK6/VW8EE8HpdkMqnaChFeXl5KPp8vygLPEChCRYQMJoYSSdhFaAVgdoWmaRUFAB6PRw8Gg2qQzM7OKiopAyzc3NwoEDBhtiFrgtOiZA/9TEVrGzKMaMOmpqY/ANTW1lIKvQDA5XJlAoGADA0NqQxggTlAfwMCJigHmsBZkznB9/b2hIFF9rSgOYjsArSXoba2NlMA0NDQkO/s7ORQkdHRUVVHugEQMEE5AIIw6Q7WPOMdwdGNeR6YQ6i1tbUo/aYTswAAStrb21XdIpGIKgUgYIJyoAmESUCctf0wgvqBgQGhlIjvs+xxgFGaAgBN06SlpUXRxgaAgAnKgSYAQpa0KM6awLyDdjLnG4TMGaDretHamw444lkB5HnBh4CACcqBJmCD7uCggRWcNeB493YfUMAJjvBKUc87fuPxeN5L4HA4MggD1CCjHKiYjNgcagFDMJw1z3jHb6g5tJNAqeDW/X0+37sINU3zoAMrRaBkU8RJh5AhwXDWPAMkjCE4vilFO85QYjawZ3d393sbMhQYDna0bEpWBAA1gHDWPAPkVwLjJvWApsThcPh9EDEWGY+Uwf6hCYYNyAA3VWz/3WfO70kEjcBgKBRi7H+8N3JAcFDYP/63bganVBZNfTyMMI5IjsrPWPiJ24Mj3MHBwSxHvz2+Mi4LaIHLg32z7zjloVTU3KTd7CIuPfa4BeO6xLWJUvwEhKkVayuHQiEVmME2Pj5e+kqGcXF0Op0xa1uWcoKaGROYNiNrWpVzgSmJx+PxGBdee7yiBoi6ujo/LJjq56/VeWaOVKgm47f+VkIja84H3DAM/5eDmwZVbre7srm5OUsQ+p7scHMmIC5zUHEEkzGBGdEEjsfjWcMwvv+PidV0XS9va2tzeL3eHNQydsmSgPwrxiGEwLgHQvVbcPrcYRhGcbX/xLg39vT0VPT29up9fX2ZSCSS5+pFxiMjI/loNJqJxWL65ORkxR9D5r9sfwOANyPqeEsezwAAAABJRU5ErkJggg==</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">RoamerGUI_OM_RENDER_FULL</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_RoamerGUI_OM_RENDER_SHADED</ID>
+			<Name>Shaded</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAARCSURBVFhH1Ze3T+NLEMd979qrrr//7gRY2JhkUSBhgQtojJCAyg1IFMgS1XXkAgQSQSQhksk5J4OJc++zeuNbr+PxdMWNNNLPG+b73Um79nj+FolGo1+rq6u/BwKBmM/ni3u93teSkhJB+WbM7/fHWBOJRL66+z8s4XD4WyAQiJaVlSXD4bD09fXJ9PS0bG1tycHBgezv78v6+rpMTExIb2+vNDY2CmsrKiqi9fX131x7RYuIfKqpqQl6vd5EZ2enrK2tyd3dndHb21u5ubmR6+truby8lPPzczk9PZXj42M5OjqS2dlZaWtrg0gCG9hy7eeVjo6OL36//0ddXZ3Mzc3J/f29PDw8pCljkMlG4vDw0HhmbGxMgsGgYAubLk5WYaHP55tsaWkxxhKJhDw+PsrT05M8Pz8b5Zsx5pTExcWFnJ2dycnJSYrA3t6erKysCKHDZkESuAq2zc3N5kScEiBAX19f5e3tzSjfjDHHGsJxdXWV8gJhID8gsLOzY3IEEtjOGw7ihds5AXHmhJwWwPf3d1HhmzHmCAdr1QsaBiWwu7sr29vbsry8bMJRVVUVdHGNkLEkHBmOMVyLcUA4tSuM4QXW2GFw80AJbG5uyujoqEnMrNVB2bS3txsjf4pAPB6X1tZWASsNnMZB7S4uLpo4Ek8NQTKZlJeXl4IhYE++ECgB+kVpaWkyrVnRvWggZDAEKCsSS5MQIEh8NAltAhsbGxIKhaSysvJ7igAtlC4Gc0pJw8DJlASegIiqlqGdgG4ZcnoI0DVtAt3d3VRELEWAPk7TgDknUC/YJADTJsQ3YwqeqxGp+yGg4JTk4OCglJeXx1MEuEwoEzZiwCWBiwErphVjI5/7ITAzM2MuMAMeCoX+4UZjko14wSaBawEhxgCifDPGnILjejv29uldAiQ7mB6P55MnFot95gcTuM0lQVwBUTIKijJnX0J6O+aKPRhcagsLC78IaAhgxUYlgSuVCKcDyFbGmLPdrv1fXa+xdwnQ7FIhQEgIuhQbIYERl4iS0dOiLrCePJfrAUcHBgbSk5CS6OnpMRttEjYRJaOgClwsuE0gowxpCjQHNqI2EZuMEtJvnbeBC4Gvrq5KQ0NDeiOiLdIeJycnzWYloURUbUBVXWcD5wJH6TcZrRjhguCiYDOGlIjtFVvtOV2vwLnAOX0kEsm8jBCuSK7KkZERY0BPosZzqa4rBnxoaCj3dYzwWODRQEmqMZuMq/aafMAob8va2trcDxJEn2RNTU3mBaMGXSAXMBuwDb60tCTYLPgkQ/RRygY6lguSTV1g9+TYKupRqqLPclw2PDycYTyXKqgqMcfGbz3LVXAV8SJpyNzx8fEMwGygKKXGHvZio6Db8wkZS9lQuzQQuhitdGpqSubn543y3d/fL11dXabJsPZ//zVzhcZB96KF0sfdP6eMMceajCbzp+Q/137cvf/KT0ycEtbu3EAfAAAAAElFTkSuQmCC</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">RoamerGUI_OM_RENDER_SHADED</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_RoamerGUI_OM_RENDER_WIRE</ID>
+			<Name>Wireframe</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAARgSURBVFhH1ZdLiFxFFIYTNfjA90IMaMQXiJgoQkBdKSrqyrgYDRFs6a7/r+5OWhgfieiiXbjSxYBGAi7iMoobZ2PcCAZ1I4igKCagKJoghMSg5LHwxTec21NdMz0zRl34w6XrnvOf/9y+VXVO3VWr/i/o9/vnS9oiabekzyWdsP0nF2Nstt+AA7eOP230+/3LJc3Y/lnSXttbJd3abrcvaDiMsYUPDtwZYsfV/h5W2+6G2DeSjtr+StIT09PT59ZkbPiCc5QYYtFAq+YviVardY7tPZK+7HQ6G7ANh8MzJN0h6R3b39m+u+EzxoYPDlzsxKKBFppljomI5O/zT1JKV9d+kFK6z/ZB28/FdRBbzQNooIXmSh6C177H9geSpmtnCUlr4xUzRWtrfwm0JO1De8npYL5YzTnnm1NKj9b+EpJ2SvrI9seMa38JtNCMncKaWAhWrO0jzJvtG2w/UnMa2N5h+zPbF8XFeEfNayBpM5qhfWTR3RFb7VXGnU7nOvZz6R8MBhdKulZSy/YxScn2/VwxxtaCA7eMRQtNxuQgV+mfKzIxn+u473a7l7GnU0q32J6S9LSkp2w/afsXSTmldFt5YQsf8w33GWJDYyua8QDryDVWrKLC7WXc6XQutb1J0gu8Ouau+UeS3rb98iiwAj44jImJed+MFppo4yPX2BumhNoe5JzvlLQ9fnu9Xu/KhiPpAdvf2j5vFFgBHxy4jQ0NtEptclHSR4GxOl9MKT3elFhJ90i6i/FwODxL0tc55wdHQRMABy4x3KOBFmO0yUEuco6CopmkqampMxtbSukKSdvCz+LaNwpYBnCJifE2tBofOchFzlGA7T96vd4lI8O8fcCikXSAV1f7JyFe94FYcIPaTy666Mgg6fcxRiBq/yu2P6l9y4EYYtGofaB+gBPdbvemMUb0BUlfSGrXvuVADLGL1X9yjU1BHDA+rFc4VU7Srymlh0v7SkAMsWiUdnKQq16Eu23/JOnTnPP1BXnK9rtsn0XL5wTEIWY7sWg0drTJEbnGtuEW2+9xoJB0mFLZbrevkrQrGtRGVu6SnWweq2OVb4zYXaE1E9ocWsg1X4jKUhxtlooG+biklyStt21K7liqRWD7drjERCwah0MT7YWlGJTNCAwGg7MlnbL9OoXF9klJ39t+K3bGsLzChg8OXGKIPYVWkYc2Pt6MQNmOuaeWc9/4454e8abtZ+sHwBa+TWU3RKO5pzdMbMegOZCwUlut1sW2f6g5Oed72WK21zQ2xtjwjbPn/vGPocXqn3wgCTRHstlYFyebA2aJlNJDcS5YE8lb2GoesWiE1uyyRzJQHEpnJR1arEAhQtNhsYFoUguEo+AciuQrOpTOoTmW2/6tXJglcs43Snqei3HtB8SGxsqP5QXKD5OdvV7vmjiWsb3Y5316ffT7ftjWw4Fr+7XT/jApUXyaHbO9n4+PnPNjZYlljC0+WvbH+fAff5qNYSUfp+H7dz9O/2v8BVkeFtTFYgxGAAAAAElFTkSuQmCC</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">RoamerGUI_OM_RENDER_WIRE</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_RoamerGUI_OM_RENDER_HLINE</ID>
+			<Name>Hidden Line</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAUaSURBVFhH1ZdfbBRVFMYXkYhGUTE70yoWUTDGCCVGE+VBIf43JtQHFGvCynbPmWXb1RbBgjysUSN/Z6dFhOADGF5QfIGYiC9GiZoYE2KCkagJaunOLgRFohF4UNf8ljvr7KVLK8EHv+Smd875vu9Md+6ceyeR+L8gl8tdLiKdIrJNRA6IyElVrTKYE1PV7XDg2vrzRi6XaxGRQFV/EZG9qtotIren0+krIg5zYiYHB26AttHt32GcqmaN2SEROa6qB0Xk2b6+vkttMjFyhnMcDVo88LL550QqlZqoqjszkv26q6trFrFCoXCRiMwRkd2q+qOq3hfxmRMjBwcucbR44IVnvEZTmOIfLuxZdXDWK/um2XmQyWQeUtVQVV80IyRm8wAeeOE5lpvgZ9+Zyj73ccv6oT47GYeItJqfmEfUaufjwCuV7d2H9zkfB8+L1Txj9eftTjF82s7HISKbRORTVf2MuZ2PAy88zZvCmjgbrFhV/Znn1rohvMUNSk/anAiq2q+qX6rqlWYw77d5EVy/tBBPvKkx4tthXrXXmSf9w9MdP+yM5ycP/jQpOXj0po7eNanFXs+JmS9/lEn65YcZzImRgwM3rsULT+bUoFY8X2sy5nm2ce2urzhusdKdDEqzWwYqC5LF8jLHLz9/82v7ly72un99dNlGz/GP3BUfxMhNX72/D64bVJbXtEFpNl54mhtoo1ZDszIdbi/zKf7hyU4QdrhB+BI/XdIfbo/+IxF5V1XX14UWyMFhXvvF/OF2PPDCE29y1KJmXLg9o5p3g8pctxi+wN9kUF5y7YbS9RFHRB5R1e9V9bK60AI5OHCjGB54xb2pRUuvC1mddxTee9UNKs9cs/ZYrcU6xdL9rl+Zx7xQKFwsIt94nje/LmoCOHDRcI0HXszxpga1qFkXsZlMW3swk9hVHR/FrhscnuIOhD0mnxKRfXXBKICLhjkeeNWTu6rjqUXNekxV/2rbPHR1PWDgFsN865pDbSLyned5c+18M8BFgxYPO08tdtF6QET+bGAYJAdLc+5ZsWOjqn5h50YDGrR42Dlg38DJbDZ7WwMjkUhMLfwwcWH3qq/Skk3budGABi0edo5aDY/AHDA+sVc4Xa5LvN9uWHPgiXh8LECDFo94nBrUshfhNlU9IiL7Pc+bESMv6PJy7/P6JNcdPbt9NgFcNGjxiOJ4U8PUangNO1X1Aw4UInKMVplOp6eKyBY2j5aB8p1OMcwkqtXmO1mEanUcXDRmc9tivALjzaGFWv80ongrNtssHQ3y7yKyTkRmtm4YUlpuQ7ER4ASlu+GiMVo8jhlPvM9uxSC+GYF8Pn+JiJxW1TdpLBnNnlqUWzokqu+ICG9GIT6IkYMDF43RnsYrVodtvHEzAvHtmOt8Pj+J6yjP9WNLg457V+54O5XtXWHfADFycOBGOjyia8/z2ptuxyA6kLBSU6nUVao6bHOcgfABNyilE1urE+rBrdUJxMg1kM/8xyXjxepvfiAxqB3JVHWPWRenogNmHI4fPt5SLKdqN7G1OoE5MZuHFg/jtWfUIxmIDqUIRKQ8UoMyK32+UyzrmRHOH+kNMQ2nbIqP6VBaQ3QsV9U/4gszjpbB8q1OUF7FYG7nAVrjMfZjeQzxD5NNnUt6b+SQ4fhHZtbec7+cY69nMCdGDg5cVX3jvD9M4og+zTKqJ57qWfntg8s3757X/9aiBdpfb7HMiZGDA/dCfJo1YCwfpyZ3YT9O/2v8DS8ST/SlwEa7AAAAAElFTkSuQmCC</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">RoamerGUI_OM_RENDER_HLINE</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_RoamerGUI_OM_LIGHT_FULL</ID>
+			<Name>Full Lights</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAGfSURBVFhH1ZdPSgMxFMY/FPEgHsJF3bvoCdx4Fc/gopNWuhFEtDfoCdx4hG5srK7ciAgiNvIbmzCmHTsztBP84MGQvO/l/UnyMtJ/xjTTMRKPt4ap0R0Sj7cCIrdGDkmSBSIPDmw6C7anLlHdD7QXz9UFNvJs9dSN50oR0pvpxWYa2r4OY511gJNzsVG3THhdINqHvg4Yn59r/8no1BqNbaY3X4LF95g5dNCFA9cHUjubeF9cfDbQ0WOmyfOF3Oul3Me13NfNj/DNGHPozIw6cIITmYax/bUghWFxoxNr9Mki81s5N1otzKGDLhy42GhSwgAix+D71fKCZYLuwok8E41BPUkpUcWLrBM4cP2eaAQ2FXX9K+1lAgcuNmK7lcHObhK9l8V+GMd2S5E3l8KtxvFih8eGqwpcbAT79I5V94Ff2J9rxtyZdvjmmMWGqwpcbw8Ur+5fjqx0YKTd1hzw2EoJTIUSlKH1TRgj+TFMfhGBZFdx8ma01I6NOq214+QPkuRPsuSP0irY6rO8CkKZ6qZ3k0j6awby5pUq+k3hG/sswKjjcd/QAAAAAElFTkSuQmCC</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">RoamerGUI_OM_LIGHT_FULL</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_RoamerGUI_OM_LIGHT_USER</ID>
+			<Name>Scene Lights</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAATDSURBVFhH5VbfT5tlFC4xRk30yn/Bv0AvTWk3twHOuQvijSaSQc/7kXZlwghB2fBCEly44MfMpAwKHRCEqUzKfgCChAWJG+1gYik3MqPAdJMZQBfU+Jjnk4/R92tZUXblSZ6k+dq+z/nOe87zHIfjfxIZSqkTIvLdBo7zmf6jRxUZInKmrKwMIyMjGB4eBj9vJPHIY5N8cnISc3NzJpgEK6H/eFfC7/c/ISLPK6WOiMh5r9eLiYmJTXKCldiVBHw+37Mej2evUqpEKXVORG6KyB+lpaWora1Fa2srqqqqUFJSgrGxMZOclWBF2BP6edtFRkFBwXMikisi7ymlwkqp7wsLC1FZWYnGxkaEw2FEIhEsLS1hdXU1Af39/WYSrMTG/Z9J2YR5eXlPejyeFwzDKFBKnRaRq0qpFb/fj+rqaoRCIQwNDSEWi2F5edlGlgqsBK8jKbnX631aRAZF5DelFPhmzLimpgYDAwOYn5/HysqK7dCdoK2tjeTnbeQbM3qpvLwcXV1dZpnGx8fR19eHuro6+Hw+1NfXm2+sH7oTsCfYmDq5wzAMd0VFBeLxeEKnWpiamkJnZyeKiorMu15cXLQdng7YmJwOnd8hIhXBYNBGvBXxm18iOhLC6VNlOHbUwHDvhzaC7cDG5HRwRHV+h1LqVEdHxz9EszOYvXYBsdEAvr54EtPdRxAJZiPSlIlYaA9ude/DaONhHPMVoLGmGPeW79jIkoHTwRHVuc1QSr0VCAQw1ePBZFPmJqaDbsx/tA9rV3Lw1xeHgNEHuBN+Fe8efxNVbyvcXvjWRqiDI0qd0LnNMAzjxc73czEddG2QvYL1oYO425eFePseTLW4cLv3gC2J+0OHUPPOGzhR6sEP87M20q1g71CsdG4zlFKPj36wd33xk/0JBBZWL+fgm5DbvIL7gwcTvvtz5BDqT75uJrFdJShWVEydezOuBVwLP/YesJFbYFUWPt6PaLML9/qzbUmwEryOZD1BsaKuULZ13s2InnWO3ep+yUas45eL2bjRnImfLmQlPOd1sCfYmHoC1A/Kts6ZEJFmZ+F0i8t8U51Ux69XXjb7Qk+CjcnpGP40cUQp2/QOnTMhAEfG9UDm+s/hxENTgUmwEvp1mCN61EgQK3oHDUzntMWN5syzM63utKpA8DrYE1sbkzpBsWLXWwnQwOiiOp8t0PPaY9cDzrVU05AMbExOhzWi/EzFpGzz7mlgdFFauc6XNKJB92Gq3trlHBtZMrBaHFFLJ/hfyja9o6GhwXRRWnkyB0wZ0SbnOTYkxUgnTIaVSzlmU1LEKNuWgdFFBwcHWf6rOsdDI9LkjM60ufH75+klQcWkbNM7LAOjlXOf4FKjn//Q4FRMNjljTCKdStz9LMv0DhqYlQD3CS413Kz089MKJsFK8DooxzrpVjBJGhhd1EqASw0VkOudfvaOgj3B5uJ0pBpRPmcCtHIrAW5WXO+Ki4uf0s/ccXA6OKLUCYqVnggbkAlwn7AS4HrHHVM/618HdYJiRcXktdA7aGCsDK18usfzYIOKx00tEJEB/Zz/HGZvNDsLaWB0UVp5Z3UuuNS0t7ejpaUF3DFF5Kv8/Pxn9P/venCf4FLDzYrrHXdMEXGlKz5/Az1ZKjPqu8mZAAAAAElFTkSuQmCC</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">RoamerGUI_OM_LIGHT_USER</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_RoamerGUI_OM_LIGHT_HEAD</ID>
+			<Name>Head Light</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAE7SURBVFhH7ZUxTsQwFES35hgUewsOQMEB6P1/lDaKOEg4QU6AcoQgOpqcIEpJn56/msIoGhyWtRODECNFq3htv6fsenI4ZIhz7shj2QK4qtqPSHj4OI6WXWIJn+c5rwTD/ZVFYg2eReIcfFeJf/ivgOMzJJINjnt+GtnhofG/C2eBzeFlWV4XRXGvqo8i8srwpUQyXFWvnHM3IvIgIk+q+lZVlTVNY13X2TAMH5uHJJLg/tHWdW1t21rf9zZN0yfAEsIS0XB7ubP359tj6Pddu1giGo4AnioRDfdJlUiC+8RI4I+J08F7RedSCZwOHFHeJymXSOCIoid4j+R8VwI9gbLi9ZvknAR6AmXF6zbNVxIoKzQmr9k8axJoTNQ2z98lIQnUNt4dPHe3hCTwAuN5u4Yl+Pss8RI8HpsTUmMgExZxQQgAAAAASUVORK5CYII=</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">RoamerGUI_OM_LIGHT_HEAD</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_RoamerGUI_OM_LIGHT_NO</ID>
+			<Name>No Lights</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAKJSURBVFhHxVc7a1RBFP4USwv9D4KEnQUl/gBJI2Jn4S8QG7HVUvEPiLCZuYYFrSSrjWBELaxSWqlVNkXInZtASJNKMI8d+cY7y93j3Mc+svngsHfPe2bOPXMuMAFsgrskyZ8brMZPkuTPBX71Bs7TaexC2sGVvQ4uSn6AX31I4DR2ITO4Zw1+W43X1uCmlI+DTOPq1jIWJL8SWy9wKdU4DqtMDR5LnSr4I9LophrbqcYg6+Ca1KmF1VinsTV4Fni7r3DbavQyg4OQnH/W6FFWsH2Q2/KIvg+djgO7jCdpgkd83ta4vJPg004Cd/AG7s9buJPVf8Rn8iijDnW9vcFzv3sa96XvRnAO5/hLh5nBr/0u3PEqnHsXJ8qokxr8CEmkBi+rirkRuCo6HvT+DyqJOtSljfQzEXiu3NqqlUuiLm2KNTExWFw8XxmkjmhDW+mvFvnrM2wsrHAWmQxQR7Sh7dAvG1dVxwyBw6tFnnuK83xmpcsAdUSb4Mf7L3TNaCJnnkDAmR1BGeZehBITvobvrcZS1sV16W8ijNOITnr4sL+CpU2lvgG4IH0F7LZaCxtKfZT8EYQbkG2V7bVBK17bW8GtvlJf3OKiy9rto1gSDJ6124fU6Sv1Wco9OAPkletvwiaXkU1wp99qrdFxIJlEMXig6E7kgwhvskGq8TDwK6/jBDfyAEexJGLBKSN/JDhvL05DfiDRWOe1PKKQI9yWEmVJNApOcB7kSMapSMqaIpZEo+BN0WQoLUti6uBEk7E8duYzS4Co+jApC15I4nDqJMo+zWLB8yKUhTl9EhKxcw9bXiKbbRKxRlQMENudaCOaBsVWHFtdMYlNpb5K+UzAnYgFD6CMOuH/X4BuCwf3hr4LAAAAAElFTkSuQmCC</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">RoamerGUI_OM_LIGHT_NO</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="AppCommand" xsi:type="ButtonAction_AppCommand">
+			<ID>AppCommand_RoamerGUI_OM_MEASURE_AREA</ID>
+			<Name>Area</Name>
+			<Image Type="Data">
+				<Data encoding="base64">iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAC5SURBVFhH7dHfCcMgEAZwt8sicgsIrtId+i7iBB2k7/rgAFcULoTrH9LU0xT84CMixvuBSs2wAMBNa73w/W4BALTW4jBIAaSUMIQwBlIAOefaIZAtYAjkFWAL8d6jMUYO8glAjTGic04GsgcgCvkGIAI5AmgK+QXQBNICQD0EaQmgEqTczec9RQJAnYAJ+B+AZPm8mfPkflH1jcq3x5rPXwF4VbWS67cAOsh/bL2/CyDZ8wJ6ls8flgeBUkb4s4nQgwAAAABJRU5ErkJggg==</Data>
+			</Image>
+			<AppCmdID xml:space="preserve">RoamerGUI_OM_MEASURE_AREA</AppCmdID>
+		</ButtonAction>
+		<ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+			<ID>RadialMenu_MenuRM_33af21b8-aea3-4e58-986b-2850dbbbc391</ID>
+			<Name>Most Common</Name>
+			<MenuID>MenuRM_33af21b8-aea3-4e58-986b-2850dbbbc391</MenuID>
+		</ButtonAction>
+		<ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+			<ID>RadialMenu_MenuRM_b2cdfd77-359b-48f0-97a7-191dddda3990</ID>
+			<Name>Settings</Name>
+			<MenuID>MenuRM_b2cdfd77-359b-48f0-97a7-191dddda3990</MenuID>
+		</ButtonAction>
+		<ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+			<ID>RadialMenu_MenuRM_5ec33ca2-3edd-4289-af2f-14f35c39375b</ID>
+			<Name>Display Mode</Name>
+			<MenuID>MenuRM_5ec33ca2-3edd-4289-af2f-14f35c39375b</MenuID>
+		</ButtonAction>
+		<ButtonAction Type="Menu" xsi:type="ButtonAction_Menu">
+			<ID>RadialMenu_MenuRM_a9dfe370-72e9-4b0d-ab67-52c063b0384a</ID>
+			<Name>Lighting</Name>
+			<MenuID>MenuRM_a9dfe370-72e9-4b0d-ab67-52c063b0384a</MenuID>
+		</ButtonAction>
+	</ButtonActions>
+	<Menus>
+		<Executable>3DxPieMenus.exe</Executable>
+		<Menu Type="Radial">
+			<ID>MenuRM_33af21b8-aea3-4e58-986b-2850dbbbc391</ID>
+			<Name>Most Common</Name>
+			<GesturesEnabled>true</GesturesEnabled>
+			<Style>FourButton</Style>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_1</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_RoamerGUI_OM_SECTION_MASTER_ENABLE</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_2</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_RoamerGUI_EDIT_UNHIDE</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_3</ActionID>
+				</Input>
+				<Output>
+					<ActionID>Driver_ShowDriverGUI</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_4</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_RoamerGUI_EDIT_HIDE</ActionID>
+				</Output>
+			</Button>
+		</Menu>
+		<Menu Type="Radial">
+			<ID>MenuRM_b2cdfd77-359b-48f0-97a7-191dddda3990</ID>
+			<Name>Settings</Name>
+			<GesturesEnabled>true</GesturesEnabled>
+			<Style>FourButton</Style>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_1</ActionID>
+				</Input>
+				<Output>
+					<ActionID>V3DCMD_NAVMODE_FLY</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_2</ActionID>
+				</Input>
+				<Output>
+					<ActionID>V3DCMD_NAVMODE_OBJECT</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_3</ActionID>
+				</Input>
+				<Output>
+					<ActionID>Driver_ShowDriverGUI</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_4</ActionID>
+				</Input>
+				<Output>
+					<ActionID>V3DCMD_NAVMODE_HELICOPTER</ActionID>
+				</Output>
+			</Button>
+		</Menu>
+		<Menu Type="Radial">
+			<ID>MenuRM_5ec33ca2-3edd-4289-af2f-14f35c39375b</ID>
+			<Name>Display Mode</Name>
+			<GesturesEnabled>true</GesturesEnabled>
+			<Style>FourButton</Style>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_1</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_RoamerGUI_OM_RENDER_FULL</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_2</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_RoamerGUI_OM_RENDER_SHADED</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_3</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_RoamerGUI_OM_RENDER_WIRE</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_4</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_RoamerGUI_OM_RENDER_HLINE</ActionID>
+				</Output>
+			</Button>
+		</Menu>
+		<Menu Type="Radial">
+			<ID>MenuRM_a9dfe370-72e9-4b0d-ab67-52c063b0384a</ID>
+			<Name>Lighting</Name>
+			<GesturesEnabled>true</GesturesEnabled>
+			<Style>FourButton</Style>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_1</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_RoamerGUI_OM_LIGHT_FULL</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_2</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_RoamerGUI_OM_LIGHT_USER</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_3</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_RoamerGUI_OM_LIGHT_HEAD</ActionID>
+				</Output>
+			</Button>
+			<Button>
+				<Input>
+					<ActionID>MenuButton_4</ActionID>
+				</Input>
+				<Output>
+					<ActionID>AppCommand_RoamerGUI_OM_LIGHT_NO</ActionID>
+				</Output>
+			</Button>
+		</Menu>
+	</Menus>
+	<Devices>
+		<Device>
+			<ID>ID_Standard_3D_Mouse</ID>
+			<Name>Standard 3D Mouse</Name>
+			<ButtonBank Default="true">
+				<ID>Default</ID>
+				<Name>STR_DEFAULT_BUTTONBANK</Name>
+				<InheritsFromID/>
+				<Button>
+					<Input>
+						<ActionID>V3DK_1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>RadialMenu_MenuRM_5ec33ca2-3edd-4289-af2f-14f35c39375b</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_2</ActionID>
+					</Input>
+					<Output>
+						<ActionID>RadialMenu_MenuRM_a9dfe370-72e9-4b0d-ab67-52c063b0384a</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_3</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_RoamerGUI_OM_VP_ORG_NEW</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_4</ActionID>
+					</Input>
+					<Output>
+						<ActionID>V3DCMD_NAVMODE_FLY</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_5</ActionID>
+					</Input>
+					<Output>
+						<ActionID>V3DCMD_NAVMODE_HELICOPTER</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_6</ActionID>
+					</Input>
+					<Output>
+						<ActionID>V3DCMD_NAVMODE_OBJECT</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_7</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_RoamerGUI_MODE_SELECT</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_8</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_RoamerGUI_OM_MEASURE_PT_TO_MANY_PT</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_9</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_RoamerGUI_OM_MEASURE_NAV</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_10</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_TimelinerRibbonCommand.Navisworks</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_11</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_ScripterCommand.Navisworks</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_12</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_TakeoffWorkbookRibbonCommand.Navisworks</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DK_MENU_1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>RadialMenu_MenuRM_b2cdfd77-359b-48f0-97a7-191dddda3990</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+		</Device>
+		<Device>
+			<ID>ID_Standard_2D_Mouse</ID>
+			<Name>Standard 2D Mouse</Name>
+			<AlternateButtonBank>ID_SharedButtonBank</AlternateButtonBank>
+			<UseAlternateButtonBank>false</UseAlternateButtonBank>
+			<ButtonBank Default="true">
+				<ID>Default</ID>
+				<Name>STR_DEFAULT_BUTTONBANK</Name>
+				<InheritsFromID/>
+				<Button>
+					<Input>
+						<ActionID>V2DK_RADIALMENU</ActionID>
+					</Input>
+					<Output>
+						<ActionID>RadialMenu_MenuRM_33af21b8-aea3-4e58-986b-2850dbbbc391</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V2DK_WHEEL</ActionID>
+					</Input>
+					<Output>
+						<ActionID>Macro_ShiftMMB</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+		</Device>
+		<Device>
+			<ID>ID_Standard_Keyboard</ID>
+			<ButtonBank Default="true">
+				<ID>Default</ID>
+				<Name>STR_DEFAULT_BUTTONBANK</Name>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F1</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_RoamerGUI_FILE_APPEND</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F2</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_RoamerGUI_FILE_MERGE</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F3</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_RoamerGUI_OM_VP_ORG_NEW</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F4</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_RoamerGUI_OM_ANIM_RECORD</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F5</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_RoamerGUI_OM_MEASURE_PT_TO_MANY_PT</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F6</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_RoamerGUI_OM_MEASURE_AREA</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F7</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_RoamerGUI_OM_MEASURE_ANGLE</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F8</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_RoamerGUI_OM_MEASURE_NAV</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F9</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_AnimatorCommand.Navisworks</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F10</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_TimelinerRibbonCommand.Navisworks</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F11</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_ScripterCommand.Navisworks</ActionID>
+					</Output>
+				</Button>
+				<Button>
+					<Input>
+						<ActionID>V3DX_F12</ActionID>
+					</Input>
+					<Output>
+						<ActionID>AppCommand_TakeoffWorkbookRibbonCommand.Navisworks</ActionID>
+					</Output>
+				</Button>
+			</ButtonBank>
+		</Device>
+	</Devices>
+	<UI>
+		<ButtonFlyouts>
+			<Category Sort="false">
+				<ID>UI_NavModes</ID>
+				<Name>STR_UI_NAVMODES</Name>
+				<ButtonAction Operation="delete">
+					<ID>V3DCMD_TOGGLE_MOVEOBJECT</ID>
+				</ButtonAction>
+			</Category>
+		</ButtonFlyouts>
+		<AdvancedSettings>
+			<Tabs>
+				<Tab>
+					<Section>
+						<Name>STR_NAVIGATION_MODES</Name>
+						<RadioGroup ID="MotionModel">
+							<RadioButton ID="Examine">
+								<Name>STR_OBJECT_MODE</Name>
+							</RadioButton>
+							<RadioButton ID="FreeCamera">
+								<Name>STR_CAMERA_MODE</Name>
+							</RadioButton>
+							<RadioButton ID="TargetCamera">
+								<Name>STR_TARGET_CAMERA_MODE</Name>
+							</RadioButton>
+							<RadioButton ID="Helicopter">
+								<Name>STR_HELICOPTER_MODE</Name>
+							</RadioButton>
+							<DefaultValue>Examine</DefaultValue>
+						</RadioGroup>
+						<CheckBox ID="LockHorizon">
+							<Name>STR_LOCK_HORIZON</Name>
+							<DefaultValue>true</DefaultValue>
+						</CheckBox>
+					</Section>
+				</Tab>
+				<Tab>
+					<Section>
+						<Name>STR_ROTATION_CENTER</Name>
+						<CheckBox ID="AutoPivot">
+							<Name>STR_AUTO_PIVOT</Name>
+							<DefaultValue>true</DefaultValue>
+						</CheckBox>
+						<CheckBox ID="SelectionFollower">
+							<Name>STR_USE_SELECTED_ITEM</Name>
+							<DefaultValue>false</DefaultValue>
+						</CheckBox>
+						<RadioGroup ID="PivotVisibility">
+							<RadioButton ID="ShowPivot">
+								<Name>STR_ALWAYS_SHOW</Name>
+							</RadioButton>
+							<RadioButton ID="ShowMovingPivot">
+								<Name>STR_SHOW_ON_MOTION</Name>
+							</RadioButton>
+							<RadioButton ID="HidePivot">
+								<Name>STR_HIDE</Name>
+							</RadioButton>
+							<DefaultValue>ShowMovingPivot</DefaultValue>
+						</RadioGroup>
+					</Section>
+				</Tab>
+				<Tab>
+					<Section>
+						<Name>STR_OTHER</Name>
+						<CheckBox ID="SuspendInput">
+							<Name>STR_PAUSE_MOTION</Name>
+							<DefaultValue>false</DefaultValue>
+						</CheckBox>
+					</Section>
+				</Tab>
+			</Tabs>
+		</AdvancedSettings>
+	</UI>
+</AppCfg>
